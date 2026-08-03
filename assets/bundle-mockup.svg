@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400" role="img">
+<rect width="600" height="400" fill="#FBF6F2"/>
+<rect x="60" y="70" width="180" height="260" rx="10" fill="#EDE3DC" stroke="#C9B4A6" stroke-width="2"/>
+<rect x="210" y="50" width="190" height="300" rx="10" fill="#F4E7E1" stroke="#B08472" stroke-width="2"/>
+<rect x="370" y="90" width="170" height="220" rx="10" fill="#E9DED6" stroke="#C9B4A6" stroke-width="2"/>
+<text x="300" y="195" text-anchor="middle" font-family="Georgia,serif" font-size="26" fill="#3A2C29">The Booked &amp; Beautiful</text>
+<text x="300" y="228" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="15" letter-spacing="4" fill="#6B5A52">CONTENT SYSTEM</text>
+<text x="300" y="264" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="13" letter-spacing="2" fill="#8A7268">IMAGE PLACEHOLDER</text>
+</svg>

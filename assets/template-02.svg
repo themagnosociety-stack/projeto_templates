@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600" role="img">
+<rect width="600" height="600" fill="#EDE3DC"/>
+<circle cx="480" cy="130" r="150" fill="#A9836F" opacity=".18"/>
+<circle cx="120" cy="500" r="110" fill="#A9836F" opacity=".12"/>
+<rect x="48" y="48" width="504" height="504" fill="none" stroke="#A9836F" stroke-width="2" opacity=".55"/>
+<text x="300" y="250" text-anchor="middle" font-family="Georgia,serif" font-size="34" fill="#332622" opacity=".85">Template 2</text>
+<text x="300" y="300" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="20" letter-spacing="4" fill="#332622" opacity=".6">SOCIAL PROOF</text>
+<text x="300" y="360" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="16" letter-spacing="2" fill="#332622" opacity=".45">IMAGE PLACEHOLDER 1:1</text>
+</svg>
