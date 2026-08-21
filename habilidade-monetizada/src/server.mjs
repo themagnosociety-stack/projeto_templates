@@ -9,6 +9,7 @@
  * significa. Assim ninguém consegue forjar um resultado editando a requisição.
  */
 
+import 'dotenv/config' // lê o arquivo .env antes de qualquer outra coisa
 import express from 'express'
 import crypto from 'node:crypto'
 import { join, dirname } from 'node:path'
