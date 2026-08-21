@@ -1,0 +1,312 @@
+/**
+ * Preparação automática do banco.
+ *
+ * Roda sozinho quando o servidor sobe. Confere se as tabelas existem e se o
+ * conteúdo oficial está carregado; se faltar alguma coisa, cria e carrega.
+ *
+ * Assim, instalar o sistema é só: criar um banco vazio no painel, apontar a
+ * DATABASE_URL para ele e iniciar. Nada de importar arquivo à mão.
+ *
+ * É seguro rodar toda vez: se já estiver tudo no lugar, não faz nada.
+ */
+
+import { readFileSync } from 'node:fs'
+import { join, dirname } from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
+const seedFile = (f) => JSON.parse(readFileSync(join(ROOT, 'src', 'data', 'seed', f), 'utf8'))
+
+/** Quantos registros cada coleção de conteúdo deve ter. */
+const ESPERADO = {
+  profiles: 7,
+  quizQuestion: 21,
+  quizOption: 84,
+  profilePair: 21,
+  directionalInterpretation: 42,
+  profileSkill: 140,
+  combinedSkill: 105,
+  directionalStrength: 126,
+  application: 96,
+}
+
+/** As tabelas existem? */
+async function tabelasExistem(db) {
+  try {
+    await db.$queryRaw`SELECT 1 FROM profiles LIMIT 1`
+    return true
+  } catch {
+    return false
+  }
+}
+
+/** Cria as tabelas a partir do SQL versionado. */
+async function criarTabelas(db, log) {
+  const sql = readFileSync(join(ROOT, 'prisma', 'sql', '00_create_tables.sql'), 'utf8')
+
+  // O arquivo só tem comandos de estrutura — nenhum texto de conteúdo — então
+  // separar por ponto e vírgula é seguro aqui.
+  // As linhas de comentário saem antes da separação: cada comando vem
+  // precedido de uma, e deixá-las descartaria o comando junto.
+  const comandos = sql
+    .split('\n')
+    .filter((linha) => !linha.trim().startsWith('--'))
+    .join('\n')
+    .split(';')
+    .map((c) => c.trim())
+    .filter(Boolean)
+
+  log(`criando ${comandos.length} estruturas no banco…`)
+  for (const comando of comandos) {
+    await db.$executeRawUnsafe(comando)
+  }
+  log('tabelas criadas.')
+}
+
+/** Carrega os 642 registros de conteúdo. Usa upsert: rodar de novo não duplica. */
+export async function carregarConteudo(db, log = console.log) {
+  let total = 0
+
+  const perfis = seedFile('profiles.json')
+  for (const r of perfis) {
+    const data = {
+      code: r.code,
+      name: r.name,
+      identityPhrase: r.identity_phrase,
+      shortDefinition: r.short_definition,
+      fullDefinition: r.full_definition,
+      centralMechanism: r.central_mechanism,
+      typicalQuestion: r.typical_question,
+      attentionPoints: r.attention_points,
+      naturalMovements: r.natural_movements,
+      valueGeneration: r.value_generation,
+      successCriterion: r.success_criterion,
+      characteristics: r.characteristics,
+      functionalExpression: r.functional_expression,
+      pressureExpression: r.pressure_expression,
+      typicalExcess: r.typical_excess,
+      possibleBlockers: r.possible_blockers,
+      notMeaning: r.not_meaning,
+      status: r.status,
+      contentVersion: r.content_version,
+    }
+    await db.profile.upsert({ where: { code: r.code }, create: data, update: data })
+  }
+  total += perfis.length
+
+  const perguntas = seedFile('quiz_questions.json')
+  for (const q of perguntas) {
+    const data = {
+      questionId: q.question_id,
+      quizVersion: q.quiz_version,
+      position: q.position,
+      questionText: q.question_text,
+      status: q.status,
+    }
+    await db.quizQuestion.upsert({
+      where: { question_version: { questionId: q.question_id, quizVersion: q.quiz_version } },
+      create: data,
+      update: data,
+    })
+  }
+  total += perguntas.length
+
+  const indice = Object.fromEntries(
+    (await db.quizQuestion.findMany()).map((q) => [`${q.questionId}|${q.quizVersion}`, q.id]),
+  )
+
+  const alternativas = seedFile('quiz_options.json')
+  for (const o of alternativas) {
+    const data = {
+      optionId: o.option_id,
+      quizVersion: o.quiz_version,
+      questionRefId: indice[`${o.question_id}|${o.quiz_version}`],
+      optionKey: o.option_key,
+      optionText: o.option_text,
+      position: o.position,
+      profileCode: o.profile_code,
+      evidenceTag: o.evidence_tag,
+      status: o.status,
+    }
+    await db.quizOption.upsert({
+      where: { option_version: { optionId: o.option_id, quizVersion: o.quiz_version } },
+      create: data,
+      update: data,
+    })
+  }
+  total += alternativas.length
+
+  const pares = seedFile('profile_pairs.json')
+  for (const r of pares) {
+    const data = {
+      pairId: r.pair_id,
+      profileA: r.profile_a,
+      profileB: r.profile_b,
+      title: r.title,
+      meaning: r.meaning,
+      interaction: r.interaction,
+      valuePoints: r.value_points,
+      naturalTension: r.natural_tension,
+      status: r.status,
+    }
+    await db.profilePair.upsert({ where: { pairId: r.pair_id }, create: data, update: data })
+  }
+  total += pares.length
+
+  // O par de cada combinação vem da tabela, nunca é remontado (§3.4).
+  const parDe = (a, b) =>
+    pares.find(
+      (p) => (p.profile_a === a && p.profile_b === b) || (p.profile_a === b && p.profile_b === a),
+    )?.pair_id
+
+  const interpretacoes = seedFile('directional_interpretations.json')
+  for (const i of interpretacoes) {
+    const pairId = parDe(i.dominant_profile, i.secondary_profile)
+    if (!pairId) throw new Error(`sem par cadastrado para ${i.combination_id}`)
+    const data = {
+      combinationId: i.combination_id,
+      pairId,
+      dominantProfile: i.dominant_profile,
+      secondaryProfile: i.secondary_profile,
+      title: i.title,
+      directionalSummary: i.directional_summary,
+      secondaryModifier: i.secondary_modifier,
+      characteristics: i.characteristics,
+      directionalTension: i.directional_tension,
+      status: i.status,
+    }
+    await db.directionalInterpretation.upsert({
+      where: { combinationId: i.combination_id },
+      create: data,
+      update: data,
+    })
+  }
+  total += interpretacoes.length
+
+  const habilidades = seedFile('profile_skills.json')
+  for (const s of habilidades) {
+    const data = {
+      skillId: s.skill_id,
+      name: s.name,
+      description: s.description,
+      primaryProfile: s.primary_profile,
+      evidenceTags: s.evidence_tags,
+      status: s.status,
+    }
+    await db.profileSkill.upsert({ where: { skillId: s.skill_id }, create: data, update: data })
+  }
+  total += habilidades.length
+
+  const combinadas = seedFile('combined_skills.json')
+  for (const s of combinadas) {
+    const data = {
+      combinedSkillId: s.combined_skill_id,
+      name: s.name,
+      description: s.description,
+      pairId: s.pair_id,
+      profiles: s.profiles,
+      evidenceTags: s.evidence_tags,
+      displayOrder: s.display_order,
+      status: s.status,
+    }
+    await db.combinedSkill.upsert({
+      where: { combinedSkillId: s.combined_skill_id },
+      create: data,
+      update: data,
+    })
+  }
+  total += combinadas.length
+
+  const fortes = seedFile('directional_strengths.json')
+  for (const s of fortes) {
+    const data = {
+      strengthId: s.strength_id,
+      combinationId: s.combination_id,
+      title: s.title,
+      description: s.description,
+      blocker: s.blocker,
+      displayOrder: s.display_order,
+      status: s.status,
+    }
+    await db.directionalStrength.upsert({
+      where: { strengthId: s.strength_id },
+      create: data,
+      update: data,
+    })
+  }
+  total += fortes.length
+
+  const aplicacoes = seedFile('applications.json')
+  for (const a of aplicacoes) {
+    const data = {
+      applicationId: a.application_id,
+      title: a.title,
+      description: a.description,
+      type: a.type,
+      context: a.context,
+      primaryProfiles: a.primary_profiles,
+      compatiblePairs: a.compatible_pairs,
+      evidenceTags: a.evidence_tags,
+      entryLevel: a.entry_level,
+      formalizationLevel: a.formalization_level,
+      requiresSpecificTraining: a.requires_specific_training,
+      regulatedActivity: a.regulated_activity,
+      basePriority: a.base_priority,
+      status: a.status,
+    }
+    await db.application.upsert({
+      where: { applicationId: a.application_id },
+      create: data,
+      update: data,
+    })
+  }
+  total += aplicacoes.length
+
+  log(`conteúdo carregado: ${total} registros.`)
+  return total
+}
+
+/** Confere se as contagens batem com o esperado. */
+async function conteudoCompleto(db) {
+  const [p, q, o, pa, i, ps, cs, st, ap] = await Promise.all([
+    db.profile.count(),
+    db.quizQuestion.count(),
+    db.quizOption.count(),
+    db.profilePair.count(),
+    db.directionalInterpretation.count(),
+    db.profileSkill.count(),
+    db.combinedSkill.count(),
+    db.directionalStrength.count(),
+    db.application.count(),
+  ])
+  const atual = [p, q, o, pa, i, ps, cs, st, ap]
+  const esperado = Object.values(ESPERADO)
+  return atual.every((n, idx) => n === esperado[idx])
+}
+
+/**
+ * Prepara o banco se precisar. Chamada quando o servidor sobe.
+ *
+ * @param {import('@prisma/client').PrismaClient} db
+ * @param {(msg: string) => void} log
+ */
+export async function prepararBanco(db, log = console.log) {
+  const existem = await tabelasExistem(db)
+
+  if (!existem) {
+    log('primeira execução: banco vazio detectado.')
+    await criarTabelas(db, log)
+    await carregarConteudo(db, log)
+    log('banco pronto.')
+    return { criou: true, carregou: true }
+  }
+
+  if (!(await conteudoCompleto(db))) {
+    log('conteúdo incompleto: recarregando…')
+    await carregarConteudo(db, log)
+    log('banco pronto.')
+    return { criou: false, carregou: true }
+  }
+
+  return { criou: false, carregou: false }
+}

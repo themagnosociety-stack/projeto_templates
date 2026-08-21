@@ -1,24 +1,18 @@
 # Como colocar no ar — Hostinger Cloud Professional
 
-São 5 etapas. Nenhuma exige linha de comando.
+São 3 etapas. Nenhuma exige linha de comando nem phpMyAdmin.
 
-Se travar em alguma, me diga em qual e o que apareceu na tela.
+O sistema monta o banco sozinho na primeira vez que iniciar.
 
----
-
-## Antes de começar, separe
-
-- acesso ao **hPanel** da Hostinger
-- o arquivo **`banco_completo.sql`** (está em `prisma/sql/`)
-- este projeto em **ZIP**
+Se travar em alguma etapa, me diga em qual e o que apareceu na tela.
 
 ---
 
-## 1. Criar o banco de dados
+## 1. Criar um banco vazio
 
 **hPanel → Bancos de Dados → MySQL**
 
-Crie um banco novo. A Hostinger vai gerar nomes com prefixo, algo assim:
+Crie um banco novo. A Hostinger gera nomes com prefixo, algo assim:
 
 | Campo | Exemplo |
 |---|---|
@@ -27,32 +21,23 @@ Crie um banco novo. A Hostinger vai gerar nomes com prefixo, algo assim:
 | Senha | a que você escolher |
 | Servidor | `localhost` |
 
-**Anote os quatro.** Você vai usar na etapa 3.
+**Anote os quatro.** Não precisa fazer mais nada aqui — o banco fica vazio
+mesmo. As tabelas e o conteúdo entram sozinhos na etapa 3.
 
 > Guarde a senha num lugar seguro. A Hostinger não mostra de novo.
+>
+> **Dica:** use senha só com letras e números. Caracteres como `@`, `:`, `/`
+> e `#` precisam de conversão especial no endereço de conexão e costumam
+> causar erro.
 
 ---
 
-## 2. Carregar as tabelas e o conteúdo
+## 2. Preparar a configuração
 
-**hPanel → phpMyAdmin** → clique no banco que você criou (lista da esquerda)
-→ aba **Importar** → escolher o arquivo `banco_completo.sql` → **Executar**
+Na pasta do projeto, copie o arquivo `.env.example` e renomeie a cópia para
+`.env`.
 
-Isso cria as 17 tabelas e carrega os 642 registros de uma vez.
-
-**Como conferir se deu certo:** na lista da esquerda devem aparecer 17 tabelas.
-Clique em `profiles` — deve ter 7 linhas. Clique em `quiz_options` — 84 linhas.
-
-As tabelas `quiz_sessions`, `quiz_answers`, `quiz_results` e `leads` ficam
-vazias. É o esperado: elas só se preenchem quando alguém fizer o quiz.
-
----
-
-## 3. Preparar o arquivo de configuração
-
-Na pasta do projeto, copie `.env.example` e renomeie a cópia para `.env`.
-
-Abra e preencha com os dados da etapa 1:
+Abra e preencha a primeira linha com os dados da etapa 1:
 
 ```
 DATABASE_URL="mysql://u123456789_hm:SUA_SENHA@localhost:3306/u123456789_habilidade"
@@ -60,23 +45,18 @@ DATABASE_URL="mysql://u123456789_hm:SUA_SENHA@localhost:3306/u123456789_habilida
 
 O formato é: `mysql://usuário:senha@servidor:3306/nome_do_banco`
 
-> **Se a senha tiver caracteres especiais** (`@`, `:`, `/`, `#`), eles precisam
-> ser convertidos. O mais simples é usar uma senha só com letras e números.
-
-Preencha também:
+Preencha também o endereço do site:
 
 ```
 SITE_URL="https://seudominio.com.br"
 PORT=3000
 ```
 
-As chaves de e-mail (`RESEND_API_KEY` e as `EMAIL_*`) podem ficar vazias por
-enquanto — o quiz funciona sem elas. O envio de resultado por e-mail ainda não
-está implementado.
+As chaves de e-mail podem ficar vazias — o quiz funciona sem elas.
 
 ---
 
-## 4. Subir a aplicação
+## 3. Subir a aplicação
 
 **hPanel → Node.js** (ou **Aplicações**)
 
@@ -90,16 +70,16 @@ Crie uma aplicação nova:
 | Domínio | o seu |
 
 Envie o ZIP pelo **Gerenciador de Arquivos** e descompacte na pasta escolhida.
+Não esqueça de colocar o `.env` que você preparou na etapa 2.
 
-> **Importante:** o ZIP não inclui a pasta `node_modules`. A Hostinger instala
-> as dependências sozinha quando você clica em instalar/deploy. Isso é o
-> normal e é mais rápido do que subir tudo.
+Clique em **NPM Install** e depois em **Iniciar**.
 
-Depois clique em **NPM Install** (ou equivalente) e em **Iniciar**.
+> O ZIP não inclui a pasta `node_modules` de propósito. A Hostinger instala as
+> dependências sozinha no NPM Install. É mais rápido do que enviar tudo.
 
 ---
 
-## 5. Conferir se subiu
+## Pronto. Como conferir
 
 Abra no navegador:
 
@@ -113,7 +93,23 @@ Deve aparecer:
 {"ok":true,"quiz_version":"HM_QUIZ_V2_21_PILOT","profiles":7}
 ```
 
-Se aparecer isso, **está no ar**. Abra o domínio direto e faça o quiz.
+Se `profiles` vier **7**, o banco se montou sozinho e está tudo certo.
+Abra o domínio direto e faça o quiz.
+
+**Na primeira vez, a aplicação demora uns 30 segundos para responder.** É o
+tempo de criar as tabelas e carregar os 642 registros. Nas vezes seguintes
+inicia na hora, porque ele detecta que já está tudo no lugar.
+
+Nos logs da primeira execução você vê:
+
+```
+primeira execução: banco vazio detectado.
+criando 26 estruturas no banco…
+tabelas criadas.
+conteúdo carregado: 642 registros.
+banco pronto.
+Habilidade Monetizada rodando em http://localhost:3000
+```
 
 ---
 
@@ -121,16 +117,16 @@ Se aparecer isso, **está no ar**. Abra o domínio direto e faça o quiz.
 
 ### A página não abre / erro 503
 
-A aplicação não iniciou. Veja os logs no painel da Hostinger. As causas mais
-comuns:
+A aplicação não iniciou. Veja os logs no painel. As causas mais comuns:
 
-- **`Can't reach database server`** → a linha `DATABASE_URL` está errada.
-  Confira usuário, senha e nome do banco, incluindo o prefixo `u123456789_`.
+- **`Não foi possível preparar o banco de dados`** → a linha `DATABASE_URL`
+  está errada. Confira usuário, senha e nome do banco, incluindo o prefixo
+  `u123456789_`. A mensagem de erro mostra o formato esperado.
 - **`Cannot find module`** → o NPM Install não rodou. Clique nele de novo.
 
 ### `PrismaClient did not initialize yet`
 
-A instalação não gerou o cliente do banco. No painel, rode o comando:
+A instalação não gerou o cliente do banco. No painel, rode:
 
 ```
 npm run db:generate
@@ -139,15 +135,16 @@ npm run db:generate
 Se o painel não permitir rodar comandos, me avise — existe um caminho
 alternativo que dispensa essa etapa.
 
-### O quiz abre mas as perguntas não carregam
+### `/api/health` responde, mas `profiles` vem 0
 
-O banco está vazio ou conectado errado. Abra `/api/health`: se `profiles` vier
-`0`, o arquivo SQL não foi importado no banco certo. Refaça a etapa 2.
+O conteúdo não carregou. Reinicie a aplicação: ele tenta de novo sozinho.
+Persistindo, rode `npm run seed` pelo painel.
 
 ### Acentos aparecem quebrados (Ã©, Ã£)
 
 O banco não está em `utf8mb4`. No phpMyAdmin, aba **Operações** do banco,
-mude o **Agrupamento** para `utf8mb4_unicode_ci` e importe o SQL de novo.
+mude o **Agrupamento** para `utf8mb4_unicode_ci`, apague as tabelas e
+reinicie a aplicação para ela recriar tudo.
 
 ---
 
@@ -171,26 +168,26 @@ Para exportar para Excel: selecione a tabela → aba **Exportar** → formato CS
 O conteúdo vem dos documentos em `docs/final/`. O caminho certo é:
 
 1. editar o documento correspondente
-2. rodar `npm run seed:extract` (gera os dados)
-3. rodar `npm run seed:validate` (confere se está tudo íntegro)
+2. rodar `npm run seed:extract` (converte para dados)
+3. rodar `npm run seed:validate` (confere a integridade)
 4. rodar `npm run seed` (atualiza o banco)
 
-Se preferir, edite direto pelo phpMyAdmin — mas aí lembre de refletir a mesma
-mudança no documento, senão a próxima importação desfaz sua edição.
+Se preferir, edite direto pelo phpMyAdmin — mas reflita a mesma mudança no
+documento, senão a próxima importação desfaz sua edição.
 
 ### Ajustar o visual
 
-- **Cores e espaçamentos:** `public/css/styles.css`, no bloco `:root` do topo.
-  Tudo o que é cor está lá, em um lugar só.
+- **Cores e espaçamentos:** `public/css/styles.css`, bloco `:root` do topo.
+  Toda cor do site está lá, num lugar só.
 - **Textos das telas:** `public/index.html`
 - **Comportamento:** `public/js/app.js`
 
-Não existe etapa de compilação: salvou o arquivo, recarregou a página, mudou.
+Não existe etapa de compilação: salvou, recarregou, mudou.
 
 ### Atualizar depois
 
 Envie os arquivos novos pelo Gerenciador de Arquivos, substituindo os antigos,
-e clique em **Reiniciar** no painel do Node.
+e clique em **Reiniciar**. O `.env` e o banco não são afetados.
 
 **Guarde os ZIPs antigos numa pasta.** Se uma versão nova der problema, você
 volta subindo a anterior.

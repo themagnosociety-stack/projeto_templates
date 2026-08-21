@@ -25,6 +25,7 @@ import {
 } from './domain/scoring.mjs'
 import { rankCombinedSkills, rankStrengths, rankApplications } from './domain/selection.mjs'
 import { buildFreeResult, assertResultIntegrity, IntegrityError } from './domain/result.mjs'
+import { prepararBanco } from './setup.mjs'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const QUIZ_VERSION = process.env.QUIZ_VERSION || 'HM_QUIZ_V2_21_PILOT'
@@ -406,7 +407,21 @@ app.use((err, _req, res, _next) => {
 })
 
 if (process.env.NODE_ENV !== 'test') {
-  app.listen(PORT, () => console.log(`Habilidade Monetizada rodando em http://localhost:${PORT}`))
+  // Prepara o banco antes de aceitar visitas: na primeira execução cria as
+  // tabelas e carrega o conteúdo oficial sozinho. Nas seguintes, não faz nada.
+  prepararBanco(db)
+    .then(() => {
+      app.listen(PORT, () =>
+        console.log(`Habilidade Monetizada rodando em http://localhost:${PORT}`),
+      )
+    })
+    .catch((err) => {
+      console.error('\n✖ Não foi possível preparar o banco de dados.')
+      console.error('  ' + err.message)
+      console.error('\n  Confira a linha DATABASE_URL do arquivo .env:')
+      console.error('  mysql://usuario:senha@localhost:3306/nome_do_banco\n')
+      process.exit(1)
+    })
 }
 
 export { app, db }
