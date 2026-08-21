@@ -1,0 +1,482 @@
+// Habilidade Monetizada — estrutura do banco de dados
+//
+// Fonte de verdade: docs/final/10_ESPECIFICACAO_TECNICA.md
+// Cada tabela abaixo referencia a seção que a define.
+//
+// Regra geral: conteúdo metodológico (tabelas 1-9) é cadastrado pelos seeds
+// a partir dos documentos oficiais. Tabelas de uso (10-12) são preenchidas
+// pelo uso real do quiz. Infraestrutura (13-17) é apoio operacional.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+// ---------------------------------------------------------------------------
+// CONTEÚDO OFICIAL — origem: docs/final/, via seeds versionados
+// ---------------------------------------------------------------------------
+
+/// §5 — Os sete perfis. Fonte: 02_PERFIS.md
+model Profile {
+  id String @id @default(cuid())
+
+  code            String @unique @db.VarChar(3) // EST CRI REA COM CMD PIO SOL
+  name            String @db.VarChar(60)
+  identityPhrase  String @map("identity_phrase") @db.Text
+  shortDefinition String @map("short_definition") @db.Text
+  fullDefinition  String @map("full_definition") @db.Text
+
+  centralMechanism String @map("central_mechanism") @db.Text
+  typicalQuestion  String @map("typical_question") @db.Text
+  attentionPoints  Json   @map("attention_points")
+  naturalMovements Json   @map("natural_movements")
+  valueGeneration  String @map("value_generation") @db.Text
+  successCriterion String @map("success_criterion") @db.Text
+  characteristics  Json
+
+  functionalExpression String @map("functional_expression") @db.Text
+  pressureExpression   String @map("pressure_expression") @db.Text
+  typicalExcess        String @map("typical_excess") @db.Text
+  possibleBlockers     Json   @map("possible_blockers")
+  notMeaning           String @map("not_meaning") @db.Text
+
+  status         String @default("active") @db.VarChar(16)
+  contentVersion String @map("content_version") @db.VarChar(32)
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@index([status])
+  @@map("profiles")
+}
+
+/// §6 — As 21 perguntas. Fonte: 03_QUIZ.md §7
+model QuizQuestion {
+  id String @id @default(cuid())
+
+  questionId   String @map("question_id") @db.VarChar(8) // Q01..Q21
+  quizVersion  String @map("quiz_version") @db.VarChar(32)
+  position     Int // 1..21
+  questionText String @map("question_text") @db.Text
+  status       String @default("active") @db.VarChar(16)
+
+  options QuizOption[]
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@unique([questionId, quizVersion], name: "question_version")
+  @@index([quizVersion, position])
+  @@map("quiz_questions")
+}
+
+/// §7 — As 84 alternativas (4 por pergunta). Fonte: 03_QUIZ.md §7
+/// profileCode e evidenceTag NUNCA são enviados ao navegador (§19).
+model QuizOption {
+  id String @id @default(cuid())
+
+  optionId    String @map("option_id") @db.VarChar(12) // Q01_A
+  quizVersion String @map("quiz_version") @db.VarChar(32)
+
+  questionRef  QuizQuestion @relation(fields: [questionRefId], references: [id], onDelete: Cascade)
+  questionRefId String      @map("question_ref_id")
+
+  optionKey  String @map("option_key") @db.VarChar(1) // A B C D
+  optionText String @map("option_text") @db.Text
+  position   Int
+
+  profileCode String @map("profile_code") @db.VarChar(3)
+  evidenceTag String @map("evidence_tag") @db.VarChar(32)
+
+  status String @default("active") @db.VarChar(16)
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@unique([optionId, quizVersion], name: "option_version")
+  @@index([questionRefId])
+  @@index([quizVersion])
+  @@map("quiz_options")
+}
+
+/// §9 — Os 21 pares conceituais. Fonte: 04_COMBINACOES_DE_PERFIS.md
+/// A ordem interna do pairId é a do documento, nunca alfabética (§3.4).
+model ProfilePair {
+  id String @id @default(cuid())
+
+  pairId   String @unique @map("pair_id") @db.VarChar(16) // PAIR_EST_CRI
+  profileA String @map("profile_a") @db.VarChar(3)
+  profileB String @map("profile_b") @db.VarChar(3)
+
+  title          String @db.VarChar(120)
+  meaning        String @db.Text
+  interaction    String @db.Text
+  valuePoints    Json   @map("value_points")
+  naturalTension String @map("natural_tension") @db.Text
+
+  status String @default("active") @db.VarChar(16)
+
+  interpretations DirectionalInterpretation[]
+  combinedSkills  CombinedSkill[]
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("profile_pairs")
+}
+
+/// §10 — As 42 combinações direcionais. Fonte: 05_INTERPRETACOES_DIRECIONAIS.md
+/// characteristics deve conter exatamente 3 itens.
+model DirectionalInterpretation {
+  id String @id @default(cuid())
+
+  combinationId String @unique @map("combination_id") @db.VarChar(8) // EST_CRI
+
+  pair   ProfilePair @relation(fields: [pairId], references: [pairId], onDelete: Restrict)
+  pairId String      @map("pair_id") @db.VarChar(16)
+
+  dominantProfile  String @map("dominant_profile") @db.VarChar(3)
+  secondaryProfile String @map("secondary_profile") @db.VarChar(3)
+
+  title              String @db.VarChar(120)
+  directionalSummary String @map("directional_summary") @db.Text
+  secondaryModifier  String @map("secondary_modifier") @db.Text
+  characteristics    Json
+  directionalTension String @map("directional_tension") @db.Text
+
+  status String @default("active") @db.VarChar(16)
+
+  strengths DirectionalStrength[]
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@index([pairId])
+  @@map("directional_interpretations")
+}
+
+/// §11 — Biblioteca de 140 habilidades individuais. Fonte: 06_HABILIDADES_POR_PERFIL.md
+/// Não é consumida pelo resultado gratuito; existe para o produto pago.
+model ProfileSkill {
+  id String @id @default(cuid())
+
+  skillId        String @unique @map("skill_id") @db.VarChar(48)
+  name           String @db.VarChar(120)
+  description    String @db.Text
+  primaryProfile String @map("primary_profile") @db.VarChar(3)
+  evidenceTags   Json   @map("evidence_tags")
+
+  status String @default("active") @db.VarChar(16)
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@index([primaryProfile])
+  @@map("profile_skills")
+}
+
+/// §12 — Biblioteca de 105 habilidades combinadas (5 por par).
+/// Fonte: 07_HABILIDADES_COMBINADAS.md
+/// displayOrder = ordem de aparição no documento; é desempate estável (§27.3).
+model CombinedSkill {
+  id String @id @default(cuid())
+
+  combinedSkillId String @unique @map("combined_skill_id") @db.VarChar(48) // CS_EST_CRI_01
+  name            String @db.VarChar(120)
+  description     String @db.Text
+
+  pair   ProfilePair @relation(fields: [pairId], references: [pairId], onDelete: Restrict)
+  pairId String      @map("pair_id") @db.VarChar(16)
+
+  profiles     Json
+  evidenceTags Json @map("evidence_tags")
+  displayOrder Int  @map("display_order")
+
+  status String @default("active") @db.VarChar(16)
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@index([pairId, displayOrder])
+  @@map("combined_skills")
+}
+
+/// §13 — 126 pontos fortes com bloqueios (3 por combinação).
+/// Fonte: 09_RESULTADO_GRATUITO.md §8. Sem ranking: ordem fixa (§28).
+model DirectionalStrength {
+  id String @id @default(cuid())
+
+  strengthId String @unique @map("strength_id") @db.VarChar(48) // ST_EST_CRI_01
+
+  interpretation DirectionalInterpretation @relation(fields: [combinationId], references: [combinationId], onDelete: Restrict)
+  combinationId  String                    @map("combination_id") @db.VarChar(8)
+
+  title        String @db.VarChar(120)
+  description  String @db.Text
+  blocker      String @db.Text
+  displayOrder Int    @map("display_order")
+
+  status String @default("active") @db.VarChar(16)
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@index([combinationId, displayOrder])
+  @@map("directional_strengths")
+}
+
+/// §14 — 96 exemplos de aplicação econômica. Fonte: 08_APPLICATION_EXAMPLES.md
+model Application {
+  id String @id @default(cuid())
+
+  applicationId String @unique @map("application_id") @db.VarChar(16) // APP001
+  title         String @db.VarChar(160)
+  description   String @db.Text
+
+  type    String @db.VarChar(24) // renda_extra servico oficio emprego profissao produto negocio
+  context String @db.VarChar(64)
+
+  primaryProfiles Json @map("primary_profiles")
+  compatiblePairs Json @map("compatible_pairs")
+  evidenceTags    Json @map("evidence_tags")
+
+  entryLevel               String  @map("entry_level") @db.VarChar(16) // baixo medio alto
+  formalizationLevel       String  @map("formalization_level") @db.VarChar(16) // informal formal ambos
+  requiresSpecificTraining Boolean @map("requires_specific_training")
+  regulatedActivity        Boolean @map("regulated_activity")
+  basePriority             Int     @map("base_priority")
+
+  status String @default("active") @db.VarChar(16)
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@index([status, basePriority])
+  @@index([context])
+  @@map("applications")
+}
+
+// ---------------------------------------------------------------------------
+// USO REAL DO QUIZ
+// ---------------------------------------------------------------------------
+
+/// §15 — Uma sessão por tentativa iniciada.
+/// Não exige autenticação para começar o quiz gratuito.
+model QuizSession {
+  id String @id @default(cuid())
+
+  sessionId   String @unique @map("session_id") @db.VarChar(64)
+  quizVersion String @map("quiz_version") @db.VarChar(32)
+
+  startedAt   DateTime  @default(now()) @map("started_at")
+  completedAt DateTime? @map("completed_at")
+
+  /// started | in_progress | completed | technical_tie | abandoned
+  status      String @default("started") @db.VarChar(20)
+  answerCount Int    @default(0) @map("answer_count")
+
+  // Continuidade da sessão: guardamos apenas o hash do token.
+  sessionTokenHash      String?   @unique @map("session_token_hash") @db.VarChar(64)
+  sessionTokenExpiresAt DateTime? @map("session_token_expires_at")
+
+  lead   Lead?   @relation(fields: [leadId], references: [id], onDelete: SetNull)
+  leadId String? @map("lead_id")
+
+  utmSource   String? @map("utm_source") @db.VarChar(120)
+  utmMedium   String? @map("utm_medium") @db.VarChar(120)
+  utmCampaign String? @map("utm_campaign") @db.VarChar(120)
+  utmContent  String? @map("utm_content") @db.VarChar(120)
+  utmTerm     String? @map("utm_term") @db.VarChar(120)
+
+  answers QuizAnswer[]
+  result  QuizResult?
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@index([quizVersion, status])
+  @@index([leadId])
+  @@map("quiz_sessions")
+}
+
+/// §16 — Uma linha por resposta. Sessão concluída tem exatamente 21.
+/// Trocar uma resposta ATUALIZA a linha; nunca duplica (unique abaixo).
+model QuizAnswer {
+  id String @id @default(cuid())
+
+  session   QuizSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  sessionId String      @map("session_id")
+
+  quizVersion String @map("quiz_version") @db.VarChar(32)
+  questionId  String @map("question_id") @db.VarChar(8)
+
+  selectedOptionId  String @map("selected_option_id") @db.VarChar(12)
+  selectedOptionKey String @map("selected_option_key") @db.VarChar(1)
+
+  // Copiados do servidor a partir de selectedOptionId — nunca do navegador (§42).
+  profileCode String @map("profile_code") @db.VarChar(3)
+  evidenceTag String @map("evidence_tag") @db.VarChar(32)
+
+  answeredAt DateTime @default(now()) @map("answered_at")
+
+  @@unique([sessionId, questionId], name: "session_question")
+  @@index([sessionId])
+  @@map("quiz_answers")
+}
+
+/// §17 — Um resultado por sessão concluída.
+/// Os IDs selecionados são congelados aqui para o resultado nunca mudar (§30, §31).
+model QuizResult {
+  id String @id @default(cuid())
+
+  session   QuizSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  sessionId String      @unique @map("session_id")
+
+  quizVersion String @map("quiz_version") @db.VarChar(32)
+
+  profileScores  Json @map("profile_scores")
+  evidenceCounts Json @map("evidence_counts")
+
+  // Nulos quando technicalTie = true (§48).
+  dominantProfile  String? @map("dominant_profile") @db.VarChar(3)
+  secondaryProfile String? @map("secondary_profile") @db.VarChar(3)
+  pairId           String? @map("pair_id") @db.VarChar(16)
+  combinationId    String? @map("combination_id") @db.VarChar(8)
+
+  technicalTie Boolean @default(false) @map("technical_tie")
+
+  selectedSkillIds       Json? @map("selected_skill_ids")
+  selectedStrengthIds    Json? @map("selected_strength_ids")
+  selectedApplicationIds Json? @map("selected_application_ids")
+
+  calculatedAt DateTime @default(now()) @map("calculated_at")
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@index([combinationId])
+  @@index([quizVersion])
+  @@map("quiz_results")
+}
+
+// ---------------------------------------------------------------------------
+// INFRAESTRUTURA — reaproveitada do sistema atual
+// ---------------------------------------------------------------------------
+
+/// Cadastro de contato. Não é chave do quiz (§45).
+model Lead {
+  id String @id @default(cuid())
+
+  firstName String @map("first_name") @db.VarChar(120)
+  email     String @unique @db.VarChar(190)
+
+  marketingOptIn            Boolean   @default(false) @map("marketing_opt_in")
+  marketingOptInAt          DateTime? @map("marketing_opt_in_at")
+  emailVerifiedAt           DateTime? @map("email_verified_at")
+  lastAccessLinkRequestedAt DateTime? @map("last_access_link_requested_at")
+
+  sessions     QuizSession[]
+  accessTokens AccessToken[]
+  logs         CommunicationLog[]
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("leads")
+}
+
+/// Link mágico enviado por e-mail. Guardamos só o hash do token.
+model AccessToken {
+  id String @id @default(cuid())
+
+  lead   Lead   @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  leadId String @map("lead_id")
+
+  /// view_results | continue_quiz | paid_access | view_map
+  purpose String @db.VarChar(24)
+
+  tokenHash String @unique @map("token_hash") @db.VarChar(64)
+
+  /// active | used | expired | revoked
+  status String @default("active") @db.VarChar(16)
+
+  expiresAt DateTime  @map("expires_at")
+  usedAt    DateTime? @map("used_at")
+
+  quizSessionId String? @map("quiz_session_id")
+  quizResultId  String? @map("quiz_result_id")
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@index([leadId])
+  @@index([status, expiresAt])
+  @@map("access_tokens")
+}
+
+/// Auditoria de envio de e-mail, com idempotência.
+model CommunicationLog {
+  id String @id @default(cuid())
+
+  lead   Lead   @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  leadId String @map("lead_id")
+
+  quizSessionId String? @map("quiz_session_id")
+
+  /// access_link | quiz_result | paid_access | map_ready
+  communicationType String @map("communication_type") @db.VarChar(24)
+
+  provider  String @db.VarChar(32)
+  recipient String @db.VarChar(190)
+
+  /// pending | sent | failed | delivered
+  status String @default("pending") @db.VarChar(16)
+
+  externalMessageId String? @map("external_message_id") @db.VarChar(190)
+  errorCode         String? @map("error_code") @db.VarChar(64)
+  errorMessage      String? @map("error_message") @db.Text
+
+  idempotencyKey String    @unique @map("idempotency_key") @db.VarChar(190)
+  sentAt         DateTime? @map("sent_at")
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@index([leadId])
+  @@map("communication_logs")
+}
+
+/// Proteção contra abuso: contagem por janela de tempo.
+model RateLimit {
+  id String @id @default(cuid())
+
+  hashKey     String   @unique @map("hash_key") @db.VarChar(190)
+  windowStart DateTime @map("window_start")
+  count       Int      @default(0)
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("rate_limits")
+}
+
+/// Login por senha. Não é exigido para o quiz gratuito (§15);
+/// fica pronto para quando a área de login entrar.
+model User {
+  id String @id @default(cuid())
+
+  email        String  @unique @db.VarChar(190)
+  passwordHash String? @map("password_hash") @db.VarChar(255)
+  name         String? @db.VarChar(120)
+
+  emailVerifiedAt DateTime? @map("email_verified_at")
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("users")
+}
