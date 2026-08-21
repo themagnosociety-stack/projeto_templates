@@ -1,0 +1,674 @@
+[
+  {
+    "combination_id": "EST_CRI",
+    "pair_id": null,
+    "dominant_profile": "EST",
+    "secondary_profile": "CRI",
+    "title": "Estrategista + Criador",
+    "directional_summary": "Seu movimento principal tende a ser compreender, organizar e definir uma direção. O Criador acrescenta identidade, forma e expressão a essa direção.",
+    "secondary_modifier": "O complementar amplia a capacidade do Estrategista de transformar uma lógica ou decisão em algo mais reconhecível, expressivo e autoral.",
+    "characteristics": [
+      "busca coerência antes de criar",
+      "transforma análise em conceito",
+      "valoriza direção e identidade ao mesmo tempo"
+    ],
+    "directional_tension": "Pode continuar refinando a forma depois de a direção já estar suficientemente clara.",
+    "status": "active"
+  },
+  {
+    "combination_id": "CRI_EST",
+    "pair_id": null,
+    "dominant_profile": "CRI",
+    "secondary_profile": "EST",
+    "title": "Criador + Estrategista",
+    "directional_summary": "Seu movimento principal tende a ser imaginar, combinar e dar forma. O Estrategista acrescenta critérios, coerência e direção ao que você cria.",
+    "secondary_modifier": "O complementar ajuda o Criador a selecionar possibilidades, organizar referências e sustentar a criação em uma lógica mais clara.",
+    "characteristics": [
+      "cria com intenção",
+      "combina expressão e estrutura",
+      "tende a buscar identidade sem perder coerência"
+    ],
+    "directional_tension": "Pode racionalizar demais uma criação ou demorar para escolher entre possibilidades igualmente interessantes.",
+    "status": "active"
+  },
+  {
+    "combination_id": "EST_REA",
+    "pair_id": null,
+    "dominant_profile": "EST",
+    "secondary_profile": "REA",
+    "title": "Estrategista + Realizador",
+    "directional_summary": "Seu movimento principal tende a ser compreender o que importa e escolher uma direção. O Realizador acrescenta foco em execução, avanço e conclusão.",
+    "secondary_modifier": "O complementar ajuda o Estrategista a transformar prioridade em ação e reduzir a distância entre decisão e entrega.",
+    "characteristics": [
+      "prioriza antes de agir",
+      "transforma planejamento em execução",
+      "busca eficiência com direção"
+    ],
+    "directional_tension": "Pode esperar clareza demais antes de começar ou tentar otimizar o caminho além do necessário.",
+    "status": "active"
+  },
+  {
+    "combination_id": "REA_EST",
+    "pair_id": null,
+    "dominant_profile": "REA",
+    "secondary_profile": "EST",
+    "title": "Realizador + Estrategista",
+    "directional_summary": "Seu movimento principal tende a ser fazer o necessário para avançar. O Estrategista acrescenta critérios, prioridade e visão de consequências.",
+    "secondary_modifier": "O complementar ajuda o Realizador a decidir onde vale concentrar esforço e evitar execução sem direção.",
+    "characteristics": [
+      "age com foco em resultado",
+      "organiza melhor o esforço",
+      "combina pragmatismo e critério"
+    ],
+    "directional_tension": "Pode sentir conflito entre manter velocidade e reavaliar a direção quando novas informações aparecem.",
+    "status": "active"
+  },
+  {
+    "combination_id": "EST_COM",
+    "pair_id": null,
+    "dominant_profile": "EST",
+    "secondary_profile": "COM",
+    "title": "Estrategista + Comunicador",
+    "directional_summary": "Seu movimento principal tende a ser organizar ideias, relações e prioridades. O Comunicador acrescenta capacidade de traduzir essa lógica para outras pessoas.",
+    "secondary_modifier": "O complementar ajuda o Estrategista a transformar raciocínio em compreensão, adaptando linguagem e contexto ao receptor.",
+    "characteristics": [
+      "estrutura antes de explicar",
+      "traduz complexidade com lógica",
+      "busca clareza conceitual e comunicacional"
+    ],
+    "directional_tension": "Pode explicar mais contexto do que o necessário por querer preservar toda a lógica do raciocínio.",
+    "status": "active"
+  },
+  {
+    "combination_id": "COM_EST",
+    "pair_id": null,
+    "dominant_profile": "COM",
+    "secondary_profile": "EST",
+    "title": "Comunicador + Estrategista",
+    "directional_summary": "Seu movimento principal tende a ser gerar entendimento, conexão ou adesão. O Estrategista acrescenta estrutura e profundidade à mensagem.",
+    "secondary_modifier": "O complementar ajuda o Comunicador a organizar argumentos, selecionar informações e sustentar a comunicação em critérios mais claros.",
+    "characteristics": [
+      "comunica com estrutura",
+      "adapta sem perder coerência",
+      "organiza mensagens complexas"
+    ],
+    "directional_tension": "Pode pensar demais na melhor forma de explicar ou tentar antecipar todas as interpretações possíveis.",
+    "status": "active"
+  },
+  {
+    "combination_id": "EST_CMD",
+    "pair_id": null,
+    "dominant_profile": "EST",
+    "secondary_profile": "CMD",
+    "title": "Estrategista + Comandante",
+    "directional_summary": "Seu movimento principal tende a ser compreender prioridades e definir direção. O Comandante acrescenta capacidade de transformar essa direção em decisão coletiva, responsabilidade e coordenação.",
+    "secondary_modifier": "O complementar ajuda o Estrategista a mobilizar pessoas e recursos em torno daquilo que foi considerado prioritário.",
+    "characteristics": [
+      "define direção com clareza",
+      "organiza recursos em torno de prioridades",
+      "tende a coordenar a partir de critérios"
+    ],
+    "directional_tension": "Pode centralizar decisões por confiar demais na própria leitura do cenário.",
+    "status": "active"
+  },
+  {
+    "combination_id": "CMD_EST",
+    "pair_id": null,
+    "dominant_profile": "CMD",
+    "secondary_profile": "EST",
+    "title": "Comandante + Estrategista",
+    "directional_summary": "Seu movimento principal tende a ser criar responsabilidade, decisão e coordenação. O Estrategista acrescenta critérios e visão de contexto às decisões que você conduz.",
+    "secondary_modifier": "O complementar ajuda o Comandante a priorizar melhor, antecipar consequências e evitar mobilização sem direção.",
+    "characteristics": [
+      "coordena com visão",
+      "decide considerando contexto",
+      "organiza pessoas a partir de prioridades"
+    ],
+    "directional_tension": "Pode transformar necessidade de clareza em controle excessivo ou reduzir espaço para contribuições divergentes.",
+    "status": "active"
+  },
+  {
+    "combination_id": "EST_PIO",
+    "pair_id": null,
+    "dominant_profile": "EST",
+    "secondary_profile": "PIO",
+    "title": "Estrategista + Pioneiro",
+    "directional_summary": "Seu movimento principal tende a ser analisar possibilidades e construir critérios. O Pioneiro acrescenta disposição para experimentar quando a resposta ainda não está clara.",
+    "secondary_modifier": "O complementar ajuda o Estrategista a sair da análise e produzir aprendizado por meio de testes reais.",
+    "characteristics": [
+      "explora com critério",
+      "combina análise e experimentação",
+      "identifica oportunidades sem abandonar direção"
+    ],
+    "directional_tension": "Pode alternar entre analisar demais e testar possibilidades demais antes de convergir.",
+    "status": "active"
+  },
+  {
+    "combination_id": "PIO_EST",
+    "pair_id": null,
+    "dominant_profile": "PIO",
+    "secondary_profile": "EST",
+    "title": "Pioneiro + Estrategista",
+    "directional_summary": "Seu movimento principal tende a ser explorar, testar e abrir caminhos. O Estrategista acrescenta critérios para interpretar o que foi descoberto e escolher o que merece continuidade.",
+    "secondary_modifier": "O complementar ajuda o Pioneiro a transformar experiências em decisões mais consistentes.",
+    "characteristics": [
+      "aprende pela experimentação",
+      "seleciona melhor entre possibilidades",
+      "combina curiosidade e discernimento"
+    ],
+    "directional_tension": "Pode abrir muitas rotas antes de avaliar profundamente as anteriores.",
+    "status": "active"
+  },
+  {
+    "combination_id": "EST_SOL",
+    "pair_id": null,
+    "dominant_profile": "EST",
+    "secondary_profile": "SOL",
+    "title": "Estrategista + Solucionador",
+    "directional_summary": "Seu movimento principal tende a ser compreender estrutura, causa e consequência. O Solucionador acrescenta foco em localizar o ponto concreto que precisa ser corrigido.",
+    "secondary_modifier": "O complementar ajuda o Estrategista a transformar análise ampla em intervenção funcional.",
+    "characteristics": [
+      "diagnostica com contexto",
+      "liga causa e consequência",
+      "busca soluções que façam sentido no conjunto"
+    ],
+    "directional_tension": "Pode ampliar demais um problema localizado antes de agir.",
+    "status": "active"
+  },
+  {
+    "combination_id": "SOL_EST",
+    "pair_id": null,
+    "dominant_profile": "SOL",
+    "secondary_profile": "EST",
+    "title": "Solucionador + Estrategista",
+    "directional_summary": "Seu movimento principal tende a ser identificar e corrigir o que não funciona. O Estrategista acrescenta visão sistêmica e critérios para entender o problema além do sintoma.",
+    "secondary_modifier": "O complementar ajuda o Solucionador a distinguir causa, prioridade e consequência antes de aprofundar uma correção.",
+    "characteristics": [
+      "resolve com visão de contexto",
+      "investiga causas com profundidade",
+      "evita soluções isoladas quando há problema estrutural"
+    ],
+    "directional_tension": "Pode continuar investigando ou aperfeiçoando depois que o funcionamento já foi restaurado.",
+    "status": "active"
+  },
+  {
+    "combination_id": "CRI_REA",
+    "pair_id": null,
+    "dominant_profile": "CRI",
+    "secondary_profile": "REA",
+    "title": "Criador + Realizador",
+    "directional_summary": "Seu movimento principal tende a ser imaginar, combinar e dar forma. O Realizador acrescenta capacidade de transformar essas ideias em algo concreto e concluído.",
+    "secondary_modifier": "O complementar ajuda o Criador a reduzir possibilidades, entrar em execução e materializar aquilo que imaginou.",
+    "characteristics": [
+      "materializa ideias",
+      "cria com orientação à entrega",
+      "combina identidade e produção"
+    ],
+    "directional_tension": "Pode sentir conflito entre continuar refinando e considerar algo pronto.",
+    "status": "active"
+  },
+  {
+    "combination_id": "REA_CRI",
+    "pair_id": null,
+    "dominant_profile": "REA",
+    "secondary_profile": "CRI",
+    "title": "Realizador + Criador",
+    "directional_summary": "Seu movimento principal tende a ser executar, avançar e concluir. O Criador acrescenta identidade, forma e diferenciação ao que você entrega.",
+    "secondary_modifier": "O complementar ajuda o Realizador a evitar soluções excessivamente funcionais ou genéricas, trazendo mais intenção e expressão.",
+    "characteristics": [
+      "entrega com personalidade",
+      "transforma rapidamente ideia em algo concreto",
+      "equilibra pragmatismo e criação"
+    ],
+    "directional_tension": "Pode cortar refinamentos criativos cedo demais quando sente pressão por conclusão.",
+    "status": "active"
+  },
+  {
+    "combination_id": "CRI_COM",
+    "pair_id": null,
+    "dominant_profile": "CRI",
+    "secondary_profile": "COM",
+    "title": "Criador + Comunicador",
+    "directional_summary": "Seu movimento principal tende a ser criar forma, identidade e expressão. O Comunicador acrescenta sensibilidade para a maneira como isso será percebido e compreendido.",
+    "secondary_modifier": "O complementar ajuda o Criador a considerar recepção, contexto e conexão sem depender apenas da própria expressão.",
+    "characteristics": [
+      "cria pensando na experiência do outro",
+      "combina identidade e comunicação",
+      "transforma ideias em formas que geram conexão"
+    ],
+    "directional_tension": "Pode adaptar demais uma criação em busca de melhor recepção.",
+    "status": "active"
+  },
+  {
+    "combination_id": "COM_CRI",
+    "pair_id": null,
+    "dominant_profile": "COM",
+    "secondary_profile": "CRI",
+    "title": "Comunicador + Criador",
+    "directional_summary": "Seu movimento principal tende a ser criar entendimento e conexão. O Criador acrescenta personalidade, repertório e forma própria à comunicação.",
+    "secondary_modifier": "O complementar ajuda o Comunicador a tornar mensagens mais marcantes, expressivas e diferenciadas.",
+    "characteristics": [
+      "comunica com identidade",
+      "transforma ideias em narrativas ou experiências",
+      "adapta linguagem de maneira criativa"
+    ],
+    "directional_tension": "Pode sofisticar uma mensagem que precisava ser simples.",
+    "status": "active"
+  },
+  {
+    "combination_id": "CRI_CMD",
+    "pair_id": null,
+    "dominant_profile": "CRI",
+    "secondary_profile": "CMD",
+    "title": "Criador + Comandante",
+    "directional_summary": "Seu movimento principal tende a ser imaginar uma forma, conceito ou visão. O Comandante acrescenta capacidade de organizar pessoas e recursos para materializá-la.",
+    "secondary_modifier": "O complementar ajuda o Criador a transformar visão individual em execução coletiva.",
+    "characteristics": [
+      "conduz uma visão até a materialização",
+      "coordena mantendo intenção criativa",
+      "transforma conceito em direcionamento para outras pessoas"
+    ],
+    "directional_tension": "Pode controlar detalhes demais para proteger a visão original.",
+    "status": "active"
+  },
+  {
+    "combination_id": "CMD_CRI",
+    "pair_id": null,
+    "dominant_profile": "CMD",
+    "secondary_profile": "CRI",
+    "title": "Comandante + Criador",
+    "directional_summary": "Seu movimento principal tende a ser coordenar, decidir e distribuir responsabilidades. O Criador acrescenta visão, identidade e capacidade de imaginar soluções próprias.",
+    "secondary_modifier": "O complementar ajuda o Comandante a liderar não apenas pela organização, mas também por uma direção mais expressiva e autoral.",
+    "characteristics": [
+      "mobiliza em torno de uma visão",
+      "combina coordenação e criação",
+      "define padrões com identidade"
+    ],
+    "directional_tension": "Pode assumir simultaneamente a direção e a execução criativa, reduzindo espaço para contribuições externas.",
+    "status": "active"
+  },
+  {
+    "combination_id": "CRI_PIO",
+    "pair_id": null,
+    "dominant_profile": "CRI",
+    "secondary_profile": "PIO",
+    "title": "Criador + Pioneiro",
+    "directional_summary": "Seu movimento principal tende a ser imaginar e dar forma. O Pioneiro acrescenta curiosidade, experimentação e abertura a caminhos pouco explorados.",
+    "secondary_modifier": "O complementar amplia o repertório do Criador e aumenta a disposição para testar formatos, materiais, referências ou ideias novas.",
+    "characteristics": [
+      "cria por experimentação",
+      "combina referências de maneiras pouco óbvias",
+      "busca formas próprias e novas possibilidades"
+    ],
+    "directional_tension": "Pode ter dificuldade de estabilizar uma versão porque sempre existe outra possibilidade a explorar.",
+    "status": "active"
+  },
+  {
+    "combination_id": "PIO_CRI",
+    "pair_id": null,
+    "dominant_profile": "PIO",
+    "secondary_profile": "CRI",
+    "title": "Pioneiro + Criador",
+    "directional_summary": "Seu movimento principal tende a ser explorar, experimentar e descobrir. O Criador acrescenta capacidade de transformar descobertas em formas, conceitos e expressões reconhecíveis.",
+    "secondary_modifier": "O complementar ajuda o Pioneiro a consolidar experiências em algo que tenha identidade.",
+    "characteristics": [
+      "transforma descoberta em criação",
+      "explora com sensibilidade para forma",
+      "gera ideias a partir de experiências e referências"
+    ],
+    "directional_tension": "Pode perder interesse quando a fase de descoberta termina e começa a exigir refinamento repetido.",
+    "status": "active"
+  },
+  {
+    "combination_id": "CRI_SOL",
+    "pair_id": null,
+    "dominant_profile": "CRI",
+    "secondary_profile": "SOL",
+    "title": "Criador + Solucionador",
+    "directional_summary": "Seu movimento principal tende a ser imaginar outras formas de fazer, organizar ou apresentar. O Solucionador acrescenta foco em fazer essas ideias funcionarem na prática.",
+    "secondary_modifier": "O complementar ajuda o Criador a adaptar forma às restrições reais e testar se a solução resolve o problema concreto.",
+    "characteristics": [
+      "resolve com criatividade",
+      "combina forma e função",
+      "adapta ideias às limitações existentes"
+    ],
+    "directional_tension": "Pode redesenhar algo completamente quando uma correção menor já seria suficiente.",
+    "status": "active"
+  },
+  {
+    "combination_id": "SOL_CRI",
+    "pair_id": null,
+    "dominant_profile": "SOL",
+    "secondary_profile": "CRI",
+    "title": "Solucionador + Criador",
+    "directional_summary": "Seu movimento principal tende a ser identificar e corrigir falhas. O Criador acrescenta repertório e flexibilidade para encontrar soluções menos óbvias.",
+    "secondary_modifier": "O complementar ajuda o Solucionador a sair de respostas convencionais e considerar novas formas de restaurar ou melhorar o funcionamento.",
+    "characteristics": [
+      "encontra soluções pouco convencionais",
+      "melhora o que já existe",
+      "combina diagnóstico e criatividade"
+    ],
+    "directional_tension": "Pode continuar modificando depois que o problema original já foi resolvido.",
+    "status": "active"
+  },
+  {
+    "combination_id": "REA_COM",
+    "pair_id": null,
+    "dominant_profile": "REA",
+    "secondary_profile": "COM",
+    "title": "Realizador + Comunicador",
+    "directional_summary": "Seu movimento principal tende a ser fazer avançar e concluir. O Comunicador acrescenta capacidade de manter pessoas informadas, alinhadas e envolvidas durante a execução.",
+    "secondary_modifier": "O complementar ajuda o Realizador a transformar ação individual em andamento compartilhado.",
+    "characteristics": [
+      "comunica para produzir movimento",
+      "mantém clareza durante a execução",
+      "transforma acordo em ação"
+    ],
+    "directional_tension": "Pode acelerar conversas importantes para chegar logo à próxima etapa.",
+    "status": "active"
+  },
+  {
+    "combination_id": "COM_REA",
+    "pair_id": null,
+    "dominant_profile": "COM",
+    "secondary_profile": "REA",
+    "title": "Comunicador + Realizador",
+    "directional_summary": "Seu movimento principal tende a ser gerar entendimento e alinhamento. O Realizador acrescenta capacidade de transformar esse entendimento em ação concreta.",
+    "secondary_modifier": "O complementar ajuda o Comunicador a sair da conversa e conduzir a situação até uma entrega.",
+    "characteristics": [
+      "transforma comunicação em ação",
+      "acompanha até a conclusão",
+      "mantém interação orientada a resultado"
+    ],
+    "directional_tension": "Pode assumir tarefas que pertenciam ao outro para evitar que o alinhamento se perca.",
+    "status": "active"
+  },
+  {
+    "combination_id": "REA_CMD",
+    "pair_id": null,
+    "dominant_profile": "REA",
+    "secondary_profile": "CMD",
+    "title": "Realizador + Comandante",
+    "directional_summary": "Seu movimento principal tende a ser executar e concluir. O Comandante acrescenta capacidade de distribuir responsabilidade e ampliar a execução por meio de outras pessoas.",
+    "secondary_modifier": "O complementar ajuda o Realizador a deixar de carregar tudo individualmente e organizar um esforço coletivo.",
+    "characteristics": [
+      "forte orientação para entrega",
+      "coordena execução",
+      "transforma objetivo em ação distribuída"
+    ],
+    "directional_tension": "Pode assumir mais responsabilidades do que deveria quando percebe lentidão no grupo.",
+    "status": "active"
+  },
+  {
+    "combination_id": "CMD_REA",
+    "pair_id": null,
+    "dominant_profile": "CMD",
+    "secondary_profile": "REA",
+    "title": "Comandante + Realizador",
+    "directional_summary": "Seu movimento principal tende a ser criar responsabilidade, decisão e coordenação. O Realizador acrescenta forte orientação para avanço e conclusão.",
+    "secondary_modifier": "O complementar ajuda o Comandante a manter o grupo voltado para entregas concretas, evitando coordenação sem resultado.",
+    "characteristics": [
+      "lidera orientado a resultado",
+      "acompanha execução de perto",
+      "transforma decisão em entrega"
+    ],
+    "directional_tension": "Pode pressionar demais o ritmo ou assumir execução quando outras pessoas não acompanham sua velocidade.",
+    "status": "active"
+  },
+  {
+    "combination_id": "REA_PIO",
+    "pair_id": null,
+    "dominant_profile": "REA",
+    "secondary_profile": "PIO",
+    "title": "Realizador + Pioneiro",
+    "directional_summary": "Seu movimento principal tende a ser agir, avançar e concluir. O Pioneiro acrescenta flexibilidade para testar novos caminhos durante a execução.",
+    "secondary_modifier": "O complementar ajuda o Realizador a não ficar preso a uma única rota quando a prática revela alternativas melhores.",
+    "characteristics": [
+      "aprende fazendo",
+      "adapta durante a execução",
+      "testa ideias rapidamente"
+    ],
+    "directional_tension": "Pode transformar toda possibilidade interessante em uma nova frente de execução.",
+    "status": "active"
+  },
+  {
+    "combination_id": "PIO_REA",
+    "pair_id": null,
+    "dominant_profile": "PIO",
+    "secondary_profile": "REA",
+    "title": "Pioneiro + Realizador",
+    "directional_summary": "Seu movimento principal tende a ser explorar e experimentar. O Realizador acrescenta capacidade de transformar descobertas promissoras em ações concretas.",
+    "secondary_modifier": "O complementar ajuda o Pioneiro a sair da exploração e construir algo a partir do que encontrou.",
+    "characteristics": [
+      "transforma teste em ação",
+      "constrói pilotos com rapidez",
+      "combina descoberta e execução"
+    ],
+    "directional_tension": "Pode começar a executar antes de saber se uma possibilidade merece investimento suficiente.",
+    "status": "active"
+  },
+  {
+    "combination_id": "REA_SOL",
+    "pair_id": null,
+    "dominant_profile": "REA",
+    "secondary_profile": "SOL",
+    "title": "Realizador + Solucionador",
+    "directional_summary": "Seu movimento principal tende a ser fazer o necessário até concluir. O Solucionador acrescenta capacidade de remover problemas que aparecem durante a execução.",
+    "secondary_modifier": "O complementar ajuda o Realizador a manter o andamento mesmo quando surgem falhas, imprevistos ou limitações.",
+    "characteristics": [
+      "executa apesar de obstáculos",
+      "resolve enquanto avança",
+      "mantém foco na entrega"
+    ],
+    "directional_tension": "Pode entrar em modo de urgência contínua, resolvendo problemas sem revisar se todos realmente merecem atenção.",
+    "status": "active"
+  },
+  {
+    "combination_id": "SOL_REA",
+    "pair_id": null,
+    "dominant_profile": "SOL",
+    "secondary_profile": "REA",
+    "title": "Solucionador + Realizador",
+    "directional_summary": "Seu movimento principal tende a ser identificar e corrigir o que não funciona. O Realizador acrescenta capacidade de transformar a solução em continuidade e conclusão.",
+    "secondary_modifier": "O complementar ajuda o Solucionador a encerrar a fase de diagnóstico e colocar a solução em prática.",
+    "characteristics": [
+      "resolve e implementa",
+      "transforma correção em ação",
+      "combina pragmatismo e conclusão"
+    ],
+    "directional_tension": "Pode aplicar a primeira solução funcional antes de avaliar se existe uma alternativa estruturalmente melhor.",
+    "status": "active"
+  },
+  {
+    "combination_id": "COM_CMD",
+    "pair_id": null,
+    "dominant_profile": "COM",
+    "secondary_profile": "CMD",
+    "title": "Comunicador + Comandante",
+    "directional_summary": "Seu movimento principal tende a ser criar entendimento, conexão e adesão. O Comandante acrescenta capacidade de transformar esse alinhamento em decisão e coordenação.",
+    "secondary_modifier": "O complementar ajuda o Comunicador a converter clareza em responsabilidade e movimento coletivo.",
+    "characteristics": [
+      "mobiliza por meio da comunicação",
+      "facilita alinhamento e decisão",
+      "conecta pessoas em torno de uma ação"
+    ],
+    "directional_tension": "Pode continuar buscando adesão quando a situação já exige uma definição.",
+    "status": "active"
+  },
+  {
+    "combination_id": "CMD_COM",
+    "pair_id": null,
+    "dominant_profile": "CMD",
+    "secondary_profile": "COM",
+    "title": "Comandante + Comunicador",
+    "directional_summary": "Seu movimento principal tende a ser coordenar, definir responsabilidades e provocar decisões. O Comunicador acrescenta capacidade de explicar, alinhar e adaptar a mensagem às pessoas envolvidas.",
+    "secondary_modifier": "O complementar ajuda o Comandante a criar compreensão ao redor das decisões que conduz.",
+    "characteristics": [
+      "lidera com clareza",
+      "organiza pessoas por meio de boa comunicação",
+      "combina decisão e alinhamento"
+    ],
+    "directional_tension": "Pode confundir explicar bem uma decisão com abrir espaço real para participação.",
+    "status": "active"
+  },
+  {
+    "combination_id": "COM_PIO",
+    "pair_id": null,
+    "dominant_profile": "COM",
+    "secondary_profile": "PIO",
+    "title": "Comunicador + Pioneiro",
+    "directional_summary": "Seu movimento principal tende a ser criar conexão e compreensão. O Pioneiro acrescenta abertura para novos contextos, pessoas, ideias e possibilidades.",
+    "secondary_modifier": "O complementar ajuda o Comunicador a explorar ambientes diferentes e transformar novidade em conversa, interesse e relação.",
+    "characteristics": [
+      "cria conexão em contextos novos",
+      "comunica possibilidades",
+      "descobre necessidades pela interação"
+    ],
+    "directional_tension": "Pode manter conversas e possibilidades abertas por tempo demais antes de convergir.",
+    "status": "active"
+  },
+  {
+    "combination_id": "PIO_COM",
+    "pair_id": null,
+    "dominant_profile": "PIO",
+    "secondary_profile": "COM",
+    "title": "Pioneiro + Comunicador",
+    "directional_summary": "Seu movimento principal tende a ser explorar pessoas, ambientes e possibilidades. O Comunicador acrescenta capacidade de transformar descobertas em conexão e troca.",
+    "secondary_modifier": "O complementar ajuda o Pioneiro a circular ideias, perceber reações e construir relações durante a exploração.",
+    "characteristics": [
+      "cria pontes em ambientes novos",
+      "compartilha descobertas com facilidade",
+      "aprende também pela interação"
+    ],
+    "directional_tension": "Pode se dispersar entre pessoas, assuntos e oportunidades antes de aprofundar uma direção.",
+    "status": "active"
+  },
+  {
+    "combination_id": "COM_SOL",
+    "pair_id": null,
+    "dominant_profile": "COM",
+    "secondary_profile": "SOL",
+    "title": "Comunicador + Solucionador",
+    "directional_summary": "Seu movimento principal tende a ser compreender a experiência, a necessidade e a percepção do outro. O Solucionador acrescenta capacidade de localizar o problema concreto e encontrar uma resposta funcional.",
+    "secondary_modifier": "O complementar ajuda o Comunicador a transformar escuta e compreensão em solução prática.",
+    "characteristics": [
+      "entende necessidades com profundidade",
+      "traduz soluções de forma acessível",
+      "conecta escuta e resolução"
+    ],
+    "directional_tension": "Pode assumir responsabilidade demais por resolver problemas que pertencem parcialmente ao outro.",
+    "status": "active"
+  },
+  {
+    "combination_id": "SOL_COM",
+    "pair_id": null,
+    "dominant_profile": "SOL",
+    "secondary_profile": "COM",
+    "title": "Solucionador + Comunicador",
+    "directional_summary": "Seu movimento principal tende a ser localizar e corrigir problemas. O Comunicador acrescenta capacidade de compreender relatos, explicar soluções e adaptar a orientação ao receptor.",
+    "secondary_modifier": "O complementar ajuda o Solucionador a considerar a experiência da pessoa envolvida, não apenas o funcionamento técnico.",
+    "characteristics": [
+      "resolve considerando o usuário",
+      "explica soluções com clareza",
+      "combina diagnóstico e escuta"
+    ],
+    "directional_tension": "Pode gastar tempo demais investigando diferentes percepções depois que a causa concreta já está suficientemente clara.",
+    "status": "active"
+  },
+  {
+    "combination_id": "CMD_PIO",
+    "pair_id": null,
+    "dominant_profile": "CMD",
+    "secondary_profile": "PIO",
+    "title": "Comandante + Pioneiro",
+    "directional_summary": "Seu movimento principal tende a ser mobilizar, decidir e criar coordenação. O Pioneiro acrescenta disposição para agir mesmo quando ainda não existe um caminho estabelecido.",
+    "secondary_modifier": "O complementar ajuda o Comandante a iniciar movimentos em contextos incertos e testar novas direções.",
+    "characteristics": [
+      "lidera em situações novas",
+      "mobiliza recursos para experimentar",
+      "toma iniciativa diante de incerteza"
+    ],
+    "directional_tension": "Pode organizar pessoas e recursos em torno de uma possibilidade antes de validá-la suficientemente.",
+    "status": "active"
+  },
+  {
+    "combination_id": "PIO_CMD",
+    "pair_id": null,
+    "dominant_profile": "PIO",
+    "secondary_profile": "CMD",
+    "title": "Pioneiro + Comandante",
+    "directional_summary": "Seu movimento principal tende a ser abrir caminhos e experimentar possibilidades. O Comandante acrescenta capacidade de mobilizar pessoas e recursos para transformar descoberta em movimento coletivo.",
+    "secondary_modifier": "O complementar ajuda o Pioneiro a dar escala e responsabilidade a uma possibilidade que demonstrou potencial.",
+    "characteristics": [
+      "transforma oportunidade em movimento",
+      "mobiliza para experimentar",
+      "combina exploração e coordenação"
+    ],
+    "directional_tension": "Pode envolver outras pessoas cedo demais em experimentos ainda pouco definidos.",
+    "status": "active"
+  },
+  {
+    "combination_id": "CMD_SOL",
+    "pair_id": null,
+    "dominant_profile": "CMD",
+    "secondary_profile": "SOL",
+    "title": "Comandante + Solucionador",
+    "directional_summary": "Seu movimento principal tende a ser organizar responsabilidades, recursos e decisões. O Solucionador acrescenta capacidade de identificar rapidamente o que está impedindo o funcionamento.",
+    "secondary_modifier": "O complementar ajuda o Comandante a direcionar coordenação para problemas concretos que precisam de resposta.",
+    "characteristics": [
+      "coordena resolução",
+      "organiza resposta diante de imprevistos",
+      "mobiliza recursos para restaurar funcionamento"
+    ],
+    "directional_tension": "Pode centralizar demais quando surge uma falha e transformar problemas menores em prioridades coletivas.",
+    "status": "active"
+  },
+  {
+    "combination_id": "SOL_CMD",
+    "pair_id": null,
+    "dominant_profile": "SOL",
+    "secondary_profile": "CMD",
+    "title": "Solucionador + Comandante",
+    "directional_summary": "Seu movimento principal tende a ser identificar e corrigir falhas. O Comandante acrescenta capacidade de distribuir responsabilidades e mobilizar recursos ao redor da solução.",
+    "secondary_modifier": "O complementar ajuda o Solucionador a ampliar a capacidade de resposta quando o problema depende de várias pessoas.",
+    "characteristics": [
+      "resolve por meio de coordenação",
+      "mobiliza recursos para corrigir",
+      "transforma problema em responsabilidade clara"
+    ],
+    "directional_tension": "Pode envolver pessoas demais em um problema que poderia ser resolvido de forma mais simples.",
+    "status": "active"
+  },
+  {
+    "combination_id": "PIO_SOL",
+    "pair_id": null,
+    "dominant_profile": "PIO",
+    "secondary_profile": "SOL",
+    "title": "Pioneiro + Solucionador",
+    "directional_summary": "Seu movimento principal tende a ser explorar alternativas e testar caminhos. O Solucionador acrescenta capacidade de observar resultados, eliminar hipóteses e convergir para o que funciona.",
+    "secondary_modifier": "O complementar ajuda o Pioneiro a transformar experimentação em solução prática.",
+    "characteristics": [
+      "descobre soluções por tentativa orientada",
+      "encontra saídas pouco óbvias",
+      "aprende rapidamente com resultados"
+    ],
+    "directional_tension": "Pode testar alternativas demais antes de estabilizar uma solução.",
+    "status": "active"
+  },
+  {
+    "combination_id": "SOL_PIO",
+    "pair_id": null,
+    "dominant_profile": "SOL",
+    "secondary_profile": "PIO",
+    "title": "Solucionador + Pioneiro",
+    "directional_summary": "Seu movimento principal tende a ser identificar e corrigir o que não funciona. O Pioneiro acrescenta abertura para experimentar alternativas quando a solução conhecida não resolve.",
+    "secondary_modifier": "O complementar ajuda o Solucionador a ampliar o repertório de tentativa e improvisar diante de limitações.",
+    "characteristics": [
+      "resolve com flexibilidade",
+      "encontra caminhos alternativos",
+      "combina diagnóstico e experimentação"
+    ],
+    "directional_tension": "Pode continuar testando novas saídas quando a solução disponível já seria suficiente.",
+    "status": "active"
+  }
+]

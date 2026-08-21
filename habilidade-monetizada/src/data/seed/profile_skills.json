@@ -1,0 +1,1473 @@
+[
+  {
+    "skill_id": "EST_PRIORIZACAO",
+    "name": "Priorização",
+    "description": "Identificar o que merece atenção primeiro quando existem várias demandas ou possibilidades.",
+    "primary_profile": "EST",
+    "evidence_tags": [
+      "EST_PRIORITY"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "EST_CRITERIOS",
+    "name": "Construção de critérios",
+    "description": "Definir critérios claros para comparar opções e sustentar decisões.",
+    "primary_profile": "EST",
+    "evidence_tags": [
+      "EST_PRIORITY",
+      "EST_DIRECTION"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "EST_ANALISE_CENARIOS",
+    "name": "Análise de cenários",
+    "description": "Comparar caminhos possíveis considerando condições, riscos, recursos e consequências.",
+    "primary_profile": "EST",
+    "evidence_tags": [
+      "EST_DIRECTION",
+      "EST_ANTICIPATION"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "EST_SINTESE",
+    "name": "Síntese de informações",
+    "description": "Reduzir grande volume de informação aos elementos mais relevantes para compreensão e decisão.",
+    "primary_profile": "EST",
+    "evidence_tags": [
+      "EST_CAUSALITY",
+      "EST_PRIORITY"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "EST_PADROES",
+    "name": "Identificação de padrões",
+    "description": "Reconhecer recorrências, relações e estruturas que não estão imediatamente evidentes.",
+    "primary_profile": "EST",
+    "evidence_tags": [
+      "EST_CAUSALITY"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "EST_CAUSA_EFEITO",
+    "name": "Análise de causa e efeito",
+    "description": "Relacionar acontecimentos, decisões e resultados para compreender o que influencia uma situação.",
+    "primary_profile": "EST",
+    "evidence_tags": [
+      "EST_CAUSALITY",
+      "EST_ANTICIPATION"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "EST_PLANEJAMENTO",
+    "name": "Planejamento",
+    "description": "Organizar objetivos, etapas, recursos e critérios antes da execução.",
+    "primary_profile": "EST",
+    "evidence_tags": [
+      "EST_DIRECTION",
+      "EST_PRIORITY"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "EST_ANTECIPACAO",
+    "name": "Antecipação de consequências",
+    "description": "Projetar efeitos prováveis de decisões antes de executá-las.",
+    "primary_profile": "EST",
+    "evidence_tags": [
+      "EST_ANTICIPATION"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "EST_ORG_INFO",
+    "name": "Organização de informações",
+    "description": "Estruturar dados, ideias ou conteúdos de forma lógica e utilizável.",
+    "primary_profile": "EST",
+    "evidence_tags": [
+      "EST_CAUSALITY"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "EST_TOMADA_DECISAO",
+    "name": "Tomada de decisão por critérios",
+    "description": "Escolher entre alternativas utilizando parâmetros definidos em vez de depender apenas de impulso.",
+    "primary_profile": "EST",
+    "evidence_tags": [
+      "EST_PRIORITY",
+      "EST_DIRECTION"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "EST_DIAGNOSTICO_SISTEMICO",
+    "name": "Diagnóstico sistêmico",
+    "description": "Analisar uma situação considerando relações entre diferentes partes antes de concluir onde está o problema.",
+    "primary_profile": "EST",
+    "evidence_tags": [
+      "EST_CAUSALITY"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "EST_MAPEAMENTO",
+    "name": "Mapeamento de processos e relações",
+    "description": "Representar etapas, dependências, atores ou fluxos para tornar uma situação mais compreensível.",
+    "primary_profile": "EST",
+    "evidence_tags": [
+      "EST_CAUSALITY",
+      "EST_DIRECTION"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "EST_SEQUENCIAMENTO",
+    "name": "Sequenciamento estratégico",
+    "description": "Definir em que ordem ações ou decisões devem acontecer para reduzir desperdício ou conflito.",
+    "primary_profile": "EST",
+    "evidence_tags": [
+      "EST_PRIORITY",
+      "EST_DIRECTION"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "EST_AVALIACAO_RISCO",
+    "name": "Avaliação de riscos",
+    "description": "Reconhecer riscos relevantes, estimar impacto e considerar respostas antes da decisão.",
+    "primary_profile": "EST",
+    "evidence_tags": [
+      "EST_ANTICIPATION"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "EST_ALOCACAO_RECURSOS",
+    "name": "Alocação de recursos",
+    "description": "Decidir como distribuir tempo, dinheiro, atenção ou materiais de acordo com prioridades.",
+    "primary_profile": "EST",
+    "evidence_tags": [
+      "EST_PRIORITY"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "EST_PESQUISA_APLICADA",
+    "name": "Pesquisa aplicada",
+    "description": "Buscar e organizar informações com uma pergunta ou decisão concreta em mente.",
+    "primary_profile": "EST",
+    "evidence_tags": [
+      "EST_CAUSALITY",
+      "EST_DIRECTION"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "EST_FORMULACAO_PROBLEMAS",
+    "name": "Formulação de problemas",
+    "description": "Definir com precisão qual problema precisa ser resolvido antes de buscar soluções.",
+    "primary_profile": "EST",
+    "evidence_tags": [
+      "EST_CAUSALITY",
+      "EST_PRIORITY"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "EST_COMPARACAO",
+    "name": "Comparação estruturada",
+    "description": "Comparar opções de forma consistente utilizando os mesmos critérios.",
+    "primary_profile": "EST",
+    "evidence_tags": [
+      "EST_DIRECTION"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "EST_REVISAO_ESTRUTURAL",
+    "name": "Revisão estrutural",
+    "description": "Reavaliar a lógica de uma atividade, sistema ou proposta quando os resultados não correspondem ao objetivo.",
+    "primary_profile": "EST",
+    "evidence_tags": [
+      "EST_CAUSALITY",
+      "EST_ANTICIPATION"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "EST_DIRECIONAMENTO",
+    "name": "Direcionamento",
+    "description": "Transformar análise em uma orientação clara sobre onde concentrar esforço ou qual caminho seguir.",
+    "primary_profile": "EST",
+    "evidence_tags": [
+      "EST_DIRECTION",
+      "EST_PRIORITY"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "CRI_CONCEITUACAO",
+    "name": "Criação de conceitos",
+    "description": "Transformar referências, ideias e intenções em uma proposta com lógica e identidade próprias.",
+    "primary_profile": "CRI",
+    "evidence_tags": [
+      "CRI_FORM",
+      "CRI_IDENTITY"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "CRI_COMBINACAO",
+    "name": "Combinação de elementos",
+    "description": "Reunir elementos conhecidos de maneiras novas, coerentes ou interessantes.",
+    "primary_profile": "CRI",
+    "evidence_tags": [
+      "CRI_RECOMBINATION"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "CRI_IDENTIDADE",
+    "name": "Construção de identidade",
+    "description": "Definir características que tornam um produto, experiência, projeto ou expressão reconhecível.",
+    "primary_profile": "CRI",
+    "evidence_tags": [
+      "CRI_IDENTITY"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "CRI_PERSONALIZACAO",
+    "name": "Personalização",
+    "description": "Adaptar forma, detalhes ou apresentação para tornar algo mais específico e singular.",
+    "primary_profile": "CRI",
+    "evidence_tags": [
+      "CRI_IDENTITY",
+      "CRI_REFINEMENT"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "CRI_COMPOSICAO",
+    "name": "Composição",
+    "description": "Organizar elementos visuais, materiais, textuais, sonoros ou sensoriais em um conjunto coerente.",
+    "primary_profile": "CRI",
+    "evidence_tags": [
+      "CRI_FORM"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "CRI_REFINAMENTO",
+    "name": "Refinamento",
+    "description": "Perceber detalhes que podem ser ajustados para melhorar forma, expressão ou acabamento.",
+    "primary_profile": "CRI",
+    "evidence_tags": [
+      "CRI_REFINEMENT"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "CRI_VARIACOES",
+    "name": "Geração de variações",
+    "description": "Produzir versões diferentes de uma mesma ideia para explorar possibilidades de forma ou expressão.",
+    "primary_profile": "CRI",
+    "evidence_tags": [
+      "CRI_FORM",
+      "CRI_RECOMBINATION"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "CRI_REINTERPRETACAO",
+    "name": "Reinterpretação",
+    "description": "Dar uma nova leitura ou forma a algo que já existe sem depender de criar do zero.",
+    "primary_profile": "CRI",
+    "evidence_tags": [
+      "CRI_RECOMBINATION"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "CRI_CURADORIA",
+    "name": "Curadoria",
+    "description": "Selecionar e combinar referências, materiais ou elementos de acordo com uma intenção estética ou conceitual.",
+    "primary_profile": "CRI",
+    "evidence_tags": [
+      "CRI_RECOMBINATION",
+      "CRI_IDENTITY"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "CRI_APRESENTACAO",
+    "name": "Desenvolvimento de apresentação",
+    "description": "Pensar como algo deve ser apresentado para comunicar identidade, intenção e qualidade percebida.",
+    "primary_profile": "CRI",
+    "evidence_tags": [
+      "CRI_FORM",
+      "CRI_REFINEMENT"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "CRI_EXPERIENCIA",
+    "name": "Criação de experiência",
+    "description": "Organizar detalhes de maneira que a interação com um produto, ambiente, serviço ou conteúdo tenha uma sensação própria.",
+    "primary_profile": "CRI",
+    "evidence_tags": [
+      "CRI_FORM",
+      "CRI_IDENTITY"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "CRI_SOLUCAO_ESTETICA",
+    "name": "Solução estética",
+    "description": "Encontrar formas visualmente ou sensorialmente adequadas para uma necessidade concreta.",
+    "primary_profile": "CRI",
+    "evidence_tags": [
+      "CRI_FORM",
+      "CRI_REFINEMENT"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "CRI_NARRATIVA",
+    "name": "Construção narrativa",
+    "description": "Dar sequência, ritmo e identidade a ideias para transformá-las em uma história ou percurso compreensível.",
+    "primary_profile": "CRI",
+    "evidence_tags": [
+      "CRI_FORM",
+      "CRI_IDENTITY"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "CRI_IMPROV_CRIATIVA",
+    "name": "Improvisação criativa",
+    "description": "Criar alternativas usando os elementos disponíveis quando a solução planejada não é possível.",
+    "primary_profile": "CRI",
+    "evidence_tags": [
+      "CRI_RECOMBINATION"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "CRI_TRANSFORMACAO_MATERIAL",
+    "name": "Transformação de materiais",
+    "description": "Imaginar novas formas de utilizar, combinar ou modificar materiais e recursos existentes.",
+    "primary_profile": "CRI",
+    "evidence_tags": [
+      "CRI_RECOMBINATION",
+      "CRI_FORM"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "CRI_DESENV_PRODUTO",
+    "name": "Desenvolvimento criativo de produto",
+    "description": "Transformar uma ideia em características, formato, detalhes e apresentação que formem um produto reconhecível.",
+    "primary_profile": "CRI",
+    "evidence_tags": [
+      "CRI_FORM",
+      "CRI_IDENTITY"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "CRI_DIFERENCIACAO",
+    "name": "Diferenciação",
+    "description": "Identificar como algo pode deixar de parecer genérico e adquirir características próprias.",
+    "primary_profile": "CRI",
+    "evidence_tags": [
+      "CRI_IDENTITY"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "CRI_REPERTORIO",
+    "name": "Construção de repertório",
+    "description": "Observar, registrar e relacionar referências que podem alimentar novas criações.",
+    "primary_profile": "CRI",
+    "evidence_tags": [
+      "CRI_RECOMBINATION"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "CRI_ACABAMENTO",
+    "name": "Aprimoramento de acabamento",
+    "description": "Perceber e melhorar detalhes finais que influenciam qualidade percebida e coerência.",
+    "primary_profile": "CRI",
+    "evidence_tags": [
+      "CRI_REFINEMENT"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "CRI_VISUALIZACAO",
+    "name": "Visualização de possibilidades",
+    "description": "Imaginar previamente diferentes formas que uma ideia, objeto, ambiente ou experiência pode assumir.",
+    "primary_profile": "CRI",
+    "evidence_tags": [
+      "CRI_FORM"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "REA_INICIACAO",
+    "name": "Iniciação",
+    "description": "Transformar intenção em primeiro movimento concreto sem depender de condições perfeitas.",
+    "primary_profile": "REA",
+    "evidence_tags": [
+      "REA_INITIATION"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "REA_DECOMPOSICAO",
+    "name": "Decomposição de tarefas",
+    "description": "Dividir uma entrega maior em partes menores e executáveis.",
+    "primary_profile": "REA",
+    "evidence_tags": [
+      "REA_SEQUENCE"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "REA_SEQUENCIAMENTO",
+    "name": "Sequenciamento de execução",
+    "description": "Definir a ordem prática das ações necessárias para concluir uma atividade.",
+    "primary_profile": "REA",
+    "evidence_tags": [
+      "REA_SEQUENCE"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "REA_GESTAO_PENDENCIAS",
+    "name": "Gestão de pendências",
+    "description": "Acompanhar itens abertos e conduzi-los até resolução ou conclusão.",
+    "primary_profile": "REA",
+    "evidence_tags": [
+      "REA_PROGRESS",
+      "REA_CLOSURE"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "REA_FOCO_ENTREGA",
+    "name": "Foco em entrega",
+    "description": "Manter atenção no resultado concreto que precisa ser produzido.",
+    "primary_profile": "REA",
+    "evidence_tags": [
+      "REA_PROGRESS",
+      "REA_CLOSURE"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "REA_SIMPLIFICACAO",
+    "name": "Simplificação prática",
+    "description": "Reduzir etapas, opções ou complexidade quando isso facilita a execução sem comprometer o essencial.",
+    "primary_profile": "REA",
+    "evidence_tags": [
+      "REA_PROGRESS"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "REA_RITMO",
+    "name": "Manutenção de ritmo",
+    "description": "Sustentar progresso por meio de ações contínuas e regulares.",
+    "primary_profile": "REA",
+    "evidence_tags": [
+      "REA_PROGRESS"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "REA_FINALIZACAO",
+    "name": "Finalização",
+    "description": "Conduzir tarefas ou projetos até um ponto claro de conclusão.",
+    "primary_profile": "REA",
+    "evidence_tags": [
+      "REA_CLOSURE"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "REA_ORGANIZACAO_TAREFAS",
+    "name": "Organização de tarefas",
+    "description": "Estruturar o que precisa ser feito de forma clara e acionável.",
+    "primary_profile": "REA",
+    "evidence_tags": [
+      "REA_SEQUENCE"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "REA_EXECUCAO_PRAZO",
+    "name": "Execução sob prazo",
+    "description": "Concentrar esforço no necessário quando existe limite de tempo.",
+    "primary_profile": "REA",
+    "evidence_tags": [
+      "REA_PROGRESS",
+      "REA_CLOSURE"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "REA_PRIORIZACAO_PRATICA",
+    "name": "Priorização prática",
+    "description": "Escolher rapidamente o que precisa ser feito primeiro para manter andamento.",
+    "primary_profile": "REA",
+    "evidence_tags": [
+      "REA_PROGRESS"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "REA_PRODUCAO",
+    "name": "Produção consistente",
+    "description": "Repetir uma sequência de execução de forma estável para gerar entregas recorrentes.",
+    "primary_profile": "REA",
+    "evidence_tags": [
+      "REA_SEQUENCE",
+      "REA_PROGRESS"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "REA_CHECKLIST",
+    "name": "Uso de checklists e controle de etapas",
+    "description": "Acompanhar execução por itens concretos para reduzir esquecimentos e aumentar conclusão.",
+    "primary_profile": "REA",
+    "evidence_tags": [
+      "REA_SEQUENCE",
+      "REA_CLOSURE"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "REA_COORD_ROTINA",
+    "name": "Organização de rotina produtiva",
+    "description": "Distribuir tarefas e horários para manter entregas acontecendo de forma regular.",
+    "primary_profile": "REA",
+    "evidence_tags": [
+      "REA_SEQUENCE",
+      "REA_PROGRESS"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "REA_ACOMPANHAMENTO",
+    "name": "Acompanhamento de progresso",
+    "description": "Verificar o que já foi feito, o que falta e onde o ritmo precisa ser ajustado.",
+    "primary_profile": "REA",
+    "evidence_tags": [
+      "REA_PROGRESS"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "REA_REDUCAO_ESCOPO",
+    "name": "Redução de escopo",
+    "description": "Identificar a versão mínima necessária de uma entrega quando tempo ou recursos são limitados.",
+    "primary_profile": "REA",
+    "evidence_tags": [
+      "REA_PROGRESS",
+      "REA_CLOSURE"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "REA_EXECUCAO_RECURSOS",
+    "name": "Execução com recursos disponíveis",
+    "description": "Fazer avançar utilizando o que está disponível, sem depender de estrutura ideal.",
+    "primary_profile": "REA",
+    "evidence_tags": [
+      "REA_INITIATION",
+      "REA_PROGRESS"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "REA_CONVERSAO_PLANO",
+    "name": "Conversão de plano em ação",
+    "description": "Transformar orientação, planejamento ou decisão em tarefas executáveis.",
+    "primary_profile": "REA",
+    "evidence_tags": [
+      "REA_INITIATION",
+      "REA_SEQUENCE"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "REA_ENTREGA_RECORRENTE",
+    "name": "Gestão de entregas recorrentes",
+    "description": "Organizar atividades que precisam acontecer repetidamente sem perder prazos ou padrão mínimo.",
+    "primary_profile": "REA",
+    "evidence_tags": [
+      "REA_SEQUENCE",
+      "REA_CLOSURE"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "REA_FECHAMENTO",
+    "name": "Fechamento de ciclos",
+    "description": "Encerrar etapas, organizar o que foi concluído e liberar atenção para a próxima demanda.",
+    "primary_profile": "REA",
+    "evidence_tags": [
+      "REA_CLOSURE"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "COM_EXPLICACAO",
+    "name": "Explicação",
+    "description": "Tornar uma informação mais compreensível por meio de linguagem adequada ao receptor.",
+    "primary_profile": "COM",
+    "evidence_tags": [
+      "COM_TRANSLATION"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "COM_TRADUCAO",
+    "name": "Tradução de complexidade",
+    "description": "Converter linguagem técnica, abstrata ou confusa em uma forma mais acessível.",
+    "primary_profile": "COM",
+    "evidence_tags": [
+      "COM_TRANSLATION"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "COM_ESCUTA",
+    "name": "Escuta ativa",
+    "description": "Captar informações, dúvidas, necessidades e sinais relevantes durante uma interação.",
+    "primary_profile": "COM",
+    "evidence_tags": [
+      "COM_RECEPTOR",
+      "COM_CONNECTION"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "COM_ADAPTACAO_LING",
+    "name": "Adaptação de linguagem",
+    "description": "Modificar vocabulário, exemplos e nível de detalhe conforme a pessoa ou contexto.",
+    "primary_profile": "COM",
+    "evidence_tags": [
+      "COM_RECEPTOR",
+      "COM_TRANSLATION"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "COM_SINTESE_RECEPTOR",
+    "name": "Síntese para o receptor",
+    "description": "Selecionar o que outra pessoa realmente precisa compreender sem reproduzir toda a informação disponível.",
+    "primary_profile": "COM",
+    "evidence_tags": [
+      "COM_TRANSLATION",
+      "COM_RECEPTOR"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "COM_MEDIAÇÃO",
+    "name": "Mediação",
+    "description": "Ajudar pessoas com interpretações diferentes a chegar a um entendimento suficiente para continuar.",
+    "primary_profile": "COM",
+    "evidence_tags": [
+      "COM_CONNECTION",
+      "COM_ALIGNMENT"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "COM_ALINHAMENTO",
+    "name": "Alinhamento de expectativas",
+    "description": "Clarificar o que cada parte entendeu, espera ou precisa antes de avançar.",
+    "primary_profile": "COM",
+    "evidence_tags": [
+      "COM_ALIGNMENT"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "COM_PERGUNTAS",
+    "name": "Formulação de perguntas",
+    "description": "Fazer perguntas que ajudam a revelar dúvidas, necessidades, objeções ou informações ausentes.",
+    "primary_profile": "COM",
+    "evidence_tags": [
+      "COM_RECEPTOR",
+      "COM_CONNECTION"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "COM_APRESENTACAO_ORAL",
+    "name": "Apresentação oral",
+    "description": "Organizar e transmitir uma ideia de forma compreensível diante de uma ou mais pessoas.",
+    "primary_profile": "COM",
+    "evidence_tags": [
+      "COM_TRANSLATION",
+      "COM_ALIGNMENT"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "COM_NEGOCIACAO",
+    "name": "Negociação",
+    "description": "Construir acordos considerando interesses, objeções e limites de diferentes partes.",
+    "primary_profile": "COM",
+    "evidence_tags": [
+      "COM_RECEPTOR",
+      "COM_ALIGNMENT"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "COM_PERSUASAO",
+    "name": "Persuasão",
+    "description": "Apresentar razões, benefícios ou argumentos de forma adaptada para aumentar adesão.",
+    "primary_profile": "COM",
+    "evidence_tags": [
+      "COM_RECEPTOR",
+      "COM_ALIGNMENT"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "COM_ATENDIMENTO",
+    "name": "Atendimento",
+    "description": "Compreender uma demanda, orientar a pessoa e manter comunicação clara durante a resolução ou entrega.",
+    "primary_profile": "COM",
+    "evidence_tags": [
+      "COM_RECEPTOR",
+      "COM_TRANSLATION"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "COM_FEEDBACK",
+    "name": "Dar feedback",
+    "description": "Comunicar observações e orientações de maneira clara, específica e utilizável.",
+    "primary_profile": "COM",
+    "evidence_tags": [
+      "COM_TRANSLATION",
+      "COM_CONNECTION"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "COM_FACILITACAO",
+    "name": "Facilitação de conversa",
+    "description": "Conduzir uma interação para que diferentes pessoas consigam participar, compreender e avançar.",
+    "primary_profile": "COM",
+    "evidence_tags": [
+      "COM_CONNECTION",
+      "COM_ALIGNMENT"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "COM_STORYTELLING",
+    "name": "Storytelling",
+    "description": "Organizar informações em uma narrativa que facilite compreensão, interesse e memorização.",
+    "primary_profile": "COM",
+    "evidence_tags": [
+      "COM_TRANSLATION",
+      "COM_CONNECTION"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "COM_RELACIONAMENTO",
+    "name": "Construção de relacionamento",
+    "description": "Manter interações de forma consistente, criando confiança e continuidade entre pessoas.",
+    "primary_profile": "COM",
+    "evidence_tags": [
+      "COM_CONNECTION"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "COM_ORIENTACAO",
+    "name": "Orientação passo a passo",
+    "description": "Explicar uma sequência de ações de forma que outra pessoa consiga acompanhar e executar.",
+    "primary_profile": "COM",
+    "evidence_tags": [
+      "COM_TRANSLATION"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "COM_IDENT_OBJECÕES",
+    "name": "Identificação de objeções",
+    "description": "Perceber dúvidas, resistências ou interpretações que dificultam adesão ou decisão.",
+    "primary_profile": "COM",
+    "evidence_tags": [
+      "COM_RECEPTOR"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "COM_CONEXAO_PERSPECTIVAS",
+    "name": "Conexão de perspectivas",
+    "description": "Relacionar pontos de vista diferentes para ajudar pessoas a reconhecerem onde concordam ou divergem.",
+    "primary_profile": "COM",
+    "evidence_tags": [
+      "COM_CONNECTION",
+      "COM_ALIGNMENT"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "COM_COMUNICACAO_ESCRITA",
+    "name": "Comunicação escrita clara",
+    "description": "Organizar uma mensagem escrita para que intenção, informação e próxima ação sejam compreendidas.",
+    "primary_profile": "COM",
+    "evidence_tags": [
+      "COM_TRANSLATION",
+      "COM_RECEPTOR"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "CMD_DELEGACAO",
+    "name": "Delegação",
+    "description": "Distribuir responsabilidades de acordo com a necessidade da atividade e capacidade disponível.",
+    "primary_profile": "CMD",
+    "evidence_tags": [
+      "CMD_DISTRIBUTION"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "CMD_ATRIB_RESP",
+    "name": "Definição de responsáveis",
+    "description": "Garantir que cada demanda relevante tenha uma pessoa claramente responsável.",
+    "primary_profile": "CMD",
+    "evidence_tags": [
+      "CMD_RESPONSIBILITY"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "CMD_COORD_TAREFAS",
+    "name": "Coordenação de tarefas",
+    "description": "Organizar atividades de diferentes pessoas para que funcionem em conjunto.",
+    "primary_profile": "CMD",
+    "evidence_tags": [
+      "CMD_DISTRIBUTION",
+      "CMD_MOBILIZATION"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "CMD_DECISAO",
+    "name": "Tomada de decisão",
+    "description": "Fechar escolhas quando a indefinição está impedindo o avanço coletivo.",
+    "primary_profile": "CMD",
+    "evidence_tags": [
+      "CMD_DECISION"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "CMD_MOBILIZACAO",
+    "name": "Mobilização",
+    "description": "Transformar intenção coletiva em movimento por meio de direcionamento e chamada à ação.",
+    "primary_profile": "CMD",
+    "evidence_tags": [
+      "CMD_MOBILIZATION"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "CMD_ALOC_RECURSOS",
+    "name": "Distribuição de recursos",
+    "description": "Direcionar pessoas, tempo, dinheiro ou materiais para as demandas prioritárias.",
+    "primary_profile": "CMD",
+    "evidence_tags": [
+      "CMD_DISTRIBUTION",
+      "CMD_DECISION"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "CMD_ACOMP_RESP",
+    "name": "Acompanhamento de responsabilidades",
+    "description": "Verificar andamento sem perder de vista quem responde por cada parte.",
+    "primary_profile": "CMD",
+    "evidence_tags": [
+      "CMD_RESPONSIBILITY",
+      "CMD_MOBILIZATION"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "CMD_ORG_EQUIPE",
+    "name": "Organização de equipe",
+    "description": "Estruturar papéis e relações de trabalho para reduzir sobreposição ou ausência de responsabilidade.",
+    "primary_profile": "CMD",
+    "evidence_tags": [
+      "CMD_DISTRIBUTION"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "CMD_PRIORIDADE_COLETIVA",
+    "name": "Definição de prioridade coletiva",
+    "description": "Ajudar um grupo a concentrar esforço no que precisa ser resolvido primeiro.",
+    "primary_profile": "CMD",
+    "evidence_tags": [
+      "CMD_DECISION",
+      "CMD_MOBILIZATION"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "CMD_FECHAMENTO_ACORDOS",
+    "name": "Fechamento de acordos",
+    "description": "Converter discussões em definições claras sobre decisão, responsabilidade e próxima ação.",
+    "primary_profile": "CMD",
+    "evidence_tags": [
+      "CMD_DECISION",
+      "CMD_RESPONSIBILITY"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "CMD_COORD_RECURSOS",
+    "name": "Coordenação de recursos",
+    "description": "Combinar pessoas, materiais, espaço e tempo para viabilizar uma atividade coletiva.",
+    "primary_profile": "CMD",
+    "evidence_tags": [
+      "CMD_MOBILIZATION",
+      "CMD_DISTRIBUTION"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "CMD_ORG_ESCALA",
+    "name": "Organização de escala e turnos",
+    "description": "Distribuir presença, horários ou cobertura entre pessoas de acordo com a necessidade.",
+    "primary_profile": "CMD",
+    "evidence_tags": [
+      "CMD_DISTRIBUTION"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "CMD_RESPOSTA_IMPREV",
+    "name": "Coordenação em imprevistos",
+    "description": "Redistribuir responsabilidades e recursos quando a situação muda durante a execução.",
+    "primary_profile": "CMD",
+    "evidence_tags": [
+      "CMD_DECISION",
+      "CMD_MOBILIZATION"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "CMD_CONDUCAO_REUNIAO",
+    "name": "Condução de reuniões ou alinhamentos",
+    "description": "Organizar uma conversa coletiva para chegar a definições, responsáveis e próximos passos.",
+    "primary_profile": "CMD",
+    "evidence_tags": [
+      "CMD_DECISION",
+      "CMD_RESPONSIBILITY"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "CMD_SUPERVISAO",
+    "name": "Supervisão",
+    "description": "Acompanhar execução de várias partes mantendo visão sobre responsabilidades e andamento.",
+    "primary_profile": "CMD",
+    "evidence_tags": [
+      "CMD_RESPONSIBILITY",
+      "CMD_MOBILIZATION"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "CMD_PADRAO_EXECUCAO",
+    "name": "Definição de padrões de execução",
+    "description": "Estabelecer critérios mínimos para que diferentes pessoas consigam entregar de forma consistente.",
+    "primary_profile": "CMD",
+    "evidence_tags": [
+      "CMD_DECISION",
+      "CMD_DISTRIBUTION"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "CMD_ESCALONAMENTO",
+    "name": "Escalonamento de problemas",
+    "description": "Reconhecer quando uma situação precisa ser assumida por outra pessoa ou nível de responsabilidade.",
+    "primary_profile": "CMD",
+    "evidence_tags": [
+      "CMD_RESPONSIBILITY",
+      "CMD_DECISION"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "CMD_COORD_EVENTO",
+    "name": "Coordenação de atividades simultâneas",
+    "description": "Organizar várias frentes que precisam acontecer em paralelo sem perder responsabilidade sobre cada uma.",
+    "primary_profile": "CMD",
+    "evidence_tags": [
+      "CMD_MOBILIZATION",
+      "CMD_DISTRIBUTION"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "CMD_FORMACAO_EQUIPE",
+    "name": "Formação de equipe para uma tarefa",
+    "description": "Identificar quais pessoas ou funções são necessárias para executar uma atividade coletiva.",
+    "primary_profile": "CMD",
+    "evidence_tags": [
+      "CMD_RESPONSIBILITY",
+      "CMD_DISTRIBUTION"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "CMD_CONTINUIDADE",
+    "name": "Garantia de continuidade coletiva",
+    "description": "Manter clareza de responsabilidades quando uma tarefa passa de uma pessoa ou etapa para outra.",
+    "primary_profile": "CMD",
+    "evidence_tags": [
+      "CMD_RESPONSIBILITY",
+      "CMD_MOBILIZATION"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "PIO_EXPLORACAO",
+    "name": "Exploração de possibilidades",
+    "description": "Investigar caminhos ainda não testados antes de assumir que as opções conhecidas são suficientes.",
+    "primary_profile": "PIO",
+    "evidence_tags": [
+      "PIO_EXPLORATION"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "PIO_EXPERIMENTACAO",
+    "name": "Experimentação",
+    "description": "Testar uma possibilidade em pequena escala para aprender com o resultado.",
+    "primary_profile": "PIO",
+    "evidence_tags": [
+      "PIO_EXPERIMENTATION"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "PIO_TESTE_RAPIDO",
+    "name": "Teste rápido",
+    "description": "Construir uma tentativa simples para obter informação antes de investir demais.",
+    "primary_profile": "PIO",
+    "evidence_tags": [
+      "PIO_EXPERIMENTATION"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "PIO_ADAPTACAO",
+    "name": "Adaptação de rota",
+    "description": "Modificar o caminho quando novas informações mostram que a abordagem inicial não funciona bem.",
+    "primary_profile": "PIO",
+    "evidence_tags": [
+      "PIO_ALTERNATIVES",
+      "PIO_UNCERTAINTY"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "PIO_IMPROVISACAO",
+    "name": "Improvisação",
+    "description": "Criar uma saída viável utilizando recursos e informações disponíveis no momento.",
+    "primary_profile": "PIO",
+    "evidence_tags": [
+      "PIO_ALTERNATIVES"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "PIO_DESC_OPORT",
+    "name": "Identificação de oportunidades",
+    "description": "Perceber possibilidades de ação, uso ou combinação que ainda não foram exploradas.",
+    "primary_profile": "PIO",
+    "evidence_tags": [
+      "PIO_EXPLORATION"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "PIO_ABERTURA_CAMINHOS",
+    "name": "Abertura de caminhos",
+    "description": "Criar alternativas quando as opções existentes parecem limitadas ou insuficientes.",
+    "primary_profile": "PIO",
+    "evidence_tags": [
+      "PIO_ALTERNATIVES"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "PIO_APREND_PRATICA",
+    "name": "Aprendizagem pela prática",
+    "description": "Produzir conhecimento a partir de tentativa, observação e ajuste.",
+    "primary_profile": "PIO",
+    "evidence_tags": [
+      "PIO_EXPERIMENTATION"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "PIO_NAVEG_INCERTEZA",
+    "name": "Navegação em incerteza",
+    "description": "Continuar agindo e coletando informação mesmo quando não existe resposta definida.",
+    "primary_profile": "PIO",
+    "evidence_tags": [
+      "PIO_UNCERTAINTY"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "PIO_PESQ_CAMPO",
+    "name": "Pesquisa exploratória",
+    "description": "Buscar informações em pessoas, ambientes ou situações sem depender de uma hipótese completamente fechada.",
+    "primary_profile": "PIO",
+    "evidence_tags": [
+      "PIO_EXPLORATION"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "PIO_PROTOTIPAGEM",
+    "name": "Prototipagem",
+    "description": "Construir versões iniciais para observar funcionamento antes de desenvolver a solução completa.",
+    "primary_profile": "PIO",
+    "evidence_tags": [
+      "PIO_EXPERIMENTATION"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "PIO_VARIACAO_TESTES",
+    "name": "Criação de testes alternativos",
+    "description": "Desenvolver formas diferentes de testar a mesma hipótese ou objetivo.",
+    "primary_profile": "PIO",
+    "evidence_tags": [
+      "PIO_ALTERNATIVES",
+      "PIO_EXPERIMENTATION"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "PIO_DESCOBERTA_USO",
+    "name": "Descoberta de novos usos",
+    "description": "Perceber funções ou aplicações diferentes para recursos, materiais ou conhecimentos existentes.",
+    "primary_profile": "PIO",
+    "evidence_tags": [
+      "PIO_EXPLORATION",
+      "PIO_ALTERNATIVES"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "PIO_EXPANSAO_REPERT",
+    "name": "Expansão de repertório por experiência",
+    "description": "Buscar contato com novas referências, ambientes e práticas para aumentar possibilidades futuras.",
+    "primary_profile": "PIO",
+    "evidence_tags": [
+      "PIO_EXPLORATION"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "PIO_VALIDACAO_PRATICA",
+    "name": "Validação prática",
+    "description": "Usar comportamento real, teste ou experiência concreta para avaliar uma ideia.",
+    "primary_profile": "PIO",
+    "evidence_tags": [
+      "PIO_EXPERIMENTATION"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "PIO_ROTAS_ALTERN",
+    "name": "Criação de rotas alternativas",
+    "description": "Encontrar outro caminho quando o procedimento usual está bloqueado ou indisponível.",
+    "primary_profile": "PIO",
+    "evidence_tags": [
+      "PIO_ALTERNATIVES"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "PIO_ITERACAO",
+    "name": "Iteração",
+    "description": "Ajustar repetidamente uma tentativa com base no que foi observado na versão anterior.",
+    "primary_profile": "PIO",
+    "evidence_tags": [
+      "PIO_EXPERIMENTATION",
+      "PIO_UNCERTAINTY"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "PIO_ENTRADA_CONTEXTO",
+    "name": "Entrada em contextos novos",
+    "description": "Aprender rapidamente o suficiente para agir em ambientes ou situações pouco familiares.",
+    "primary_profile": "PIO",
+    "evidence_tags": [
+      "PIO_UNCERTAINTY"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "PIO_EXPERIMENTO_COMERCIAL",
+    "name": "Teste de aceitação",
+    "description": "Experimentar uma oferta, formato, preço ou canal em pequena escala para observar reação real.",
+    "primary_profile": "PIO",
+    "evidence_tags": [
+      "PIO_EXPERIMENTATION",
+      "PIO_EXPLORATION"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "PIO_COMBINACAO_ROTAS",
+    "name": "Combinação de caminhos",
+    "description": "Misturar abordagens existentes para criar uma rota diferente quando nenhuma isoladamente resolve.",
+    "primary_profile": "PIO",
+    "evidence_tags": [
+      "PIO_ALTERNATIVES"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "SOL_IDENT_GARGALO",
+    "name": "Identificação de gargalos",
+    "description": "Localizar o ponto específico que está impedindo uma atividade, processo ou sistema de avançar.",
+    "primary_profile": "SOL",
+    "evidence_tags": [
+      "SOL_BOTTLENECK"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "SOL_DIAGNOSTICO",
+    "name": "Diagnóstico",
+    "description": "Investigar sintomas e sinais até chegar a uma explicação funcional para o problema.",
+    "primary_profile": "SOL",
+    "evidence_tags": [
+      "SOL_DIAGNOSIS"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "SOL_CAUSA_RAIZ",
+    "name": "Investigação de causa raiz",
+    "description": "Buscar a causa que produz ou mantém uma falha recorrente.",
+    "primary_profile": "SOL",
+    "evidence_tags": [
+      "SOL_DIAGNOSIS"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "SOL_TESTE_HIPOTESES",
+    "name": "Teste de hipóteses",
+    "description": "Testar possíveis causas de forma controlada para eliminar alternativas e aproximar-se da solução.",
+    "primary_profile": "SOL",
+    "evidence_tags": [
+      "SOL_TESTING"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "SOL_TROUBLESHOOTING",
+    "name": "Troubleshooting",
+    "description": "Seguir uma sequência prática de investigação para localizar falhas e restaurar funcionamento.",
+    "primary_profile": "SOL",
+    "evidence_tags": [
+      "SOL_TESTING",
+      "SOL_RESTORATION"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "SOL_REPARO",
+    "name": "Reparo",
+    "description": "Corrigir uma falha concreta para recuperar a função esperada de algo.",
+    "primary_profile": "SOL",
+    "evidence_tags": [
+      "SOL_RESTORATION"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "SOL_ADAPT_FUNCIONAL",
+    "name": "Adaptação funcional",
+    "description": "Modificar recursos, sequência ou configuração para fazer algo funcionar dentro das limitações existentes.",
+    "primary_profile": "SOL",
+    "evidence_tags": [
+      "SOL_RESTORATION"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "SOL_CONTORNO",
+    "name": "Criação de contorno funcional",
+    "description": "Encontrar uma solução provisória ou alternativa quando a correção ideal não está disponível.",
+    "primary_profile": "SOL",
+    "evidence_tags": [
+      "SOL_RESTORATION"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "SOL_MELHORIA_PROCESSO",
+    "name": "Melhoria de processo",
+    "description": "Alterar etapas ou procedimentos para reduzir falhas, desperdício ou repetição de problemas.",
+    "primary_profile": "SOL",
+    "evidence_tags": [
+      "SOL_DIAGNOSIS",
+      "SOL_RESTORATION"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "SOL_PREVENCAO_FALHAS",
+    "name": "Prevenção de falhas",
+    "description": "Identificar pontos de risco e realizar ajustes antes que o problema interrompa o funcionamento.",
+    "primary_profile": "SOL",
+    "evidence_tags": [
+      "SOL_DIAGNOSIS"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "SOL_VERIFICACAO",
+    "name": "Verificação de funcionamento",
+    "description": "Testar se uma solução realmente resolveu o problema e se o resultado esperado foi restaurado.",
+    "primary_profile": "SOL",
+    "evidence_tags": [
+      "SOL_TESTING",
+      "SOL_RESTORATION"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "SOL_ISOLAMENTO",
+    "name": "Isolamento de variáveis",
+    "description": "Separar componentes, causas ou etapas para descobrir onde a falha está ocorrendo.",
+    "primary_profile": "SOL",
+    "evidence_tags": [
+      "SOL_TESTING"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "SOL_MANUTENCAO",
+    "name": "Manutenção funcional",
+    "description": "Executar ajustes periódicos que preservam o funcionamento e reduzem falhas futuras.",
+    "primary_profile": "SOL",
+    "evidence_tags": [
+      "SOL_RESTORATION"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "SOL_RECUPERACAO",
+    "name": "Recuperação",
+    "description": "Restaurar utilidade, operação ou qualidade mínima de algo que perdeu função.",
+    "primary_profile": "SOL",
+    "evidence_tags": [
+      "SOL_RESTORATION"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "SOL_AJUSTE_FIN0",
+    "name": "Ajuste fino funcional",
+    "description": "Realizar pequenas correções depois que a solução principal já está funcionando.",
+    "primary_profile": "SOL",
+    "evidence_tags": [
+      "SOL_TESTING",
+      "SOL_RESTORATION"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "SOL_PRIOR_PROBLEMAS",
+    "name": "Priorização de problemas",
+    "description": "Distinguir qual falha precisa ser tratada primeiro para recuperar o funcionamento com menor esforço.",
+    "primary_profile": "SOL",
+    "evidence_tags": [
+      "SOL_BOTTLENECK"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "SOL_DOCUMENTACAO_SOL",
+    "name": "Documentação de solução",
+    "description": "Registrar causa, correção e procedimento para facilitar resolução futura do mesmo problema.",
+    "primary_profile": "SOL",
+    "evidence_tags": [
+      "SOL_DIAGNOSIS",
+      "SOL_RESTORATION"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "SOL_COMPARACAO_SOL",
+    "name": "Comparação prática de soluções",
+    "description": "Avaliar alternativas de correção pelo resultado real que produzem.",
+    "primary_profile": "SOL",
+    "evidence_tags": [
+      "SOL_TESTING"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "SOL_DIAGNOSTICO_RECURRENTE",
+    "name": "Diagnóstico de recorrência",
+    "description": "Investigar por que um problema volta a acontecer mesmo depois de já ter sido corrigido.",
+    "primary_profile": "SOL",
+    "evidence_tags": [
+      "SOL_DIAGNOSIS"
+    ],
+    "status": "active"
+  },
+  {
+    "skill_id": "SOL_OTIMIZACAO_FUNC",
+    "name": "Otimização funcional",
+    "description": "Melhorar funcionamento, confiabilidade ou eficiência depois que a função básica já está estabelecida. | Perfil | Quantidade de habilidades | |---|---:| | Estrategista | 20 | | Criador | 20 | | Realizador | 20 | | Comunicador | 20 | | Comandante | 20 | | Pioneiro | 20 | | Solucionador | 20 | | **Total** | **140** |",
+    "primary_profile": "SOL",
+    "evidence_tags": [
+      "SOL_RESTORATION",
+      "SOL_TESTING"
+    ],
+    "status": "active"
+  }
+]

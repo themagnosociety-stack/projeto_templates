@@ -3,11 +3,16 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
-    "db:generate": "prisma generate",
+    "seed:extract": "node scripts/extract-seed.mjs",
+    "seed:validate": "node scripts/validate-seed.mjs",
+    "seed": "node scripts/seed.mjs",
     "db:push": "prisma db push",
     "db:studio": "prisma studio",
+    "db:generate": "prisma generate",
     "db:validate": "prisma validate"
   },
   "dependencies": {

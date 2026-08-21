@@ -1,0 +1,149 @@
+[
+  {
+    "question_id": "Q01",
+    "quiz_version": "HM_QUIZ_V2_21_PILOT",
+    "position": 1,
+    "question_text": "Você e alguns amigos estão há vinte minutos tentando decidir onde comer. Ninguém fecha nada. O que tem mais chance de acontecer com você?",
+    "status": "active"
+  },
+  {
+    "question_id": "Q02",
+    "quiz_version": "HM_QUIZ_V2_21_PILOT",
+    "position": 2,
+    "question_text": "Você e alguns amigos resolvem fazer uma festa surpresa. Qual papel tem mais chance de acabar sobrando naturalmente para você?",
+    "status": "active"
+  },
+  {
+    "question_id": "Q03",
+    "quiz_version": "HM_QUIZ_V2_21_PILOT",
+    "position": 3,
+    "question_text": "Faltam poucas horas para entregar algo importante e ainda está uma bagunça. O que você provavelmente faria?",
+    "status": "active"
+  },
+  {
+    "question_id": "Q04",
+    "quiz_version": "HM_QUIZ_V2_21_PILOT",
+    "position": 4,
+    "question_text": "Alguém te conta uma ideia de negócio ainda meio confusa. O que sua cabeça tende a fazer primeiro?",
+    "status": "active"
+  },
+  {
+    "question_id": "Q05",
+    "quiz_version": "HM_QUIZ_V2_21_PILOT",
+    "position": 5,
+    "question_text": "Você vai viajar com outras pessoas e ninguém organizou praticamente nada. Para onde sua cabeça tende a ir primeiro?",
+    "status": "active"
+  },
+  {
+    "question_id": "Q06",
+    "quiz_version": "HM_QUIZ_V2_21_PILOT",
+    "position": 6,
+    "question_text": "Você entra em um site e imediatamente sente que “tem alguma coisa errada”. O que você provavelmente percebe primeiro?",
+    "status": "active"
+  },
+  {
+    "question_id": "Q07",
+    "quiz_version": "HM_QUIZ_V2_21_PILOT",
+    "position": 7,
+    "question_text": "Em um grupo fazendo alguma coisa junto, qual dessas situações tende a te irritar mais?",
+    "status": "active"
+  },
+  {
+    "question_id": "Q08",
+    "quiz_version": "HM_QUIZ_V2_21_PILOT",
+    "position": 8,
+    "question_text": "Qual dessas pequenas manias tem mais chance de ser sua?",
+    "status": "active"
+  },
+  {
+    "question_id": "Q09",
+    "quiz_version": "HM_QUIZ_V2_21_PILOT",
+    "position": 9,
+    "question_text": "Pensando no que as pessoas costumam pedir para você, qual dessas situações parece mais familiar?",
+    "status": "active"
+  },
+  {
+    "question_id": "Q10",
+    "quiz_version": "HM_QUIZ_V2_21_PILOT",
+    "position": 10,
+    "question_text": "Quando a pressão aumenta e você não está exatamente na sua melhor versão, qual dessas coisas tem mais chance de acontecer?",
+    "status": "active"
+  },
+  {
+    "question_id": "Q11",
+    "quiz_version": "HM_QUIZ_V2_21_PILOT",
+    "position": 11,
+    "question_text": "Qual dessas pequenas vitórias dá uma satisfação um pouco maior do que deveria?",
+    "status": "active"
+  },
+  {
+    "question_id": "Q12",
+    "quiz_version": "HM_QUIZ_V2_21_PILOT",
+    "position": 12,
+    "question_text": "Você e alguns amigos resolvem gravar um vídeo juntos, mas ninguém tem um plano muito claro. O que provavelmente acontece com você?",
+    "status": "active"
+  },
+  {
+    "question_id": "Q13",
+    "quiz_version": "HM_QUIZ_V2_21_PILOT",
+    "position": 13,
+    "question_text": "Alguém te mostra uma ideia que está “quase boa”. Qual desses problemas provavelmente faria você querer mexer nela?",
+    "status": "active"
+  },
+  {
+    "question_id": "Q14",
+    "quiz_version": "HM_QUIZ_V2_21_PILOT",
+    "position": 14,
+    "question_text": "Você resolve reorganizar um armário e, no meio do processo, percebe que conseguiu deixar tudo mais bagunçado do que estava antes. O que tende a fazer?",
+    "status": "active"
+  },
+  {
+    "question_id": "Q15",
+    "quiz_version": "HM_QUIZ_V2_21_PILOT",
+    "position": 15,
+    "question_text": "Você e outras pessoas querem fazer um grupo topar uma ideia, mas cada um está explicando de um jeito e a coisa está começando a ficar confusa. Para onde você tende a ir?",
+    "status": "active"
+  },
+  {
+    "question_id": "Q16",
+    "quiz_version": "HM_QUIZ_V2_21_PILOT",
+    "position": 16,
+    "question_text": "Você acorda num sábado e um grupo de amigos decide fazer alguma coisa junto, mas ninguém planejou absolutamente nada. Qual cenário parece mais provável?",
+    "status": "active"
+  },
+  {
+    "question_id": "Q17",
+    "quiz_version": "HM_QUIZ_V2_21_PILOT",
+    "position": 17,
+    "question_text": "Uma pessoa te pede ajuda porque está tentando fazer alguma coisa em um aplicativo e não consegue. O que tem mais chance de acontecer?",
+    "status": "active"
+  },
+  {
+    "question_id": "Q18",
+    "quiz_version": "HM_QUIZ_V2_21_PILOT",
+    "position": 18,
+    "question_text": "Você decide dar um presente para alguém, mas ainda não sabe qual. O que tende a guiar mais o processo?",
+    "status": "active"
+  },
+  {
+    "question_id": "Q19",
+    "quiz_version": "HM_QUIZ_V2_21_PILOT",
+    "position": 19,
+    "question_text": "Você está fazendo uma receita e descobre no meio que falta um ingrediente importante. O que tem mais chance de você fazer?",
+    "status": "active"
+  },
+  {
+    "question_id": "Q20",
+    "quiz_version": "HM_QUIZ_V2_21_PILOT",
+    "position": 20,
+    "question_text": "Falta uma hora para algumas pessoas chegarem na sua casa e você percebe que ainda tem várias coisas mal resolvidas. O que tende a prender mais sua atenção?",
+    "status": "active"
+  },
+  {
+    "question_id": "Q21",
+    "quiz_version": "HM_QUIZ_V2_21_PILOT",
+    "position": 21,
+    "question_text": "Você combina um almoço com várias pessoas e, quando todo mundo chega, percebe que cada um entendeu uma coisa diferente sobre horário, compras e quem faria o quê. O que você tende a fazer?",
+    "status": "active"
+  }
+]
