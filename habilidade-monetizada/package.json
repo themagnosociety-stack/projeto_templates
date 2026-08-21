@@ -14,10 +14,15 @@
     "db:studio": "prisma studio",
     "db:generate": "prisma generate",
     "db:validate": "prisma validate",
-    "test": "node --test tests/*.test.mjs"
+    "test": "node --test tests/domain.test.mjs",
+    "start": "node src/server.mjs",
+    "dev": "node --watch src/server.mjs",
+    "test:api": "node --test tests/api.test.mjs",
+    "test:all": "node --test tests/*.test.mjs"
   },
   "dependencies": {
-    "@prisma/client": "^6.1.0"
+    "@prisma/client": "^6.1.0",
+    "express": "^5.2.1"
   },
   "devDependencies": {
     "prisma": "^6.1.0"
