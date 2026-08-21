@@ -18,13 +18,15 @@
     "start": "node src/server.mjs",
     "dev": "node --watch src/server.mjs",
     "test:api": "node --test tests/api.test.mjs",
-    "test:all": "node --test tests/*.test.mjs"
+    "test:all": "node --test tests/*.test.mjs",
+    "shots": "node scripts/screenshot.mjs"
   },
   "dependencies": {
     "@prisma/client": "^6.1.0",
     "express": "^5.2.1"
   },
   "devDependencies": {
+    "playwright": "^1.62.1",
     "prisma": "^6.1.0"
   }
 }
