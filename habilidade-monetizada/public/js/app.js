@@ -359,9 +359,40 @@
     window.location.href = '/'
   })
 
+  // ------------------------------------- volta pelo link do e-mail
+
+  /**
+   * Quem clica no link do e-mail chega em /?acesso=CODIGO. Aqui o resultado
+   * é carregado por esse código, sem depender da aba original.
+   */
+  function abrirPorLink(codigo) {
+    if (codigo === 'expirado') {
+      falhar('Este link expirou. Refaça o quiz para gerar um resultado novo.')
+      return true
+    }
+
+    api('/api/quiz/result?acesso=' + encodeURIComponent(codigo))
+      .then(function (resultado) {
+        if (resultado.status === 'technical_tie') {
+          $('topo-tag').textContent = 'resultado'
+          mostrarTela('tela-empate')
+          return
+        }
+        renderizarResultado(resultado)
+      })
+      .catch(function () {
+        falhar('Não foi possível abrir este resultado. O link pode ter expirado.')
+      })
+
+    return true
+  }
+
   // ------------------------------------- retomada de uma sessão em andamento
 
   ;(function retomar() {
+    var acesso = new URLSearchParams(window.location.search).get('acesso')
+    if (acesso && abrirPorLink(acesso)) return
+
     var salvo = null
     try {
       salvo = sessionStorage.getItem(CHAVE_TOKEN)

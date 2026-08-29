@@ -22,7 +22,7 @@ compilação no front-end.
 | Telas do quiz e do resultado | ✅ |
 | Testes automatizados (22) | ✅ |
 | Publicação na Hostinger | ✅ ver `DEPLOY.md` |
-| Envio do resultado por e-mail | não existe ainda |
+| Envio do resultado por e-mail | ✅ ver `DEPLOY.md` para ligar |
 | Login com senha | não existe ainda |
 
 Na primeira vez que a aplicação sobe contra um banco vazio, ela mesma cria as
@@ -64,6 +64,7 @@ recusa a importação se o conteúdo ficar fora das regras da especificação.
 | `src/domain/scoring.mjs` | Pontuação, ranking e desempate |
 | `src/domain/selection.mjs` | Escolha das 3 habilidades, 3 pontos fortes e 3 profissões |
 | `src/domain/result.mjs` | Montagem dos 8 blocos do resultado |
+| `src/email.mjs` | Envio do resultado pelo Resend e o texto do e-mail |
 | `scripts/extract-seed.mjs` | Converte os documentos em dados |
 | `scripts/validate-seed.mjs` | Validações obrigatórias (§37 e §38) |
 | `prisma/schema.prisma` | A definição das tabelas. Fonte de verdade da estrutura |

@@ -26,6 +26,7 @@ import {
 import { rankCombinedSkills, rankStrengths, rankApplications } from './domain/selection.mjs'
 import { buildFreeResult, assertResultIntegrity, IntegrityError } from './domain/result.mjs'
 import { prepararBanco } from './setup.mjs'
+import { envioLigado, enviar, montarResultado } from './email.mjs'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const QUIZ_VERSION = process.env.QUIZ_VERSION || 'HM_QUIZ_V2_21_PILOT'
@@ -99,6 +100,126 @@ async function sessionFromToken(token) {
   if (!s) return null
   if (s.sessionTokenExpiresAt && s.sessionTokenExpiresAt < new Date()) return null
   return s
+}
+
+/** Quanto tempo o link do e-mail continua abrindo o resultado. */
+const DIAS_DE_ACESSO = 90
+
+/**
+ * Recupera a sessão por um link de acesso enviado por e-mail.
+ *
+ * É um caminho separado do token de sessão de propósito: quem clica no link
+ * semanas depois não deve derrubar uma aba aberta em outro aparelho.
+ */
+async function sessionFromAccessToken(token) {
+  if (!token) return null
+
+  const acesso = await db.accessToken.findUnique({ where: { tokenHash: sha(token) } })
+  if (!acesso) return null
+  if (acesso.purpose !== 'view_results') return null
+  if (acesso.status === 'revoked') return null
+  if (acesso.expiresAt < new Date()) return null
+  if (!acesso.quizSessionId) return null
+
+  // Registra a primeira abertura sem invalidar o link: ele serve para a
+  // pessoa voltar quantas vezes quiser dentro do prazo.
+  if (!acesso.usedAt) {
+    await db.accessToken.update({ where: { id: acesso.id }, data: { usedAt: new Date() } })
+  }
+
+  return db.quizSession.findUnique({ where: { id: acesso.quizSessionId } })
+}
+
+/**
+ * Manda o resultado por e-mail. Nunca lança: uma falha de envio não pode
+ * atrapalhar quem acabou de terminar o quiz e já está vendo o resultado
+ * na tela.
+ *
+ * A duplicidade é barrada pelo banco, não por verificação: a chave de
+ * idempotência é única, então duas tentativas para a mesma sessão fazem a
+ * segunda falhar na hora de criar o registro, antes de qualquer envio.
+ */
+async function enviarResultadoPorEmail(session, result) {
+  try {
+    if (!envioLigado() || !session.leadId) return
+
+    const lead = await db.lead.findUnique({ where: { id: session.leadId } })
+    if (!lead?.email) return
+
+    const chave = `quiz_result:${session.id}`
+
+    let registro
+    try {
+      registro = await db.communicationLog.create({
+        data: {
+          leadId: lead.id,
+          quizSessionId: session.id,
+          communicationType: 'quiz_result',
+          provider: 'resend',
+          recipient: lead.email,
+          status: 'pending',
+          idempotencyKey: chave,
+        },
+      })
+    } catch {
+      return // já existe registro para esta sessão: não envia de novo
+    }
+
+    const bruto = newToken()
+    await db.accessToken.create({
+      data: {
+        leadId: lead.id,
+        purpose: 'view_results',
+        tokenHash: sha(bruto),
+        status: 'active',
+        expiresAt: new Date(Date.now() + DIAS_DE_ACESSO * 24 * 60 * 60 * 1000),
+        quizSessionId: session.id,
+        quizResultId: result.id,
+      },
+    })
+
+    const site = (process.env.SITE_URL || '').replace(/\/+$/, '')
+    const link = `${site}/r/${bruto}`
+
+    // Nomes e título saem do banco como estão cadastrados (§26).
+    const [dominante, complementar, interpretacao] = result.technicalTie
+      ? [null, null, null]
+      : await Promise.all([
+          db.profile.findUnique({ where: { code: result.dominantProfile } }),
+          db.profile.findUnique({ where: { code: result.secondaryProfile } }),
+          db.directionalInterpretation.findUnique({
+            where: { combinationId: result.combinationId },
+          }),
+        ])
+
+    const { assunto, html, texto } = montarResultado({
+      firstName: lead.firstName,
+      dominante: dominante?.name,
+      complementar: complementar?.name,
+      tituloCombinacao: interpretacao?.title,
+      link,
+    })
+
+    try {
+      const id = await enviar({ para: lead.email, assunto, html, texto })
+      await db.communicationLog.update({
+        where: { id: registro.id },
+        data: { status: 'sent', externalMessageId: id, sentAt: new Date() },
+      })
+    } catch (err) {
+      await db.communicationLog.update({
+        where: { id: registro.id },
+        data: {
+          status: 'failed',
+          errorCode: String(err.codigo || 'erro').slice(0, 64),
+          errorMessage: String(err.message).slice(0, 2000),
+        },
+      })
+      console.error('falha ao enviar o resultado por e-mail:', err.message)
+    }
+  } catch (err) {
+    console.error('erro inesperado no envio do resultado:', err.message)
+  }
 }
 
 // ---------------------------------------------------------------------------
@@ -303,7 +424,7 @@ app.post('/api/quiz/finalize', async (req, res, next) => {
 
     // --- empate técnico: registra e para aqui (§48) ---
     if (rank.technicalTie) {
-      await db.quizResult.create({
+      const registrado = await db.quizResult.create({
         data: {
           sessionId: session.id,
           quizVersion: session.quizVersion,
@@ -316,7 +437,11 @@ app.post('/api/quiz/finalize', async (req, res, next) => {
         where: { id: session.id },
         data: { status: 'technical_tie', completedAt: new Date() },
       })
-      return res.json({ status: 'technical_tie' })
+      res.json({ status: 'technical_tie' })
+
+      // Depois de responder: quem terminou o quiz não espera o e-mail sair.
+      enviarResultadoPorEmail(session, registrado)
+      return
     }
 
     const { dominant, secondary } = rank
@@ -352,7 +477,7 @@ app.post('/api/quiz/finalize', async (req, res, next) => {
     )
 
     // §30 — congela a seleção. O resultado nunca muda depois disso.
-    await db.quizResult.create({
+    const registrado = await db.quizResult.create({
       data: {
         sessionId: session.id,
         quizVersion: session.quizVersion,
@@ -375,6 +500,10 @@ app.post('/api/quiz/finalize', async (req, res, next) => {
     })
 
     res.json({ status: 'completed' })
+
+    // Depois de responder, e sem await: uma lentidão do Resend não pode
+    // segurar a tela de quem acabou de terminar.
+    enviarResultadoPorEmail(session, registrado)
   } catch (err) {
     next(err)
   }
@@ -390,7 +519,11 @@ app.post('/api/quiz/finalize', async (req, res, next) => {
  */
 app.get('/api/quiz/result', async (req, res, next) => {
   try {
-    const session = await sessionFromToken(req.query.token)
+    // Dois caminhos: a aba que acabou de fazer o quiz usa `token`; quem
+    // voltou pelo link do e-mail usa `acesso`.
+    const session = req.query.acesso
+      ? await sessionFromAccessToken(req.query.acesso)
+      : await sessionFromToken(req.query.token)
     if (!session) return res.status(401).json({ error: 'Sessão inválida ou expirada.' })
 
     const result = await db.quizResult.findUnique({ where: { sessionId: session.id } })
@@ -462,6 +595,19 @@ app.get('/api/health', async (_req, res) => {
 })
 
 // Telas prontas (geradas pelo build do front-end).
+/**
+ * O link que vai no e-mail. Confere o acesso e manda para a tela do
+ * resultado com o mesmo código na barra de endereço.
+ *
+ * Redireciona em vez de responder direto para o endereço final ficar
+ * compartilhável e recarregável.
+ */
+app.get('/r/:token', async (req, res) => {
+  const session = await sessionFromAccessToken(req.params.token)
+  if (!session) return res.redirect('/?acesso=expirado')
+  res.redirect(`/?acesso=${encodeURIComponent(req.params.token)}`)
+})
+
 app.use(express.static(join(ROOT, 'public')))
 
 /** §47 — mensagens funcionais e neutras; nada de interpretação metodológica. */

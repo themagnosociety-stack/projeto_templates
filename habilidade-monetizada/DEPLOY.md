@@ -206,11 +206,41 @@ volta subindo a anterior.
 
 ---
 
+## Ligar o envio do resultado por e-mail
+
+O código já está pronto e fica desligado enquanto a chave estiver vazia. Para
+ligar, preencha três variáveis no painel e reinicie:
+
+| Nome | Valor |
+|---|---|
+| `RESEND_API_KEY` | a chave que o Resend gera em API Keys |
+| `EMAIL_FROM_ADDRESS` | `acesso@mail.seudominio.com` |
+| `SITE_URL` | `https://seudominio.com` |
+
+O domínio do remetente precisa estar verificado no Resend, senão ele recusa o
+envio. `SITE_URL` é o endereço que vai no link — sem barra no final.
+
+Para conferir se funcionou, faça o quiz com um e-mail seu. Depois, no
+phpMyAdmin, abra a tabela `communication_logs`:
+
+| Coluna | O que olhar |
+|---|---|
+| `status` | `sent` deu certo, `failed` não |
+| `error_message` | quando falha, diz o motivo |
+| `sent_at` | quando saiu |
+
+O e-mail leva um resumo e um link que abre o resultado completo por 90 dias.
+Ninguém recebe duas vezes pela mesma tentativa, mesmo recarregando a página.
+
+Se o Resend estiver fora do ar, a pessoa vê o resultado na tela normalmente e
+a falha fica registrada — o quiz não para por causa do e-mail.
+
+---
+
 ## O que ainda não existe
 
 Para não haver surpresa:
 
-- envio do resultado por e-mail
 - login com senha
 - painel administrativo próprio (por ora, phpMyAdmin)
 - o Mapa de Habilidades Monetizáveis (o botão está lá, sem destino)
