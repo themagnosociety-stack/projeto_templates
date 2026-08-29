@@ -92,6 +92,18 @@ CODES.forEach((c) => {
   })
 })
 
+// §37 — as 28 evidências oficiais aparecem, e cada uma exatamente 3 vezes.
+// Sem isso, uma evidência nunca pontuaria e a personalização ficaria torta.
+const tagCount = {}
+options.forEach((o) => (tagCount[o.evidence_tag] = (tagCount[o.evidence_tag] || 0) + 1))
+check(
+  Object.keys(tagCount).length === 28,
+  `evidências distintas nas alternativas: ${Object.keys(tagCount).length}, esperado 28`,
+)
+TAGS.forEach((t) =>
+  check(tagCount[t] === 3, `evidência ${t} aparece ${tagCount[t] || 0}x nas alternativas, esperado 3`),
+)
+
 // --- cada par se confronta 6 vezes (base da regra de desempate) ------------
 const confronto = {}
 Object.values(byQ).forEach((os) => {
@@ -151,6 +163,45 @@ apps.forEach((a) => {
   a.primary_profiles.forEach((p) => check(codeSet.has(p), `${a.application_id}: perfil inválido ${p}`))
   a.compatible_pairs.forEach((p) => check(pairSet.has(p), `${a.application_id}: par inválido ${p}`))
   a.evidence_tags.forEach((t) => check(TAGS.includes(t), `${a.application_id}: evidência inválida ${t}`))
+
+  // §37 — de 2 a 4 perfis primários. Menos de 2 não forma par; mais de 4
+  // significa que a associação virou genérica.
+  check(
+    a.primary_profiles.length >= 2 && a.primary_profiles.length <= 4,
+    `${a.application_id}: ${a.primary_profiles.length} primary_profiles, esperado entre 2 e 4`,
+  )
+
+  // §38 — todo par declarado é formado por dois perfis primários do próprio
+  // registro. É isto que torna os antigos bônus redundantes (§29.4).
+  a.compatible_pairs.forEach((p) => {
+    const [, x, y] = p.split('_')
+    check(
+      a.primary_profiles.includes(x) && a.primary_profiles.includes(y),
+      `${a.application_id}: ${p} usa perfil que não está em primary_profiles`,
+    )
+  })
+
+  // §38 — todo perfil primário tem pelo menos uma evidência sua no registro,
+  // senão ele nunca pontuaria para quem tem esse perfil.
+  a.primary_profiles.forEach((p) =>
+    check(
+      a.evidence_tags.some((t) => t.startsWith(`${p}_`)),
+      `${a.application_id}: perfil ${p} sem nenhuma evidence_tag correspondente`,
+    ),
+  )
+})
+
+// §37 e Teste 13 — cobertura da biblioteca por dupla. Como a seleção não tem
+// mais critério de emergência (§29.1), estas duas contas deixaram de ser
+// aviso e viraram condição para publicar.
+pairs.forEach((p) => {
+  const compat = apps.filter((a) => a.status === 'active' && a.compatible_pairs.includes(p.pair_id))
+  check(
+    compat.length >= 6,
+    `${p.pair_id}: ${compat.length} aplicações compatíveis, mínimo 6 (§29.1)`,
+  )
+  const ctx = new Set(compat.map((a) => a.context))
+  check(ctx.size >= 3, `${p.pair_id}: aplicações em ${ctx.size} contexto(s), mínimo 3 (§29.6)`)
 })
 
 // --- unicidade dos identificadores -----------------------------------------
@@ -171,18 +222,10 @@ uniq(strengths, 'strength_id', 'directional_strengths')
 uniq(apps, 'application_id', 'applications')
 
 // --- avisos: não bloqueiam, mas precisam ser conhecidos --------------------
-const usedTags = new Set(options.map((o) => o.evidence_tag))
-TAGS.filter((t) => !usedTags.has(t)).forEach((t) =>
-  warns.push(`evidência "${t}" é oficial mas nunca aparece nas 84 alternativas — pontuará sempre zero`),
+const appTags = new Set(apps.flatMap((a) => a.evidence_tags))
+TAGS.filter((t) => !appTags.has(t)).forEach((t) =>
+  warns.push(`evidência "${t}" não aparece em nenhuma aplicação — nunca influencia a escolha das 3 profissões`),
 )
-pairs.forEach((p) => {
-  const n = apps.filter((a) => a.compatible_pairs.includes(p.pair_id)).length
-  if (n < 3) warns.push(`${p.pair_id}: só ${n} aplicações de nível 1 (mínimo 3) — cairá no critério de emergência §29.1`)
-  else {
-    const ctx = new Set(apps.filter((a) => a.compatible_pairs.includes(p.pair_id)).map((a) => a.context))
-    if (ctx.size < 3) warns.push(`${p.pair_id}: aplicações em só ${ctx.size} contexto(s) — diversidade §29.8 limitada`)
-  }
-})
 
 // ---------------------------------------------------------------------------
 const total = [profiles, questions, options, pairs, interps, pSkills, cSkills, strengths, apps]

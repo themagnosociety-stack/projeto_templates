@@ -6,7 +6,7 @@
     "option_key": "A",
     "option_text": "Tento descobrir o que está travando a decisão, preço, distância, restrição de alguém, e resolvo esse ponto primeiro.",
     "profile_code": "SOL",
-    "evidence_tag": "SOL_BOTTLENECK",
+    "evidence_tag": "SOL_DIAGNOSIS",
     "position": 1,
     "status": "active"
   },
@@ -83,7 +83,7 @@
     "option_key": "D",
     "option_text": "Vou para o que precisa realmente estar comprado, reservado ou feito para a festa acontecer de verdade.",
     "profile_code": "REA",
-    "evidence_tag": "REA_PROGRESS",
+    "evidence_tag": "REA_SEQUENCE",
     "position": 4,
     "status": "active"
   },
@@ -160,7 +160,7 @@
     "option_key": "C",
     "option_text": "Tento organizar a ideia: que problema resolve, para quem e o que precisaria ser verdade para fazer sentido.",
     "profile_code": "EST",
-    "evidence_tag": "EST_DIRECTION",
+    "evidence_tag": "EST_ANTICIPATION",
     "position": 3,
     "status": "active"
   },
@@ -182,7 +182,7 @@
     "option_key": "A",
     "option_text": "Já começo a juntar referências de lugares, programas e estilos para montar uma viagem com uma cara própria.",
     "profile_code": "CRI",
-    "evidence_tag": "CRI_IDENTITY",
+    "evidence_tag": "CRI_RECOMBINATION",
     "position": 1,
     "status": "active"
   },
@@ -193,7 +193,7 @@
     "option_key": "B",
     "option_text": "Quero comparar preço, localização, tempo e prioridades antes de começar a escolher as coisas.",
     "profile_code": "EST",
-    "evidence_tag": "EST_PRIORITY",
+    "evidence_tag": "EST_ANTICIPATION",
     "position": 2,
     "status": "active"
   },
@@ -303,7 +303,7 @@
     "option_key": "D",
     "option_text": "Duas pessoas estão discutindo e claramente nem perceberam que entenderam a situação de maneiras diferentes.",
     "profile_code": "COM",
-    "evidence_tag": "COM_ALIGNMENT",
+    "evidence_tag": "COM_CONNECTION",
     "position": 4,
     "status": "active"
   },
@@ -314,7 +314,7 @@
     "option_key": "A",
     "option_text": "Simplificar mais do que eu pretendia só porque comecei a querer terminar aquilo logo.",
     "profile_code": "REA",
-    "evidence_tag": "REA_CLOSURE",
+    "evidence_tag": "REA_PROGRESS",
     "position": 1,
     "status": "active"
   },
@@ -380,7 +380,7 @@
     "option_key": "C",
     "option_text": "“Me ajuda a explicar isso? Eu não estou conseguindo fazer a pessoa entender.”",
     "profile_code": "COM",
-    "evidence_tag": "COM_TRANSLATION",
+    "evidence_tag": "COM_CONNECTION",
     "position": 3,
     "status": "active"
   },
@@ -402,7 +402,7 @@
     "option_key": "A",
     "option_text": "Entro num modo de fazer só o estritamente necessário e posso acabar cortando alguma coisa que valeria a pena preservar.",
     "profile_code": "REA",
-    "evidence_tag": "REA_CLOSURE",
+    "evidence_tag": "REA_PROGRESS",
     "position": 1,
     "status": "active"
   },
@@ -457,7 +457,7 @@
     "option_key": "B",
     "option_text": "Explicar uma coisa e ouvir “agora eu entendi”.",
     "profile_code": "COM",
-    "evidence_tag": "COM_TRANSLATION",
+    "evidence_tag": "COM_CONNECTION",
     "position": 2,
     "status": "active"
   },
@@ -567,7 +567,7 @@
     "option_key": "D",
     "option_text": "A ideia é boa, mas tem uma parte prática que simplesmente não vai funcionar desse jeito.",
     "profile_code": "SOL",
-    "evidence_tag": "SOL_BOTTLENECK",
+    "evidence_tag": "SOL_TESTING",
     "position": 4,
     "status": "active"
   },
@@ -589,7 +589,7 @@
     "option_key": "B",
     "option_text": "Escolho uma organização simples o suficiente, guardo o que precisa ser guardado e termino aquilo hoje antes que eu abandone tudo no meio.",
     "profile_code": "REA",
-    "evidence_tag": "REA_CLOSURE",
+    "evidence_tag": "REA_SEQUENCE",
     "position": 2,
     "status": "active"
   },
@@ -600,7 +600,7 @@
     "option_key": "C",
     "option_text": "Paro e crio uma lógica: o que fica, o que sai, quais coisas deveriam ficar juntas e onde cada categoria faz mais sentido.",
     "profile_code": "EST",
-    "evidence_tag": "EST_DIRECTION",
+    "evidence_tag": "EST_CAUSALITY",
     "position": 3,
     "status": "active"
   },
@@ -611,7 +611,7 @@
     "option_key": "D",
     "option_text": "Começo a mexer na disposição, recipientes e detalhes para aquilo ficar visualmente mais agradável e mais com a minha cara.",
     "profile_code": "CRI",
-    "evidence_tag": "CRI_IDENTITY",
+    "evidence_tag": "CRI_RECOMBINATION",
     "position": 4,
     "status": "active"
   },
@@ -677,7 +677,7 @@
     "option_key": "B",
     "option_text": "Se ninguém toma a frente, puxo um prazo para decidir e faço cada pessoa resolver uma parte do combinado.",
     "profile_code": "CMD",
-    "evidence_tag": "CMD_DISTRIBUTION",
+    "evidence_tag": "CMD_MOBILIZATION",
     "position": 2,
     "status": "active"
   },
@@ -787,7 +787,7 @@
     "option_key": "D",
     "option_text": "Dou bastante atenção ao jeito de montar ou apresentar o presente para ele não parecer uma escolha óbvia ou genérica.",
     "profile_code": "CRI",
-    "evidence_tag": "CRI_IDENTITY",
+    "evidence_tag": "CRI_REFINEMENT",
     "position": 4,
     "status": "active"
   },
@@ -809,7 +809,7 @@
     "option_key": "B",
     "option_text": "Posso inventar alguma substituição meio improvável só para ver no que dá. Às vezes fica ótimo, às vezes aprendemos alguma coisa.",
     "profile_code": "PIO",
-    "evidence_tag": "PIO_EXPERIMENTATION",
+    "evidence_tag": "PIO_UNCERTAINTY",
     "position": 2,
     "status": "active"
   },
@@ -831,7 +831,7 @@
     "option_key": "D",
     "option_text": "Tento entender para que aquele ingrediente servia na receita e procuro alguma coisa que consiga cumprir a mesma função.",
     "profile_code": "SOL",
-    "evidence_tag": "SOL_DIAGNOSIS",
+    "evidence_tag": "SOL_TESTING",
     "position": 4,
     "status": "active"
   },
@@ -864,7 +864,7 @@
     "option_key": "C",
     "option_text": "Se o plano original não vai rolar, tenho tendência a testar outra saída na hora, mesmo sem saber se vai ficar melhor.",
     "profile_code": "PIO",
-    "evidence_tag": "PIO_EXPERIMENTATION",
+    "evidence_tag": "PIO_ALTERNATIVES",
     "position": 3,
     "status": "active"
   },
@@ -875,7 +875,7 @@
     "option_key": "D",
     "option_text": "Se tem gente me ajudando, começo a fechar decisões para cada pessoa sair com uma responsabilidade clara.",
     "profile_code": "CMD",
-    "evidence_tag": "CMD_DISTRIBUTION",
+    "evidence_tag": "CMD_MOBILIZATION",
     "position": 4,
     "status": "active"
   },
@@ -886,7 +886,7 @@
     "option_key": "A",
     "option_text": "Vejo o que ainda precisa efetivamente ser feito naquele momento e começo pelo essencial para o almoço sair.",
     "profile_code": "REA",
-    "evidence_tag": "REA_PROGRESS",
+    "evidence_tag": "REA_SEQUENCE",
     "position": 1,
     "status": "active"
   },

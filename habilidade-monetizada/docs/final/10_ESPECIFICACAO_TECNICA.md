@@ -901,41 +901,30 @@ Não aplicar ranking por evidências nesta versão.
 
 # 29. Seleção das 3 aplicações
 
-A seleção de aplicações utiliza:
+A seleção utiliza exclusivamente aplicações diretamente compatíveis com o Pair ID do resultado.
 
-- par do resultado;
-- dominante;
-- complementar;
-- evidências selecionadas;
-- prioridade-base;
-- diversidade de contexto.
+Não existe fallback para aplicações associadas apenas ao perfil dominante ou apenas aos perfis isolados.
+
+A biblioteca oficial deve garantir cobertura suficiente para todos os 21 pares antes da aplicação ser publicada.
 
 ---
 
 ## 29.1 Formação do conjunto elegível
 
-### Nível 1
+Selecionar apenas aplicações ativas em que:
 
-Selecionar aplicações ativas em que:
+`quiz_result.pair_id`
 
-`pair_id` do usuário esteja presente em `compatible_pairs`.
+esteja presente em:
 
-Se existirem pelo menos 3 registros, trabalhar com esse conjunto.
+`applications.compatible_pairs`
 
-### Nível 2
+A versão atual da biblioteca garante:
 
-Se existirem menos de 3 registros no nível 1, acrescentar aplicações em que:
+- pelo menos 6 aplicações para cada Pair ID;
+- pelo menos 3 contextos econômicos distintos para cada Pair ID.
 
-- dominante esteja em `primary_profiles`;
-- complementar esteja em `primary_profiles`.
-
-### Nível 3
-
-Se ainda existirem menos de 3 registros, acrescentar aplicações em que:
-
-- dominante esteja em `primary_profiles`.
-
-Essa expansão serve apenas para evitar resultado incompleto.
+Se o conjunto elegível possuir menos de 6 registros, isso deve ser tratado como erro de integridade da base, não como motivo para afrouxar o critério de compatibilidade.
 
 ---
 
@@ -953,40 +942,20 @@ Multiplicadores:
 ```text
 evidência do dominante = 1.15
 evidência do complementar = 1.00
-demais evidências = 0
+evidências de outros perfis = 0
 ```
 
----
+Uma aplicação pode possuir `evidence_tags` de mais de dois perfis porque pode ser compatível com diferentes pares.
 
-## 29.3 Pair bonus
-
-Se o Pair ID estiver em `compatible_pairs`:
-
-`pair_bonus = 30`
-
-Caso contrário:
-
-`pair_bonus = 0`
+No resultado individual, apenas as evidências pertencentes ao dominante e ao complementar participam do score.
 
 ---
 
-## 29.4 Profile bonus
-
-Se dominante estiver em `primary_profiles`:
-
-`dominant_bonus = 10`
-
-Se complementar estiver em `primary_profiles`:
-
-`secondary_bonus = 5`
-
----
-
-## 29.5 Base priority
+## 29.3 Base priority
 
 Usar o valor `base_priority` exatamente como cadastrado em `08_APPLICATION_EXAMPLES.md`.
 
-Para evitar que esse campo domine o resultado, utilizar:
+Para impedir que esse campo domine a personalização por evidências:
 
 ```text
 priority_component = base_priority / 10
@@ -994,20 +963,21 @@ priority_component = base_priority / 10
 
 ---
 
-## 29.6 Score final da aplicação
+## 29.4 Score final da aplicação
 
 ```text
 application_score =
 (application_evidence_score × 10)
-+ pair_bonus
-+ dominant_bonus
-+ secondary_bonus
 + priority_component
 ```
 
+Não aplicar `pair_bonus`, `dominant_bonus` ou `secondary_bonus`.
+
+Esses bônus seriam constantes ou redundantes dentro do conjunto elegível, porque todas as aplicações já foram filtradas pelo Pair ID e todo Pair ID de uma aplicação é formado por perfis presentes em seus `primary_profiles`.
+
 ---
 
-## 29.7 Ordenação inicial
+## 29.5 Ordenação inicial
 
 Ordenar aplicações por:
 
@@ -1017,25 +987,25 @@ Ordenar aplicações por:
 
 ---
 
-## 29.8 Diversidade de contexto
+## 29.6 Diversidade de contexto
 
-Selecionar a primeira aplicação da lista.
+Selecionar a primeira aplicação da lista ordenada.
 
 Para a segunda:
 
-- preferir a aplicação de maior score pertencente a contexto diferente da primeira;
-- se não existir, usar a próxima da lista.
+- selecionar a aplicação de maior score pertencente a um `context` diferente da primeira;
+- se não houver outra opção de contexto, utilizar a próxima aplicação da lista.
 
 Para a terceira:
 
-- preferir a aplicação de maior score pertencente a contexto diferente das duas anteriores;
-- se não existir, aceitar repetição de contexto.
+- selecionar a aplicação de maior score pertencente a um `context` diferente dos já selecionados;
+- se não houver terceiro contexto disponível entre os registros elegíveis remanescentes, utilizar a aplicação de maior score ainda não selecionada.
 
-A diversidade nunca deve fazer uma aplicação incompatível entrar no resultado.
+A biblioteca deve possuir pelo menos 3 contextos por Pair ID, portanto a repetição de contexto é uma contingência de runtime, não o comportamento esperado.
 
 ---
 
-## 29.9 Restrições da seleção
+## 29.7 Restrições da seleção
 
 Não forçar diversidade por:
 
@@ -1045,11 +1015,19 @@ Não forçar diversidade por:
 - profissão;
 - escolaridade.
 
-A diversidade é aplicada apenas ao campo `context`.
+A diversidade é aplicada ao campo `context`.
 
-Atividades regulamentadas podem aparecer normalmente quando forem aderentes.
+Atividades regulamentadas podem aparecer quando forem aderentes.
 
-O front-end deve utilizar os campos `regulated_activity` e `requires_specific_training` para permitir sinalização adequada quando esse conteúdo for apresentado.
+O front-end deve utilizar `regulated_activity` e `requires_specific_training` para sinalização adequada quando aplicável.
+
+---
+
+## 29.8 Regra determinística
+
+Não usar sorteio ou qualquer fonte de aleatoriedade.
+
+O mesmo conjunto de respostas, usando a mesma versão do conteúdo, deve produzir os mesmos três `application_id`.
 
 ---
 
@@ -1262,7 +1240,9 @@ Antes de considerar a importação concluída, validar automaticamente:
 - 3 ocorrências de cada perfil em A;
 - 3 ocorrências de cada perfil em B;
 - 3 ocorrências de cada perfil em C;
-- 3 ocorrências de cada perfil em D.
+- 3 ocorrências de cada perfil em D;
+- 28 `evidence_tags` oficiais presentes;
+- exatamente 3 ocorrências de cada `evidence_tag` nas 84 alternativas.
 
 ## Pairs
 
@@ -1289,7 +1269,10 @@ Antes de considerar a importação concluída, validar automaticamente:
 
 ## Applications
 
-- 96 registros na versão inicial.
+- 96 registros na versão inicial;
+- cada aplicação possui entre 2 e 4 `primary_profiles`;
+- todo um dos 21 Pair IDs possui pelo menos 6 aplicações ativas em `compatible_pairs`;
+- cada Pair ID possui aplicações em pelo menos 3 valores distintos de `context`.
 
 Se qualquer validação falhar, o seed deve encerrar com erro visível.
 
@@ -1306,7 +1289,9 @@ Também validar:
 - toda habilidade combinada aponta para um Pair ID válido;
 - toda aplicação utiliza apenas perfis válidos;
 - toda aplicação utiliza apenas Pair IDs válidos;
-- toda aplicação utiliza apenas evidence tags válidas.
+- toda aplicação utiliza apenas evidence tags válidas;
+- todo Pair ID presente em `compatible_pairs` é formado por dois perfis presentes em `primary_profiles` da própria aplicação;
+- toda aplicação possui ao menos uma `evidence_tag` correspondente a cada perfil listado em `primary_profiles`.
 
 ---
 
@@ -1764,6 +1749,14 @@ Todo resultado não empatado deve retornar exatamente 3 aplicações.
 ## Teste 12: histórico
 
 Reabrir um resultado existente deve carregar os mesmos IDs persistidos sem recalcular seleção.
+
+## Teste 13: cobertura de aplicações
+
+A validação da biblioteca deve confirmar que:
+
+- todos os 21 Pair IDs possuem pelo menos 6 aplicações ativas;
+- todos os 21 Pair IDs possuem pelo menos 3 contextos distintos;
+- nenhuma seleção de resultado precisa recorrer a compatibilidade apenas por perfil isolado.
 
 ---
 

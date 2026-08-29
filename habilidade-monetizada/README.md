@@ -2,92 +2,55 @@
 
 Aplicação do quiz Habilidade Monetizada.
 
-> **Atenção:** esta pasta é um produto separado da landing page que está na raiz
-> deste repositório (`The Booked & Beautiful Content System`). Os dois não têm
-> relação. Esta pasta vai ser movida para um repositório próprio mais adiante.
+Quiz gratuito que identifica o perfil dominante e o complementar da pessoa a
+partir de 21 perguntas, e devolve um resultado montado só com conteúdo
+cadastrado — sem nenhuma geração de texto em tempo de execução.
 
 ---
 
 ## Em que pé está
 
-| Fase | O que é | Situação |
-|---|---|---|
-| 1 | Estrutura do banco de dados | ✅ pronta |
-| 2 | Importar o conteúdo oficial dos documentos | ⏸️ aguardando decisão (ver abaixo) |
-| 3 | Validações automáticas | não iniciada |
-| 4 | Sessão e respostas do quiz | não iniciada |
-| 5 | Cálculo do resultado | não iniciada |
-| 6 | Desempate | não iniciada |
-| 7 | Geração do resultado | não iniciada |
-| 8 | Ligar na interface existente | não iniciada |
-| 9 | Ajustes visuais | não iniciada |
-| 10 | Testes finais | não iniciada |
+No ar, funcionando. Node.js + Express + Prisma + MySQL, sem etapa de
+compilação no front-end.
 
-Ainda **não existe aplicação rodando**. O que existe é a estrutura das tabelas.
+| Parte | Situação |
+|---|---|
+| Estrutura do banco (17 tabelas) | ✅ |
+| Conteúdo oficial importado dos documentos (642 registros) | ✅ |
+| Validações automáticas da base | ✅ |
+| Sessão, respostas, cálculo, desempate e resultado | ✅ |
+| Telas do quiz e do resultado | ✅ |
+| Testes automatizados (22) | ✅ |
+| Publicação na Hostinger | ✅ ver `DEPLOY.md` |
+| Envio do resultado por e-mail | não existe ainda |
+| Login com senha | não existe ainda |
 
----
-
-## Como criar o banco na Hostinger
-
-Você não precisa de linha de comando. São 4 passos no hPanel.
-
-### 1. Criar o banco
-
-hPanel → **Bancos de Dados** → **MySQL**
-
-Crie um banco novo. Anote as quatro informações que aparecem:
-
-- nome do banco (algo como `u123456789_habilidade`)
-- usuário (algo como `u123456789_hm`)
-- senha (a que você escolheu)
-- servidor (normalmente `localhost`)
-
-### 2. Criar as tabelas
-
-hPanel → **phpMyAdmin** → selecione o banco que você criou → aba **Importar**
-
-Envie o arquivo:
-
-```
-prisma/sql/00_create_tables.sql
-```
-
-Clique em **Executar**. Ele cria as 17 tabelas de uma vez.
-
-### 3. Conferir
-
-Ainda no phpMyAdmin, olhe a lista da esquerda. Devem aparecer 17 tabelas,
-entre elas `profiles`, `quiz_questions`, `quiz_options`, `quiz_sessions`,
-`quiz_answers` e `quiz_results`.
-
-Todas vazias por enquanto — o conteúdo entra na Fase 2.
-
-### 4. Guardar a senha de conexão
-
-Copie o arquivo `.env.example` para `.env` e preencha a linha `DATABASE_URL`
-com os dados do passo 1:
-
-```
-DATABASE_URL="mysql://USUARIO:SENHA@localhost:3306/NOME_DO_BANCO"
-```
-
-**O arquivo `.env` nunca deve ser enviado para o GitHub.** Ele já está na lista
-de exclusão (`.gitignore`).
+Na primeira vez que a aplicação sobe contra um banco vazio, ela mesma cria as
+tabelas e carrega o conteúdo. Não é preciso rodar nada à mão.
 
 ---
 
-## Para desenvolver na sua máquina
-
-Só é necessário se você for mexer no código localmente.
+## Comandos
 
 ```bash
-npm install          # instala as dependências
-npm run db:validate  # confere se a estrutura está correta
-npm run db:studio    # abre uma tela para ver e editar as tabelas
+npm install            # instala as dependências
+npm start              # sobe a aplicação
+npm run dev            # sobe recarregando a cada alteração
+
+npm run seed:extract   # lê docs/final/ e gera src/data/seed/*.json
+npm run seed:validate  # confere a integridade do conteúdo
+npm run seed           # grava o conteúdo no banco
+
+npm test               # testes de regra de negócio (não precisam de banco)
+npm run test:api       # percurso completo pela API (precisa do banco)
+npm run test:all       # os dois
+
+npm run db:studio      # tela para ver e editar as tabelas
 ```
 
-`npm run db:studio` é uma alternativa ao phpMyAdmin, com visual mais moderno.
-Os dois fazem a mesma coisa; use o que preferir.
+Para trocar um texto do quiz, o caminho é sempre: editar o documento em
+`docs/final/`, rodar `seed:extract`, `seed:validate` e `seed`. A validação
+recusa a importação se o conteúdo ficar fora das regras da especificação.
 
 ---
 
@@ -95,10 +58,21 @@ Os dois fazem a mesma coisa; use o que preferir.
 
 | Arquivo | Para que serve |
 |---|---|
-| `prisma/schema.prisma` | A definição das tabelas, comentada. É a fonte de verdade da estrutura |
-| `prisma/sql/00_create_tables.sql` | O mesmo, traduzido para SQL. É o que se importa no phpMyAdmin |
+| `docs/final/` | Os 10 documentos oficiais. É daqui que sai todo o conteúdo |
+| `docs/REVISAO_PENDENTE.md` | O que ainda depende de decisão editorial |
+| `src/server.mjs` | A aplicação: rotas da API e arranque |
+| `src/setup.mjs` | Monta o banco sozinho na primeira execução |
+| `src/domain/scoring.mjs` | Pontuação, ranking e desempate |
+| `src/domain/selection.mjs` | Escolha das 3 habilidades, 3 pontos fortes e 3 profissões |
+| `src/domain/result.mjs` | Montagem dos 8 blocos do resultado |
+| `scripts/extract-seed.mjs` | Converte os documentos em dados |
+| `scripts/validate-seed.mjs` | Validações obrigatórias (§37 e §38) |
+| `prisma/schema.prisma` | A definição das tabelas. Fonte de verdade da estrutura |
+| `prisma/sql/banco_completo.sql` | Tabelas + conteúdo, para importar no phpMyAdmin |
+| `public/` | As telas: HTML, CSS e JavaScript, sem compilação |
 | `.env.example` | Modelo de configuração. Copie para `.env` e preencha |
-| `package.json` | Dependências e comandos |
+
+O `.env` nunca vai para o GitHub — já está no `.gitignore`.
 
 ---
 
@@ -150,26 +124,22 @@ contaminar os resultados já gerados.
 
 ---
 
-## Decisão pendente que trava a Fase 2
+## Como o resultado é escolhido
 
-A documentação tem uma inconsistência que precisa ser resolvida por quem a
-escreveu — não por quem programa.
+Sem sorteio e sem IA: o mesmo conjunto de respostas produz sempre o mesmo
+resultado, e a seleção fica congelada em `quiz_results` para que um resultado
+antigo nunca mude quando o conteúdo for atualizado.
 
-O documento `04_COMBINACOES_DE_PERFIS.md` define o par Realizador + Comunicador
-como `PAIR_REA_COM`.
+- **Perfis** — cada alternativa vale 1 ponto para um perfil. O 1º é o
+  dominante, o 2º é o complementar.
+- **Empate** — decidido pelo confronto direto nas perguntas em que os dois
+  perfis se enfrentaram. Cada dupla se enfrenta em exatamente 6 delas. Se
+  ainda assim persistir, o resultado é registrado como empate técnico, nunca
+  desempatado por sorteio ou ordem alfabética.
+- **Profissões** — só entram as diretamente compatíveis com a dupla. Não
+  existe critério de emergência por perfil isolado: se a base tiver menos de 6
+  profissões para alguma dupla, isso é erro de dados e o sistema avisa
+  (doc 10 §29.1).
 
-O documento `08_APPLICATION_EXAMPLES.md` usa `PAIR_COM_REA` em 24 aplicações:
-
-```
-APP001, APP003, APP015, APP031, APP033, APP034, APP036, APP037,
-APP038, APP041, APP042, APP043, APP044, APP045, APP046, APP047,
-APP049, APP050, APP051, APP052, APP067, APP068, APP070, APP089
-```
-
-Um dos dois está invertido.
-
-**Efeito prático:** quem tirar Realizador + Comunicador no quiz não encontra
-nenhuma aplicação compatível e cai no critério de emergência descrito na
-seção 29.1 da especificação.
-
-Enquanto isso não for decidido, a Fase 2 importa tudo **menos** as aplicações.
+A pontuação é feita inteiramente no servidor. O navegador manda apenas qual
+alternativa foi escolhida — nunca a que perfil ela pertence (§42).

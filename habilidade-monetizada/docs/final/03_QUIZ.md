@@ -91,7 +91,7 @@ As evidências são utilizadas para registrar qual manifestação do perfil apar
 | `EST_CAUSALITY` | estrutura, relações e causas |
 | `EST_PRIORITY` | critérios e prioridades |
 | `EST_DIRECTION` | comparação e escolha de caminhos |
-| `EST_ANTICIPATION` | antecipação de consequências |
+| `EST_ANTICIPATION` | antecipação de consequências e condições futuras |
 
 ## Criador
 
@@ -117,7 +117,7 @@ As evidências são utilizadas para registrar qual manifestação do perfil apar
 |---|---|
 | `COM_RECEPTOR` | leitura do receptor |
 | `COM_TRANSLATION` | tradução e explicação |
-| `COM_CONNECTION` | conexão entre pessoas, ideias ou perspectivas |
+| `COM_CONNECTION` | conexão entre pessoas, mensagens, ideias ou perspectivas |
 | `COM_ALIGNMENT` | entendimento e alinhamento |
 
 ## Comandante
@@ -144,7 +144,7 @@ As evidências são utilizadas para registrar qual manifestação do perfil apar
 |---|---|
 | `SOL_BOTTLENECK` | identificação de gargalo |
 | `SOL_DIAGNOSIS` | diagnóstico |
-| `SOL_TESTING` | teste de causas e soluções |
+| `SOL_TESTING` | teste ou avaliação funcional de causas e soluções |
 | `SOL_RESTORATION` | restauração do funcionamento |
 
 ---
@@ -158,7 +158,7 @@ Você e alguns amigos estão há vinte minutos tentando decidir onde comer. Ning
 
 **A)** Tento descobrir o que está travando a decisão, preço, distância, restrição de alguém, e resolvo esse ponto primeiro.  
 `profile: SOL`  
-`evidence: SOL_BOTTLENECK`
+`evidence: SOL_DIAGNOSIS`
 
 **B)** Tento resumir o que cada um quer, porque parece que todo mundo está falando e ninguém está realmente se entendendo.  
 `profile: COM`  
@@ -193,7 +193,7 @@ Você e alguns amigos resolvem fazer uma festa surpresa. Qual papel tem mais cha
 
 **D)** Vou para o que precisa realmente estar comprado, reservado ou feito para a festa acontecer de verdade.  
 `profile: REA`  
-`evidence: REA_PROGRESS`
+`evidence: REA_SEQUENCE`
 
 ---
 
@@ -235,7 +235,7 @@ Alguém te conta uma ideia de negócio ainda meio confusa. O que sua cabeça ten
 
 **C)** Tento organizar a ideia: que problema resolve, para quem e o que precisaria ser verdade para fazer sentido.  
 `profile: EST`  
-`evidence: EST_DIRECTION`
+`evidence: EST_ANTICIPATION`
 
 **D)** Tento ajudar a pessoa a explicar melhor, porque às vezes a ideia parece mais confusa do que realmente é.  
 `profile: COM`  
@@ -250,11 +250,11 @@ Você vai viajar com outras pessoas e ninguém organizou praticamente nada. Para
 
 **A)** Já começo a juntar referências de lugares, programas e estilos para montar uma viagem com uma cara própria.  
 `profile: CRI`  
-`evidence: CRI_IDENTITY`
+`evidence: CRI_RECOMBINATION`
 
 **B)** Quero comparar preço, localização, tempo e prioridades antes de começar a escolher as coisas.  
 `profile: EST`  
-`evidence: EST_PRIORITY`
+`evidence: EST_ANTICIPATION`
 
 **C)** Se ninguém está puxando, acabo fazendo a pesquisa andar e combinando quem olha cada parte.  
 `profile: CMD`  
@@ -308,7 +308,7 @@ Em um grupo fazendo alguma coisa junto, qual dessas situações tende a te irrit
 
 **D)** Duas pessoas estão discutindo e claramente nem perceberam que entenderam a situação de maneiras diferentes.  
 `profile: COM`  
-`evidence: COM_ALIGNMENT`
+`evidence: COM_CONNECTION`
 
 ---
 
@@ -319,7 +319,7 @@ Qual dessas pequenas manias tem mais chance de ser sua?
 
 **A)** Simplificar mais do que eu pretendia só porque comecei a querer terminar aquilo logo.  
 `profile: REA`  
-`evidence: REA_CLOSURE`
+`evidence: REA_PROGRESS`
 
 **B)** Testar uma função, um caminho ou um jeito diferente que eu nem precisava testar, só para ver o que acontecia.  
 `profile: PIO`  
@@ -350,7 +350,7 @@ Pensando no que as pessoas costumam pedir para você, qual dessas situações pa
 
 **C)** “Me ajuda a explicar isso? Eu não estou conseguindo fazer a pessoa entender.”  
 `profile: COM`  
-`evidence: COM_TRANSLATION`
+`evidence: COM_CONNECTION`
 
 **D)** “Me ajuda a tirar isso do papel? Eu sei o que quero fazer, mas não consigo fazer a coisa andar.”  
 `profile: REA`  
@@ -365,7 +365,7 @@ Quando a pressão aumenta e você não está exatamente na sua melhor versão, q
 
 **A)** Entro num modo de fazer só o estritamente necessário e posso acabar cortando alguma coisa que valeria a pena preservar.  
 `profile: REA`  
-`evidence: REA_CLOSURE`
+`evidence: REA_PROGRESS`
 
 **B)** Fico tão focado em resolver uma coisa específica que posso esquecer que existe todo um resto acontecendo.  
 `profile: SOL`  
@@ -392,7 +392,7 @@ Qual dessas pequenas vitórias dá uma satisfação um pouco maior do que deveri
 
 **B)** Explicar uma coisa e ouvir “agora eu entendi”.  
 `profile: COM`  
-`evidence: COM_TRANSLATION`
+`evidence: COM_CONNECTION`
 
 **C)** Riscar a última pendência e pensar “acabou”.  
 `profile: REA`  
@@ -446,7 +446,7 @@ Alguém te mostra uma ideia que está “quase boa”. Qual desses problemas pro
 
 **D)** A ideia é boa, mas tem uma parte prática que simplesmente não vai funcionar desse jeito.  
 `profile: SOL`  
-`evidence: SOL_BOTTLENECK`
+`evidence: SOL_TESTING`
 
 ---
 
@@ -461,15 +461,15 @@ Você resolve reorganizar um armário e, no meio do processo, percebe que conseg
 
 **B)** Escolho uma organização simples o suficiente, guardo o que precisa ser guardado e termino aquilo hoje antes que eu abandone tudo no meio.  
 `profile: REA`  
-`evidence: REA_CLOSURE`
+`evidence: REA_SEQUENCE`
 
 **C)** Paro e crio uma lógica: o que fica, o que sai, quais coisas deveriam ficar juntas e onde cada categoria faz mais sentido.  
 `profile: EST`  
-`evidence: EST_DIRECTION`
+`evidence: EST_CAUSALITY`
 
 **D)** Começo a mexer na disposição, recipientes e detalhes para aquilo ficar visualmente mais agradável e mais com a minha cara.  
 `profile: CRI`  
-`evidence: CRI_IDENTITY`
+`evidence: CRI_RECOMBINATION`
 
 ---
 
@@ -507,7 +507,7 @@ Você acorda num sábado e um grupo de amigos decide fazer alguma coisa junto, m
 
 **B)** Se ninguém toma a frente, puxo um prazo para decidir e faço cada pessoa resolver uma parte do combinado.  
 `profile: CMD`  
-`evidence: CMD_DISTRIBUTION`
+`evidence: CMD_MOBILIZATION`
 
 **C)** Não me incomodo tanto com a falta de plano. Podemos escolher alguma direção e descobrir o resto no caminho.  
 `profile: PIO`  
@@ -561,7 +561,7 @@ Você decide dar um presente para alguém, mas ainda não sabe qual. O que tende
 
 **D)** Dou bastante atenção ao jeito de montar ou apresentar o presente para ele não parecer uma escolha óbvia ou genérica.  
 `profile: CRI`  
-`evidence: CRI_IDENTITY`
+`evidence: CRI_REFINEMENT`
 
 ---
 
@@ -576,7 +576,7 @@ Você está fazendo uma receita e descobre no meio que falta um ingrediente impo
 
 **B)** Posso inventar alguma substituição meio improvável só para ver no que dá. Às vezes fica ótimo, às vezes aprendemos alguma coisa.  
 `profile: PIO`  
-`evidence: PIO_EXPERIMENTATION`
+`evidence: PIO_UNCERTAINTY`
 
 **C)** Pego a substituição mais razoável que tenho em casa e sigo em frente. O objetivo agora é terminar a comida sem complicar.  
 `profile: REA`  
@@ -584,7 +584,7 @@ Você está fazendo uma receita e descobre no meio que falta um ingrediente impo
 
 **D)** Tento entender para que aquele ingrediente servia na receita e procuro alguma coisa que consiga cumprir a mesma função.  
 `profile: SOL`  
-`evidence: SOL_DIAGNOSIS`
+`evidence: SOL_TESTING`
 
 ---
 
@@ -603,11 +603,11 @@ Falta uma hora para algumas pessoas chegarem na sua casa e você percebe que ain
 
 **C)** Se o plano original não vai rolar, tenho tendência a testar outra saída na hora, mesmo sem saber se vai ficar melhor.  
 `profile: PIO`  
-`evidence: PIO_EXPERIMENTATION`
+`evidence: PIO_ALTERNATIVES`
 
 **D)** Se tem gente me ajudando, começo a fechar decisões para cada pessoa sair com uma responsabilidade clara.  
 `profile: CMD`  
-`evidence: CMD_DISTRIBUTION`
+`evidence: CMD_MOBILIZATION`
 
 ---
 
@@ -618,7 +618,7 @@ Você combina um almoço com várias pessoas e, quando todo mundo chega, percebe
 
 **A)** Vejo o que ainda precisa efetivamente ser feito naquele momento e começo pelo essencial para o almoço sair.  
 `profile: REA`  
-`evidence: REA_PROGRESS`
+`evidence: REA_SEQUENCE`
 
 **B)** Vou direto para o imprevisto concreto que está impedindo o almoço de andar e tento fazer aquilo funcionar.  
 `profile: SOL`  
@@ -671,7 +671,9 @@ Na versão `HM_QUIZ_V2_21_PILOT`:
 - cada perfil aparece exatamente 3 vezes na posição B;
 - cada perfil aparece exatamente 3 vezes na posição C;
 - cada perfil aparece exatamente 3 vezes na posição D;
-- cada um dos 21 pares possíveis entre os 7 perfis aparece exatamente 6 vezes nas perguntas.
+- cada um dos 21 pares possíveis entre os 7 perfis aparece exatamente 6 vezes nas perguntas;
+- cada uma das 4 evidências comportamentais de cada perfil aparece exatamente 3 vezes nas alternativas;
+- as 28 `evidence_tags` oficiais possuem a mesma quantidade de oportunidades de seleção.
 
 ## Distribuição por perfil
 
@@ -684,6 +686,18 @@ Na versão `HM_QUIZ_V2_21_PILOT`:
 | CMD | 12 | 3 | 3 | 3 | 3 |
 | PIO | 12 | 3 | 3 | 3 | 3 |
 | SOL | 12 | 3 | 3 | 3 | 3 |
+
+## Distribuição das evidências
+
+| Perfil | Evidência 1 | Evidência 2 | Evidência 3 | Evidência 4 |
+|---|---|---|---|---|
+| EST | `EST_CAUSALITY` × 3 | `EST_PRIORITY` × 3 | `EST_DIRECTION` × 3 | `EST_ANTICIPATION` × 3 |
+| CRI | `CRI_FORM` × 3 | `CRI_RECOMBINATION` × 3 | `CRI_IDENTITY` × 3 | `CRI_REFINEMENT` × 3 |
+| REA | `REA_INITIATION` × 3 | `REA_SEQUENCE` × 3 | `REA_PROGRESS` × 3 | `REA_CLOSURE` × 3 |
+| COM | `COM_RECEPTOR` × 3 | `COM_TRANSLATION` × 3 | `COM_CONNECTION` × 3 | `COM_ALIGNMENT` × 3 |
+| CMD | `CMD_RESPONSIBILITY` × 3 | `CMD_DISTRIBUTION` × 3 | `CMD_DECISION` × 3 | `CMD_MOBILIZATION` × 3 |
+| PIO | `PIO_EXPLORATION` × 3 | `PIO_EXPERIMENTATION` × 3 | `PIO_UNCERTAINTY` × 3 | `PIO_ALTERNATIVES` × 3 |
+| SOL | `SOL_BOTTLENECK` × 3 | `SOL_DIAGNOSIS` × 3 | `SOL_TESTING` × 3 | `SOL_RESTORATION` × 3 |
 
 ---
 

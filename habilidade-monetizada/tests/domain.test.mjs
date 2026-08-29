@@ -20,7 +20,12 @@ import {
   getCombinationId,
   PROFILE_CODES,
 } from '../src/domain/scoring.mjs'
-import { rankCombinedSkills, rankStrengths, rankApplications } from '../src/domain/selection.mjs'
+import {
+  rankCombinedSkills,
+  rankStrengths,
+  rankApplications,
+  eligibleApplications,
+} from '../src/domain/selection.mjs'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const seed = (f) => JSON.parse(readFileSync(join(ROOT, 'src', 'data', 'seed', f), 'utf8'))
@@ -252,7 +257,6 @@ test('Teste 8 — toda combinação de dois perfis devolve uma dupla válida', (
 
 test('Testes 9, 10 e 11 — as 42 combinações devolvem 3 habilidades, 3 pontos fortes e 3 profissões', () => {
   const counts = { EST_PRIORITY: 2, REA_CLOSURE: 3, CRI_IDENTITY: 1, COM_TRANSLATION: 2 }
-  const levels = {}
 
   for (const d of PROFILE_CODES) {
     for (const s of PROFILE_CODES) {
@@ -273,15 +277,42 @@ test('Testes 9, 10 e 11 — as 42 combinações devolvem 3 habilidades, 3 pontos
       assert.equal(st.length, 3, `${combinationId}: pontos fortes`)
       assert.deepEqual(st.map((x) => x.displayOrder), [1, 2, 3], `${combinationId}: ordem 1,2,3`)
 
-      const { applications, level } = rankApplications(apps, counts, pairId, d, s)
+      const { applications } = rankApplications(apps, counts, pairId, d, s)
       assert.equal(applications.length, 3, `${combinationId}: profissões`)
       assert.equal(new Set(applications.map((a) => a.applicationId)).size, 3, 'sem repetir')
-      levels[level] = (levels[level] || 0) + 1
     }
   }
+})
 
-  // Registra quantas combinações caíram no critério de emergência (§29.1).
-  console.log('      combinações por nível de elegibilidade:', levels)
+test('Teste 13 — a biblioteca cobre as 21 duplas sem precisar afrouxar o critério', () => {
+  for (const p of pairs) {
+    const compat = apps.filter(
+      (a) => a.status === 'active' && a.compatiblePairs.includes(p.pairId),
+    )
+
+    // §29.1 — mínimo de 6 profissões diretamente compatíveis com a dupla.
+    assert.ok(compat.length >= 6, `${p.pairId}: ${compat.length} profissões compatíveis, mínimo 6`)
+
+    // §29.6 — pelo menos 3 contextos, para as três do resultado poderem
+    // vir de contextos diferentes.
+    const contexts = new Set(compat.map((a) => a.context))
+    assert.ok(contexts.size >= 3, `${p.pairId}: ${contexts.size} contexto(s), mínimo 3`)
+
+    // A seleção nunca recorre a compatibilidade por perfil isolado: o
+    // conjunto elegível sai só do Pair ID.
+    assert.deepEqual(
+      eligibleApplications(apps, p.pairId).map((a) => a.applicationId).sort(),
+      compat.map((a) => a.applicationId).sort(),
+    )
+  }
+
+  // Biblioteca insuficiente é erro de dados, não motivo para aceitar
+  // profissões de outra dupla (§29.1).
+  const magra = apps.filter((a) => a.compatiblePairs.includes('PAIR_EST_CRI')).slice(0, 5)
+  assert.throws(
+    () => eligibleApplications(magra, 'PAIR_EST_CRI'),
+    /mínimo exigido é 6/,
+  )
 })
 
 test('Desempate — confronto direto decide quando há empate de pontos', () => {
@@ -377,9 +408,8 @@ test('Peso do dominante muda a ordem das habilidades', () => {
 test('Variedade de contexto é aplicada quando existe alternativa', () => {
   const counts = { REA_CLOSURE: 3, COM_TRANSLATION: 2 }
   const pairId = getPairId('REA', 'COM', pairs)
-  const { applications, level } = rankApplications(apps, counts, pairId, 'REA', 'COM')
+  const { applications } = rankApplications(apps, counts, pairId, 'REA', 'COM')
 
-  assert.equal(level, 1, 'REA+COM deve resolver no nível 1 após a correção do Pair ID')
   assert.equal(applications.length, 3)
   const contexts = new Set(applications.map((a) => a.context))
   assert.equal(contexts.size, 3, 'as três devem vir de contextos diferentes')

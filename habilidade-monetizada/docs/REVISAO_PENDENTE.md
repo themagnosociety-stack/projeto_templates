@@ -4,7 +4,7 @@ Coisas encontradas na documentação que **não são bugs de programação**. O
 sistema funciona com todas elas. Resolver qualquer uma exige escrever ou
 decidir conteúdo, o que cabe a quem escreveu os documentos.
 
-Verificadas em 21/08/2026, contra `docs/final/`.
+Verificadas em 29/08/2026, contra `docs/final/`.
 
 ---
 
@@ -27,53 +27,80 @@ A dupla passou de 0 para 24 profissões compatíveis.
 
 ---
 
-## Em aberto
+### ✅ R1 — Duas evidências nunca eram acionadas pelo quiz
 
-### 1. Duas evidências nunca são acionadas pelo quiz
+**Era:** `REA_SEQUENCE` e `COM_CONNECTION` constavam da lista oficial das 28
+evidências, mas não apareciam em nenhuma das 84 alternativas. As outras 26
+apareciam de 1 a 6 vezes cada, sem critério.
 
-`REA_SEQUENCE` e `COM_CONNECTION` constam da lista oficial das 28 evidências
-(doc 03 §6 e doc 10 §8), mas **não aparecem em nenhuma das 84 alternativas**.
+**Feito:** o doc 03 novo redistribuiu as evidências das alternativas. As 28
+agora aparecem **exatamente 3 vezes cada** — 4 evidências × 7 perfis × 3
+ocorrências = 84 alternativas.
 
-Contagem das 26 restantes: aparecem de 1 a 6 vezes cada.
+**Conferido aqui:** as 28 evidências distintas estão presentes, cada uma 3
+vezes; os 7 perfis continuam com 12 alternativas cada, 3 em cada posição
+A, B, C e D; cada dupla continua se enfrentando em 6 perguntas. Nada do
+desempate mudou.
 
-**Efeito:** habilidades e profissões que dependem dessas duas evidências
-recebem contribuição zero, sempre. Nenhuma habilidade zera por completo por
-causa disso, mas o peso relativo delas fica distorcido.
-
-**Possibilidades:** ou é intencional (reservadas para o produto pago), ou o
-instrumento de 21 perguntas deixou de cobri-las.
-
-**Se for para corrigir:** exige trocar alternativas do quiz, o que muda a
-versão do instrumento.
+**Virou validação obrigatória** em `scripts/validate-seed.mjs`: uma evidência
+fora da contagem de 3 agora impede a importação.
 
 ---
 
-### 2. Seis duplas com poucas profissões associadas
+### ✅ R2 — Duplas com poucas profissões associadas
 
-O critério principal de seleção de profissões (doc 10 §29.1, nível 1) exige
-pelo menos 3 profissões marcadas com a dupla do usuário. Estas não alcançam,
-ou alcançam sem variedade de contexto:
+**Era:** 6 duplas não alcançavam nem 3 profissões diretamente compatíveis, e
+o sistema tinha um "critério de emergência" (níveis 2 e 3 do §29.1 antigo)
+que aceitava profissões ligadas só ao perfil dominante para não deixar
+ninguém sem resultado. `PAIR_CMD_PIO` tinha zero.
 
-| Dupla | Profissões | Contextos | Situação |
-|---|---:|---:|---|
-| `PAIR_CMD_PIO` | 0 | 0 | cai para o critério de emergência |
-| `PAIR_REA_PIO` | 1 | 1 | cai para o critério de emergência |
-| `PAIR_CRI_PIO` | 2 | 1 | cai para o critério de emergência |
-| `PAIR_EST_PIO` | 3 | 2 | atinge o mínimo, sem variedade |
-| `PAIR_COM_PIO` | 3 | 2 | atinge o mínimo, sem variedade |
-| `PAIR_CMD_SOL` | 3 | 1 | atinge o mínimo, sem variedade |
+**Feito:** o doc 08 novo revisou os `primary_profiles` e os
+`compatible_pairs` das 96 profissões. Passou a valer a regra de que cada
+profissão tem de 2 a 4 perfis primários e que os pares declarados são
+formados por esses mesmos perfis.
 
-As outras 15 duplas têm de 5 a 43 profissões, com folga.
+**Conferido aqui**, uma dupla por uma dupla:
 
-**Causa:** o perfil Pioneiro aparece em apenas 12 das 96 profissões. Para
-comparar, o Realizador aparece em 88.
+| Dupla | Profissões | Contextos |
+|---|---:|---:|
+| `PAIR_CRI_CMD` | 6 | 5 |
+| `PAIR_REA_PIO` | 6 | 5 |
+| `PAIR_CMD_PIO` | 6 | 6 |
+| `PAIR_CMD_SOL` | 6 | 4 |
+| `PAIR_COM_PIO` | 7 | 5 |
+| `PAIR_REA_CMD` | 8 | 6 |
+| `PAIR_PIO_SOL` | 8 | 5 |
+| demais 14 duplas | 11 a 31 | 7 a 13 |
 
-**Efeito:** quem tirar essas combinações recebe resultado normalmente, mas as
-3 profissões vêm de um critério mais fraco que o das outras 36 combinações.
-A regra de variedade de contexto (§29.8) também não consegue operar.
+Todas as 21 passam do mínimo de 6 profissões e de 3 contextos.
 
-**Se for para corrigir:** escrever profissões novas com Pioneiro em
-`compatible_pairs`, ou marcar profissões existentes com essas duplas.
+**Efeito no sistema:** o critério de emergência foi **removido**. A seleção
+usa só profissões diretamente compatíveis com a dupla. Se algum dia a base
+ficar abaixo de 6, o sistema para e avisa, em vez de entregar em silêncio um
+resultado de qualidade menor.
+
+---
+
+## Em aberto
+
+### 1. Duas evidências não influenciam a escolha das profissões
+
+`EST_ANTICIPATION` e `REA_INITIATION` são acionadas normalmente pelo quiz
+(3 alternativas cada, como todas as outras), mas **não aparecem em nenhuma
+das 96 profissões**.
+
+**Efeito:** elas contam para o perfil da pessoa e para a escolha das
+habilidades, mas nunca fazem diferença em quais 3 profissões aparecem.
+
+**Não é erro de regra:** nenhum documento exige que toda evidência apareça na
+biblioteca de profissões. A exigência do doc 10 §38 é a inversa — toda
+profissão precisa ter pelo menos uma evidência de cada perfil primário dela,
+e isso está cumprido nas 96.
+
+**Se for para corrigir:** acrescentar essas duas evidências às profissões em
+que elas realmente se aplicam. É decisão editorial, não conserto.
+
+Fica registrado como aviso na importação, sem bloquear.
 
 ---
 
@@ -85,10 +112,15 @@ Rodado contra os documentos, tudo confere:
 - 140 habilidades por perfil, 105 combinadas, 126 pontos fortes, 96 profissões
 - 4 alternativas por pergunta, uma de cada letra, sem perfil repetido
 - cada perfil aparece 12 vezes, exatamente 3 em cada posição A, B, C e D
+- cada uma das 28 evidências aparece exatamente 3 vezes nas 84 alternativas
 - cada uma das 21 duplas se enfrenta em exatamente 6 perguntas
 - o gabarito do doc 03 §8 bate 100% com as marcações dentro das perguntas
 - todas as 42 combinações têm exatamente 3 características
 - todas as 21 duplas têm exatamente 5 habilidades combinadas
 - todas as 42 combinações têm exatamente 3 pontos fortes
 - as combinações do doc 05 e do doc 09 §8 são o mesmo conjunto
+- cada profissão tem de 2 a 4 perfis primários
+- todo par declarado numa profissão é formado por perfis primários dela
+- toda profissão tem ao menos uma evidência de cada perfil primário seu
+- todas as 21 duplas têm pelo menos 6 profissões e 3 contextos
 - nenhuma referência quebrada a perfil, dupla, combinação ou evidência

@@ -4,21 +4,25 @@
  *
  * Tudo determinístico. Sem sorteio, sem embaralhar, sem depender de ordem de
  * leitura do banco — os critérios de desempate garantem que a mesma entrada
- * produza sempre a mesma saída (doc 10 §27.4 e §58, testes 2 e 3).
+ * produza sempre a mesma saída (doc 10 §27.4, §29.8 e §58, testes 2 e 3).
  */
+
+import { IntegrityError } from './result.mjs'
 
 const DOMINANT_MULTIPLIER = 1.15
 const SECONDARY_MULTIPLIER = 1.0
 
-const PAIR_BONUS = 30
-const DOMINANT_BONUS = 10
-const SECONDARY_BONUS = 5
+/** §29.1 — mínimo de profissões compatíveis que a biblioteca precisa ter. */
+const MIN_ELIGIBLE_APPLICATIONS = 6
 
 /**
  * §27.2 e §29.2 — Soma as evidências da pessoa que a habilidade ou profissão
  * usa, dando peso maior às do perfil dominante.
  *
- * Evidências que não pertencem a nenhum dos dois perfis valem zero.
+ * Evidências que não pertencem a nenhum dos dois perfis valem zero. Uma
+ * profissão pode ter evidências de mais de dois perfis, porque serve a mais
+ * de uma dupla; no resultado individual só as do dominante e do complementar
+ * contam.
  */
 function evidenceScore(tags, evidenceCounts, dominant, secondary) {
   let total = 0
@@ -71,70 +75,63 @@ export function rankStrengths(strengths) {
 }
 
 /**
- * §29.1 — Monta o conjunto de profissões candidatas, em três níveis.
+ * §29.1 — Monta o conjunto de profissões candidatas.
  *
- * O nível 1 é o critério real. Os níveis 2 e 3 existem só para não deixar
- * ninguém sem resultado quando a biblioteca não cobre bem aquela dupla.
+ * Critério único: a dupla da pessoa precisa estar em `compatible_pairs`. Não
+ * existe alternativa por perfil isolado. Se a biblioteca não tiver ao menos 6
+ * candidatas para a dupla, isso é erro de dados — a base é que precisa ser
+ * corrigida, não o critério afrouxado.
  *
- * @returns {{pool: Array, level: 1|2|3}}
+ * @returns {Array} profissões elegíveis
  */
-export function eligibleApplications(applications, pairId, dominant, secondary) {
-  const active = applications.filter((a) => a.status === 'active')
+export function eligibleApplications(applications, pairId) {
+  const pool = applications.filter(
+    (a) => a.status === 'active' && (a.compatiblePairs || []).includes(pairId),
+  )
 
-  const level1 = active.filter((a) => (a.compatiblePairs || []).includes(pairId))
-  if (level1.length >= 3) return { pool: level1, level: 1 }
+  if (pool.length < MIN_ELIGIBLE_APPLICATIONS) {
+    throw new IntegrityError(
+      `${pairId} tem apenas ${pool.length} profissões compatíveis na base; ` +
+        `o mínimo exigido é ${MIN_ELIGIBLE_APPLICATIONS}`,
+    )
+  }
 
-  const level2 = [
-    ...level1,
-    ...active.filter(
-      (a) =>
-        !level1.includes(a) &&
-        (a.primaryProfiles || []).includes(dominant) &&
-        (a.primaryProfiles || []).includes(secondary),
-    ),
-  ]
-  if (level2.length >= 3) return { pool: level2, level: 2 }
-
-  const level3 = [
-    ...level2,
-    ...active.filter(
-      (a) => !level2.includes(a) && (a.primaryProfiles || []).includes(dominant),
-    ),
-  ]
-  return { pool: level3, level: 3 }
+  return pool
 }
 
 /**
- * §29.6 — Nota final de uma profissão.
+ * §29.4 — Nota final de uma profissão.
  *
- * base_priority entra dividido por 10 para não dominar o resultado (§29.5).
+ * base_priority entra dividido por 10 para não dominar a personalização
+ * feita pelas evidências (§29.3).
+ *
+ * Sem pair_bonus, dominant_bonus ou secondary_bonus: dentro do conjunto
+ * elegível eles seriam constantes, porque todas as candidatas já passaram
+ * pelo filtro da dupla e todo par de uma profissão é formado por perfis que
+ * estão nos `primary_profiles` dela.
  */
-function applicationScore(app, evidenceCounts, pairId, dominant, secondary) {
+function applicationScore(app, evidenceCounts, dominant, secondary) {
   const evidence = evidenceScore(app.evidenceTags, evidenceCounts, dominant, secondary)
-  const pairBonus = (app.compatiblePairs || []).includes(pairId) ? PAIR_BONUS : 0
-  const dominantBonus = (app.primaryProfiles || []).includes(dominant) ? DOMINANT_BONUS : 0
-  const secondaryBonus = (app.primaryProfiles || []).includes(secondary) ? SECONDARY_BONUS : 0
-
-  return evidence * 10 + pairBonus + dominantBonus + secondaryBonus + app.basePriority / 10
+  return evidence * 10 + app.basePriority / 10
 }
 
 /**
  * §29 — As 3 profissões do resultado.
  *
  * Ordena por nota, depois por prioridade-base, depois por identificador.
- * Em seguida aplica variedade de contexto (§29.8): a 2ª e a 3ª preferem um
+ * Em seguida aplica variedade de contexto (§29.6): a 2ª e a 3ª preferem um
  * contexto diferente das anteriores, mas só entre as que já são compatíveis —
  * variedade nunca traz para dentro uma profissão que não caberia.
  *
- * @returns {{applications: Array, level: 1|2|3}}
+ * @returns {{applications: Array}}
  */
 export function rankApplications(applications, evidenceCounts, pairId, dominant, secondary) {
-  const { pool, level } = eligibleApplications(applications, pairId, dominant, secondary)
+  const pool = eligibleApplications(applications, pairId)
 
   const ordered = [...pool]
     .map((a) => ({
       app: a,
-      score: applicationScore(a, evidenceCounts, pairId, dominant, secondary),
+      score: applicationScore(a, evidenceCounts, dominant, secondary),
     }))
     .sort(
       (x, y) =>
@@ -152,7 +149,8 @@ export function rankApplications(applications, evidenceCounts, pairId, dominant,
     if (remaining.length === 0) break
 
     // A primeira é sempre a de maior nota. Da segunda em diante, prefere
-    // contexto novo; se não houver, segue a ordem da lista.
+    // contexto novo; se não houver, segue a ordem da lista. Como a base
+    // garante 3 contextos por dupla, essa repetição não deve acontecer.
     const preferred =
       slot === 0 ? remaining[0] : remaining.find((a) => !usedContexts.has(a.context))
 
@@ -161,5 +159,5 @@ export function rankApplications(applications, evidenceCounts, pairId, dominant,
     usedContexts.add(pick.context)
   }
 
-  return { applications: chosen, level }
+  return { applications: chosen }
 }
