@@ -221,10 +221,35 @@ uniq(cSkills, 'combined_skill_id', 'combined_skills')
 uniq(strengths, 'strength_id', 'directional_strengths')
 uniq(apps, 'application_id', 'applications')
 
-// --- avisos: não bloqueiam, mas precisam ser conhecidos --------------------
-const appTags = new Set(apps.flatMap((a) => a.evidence_tags))
-TAGS.filter((t) => !appTags.has(t)).forEach((t) =>
-  warns.push(`evidência "${t}" não aparece em nenhuma aplicação — nunca influencia a escolha das 3 profissões`),
+// --- §37 e Teste 14: cobertura de evidências na biblioteca -----------------
+// Uma evidência ausente daqui é acionada pelo quiz mas nunca muda quais 3
+// profissões aparecem — parte do instrumento ficaria inerte nesse bloco.
+const appTagCount = {}
+const appTagCtx = {}
+apps
+  .filter((a) => a.status === 'active')
+  .forEach((a) =>
+    a.evidence_tags.forEach((t) => {
+      appTagCount[t] = (appTagCount[t] || 0) + 1
+      ;(appTagCtx[t] ??= new Set()).add(a.context)
+    }),
+  )
+TAGS.forEach((t) => {
+  const n = appTagCount[t] || 0
+  const c = appTagCtx[t]?.size || 0
+  check(n >= 3, `evidência ${t}: ${n} aplicação(ões), mínimo 3 (§37)`)
+  check(c >= 2, `evidência ${t}: ${c} contexto(s), mínimo 2 (§37)`)
+})
+
+// A comparabilidade do ranking depende de toda aplicação somar sobre a mesma
+// base: uma evidência por perfil primário, nem a mais nem a menos. Uma tag
+// extra faria a aplicação pontuar mais sem ser mais aderente.
+apps.forEach((a) =>
+  check(
+    a.evidence_tags.length === a.primary_profiles.length,
+    `${a.application_id}: ${a.evidence_tags.length} evidências para ` +
+      `${a.primary_profiles.length} perfis primários — esperado uma por perfil`,
+  ),
 )
 
 // ---------------------------------------------------------------------------

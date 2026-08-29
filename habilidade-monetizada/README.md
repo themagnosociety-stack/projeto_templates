@@ -59,7 +59,6 @@ recusa a importação se o conteúdo ficar fora das regras da especificação.
 | Arquivo | Para que serve |
 |---|---|
 | `docs/final/` | Os 10 documentos oficiais. É daqui que sai todo o conteúdo |
-| `docs/REVISAO_PENDENTE.md` | O que ainda depende de decisão editorial |
 | `src/server.mjs` | A aplicação: rotas da API e arranque |
 | `src/setup.mjs` | Monta o banco sozinho na primeira execução |
 | `src/domain/scoring.mjs` | Pontuação, ranking e desempate |

@@ -1274,6 +1274,30 @@ Antes de considerar a importação concluída, validar automaticamente:
 - todo um dos 21 Pair IDs possui pelo menos 6 aplicações ativas em `compatible_pairs`;
 - cada Pair ID possui aplicações em pelo menos 3 valores distintos de `context`.
 
+## Cobertura de evidências na biblioteca de aplicações
+
+As 28 `evidence_tags` oficiais participam da personalização das três
+aplicações do resultado. Uma evidência ausente da biblioteca é acionada pelo
+quiz mas nunca influencia a escolha, o que torna parte do instrumento inerte
+nesse bloco do resultado.
+
+Validar, portanto:
+
+- as 28 `evidence_tags` oficiais aparecem na biblioteca de aplicações;
+- cada uma aparece em pelo menos 3 aplicações ativas;
+- cada uma aparece em pelo menos 2 valores distintos de `context`.
+
+A exigência é de representação, não de distribuição uniforme. As evidências
+não precisam aparecer em quantidades iguais: uma evidência mais frequente na
+biblioteca apenas reflete que o mecanismo é mais comum entre as atividades
+cadastradas.
+
+Ampliar a cobertura deve ser feito por substituição semanticamente coerente
+da evidência daquele perfil dentro do registro, nunca por acréscimo de tags
+extras. Acrescentar evidências apenas para atingir o número quebraria a
+comparabilidade do ranking, porque uma aplicação com mais tags somaria mais
+pontos sem ser mais aderente.
+
 Se qualquer validação falhar, o seed deve encerrar com erro visível.
 
 ---
@@ -1757,6 +1781,16 @@ A validação da biblioteca deve confirmar que:
 - todos os 21 Pair IDs possuem pelo menos 6 aplicações ativas;
 - todos os 21 Pair IDs possuem pelo menos 3 contextos distintos;
 - nenhuma seleção de resultado precisa recorrer a compatibilidade apenas por perfil isolado.
+
+## Teste 14: cobertura de evidências
+
+A validação da biblioteca deve confirmar que:
+
+- as 28 `evidence_tags` oficiais aparecem em pelo menos 3 aplicações ativas cada;
+- cada uma aparece em pelo menos 2 contextos econômicos distintos;
+- nenhuma evidência acionável pelo quiz fica sem efeito na seleção de aplicações;
+- cada aplicação continua com exatamente uma `evidence_tag` por perfil listado
+  em `primary_profiles`, para que todas somem sobre a mesma base.
 
 ---
 

@@ -66,6 +66,9 @@ const apps = appsRaw.map((a) => ({
   status: a.status,
 }))
 
+/** As 28 evidências oficiais, lidas do próprio quiz em vez de repetidas aqui. */
+const EVIDENCE_TAGS = [...new Set(options.map((o) => o.evidence_tag))].sort()
+
 const QUESTION_IDS = [...new Set(options.map((o) => o.question_id))].sort()
 
 /** Perfis disponíveis em cada pergunta — base do confronto direto. */
@@ -312,6 +315,53 @@ test('Teste 13 — a biblioteca cobre as 21 duplas sem precisar afrouxar o crit�
   assert.throws(
     () => eligibleApplications(magra, 'PAIR_EST_CRI'),
     /mínimo exigido é 6/,
+  )
+})
+
+test('Teste 14 — toda evidência do quiz influencia a escolha das profissões', () => {
+  const ativas = apps.filter((a) => a.status === 'active')
+
+  for (const tag of EVIDENCE_TAGS) {
+    const comATag = ativas.filter((a) => a.evidenceTags.includes(tag))
+
+    // §37 — uma evidência ausente da biblioteca é acionada pelo quiz mas
+    // nunca muda quais 3 profissões aparecem.
+    assert.ok(comATag.length >= 3, `${tag}: ${comATag.length} aplicação(ões), mínimo 3`)
+
+    const contextos = new Set(comATag.map((a) => a.context))
+    assert.ok(contextos.size >= 2, `${tag}: ${contextos.size} contexto(s), mínimo 2`)
+  }
+
+  // Uma evidência por perfil primário: é o que mantém as notas comparáveis
+  // entre aplicações dentro do mesmo conjunto elegível.
+  for (const a of ativas) {
+    assert.equal(
+      a.evidenceTags.length,
+      a.primaryProfiles.length,
+      `${a.applicationId}: evidências e perfis primários devem andar juntos`,
+    )
+    for (const p of a.primaryProfiles) {
+      assert.equal(
+        a.evidenceTags.filter((t) => t.startsWith(`${p}_`)).length,
+        1,
+        `${a.applicationId}: deve ter exatamente uma evidência de ${p}`,
+      )
+    }
+  }
+})
+
+test('Teste 14 — a evidência escolhida muda quais profissões aparecem', () => {
+  // Prova de que a cobertura não é só contábil: duas pessoas com o mesmo par
+  // e evidências diferentes recebem seleções diferentes.
+  const pairId = getPairId('EST', 'REA', pairs)
+
+  const antecipa = rankApplications(apps, { EST_ANTICIPATION: 3 }, pairId, 'EST', 'REA')
+  const prioriza = rankApplications(apps, { EST_PRIORITY: 3 }, pairId, 'EST', 'REA')
+
+  assert.notDeepEqual(
+    antecipa.applications.map((a) => a.applicationId),
+    prioriza.applications.map((a) => a.applicationId),
+    'EST_ANTICIPATION precisa levar a um resultado diferente de EST_PRIORITY',
   )
 })
 

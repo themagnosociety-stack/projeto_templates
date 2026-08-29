@@ -101,7 +101,7 @@
     ],
     "evidence_tags": [
       "CRI_REFINEMENT",
-      "REA_SEQUENCE",
+      "REA_INITIATION",
       "PIO_EXPERIMENTATION"
     ],
     "entry_level": "baixo",
@@ -128,7 +128,7 @@
       "PAIR_EST_COM"
     ],
     "evidence_tags": [
-      "CRI_IDENTITY",
+      "CRI_RECOMBINATION",
       "COM_RECEPTOR",
       "EST_PRIORITY"
     ],
@@ -247,7 +247,7 @@
       "CRI_RECOMBINATION",
       "PIO_EXPERIMENTATION",
       "SOL_TESTING",
-      "REA_SEQUENCE"
+      "REA_INITIATION"
     ],
     "entry_level": "baixo",
     "formalization_level": "ambos",
@@ -667,7 +667,7 @@
     ],
     "evidence_tags": [
       "CMD_RESPONSIBILITY",
-      "EST_PRIORITY",
+      "EST_ANTICIPATION",
       "COM_ALIGNMENT"
     ],
     "entry_level": "medio",
@@ -864,7 +864,7 @@
     "evidence_tags": [
       "COM_RECEPTOR",
       "EST_PRIORITY",
-      "PIO_EXPLORATION"
+      "PIO_UNCERTAINTY"
     ],
     "entry_level": "baixo",
     "formalization_level": "ambos",
@@ -978,7 +978,7 @@
       "PAIR_COM_PIO"
     ],
     "evidence_tags": [
-      "CMD_RESPONSIBILITY",
+      "CMD_DECISION",
       "EST_PRIORITY",
       "COM_CONNECTION",
       "PIO_EXPERIMENTATION"
@@ -1014,7 +1014,7 @@
       "COM_CONNECTION",
       "CRI_IDENTITY",
       "PIO_EXPLORATION",
-      "REA_PROGRESS"
+      "REA_INITIATION"
     ],
     "entry_level": "baixo",
     "formalization_level": "ambos",
@@ -1124,7 +1124,7 @@
       "PAIR_COM_SOL"
     ],
     "evidence_tags": [
-      "CMD_RESPONSIBILITY",
+      "CMD_DECISION",
       "COM_ALIGNMENT",
       "SOL_RESTORATION"
     ],
@@ -1691,7 +1691,7 @@
     "evidence_tags": [
       "CRI_FORM",
       "CMD_MOBILIZATION",
-      "PIO_EXPLORATION"
+      "PIO_UNCERTAINTY"
     ],
     "entry_level": "alto",
     "formalization_level": "formal",
@@ -1746,7 +1746,7 @@
     ],
     "evidence_tags": [
       "CMD_MOBILIZATION",
-      "EST_PRIORITY",
+      "EST_ANTICIPATION",
       "COM_ALIGNMENT"
     ],
     "entry_level": "alto",
@@ -2086,7 +2086,7 @@
       "PAIR_REA_SOL"
     ],
     "evidence_tags": [
-      "EST_CAUSALITY",
+      "EST_ANTICIPATION",
       "REA_SEQUENCE",
       "SOL_BOTTLENECK"
     ],
@@ -2118,7 +2118,7 @@
       "PAIR_CMD_PIO"
     ],
     "evidence_tags": [
-      "EST_PRIORITY",
+      "EST_ANTICIPATION",
       "COM_ALIGNMENT",
       "CMD_RESPONSIBILITY",
       "PIO_EXPLORATION"
@@ -2147,7 +2147,7 @@
       "PAIR_REA_CMD"
     ],
     "evidence_tags": [
-      "EST_DIRECTION",
+      "EST_ANTICIPATION",
       "CMD_DISTRIBUTION",
       "REA_SEQUENCE"
     ],
@@ -2317,7 +2317,7 @@
     "evidence_tags": [
       "SOL_DIAGNOSIS",
       "EST_CAUSALITY",
-      "PIO_EXPERIMENTATION"
+      "PIO_ALTERNATIVES"
     ],
     "entry_level": "medio",
     "formalization_level": "ambos",
@@ -2680,7 +2680,7 @@
     ],
     "evidence_tags": [
       "CRI_FORM",
-      "REA_SEQUENCE",
+      "REA_INITIATION",
       "PIO_EXPERIMENTATION"
     ],
     "entry_level": "medio",

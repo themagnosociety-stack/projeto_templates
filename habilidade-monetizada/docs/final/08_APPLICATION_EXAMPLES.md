@@ -139,7 +139,7 @@ Planejamento, produção e entrega de refeições por encomenda ou assinatura.
 **context:** `alimentacao_producao_caseira`  
 **primary_profiles:** `CRI`, `REA`, `PIO`  
 **compatible_pairs:** `PAIR_CRI_REA`, `PAIR_CRI_PIO`, `PAIR_REA_PIO`  
-**evidence_tags:** `CRI_REFINEMENT`, `REA_SEQUENCE`, `PIO_EXPERIMENTATION`  
+**evidence_tags:** `CRI_REFINEMENT`, `REA_INITIATION`, `PIO_EXPERIMENTATION`  
 **entry_level:** `baixo`  
 **formalization_level:** `ambos`  
 **requires_specific_training:** `false`  
@@ -156,7 +156,7 @@ Produção artesanal de pães, massas, biscoitos ou outros alimentos para venda 
 **context:** `alimentacao_producao_caseira`  
 **primary_profiles:** `CRI`, `COM`, `EST`  
 **compatible_pairs:** `PAIR_CRI_COM`, `PAIR_EST_CRI`, `PAIR_EST_COM`  
-**evidence_tags:** `CRI_IDENTITY`, `COM_RECEPTOR`, `EST_PRIORITY`  
+**evidence_tags:** `CRI_RECOMBINATION`, `COM_RECEPTOR`, `EST_PRIORITY`  
 **entry_level:** `baixo`  
 **formalization_level:** `ambos`  
 **requires_specific_training:** `false`  
@@ -226,7 +226,7 @@ Produção artesanal de peças decorativas, utilitárias ou de vestuário sob en
 **context:** `artesanato_manual`  
 **primary_profiles:** `CRI`, `PIO`, `SOL`, `REA`  
 **compatible_pairs:** `PAIR_CRI_PIO`, `PAIR_CRI_SOL`, `PAIR_CRI_REA`, `PAIR_PIO_SOL`, `PAIR_REA_PIO`, `PAIR_REA_SOL`  
-**evidence_tags:** `CRI_RECOMBINATION`, `PIO_EXPERIMENTATION`, `SOL_TESTING`, `REA_SEQUENCE`  
+**evidence_tags:** `CRI_RECOMBINATION`, `PIO_EXPERIMENTATION`, `SOL_TESTING`, `REA_INITIATION`  
 **entry_level:** `baixo`  
 **formalization_level:** `ambos`  
 **requires_specific_training:** `false`  
@@ -485,7 +485,7 @@ Apoio em embalagem, categorização, identificação, montagem e organização d
 **context:** `servicos_domesticos`  
 **primary_profiles:** `CMD`, `EST`, `COM`  
 **compatible_pairs:** `PAIR_EST_CMD`, `PAIR_COM_CMD`, `PAIR_EST_COM`  
-**evidence_tags:** `CMD_RESPONSIBILITY`, `EST_PRIORITY`, `COM_ALIGNMENT`  
+**evidence_tags:** `CMD_RESPONSIBILITY`, `EST_ANTICIPATION`, `COM_ALIGNMENT`  
 **entry_level:** `medio`  
 **formalization_level:** `ambos`  
 **requires_specific_training:** `false`  
@@ -608,7 +608,7 @@ Fabricação, ajuste ou reparo de portões, grades, estruturas e peças metálic
 **context:** `comercio_vendas`  
 **primary_profiles:** `COM`, `EST`, `PIO`  
 **compatible_pairs:** `PAIR_EST_COM`, `PAIR_COM_PIO`, `PAIR_EST_PIO`  
-**evidence_tags:** `COM_RECEPTOR`, `EST_PRIORITY`, `PIO_EXPLORATION`  
+**evidence_tags:** `COM_RECEPTOR`, `EST_PRIORITY`, `PIO_UNCERTAINTY`  
 **entry_level:** `baixo`  
 **formalization_level:** `ambos`  
 **requires_specific_training:** `false`  
@@ -676,7 +676,7 @@ Entendimento da necessidade do cliente e construção de proposta adequada antes
 **context:** `comercio_vendas`  
 **primary_profiles:** `CMD`, `EST`, `COM`, `PIO`  
 **compatible_pairs:** `PAIR_EST_CMD`, `PAIR_COM_CMD`, `PAIR_CMD_PIO`, `PAIR_EST_COM`, `PAIR_EST_PIO`, `PAIR_COM_PIO`  
-**evidence_tags:** `CMD_RESPONSIBILITY`, `EST_PRIORITY`, `COM_CONNECTION`, `PIO_EXPERIMENTATION`  
+**evidence_tags:** `CMD_DECISION`, `EST_PRIORITY`, `COM_CONNECTION`, `PIO_EXPERIMENTATION`  
 **entry_level:** `medio`  
 **formalization_level:** `formal`  
 **requires_specific_training:** `false`  
@@ -693,7 +693,7 @@ Operação de pequeno comércio com compra, estoque, atendimento, organização 
 **context:** `comercio_vendas`  
 **primary_profiles:** `COM`, `CRI`, `PIO`, `REA`  
 **compatible_pairs:** `PAIR_CRI_COM`, `PAIR_COM_PIO`, `PAIR_REA_COM`, `PAIR_CRI_PIO`, `PAIR_CRI_REA`, `PAIR_REA_PIO`  
-**evidence_tags:** `COM_CONNECTION`, `CRI_IDENTITY`, `PIO_EXPLORATION`, `REA_PROGRESS`  
+**evidence_tags:** `COM_CONNECTION`, `CRI_IDENTITY`, `PIO_EXPLORATION`, `REA_INITIATION`  
 **entry_level:** `baixo`  
 **formalization_level:** `ambos`  
 **requires_specific_training:** `false`  
@@ -763,7 +763,7 @@ Preparo de bebidas, atendimento e manutenção de padrão de qualidade em cafete
 **context:** `atendimento_hospitalidade`  
 **primary_profiles:** `CMD`, `COM`, `SOL`  
 **compatible_pairs:** `PAIR_COM_CMD`, `PAIR_CMD_SOL`, `PAIR_COM_SOL`  
-**evidence_tags:** `CMD_RESPONSIBILITY`, `COM_ALIGNMENT`, `SOL_RESTORATION`  
+**evidence_tags:** `CMD_DECISION`, `COM_ALIGNMENT`, `SOL_RESTORATION`  
 **entry_level:** `medio`  
 **formalization_level:** `ambos`  
 **requires_specific_training:** `false`  
@@ -1109,7 +1109,7 @@ Pesquisa, escrita, estruturação e adaptação de textos para diferentes objeti
 **context:** `criacao_cultura`  
 **primary_profiles:** `CRI`, `CMD`, `PIO`  
 **compatible_pairs:** `PAIR_CRI_CMD`, `PAIR_CRI_PIO`, `PAIR_CMD_PIO`  
-**evidence_tags:** `CRI_FORM`, `CMD_MOBILIZATION`, `PIO_EXPLORATION`  
+**evidence_tags:** `CRI_FORM`, `CMD_MOBILIZATION`, `PIO_UNCERTAINTY`  
 **entry_level:** `alto`  
 **formalization_level:** `formal`  
 **requires_specific_training:** `true`  
@@ -1145,7 +1145,7 @@ Criação, montagem e desmontagem de cenários, mesas e ambientação para event
 **context:** `eventos`  
 **primary_profiles:** `CMD`, `EST`, `COM`  
 **compatible_pairs:** `PAIR_EST_CMD`, `PAIR_COM_CMD`, `PAIR_EST_COM`  
-**evidence_tags:** `CMD_MOBILIZATION`, `EST_PRIORITY`, `COM_ALIGNMENT`  
+**evidence_tags:** `CMD_MOBILIZATION`, `EST_ANTICIPATION`, `COM_ALIGNMENT`  
 **entry_level:** `alto`  
 **formalization_level:** `ambos`  
 **requires_specific_training:** `true`  
@@ -1353,7 +1353,7 @@ Conferência, embalagem, etiquetagem e preparação de pedidos para envio.
 **context:** `producao_logistica`  
 **primary_profiles:** `EST`, `REA`, `SOL`  
 **compatible_pairs:** `PAIR_EST_REA`, `PAIR_EST_SOL`, `PAIR_REA_SOL`  
-**evidence_tags:** `EST_CAUSALITY`, `REA_SEQUENCE`, `SOL_BOTTLENECK`  
+**evidence_tags:** `EST_ANTICIPATION`, `REA_SEQUENCE`, `SOL_BOTTLENECK`  
 **entry_level:** `baixo`  
 **formalization_level:** `formal`  
 **requires_specific_training:** `false`  
@@ -1370,7 +1370,7 @@ Registro, organização, conferência e reposição de materiais ou produtos.
 **context:** `producao_logistica`  
 **primary_profiles:** `EST`, `COM`, `CMD`, `PIO`  
 **compatible_pairs:** `PAIR_EST_COM`, `PAIR_EST_CMD`, `PAIR_EST_PIO`, `PAIR_COM_CMD`, `PAIR_COM_PIO`, `PAIR_CMD_PIO`  
-**evidence_tags:** `EST_PRIORITY`, `COM_ALIGNMENT`, `CMD_RESPONSIBILITY`, `PIO_EXPLORATION`  
+**evidence_tags:** `EST_ANTICIPATION`, `COM_ALIGNMENT`, `CMD_RESPONSIBILITY`, `PIO_EXPLORATION`  
 **entry_level:** `medio`  
 **formalization_level:** `formal`  
 **requires_specific_training:** `true`  
@@ -1387,7 +1387,7 @@ Pesquisa, comparação, negociação e aquisição de materiais ou produtos nece
 **context:** `producao_logistica`  
 **primary_profiles:** `EST`, `CMD`, `REA`  
 **compatible_pairs:** `PAIR_EST_CMD`, `PAIR_EST_REA`, `PAIR_REA_CMD`  
-**evidence_tags:** `EST_DIRECTION`, `CMD_DISTRIBUTION`, `REA_SEQUENCE`  
+**evidence_tags:** `EST_ANTICIPATION`, `CMD_DISTRIBUTION`, `REA_SEQUENCE`  
 **entry_level:** `alto`  
 **formalization_level:** `formal`  
 **requires_specific_training:** `true`  
@@ -1491,7 +1491,7 @@ Planejamento, construção e publicação de sites simples para profissionais e 
 **context:** `tecnico_tecnologia`  
 **primary_profiles:** `SOL`, `EST`, `PIO`  
 **compatible_pairs:** `PAIR_EST_SOL`, `PAIR_PIO_SOL`, `PAIR_EST_PIO`  
-**evidence_tags:** `SOL_DIAGNOSIS`, `EST_CAUSALITY`, `PIO_EXPERIMENTATION`  
+**evidence_tags:** `SOL_DIAGNOSIS`, `EST_CAUSALITY`, `PIO_ALTERNATIVES`  
 **entry_level:** `medio`  
 **formalization_level:** `ambos`  
 **requires_specific_training:** `true`  
@@ -1716,7 +1716,7 @@ Análise de problemas, orientação e recomendação de caminhos em uma área de
 **context:** `negocios`  
 **primary_profiles:** `CRI`, `REA`, `PIO`  
 **compatible_pairs:** `PAIR_CRI_REA`, `PAIR_CRI_PIO`, `PAIR_REA_PIO`  
-**evidence_tags:** `CRI_FORM`, `REA_SEQUENCE`, `PIO_EXPERIMENTATION`  
+**evidence_tags:** `CRI_FORM`, `REA_INITIATION`, `PIO_EXPERIMENTATION`  
 **entry_level:** `medio`  
 **formalization_level:** `formal`  
 **requires_specific_training:** `true`  
