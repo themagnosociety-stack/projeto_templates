@@ -366,3 +366,14 @@ ALTER TABLE `access_tokens` ADD CONSTRAINT `access_tokens_lead_id_fkey` FOREIGN 
 -- AddForeignKey
 ALTER TABLE `communication_logs` ADD CONSTRAINT `communication_logs_lead_id_fkey` FOREIGN KEY (`lead_id`) REFERENCES `leads`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
 
+
+-- CreateTable
+CREATE TABLE `content_state` (
+    `id` VARCHAR(191) NOT NULL,
+    `fingerprint` VARCHAR(64) NOT NULL,
+    `records` INTEGER NOT NULL DEFAULT 0,
+    `created_at` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    `updated_at` DATETIME(3) NOT NULL,
+
+    PRIMARY KEY (`id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;

@@ -104,7 +104,7 @@ Nos logs da primeira execução você vê:
 
 ```
 primeira execução: banco vazio detectado.
-criando 26 estruturas no banco…
+criando 27 estruturas no banco…
 tabelas criadas.
 conteúdo carregado: 642 registros.
 banco pronto.
@@ -172,8 +172,20 @@ O conteúdo vem dos documentos em `docs/final/`. O caminho certo é:
 3. rodar `npm run seed:validate` (confere a integridade)
 4. rodar `npm run seed` (atualiza o banco)
 
+Depois é só publicar a versão nova: ao iniciar, a aplicação percebe que os
+documentos mudaram e atualiza o banco sozinha. No log aparece:
+
+```
+os documentos oficiais mudaram: atualizando o conteúdo…
+conteúdo carregado: 642 registros.
+banco pronto.
+```
+
+Resultados já gerados não mudam: cada um guarda a seleção que recebeu
+(§30). A atualização vale para quem fizer o quiz daqui em diante.
+
 Se preferir, edite direto pelo phpMyAdmin — mas reflita a mesma mudança no
-documento, senão a próxima importação desfaz sua edição.
+documento, senão a próxima atualização desfaz sua edição.
 
 ### Ajustar o visual
 

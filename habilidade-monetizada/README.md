@@ -15,7 +15,7 @@ compilação no front-end.
 
 | Parte | Situação |
 |---|---|
-| Estrutura do banco (17 tabelas) | ✅ |
+| Estrutura do banco (18 tabelas) | ✅ |
 | Conteúdo oficial importado dos documentos (642 registros) | ✅ |
 | Validações automáticas da base | ✅ |
 | Sessão, respostas, cálculo, desempate e resultado | ✅ |

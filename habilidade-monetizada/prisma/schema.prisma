@@ -82,8 +82,8 @@ model QuizOption {
   optionId    String @map("option_id") @db.VarChar(12) // Q01_A
   quizVersion String @map("quiz_version") @db.VarChar(32)
 
-  questionRef  QuizQuestion @relation(fields: [questionRefId], references: [id], onDelete: Cascade)
-  questionRefId String      @map("question_ref_id")
+  questionRef   QuizQuestion @relation(fields: [questionRefId], references: [id], onDelete: Cascade)
+  questionRefId String       @map("question_ref_id")
 
   optionKey  String @map("option_key") @db.VarChar(1) // A B C D
   optionText String @map("option_text") @db.Text
@@ -479,4 +479,22 @@ model User {
   updatedAt DateTime @updatedAt @map("updated_at")
 
   @@map("users")
+}
+
+/// Marca qual versão do conteúdo oficial está carregada no banco.
+///
+/// Existe porque a contagem de registros não denuncia uma atualização de
+/// conteúdo: os documentos podem mudar textos, evidências ou associações
+/// sem mudar quantos registros existem. A impressão digital dos arquivos
+/// de seed muda, e é ela que diz se o banco está desatualizado.
+model ContentState {
+  id String @id @default(cuid())
+
+  fingerprint String @db.VarChar(64) // sha256 dos arquivos de seed
+  records     Int    @default(0)
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("content_state")
 }

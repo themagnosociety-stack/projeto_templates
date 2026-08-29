@@ -11,11 +11,42 @@
  */
 
 import { readFileSync } from 'node:fs'
+import { createHash } from 'node:crypto'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const seedFile = (f) => JSON.parse(readFileSync(join(ROOT, 'src', 'data', 'seed', f), 'utf8'))
+
+/** Os arquivos de conteúdo, na ordem em que entram na impressão digital. */
+const ARQUIVOS_SEED = [
+  'profiles.json',
+  'quiz_questions.json',
+  'quiz_options.json',
+  'profile_pairs.json',
+  'directional_interpretations.json',
+  'profile_skills.json',
+  'combined_skills.json',
+  'directional_strengths.json',
+  'applications.json',
+]
+
+/**
+ * Impressão digital do conteúdo oficial.
+ *
+ * A contagem de registros não denuncia uma atualização: os documentos podem
+ * trocar textos, evidências ou associações sem mudar quantos registros
+ * existem. Foi o que aconteceu quando os docs 03 e 08 foram revisados —
+ * 642 registros antes, 642 depois, conteúdo diferente. Esta impressão muda
+ * sempre que qualquer byte do conteúdo muda.
+ */
+export function impressaoDigital() {
+  const hash = createHash('sha256')
+  for (const arquivo of ARQUIVOS_SEED) {
+    hash.update(readFileSync(join(ROOT, 'src', 'data', 'seed', arquivo)))
+  }
+  return hash.digest('hex')
+}
 
 /** Quantos registros cada coleção de conteúdo deve ter. */
 const ESPERADO = {
@@ -285,26 +316,84 @@ async function conteudoCompleto(db) {
 }
 
 /**
+ * Garante a tabela que guarda a impressão digital.
+ *
+ * Vai por SQL direto, e não pelo Prisma, porque bancos criados antes desta
+ * tabela existir precisam ganhá-la sem ninguém rodar migração à mão.
+ */
+export async function garantirTabelaDeEstado(db) {
+  await db.$executeRawUnsafe(`
+    CREATE TABLE IF NOT EXISTS content_state (
+      id VARCHAR(191) NOT NULL,
+      fingerprint VARCHAR(64) NOT NULL,
+      records INTEGER NOT NULL DEFAULT 0,
+      created_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+      updated_at DATETIME(3) NOT NULL,
+      PRIMARY KEY (id)
+    ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci
+  `)
+}
+
+/** Qual conteúdo está carregado hoje, segundo o próprio banco. */
+async function impressaoGravada(db) {
+  const linhas = await db.$queryRawUnsafe(
+    'SELECT fingerprint FROM content_state ORDER BY updated_at DESC LIMIT 1',
+  )
+  return linhas[0]?.fingerprint ?? null
+}
+
+export async function gravarImpressao(db, fingerprint, registros) {
+  await db.$executeRawUnsafe('DELETE FROM content_state')
+  await db.$executeRawUnsafe(
+    'INSERT INTO content_state (id, fingerprint, records, updated_at) VALUES (?, ?, ?, NOW(3))',
+    `cs_${Date.now()}`,
+    fingerprint,
+    registros,
+  )
+}
+
+/**
  * Prepara o banco se precisar. Chamada quando o servidor sobe.
+ *
+ * Três situações: banco vazio (cria tudo), conteúdo faltando (recarrega) e
+ * conteúdo desatualizado em relação aos documentos (recarrega). O terceiro
+ * caso é o que faz uma revisão dos documentos chegar ao ar sozinha, bastando
+ * publicar a versão nova.
  *
  * @param {import('@prisma/client').PrismaClient} db
  * @param {(msg: string) => void} log
  */
 export async function prepararBanco(db, log = console.log) {
   const existem = await tabelasExistem(db)
+  const atual = impressaoDigital()
 
   if (!existem) {
     log('primeira execução: banco vazio detectado.')
     await criarTabelas(db, log)
-    await carregarConteudo(db, log)
-    log('banco pronto.')
+    const total = await carregarConteudo(db, log)
+    await gravarImpressao(db, atual, total)
     return { criou: true, carregou: true }
   }
 
+  await garantirTabelaDeEstado(db)
+
+  const gravada = await impressaoGravada(db)
+
   if (!(await conteudoCompleto(db))) {
     log('conteúdo incompleto: recarregando…')
-    await carregarConteudo(db, log)
-    log('banco pronto.')
+    const total = await carregarConteudo(db, log)
+    await gravarImpressao(db, atual, total)
+    return { criou: false, carregou: true }
+  }
+
+  if (gravada !== atual) {
+    log(
+      gravada
+        ? 'os documentos oficiais mudaram: atualizando o conteúdo…'
+        : 'conteúdo sem versão registrada: conferindo…',
+    )
+    const total = await carregarConteudo(db, log)
+    await gravarImpressao(db, atual, total)
     return { criou: false, carregou: true }
   }
 

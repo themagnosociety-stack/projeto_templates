@@ -11,6 +11,7 @@ import { readFileSync } from 'node:fs'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { PrismaClient } from '@prisma/client'
+import { impressaoDigital, garantirTabelaDeEstado, gravarImpressao } from '../src/setup.mjs'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const SEED = join(ROOT, 'src', 'data', 'seed')
@@ -237,6 +238,11 @@ async function main() {
   }
   console.log(String(apps.length).padStart(5), 'applications')
   total += apps.length
+
+  // Registra qual conteúdo ficou carregado, para o servidor não achar que
+  // precisa recarregar tudo de novo no próximo arranque.
+  await garantirTabelaDeEstado(db)
+  await gravarImpressao(db, impressaoDigital(), total)
 
   console.log(`\n${total} registros no banco.`)
 }
