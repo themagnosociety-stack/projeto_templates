@@ -31,6 +31,37 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const QUIZ_VERSION = process.env.QUIZ_VERSION || 'HM_QUIZ_V2_21_PILOT'
 const PORT = Number(process.env.PORT || 3000)
 
+/**
+ * Monta a DATABASE_URL a partir de campos separados, quando ela não vier
+ * pronta.
+ *
+ * Existe porque montar o endereço à mão é a etapa que mais dá errado na
+ * instalação: uma senha com `@`, `:`, `/` ou `#` quebra a leitura e o erro que
+ * aparece ("invalid port number") não tem relação óbvia com a causa.
+ *
+ * Com os campos separados a senha vai crua no painel e o escape fica por
+ * nossa conta.
+ */
+function montarUrlDoBanco() {
+  if (process.env.DATABASE_URL) return
+
+  const nome = process.env.DB_NAME
+  const usuario = process.env.DB_USER
+  const senha = process.env.DB_PASSWORD
+  if (!nome || !usuario || senha === undefined) return
+
+  const servidor = process.env.DB_HOST || 'localhost'
+  const porta = process.env.DB_PORT || '3306'
+
+  process.env.DATABASE_URL =
+    `mysql://${encodeURIComponent(usuario)}:${encodeURIComponent(senha)}` +
+    `@${servidor}:${porta}/${nome}`
+
+  console.log('DATABASE_URL montada a partir de DB_NAME, DB_USER e DB_PASSWORD.')
+}
+
+montarUrlDoBanco()
+
 const db = new PrismaClient()
 const app = express()
 app.use(express.json({ limit: '32kb' }))
