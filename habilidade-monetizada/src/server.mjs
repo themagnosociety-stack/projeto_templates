@@ -35,6 +35,29 @@ const db = new PrismaClient()
 const app = express()
 app.use(express.json({ limit: '32kb' }))
 
+/**
+ * Estado do banco. O servidor sobe mesmo sem banco pronto, para que o painel
+ * mostre a aplicação de pé e as mensagens de erro fiquem legíveis. Sair do
+ * processo faria o gerenciador reiniciar em laço, o que só polui o log.
+ */
+const banco = {
+  // Nos testes o banco já vem preparado pelo próprio teste, então entra pronto.
+  pronto: process.env.NODE_ENV === 'test',
+  erro: null,
+  tentativas: 0,
+}
+
+/** Enquanto o banco não estiver pronto, a API responde de forma clara. */
+app.use('/api', (req, res, next) => {
+  if (banco.pronto || req.path === '/health') return next()
+  res.status(503).json({
+    error: 'O banco de dados ainda não está configurado.',
+    code: 'DB_NOT_READY',
+    detalhe: banco.erro,
+  })
+})
+
+
 const sha = (s) => crypto.createHash('sha256').update(s).digest('hex')
 const newToken = () => crypto.randomBytes(32).toString('hex')
 
@@ -385,7 +408,24 @@ app.get('/api/quiz/result', async (req, res, next) => {
 
 // ---------------------------------------------------------------------------
 
+/**
+ * Diagnóstico. Responde mesmo com o banco fora do ar, dizendo exatamente o
+ * que está faltando — é a primeira página a abrir depois de instalar.
+ */
 app.get('/api/health', async (_req, res) => {
+  if (!banco.pronto) {
+    return res.status(503).json({
+      ok: false,
+      quiz_version: QUIZ_VERSION,
+      profiles: 0,
+      problema: 'banco de dados não configurado',
+      detalhe: banco.erro,
+      tem_database_url: Boolean(process.env.DATABASE_URL),
+      como_resolver:
+        'Defina a variável DATABASE_URL no painel, no formato ' +
+        'mysql://usuario:senha@localhost:3306/nome_do_banco, e reinicie a aplicação.',
+    })
+  }
   const profiles = await db.profile.count()
   res.json({ ok: true, quiz_version: QUIZ_VERSION, profiles })
 })
@@ -406,22 +446,49 @@ app.use((err, _req, res, _next) => {
   res.status(500).json({ error: 'Erro inesperado. Tente novamente.', code: 'INTERNAL' })
 })
 
+/**
+ * Tenta preparar o banco. Na primeira execução cria as tabelas e carrega o
+ * conteúdo oficial; nas seguintes não faz nada.
+ *
+ * Se falhar, NÃO encerra o processo: agenda nova tentativa e deixa o servidor
+ * de pé. Assim, quem acabou de configurar a variável no painel só precisa
+ * esperar — e enquanto isso /api/health explica o que está faltando.
+ */
+async function tentarPrepararBanco() {
+  banco.tentativas += 1
+  try {
+    await prepararBanco(db)
+    banco.pronto = true
+    banco.erro = null
+    console.log('banco pronto.')
+  } catch (err) {
+    banco.erro = err.message
+    banco.pronto = false
+
+    console.error('\n✖ Banco de dados indisponível (tentativa ' + banco.tentativas + ').')
+    console.error('  ' + err.message.split('\n')[0])
+
+    if (!process.env.DATABASE_URL) {
+      console.error('\n  A variável DATABASE_URL não está definida.')
+      console.error('  Defina-a nas configurações da aplicação, no formato:')
+      console.error('  mysql://usuario:senha@localhost:3306/nome_do_banco')
+    } else {
+      console.error('\n  A DATABASE_URL existe, mas a conexão falhou.')
+      console.error('  Confira usuário, senha e nome do banco — o nome costuma')
+      console.error('  ter um prefixo, algo como u123456789_habilidade.')
+    }
+
+    // Nova tentativa em 30s. O site continua no ar enquanto isso.
+    console.error('\n  Nova tentativa em 30 segundos.\n')
+    setTimeout(tentarPrepararBanco, 30_000).unref()
+  }
+}
+
 if (process.env.NODE_ENV !== 'test') {
-  // Prepara o banco antes de aceitar visitas: na primeira execução cria as
-  // tabelas e carrega o conteúdo oficial sozinho. Nas seguintes, não faz nada.
-  prepararBanco(db)
-    .then(() => {
-      app.listen(PORT, () =>
-        console.log(`Habilidade Monetizada rodando em http://localhost:${PORT}`),
-      )
-    })
-    .catch((err) => {
-      console.error('\n✖ Não foi possível preparar o banco de dados.')
-      console.error('  ' + err.message)
-      console.error('\n  Confira a linha DATABASE_URL do arquivo .env:')
-      console.error('  mysql://usuario:senha@localhost:3306/nome_do_banco\n')
-      process.exit(1)
-    })
+  app.listen(PORT, () => {
+    console.log(`Habilidade Monetizada rodando em http://localhost:${PORT}`)
+    tentarPrepararBanco()
+  })
 }
 
 export { app, db }
