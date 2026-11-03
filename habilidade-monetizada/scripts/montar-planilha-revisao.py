@@ -1,4 +1,17 @@
-"""Monta a planilha de revisão editorial a partir dos dados oficiais."""
+"""
+Monta a planilha de revisão editorial a partir dos dados oficiais.
+
+Uma aba por tipo de conteúdo, mais uma com os textos das telas.
+
+Identificadores e ligações internas vão em cinza, para quem revisa saber o que
+não tocar: um identificador alterado quebra o sistema sem dar erro visível.
+
+Precisa de openpyxl, e de um Python onde ele esteja instalado:
+
+    python3.13 scripts/montar-planilha-revisao.py
+
+Gera: revisao/conteudo-habilidade-monetizada.xlsx
+"""
 import json, os
 from openpyxl import Workbook
 from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
