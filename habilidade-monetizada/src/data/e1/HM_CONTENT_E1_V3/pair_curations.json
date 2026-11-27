@@ -1,0 +1,870 @@
+[
+ {
+  "pair_id": "PAIR_EST_CRI",
+  "selection_version": "HM_SELECTION_E1_V3",
+  "approval_status": "aprovada",
+  "approved_at": "2026-11-25",
+  "highlight_ids": [
+   "RE009",
+   "RE090",
+   "RE087",
+   "RE025"
+  ],
+  "additional_ids": [
+   "RE088",
+   "RE021",
+   "RE103",
+   "RE024",
+   "RE031",
+   "RE029",
+   "RE084",
+   "RE109"
+  ],
+  "highlight_skill_names": {
+   "RE009": [
+    "Organização de informações",
+    "Pesquisa",
+    "Planejamento"
+   ],
+   "RE090": [
+    "Composição",
+    "Personalização",
+    "Organização de informações"
+   ],
+   "RE087": [
+    "Composição",
+    "Criação de conceitos",
+    "Personalização"
+   ],
+   "RE025": [
+    "Composição",
+    "Criação de conceitos"
+   ]
+  },
+  "coverage_exception": null
+ },
+ {
+  "pair_id": "PAIR_EST_REA",
+  "selection_version": "HM_SELECTION_E1_V3",
+  "approval_status": "aprovada",
+  "approved_at": "2026-11-25",
+  "highlight_ids": [
+   "RE009",
+   "RE069",
+   "RE078",
+   "RE109"
+  ],
+  "additional_ids": [
+   "RE096",
+   "RE082",
+   "RE094",
+   "RE004",
+   "RE108",
+   "RE100",
+   "RE084",
+   "RE091"
+  ],
+  "highlight_skill_names": {
+   "RE009": [
+    "Organização de informações",
+    "Pesquisa",
+    "Planejamento"
+   ],
+   "RE069": [
+    "Organização de informações",
+    "Produção consistente"
+   ],
+   "RE078": [
+    "Organização de informações",
+    "Produção consistente"
+   ],
+   "RE109": [
+    "Organização de informações",
+    "Pesquisa"
+   ]
+  },
+  "coverage_exception": null
+ },
+ {
+  "pair_id": "PAIR_EST_COM",
+  "selection_version": "HM_SELECTION_E1_V3",
+  "approval_status": "aprovada",
+  "approved_at": "2026-11-25",
+  "highlight_ids": [
+   "RE009",
+   "RE062",
+   "RE030",
+   "RE079"
+  ],
+  "additional_ids": [
+   "RE021",
+   "RE109",
+   "RE095",
+   "RE004",
+   "RE067",
+   "RE083",
+   "RE069",
+   "RE056"
+  ],
+  "highlight_skill_names": {
+   "RE009": [
+    "Organização de informações",
+    "Pesquisa",
+    "Planejamento"
+   ],
+   "RE062": [
+    "Escuta ativa",
+    "Explicação"
+   ],
+   "RE030": [
+    "Comunicação escrita clara",
+    "Organização de informações"
+   ],
+   "RE079": [
+    "Comunicação escrita clara",
+    "Explicação"
+   ]
+  },
+  "coverage_exception": null
+ },
+ {
+  "pair_id": "PAIR_EST_CMD",
+  "selection_version": "HM_SELECTION_E1_V3",
+  "approval_status": "aprovada",
+  "approved_at": "2026-11-25",
+  "highlight_ids": [
+   "RE009",
+   "RE085",
+   "RE106",
+   "RE094"
+  ],
+  "additional_ids": [
+   "RE107",
+   "RE108",
+   "RE105",
+   "RE109",
+   "RE096",
+   "RE004",
+   "RE030",
+   "RE031"
+  ],
+  "highlight_skill_names": {
+   "RE009": [
+    "Organização de informações",
+    "Pesquisa",
+    "Planejamento"
+   ],
+   "RE085": [
+    "Acompanhamento de responsabilidades",
+    "Coordenação de tarefas"
+   ],
+   "RE106": [
+    "Acompanhamento de responsabilidades",
+    "Coordenação de tarefas"
+   ],
+   "RE094": [
+    "Coordenação de tarefas",
+    "Planejamento"
+   ]
+  },
+  "coverage_exception": null
+ },
+ {
+  "pair_id": "PAIR_EST_PIO",
+  "selection_version": "HM_SELECTION_E1_V3",
+  "approval_status": "aprovada",
+  "approved_at": "2026-11-25",
+  "highlight_ids": [
+   "RE009",
+   "RE109",
+   "RE097",
+   "RE098"
+  ],
+  "additional_ids": [
+   "RE004",
+   "RE006",
+   "RE093",
+   "RE105",
+   "RE030",
+   "RE031",
+   "RE069",
+   "RE021"
+  ],
+  "highlight_skill_names": {
+   "RE009": [
+    "Organização de informações",
+    "Pesquisa",
+    "Planejamento"
+   ],
+   "RE109": [
+    "Organização de informações",
+    "Pesquisa",
+    "Identificação de oportunidades"
+   ],
+   "RE097": [
+    "Identificação de oportunidades",
+    "Experimentação"
+   ],
+   "RE098": [
+    "Experimentação"
+   ]
+  },
+  "coverage_exception": null
+ },
+ {
+  "pair_id": "PAIR_EST_SOL",
+  "selection_version": "HM_SELECTION_E1_V3",
+  "approval_status": "aprovada",
+  "approved_at": "2026-11-25",
+  "highlight_ids": [
+   "RE009",
+   "RE098",
+   "RE109",
+   "RE056"
+  ],
+  "additional_ids": [
+   "RE068",
+   "RE004",
+   "RE099",
+   "RE075",
+   "RE093",
+   "RE104",
+   "RE078",
+   "RE091"
+  ],
+  "highlight_skill_names": {
+   "RE009": [
+    "Organização de informações",
+    "Pesquisa",
+    "Planejamento"
+   ],
+   "RE098": [
+    "Diagnóstico",
+    "Otimização"
+   ],
+   "RE109": [
+    "Organização de informações",
+    "Pesquisa"
+   ],
+   "RE056": [
+    "Organização de informações",
+    "Melhoria de processo"
+   ]
+  },
+  "coverage_exception": null
+ },
+ {
+  "pair_id": "PAIR_CRI_REA",
+  "selection_version": "HM_SELECTION_E1_V3",
+  "approval_status": "aprovada",
+  "approved_at": "2026-11-25",
+  "highlight_ids": [
+   "RE087",
+   "RE103",
+   "RE025",
+   "RE028"
+  ],
+  "additional_ids": [
+   "RE024",
+   "RE088",
+   "RE032",
+   "RE078",
+   "RE090",
+   "RE092",
+   "RE010",
+   "RE029"
+  ],
+  "highlight_skill_names": {
+   "RE087": [
+    "Composição",
+    "Criação de conceitos",
+    "Personalização"
+   ],
+   "RE103": [
+    "Composição",
+    "Personalização"
+   ],
+   "RE025": [
+    "Composição",
+    "Criação de conceitos"
+   ],
+   "RE028": [
+    "Composição",
+    "Produção consistente"
+   ]
+  },
+  "coverage_exception": null
+ },
+ {
+  "pair_id": "PAIR_CRI_COM",
+  "selection_version": "HM_SELECTION_E1_V3",
+  "approval_status": "aprovada",
+  "approved_at": "2026-11-25",
+  "highlight_ids": [
+   "RE087",
+   "RE088",
+   "RE025",
+   "RE062"
+  ],
+  "additional_ids": [
+   "RE090",
+   "RE067",
+   "RE079",
+   "RE032",
+   "RE083",
+   "RE024",
+   "RE103",
+   "RE029"
+  ],
+  "highlight_skill_names": {
+   "RE087": [
+    "Composição",
+    "Criação de conceitos",
+    "Personalização"
+   ],
+   "RE088": [
+    "Composição",
+    "Personalização"
+   ],
+   "RE025": [
+    "Composição",
+    "Criação de conceitos"
+   ],
+   "RE062": [
+    "Escuta ativa",
+    "Explicação"
+   ]
+  },
+  "coverage_exception": null
+ },
+ {
+  "pair_id": "PAIR_CRI_CMD",
+  "selection_version": "HM_SELECTION_E1_V3",
+  "approval_status": "aprovada",
+  "approved_at": "2026-11-25",
+  "highlight_ids": [
+   "RE087",
+   "RE025",
+   "RE106",
+   "RE085"
+  ],
+  "additional_ids": [
+   "RE107",
+   "RE088",
+   "RE092",
+   "RE090",
+   "RE029",
+   "RE028",
+   "RE084",
+   "RE105"
+  ],
+  "highlight_skill_names": {
+   "RE087": [
+    "Composição",
+    "Criação de conceitos",
+    "Personalização"
+   ],
+   "RE025": [
+    "Composição",
+    "Criação de conceitos"
+   ],
+   "RE106": [
+    "Acompanhamento de responsabilidades",
+    "Coordenação de tarefas"
+   ],
+   "RE085": [
+    "Acompanhamento de responsabilidades",
+    "Coordenação de tarefas"
+   ]
+  },
+  "coverage_exception": null
+ },
+ {
+  "pair_id": "PAIR_CRI_PIO",
+  "selection_version": "HM_SELECTION_E1_V3",
+  "approval_status": "aprovada",
+  "approved_at": "2026-11-25",
+  "highlight_ids": [
+   "RE087",
+   "RE097",
+   "RE029",
+   "RE025"
+  ],
+  "additional_ids": [
+   "RE088",
+   "RE103",
+   "RE032",
+   "RE090",
+   "RE024",
+   "RE092",
+   "RE104",
+   "RE031"
+  ],
+  "highlight_skill_names": {
+   "RE087": [
+    "Composição",
+    "Criação de conceitos",
+    "Personalização"
+   ],
+   "RE097": [
+    "Identificação de oportunidades",
+    "Experimentação"
+   ],
+   "RE029": [
+    "Composição",
+    "Criação de conceitos"
+   ],
+   "RE025": [
+    "Composição",
+    "Criação de conceitos"
+   ]
+  },
+  "coverage_exception": null
+ },
+ {
+  "pair_id": "PAIR_CRI_SOL",
+  "selection_version": "HM_SELECTION_E1_V3",
+  "approval_status": "aprovada",
+  "approved_at": "2026-11-25",
+  "highlight_ids": [
+   "RE087",
+   "RE025",
+   "RE088",
+   "RE098"
+  ],
+  "additional_ids": [
+   "RE104",
+   "RE068",
+   "RE090",
+   "RE024",
+   "RE029",
+   "RE099",
+   "RE031",
+   "RE021"
+  ],
+  "highlight_skill_names": {
+   "RE087": [
+    "Composição",
+    "Criação de conceitos",
+    "Personalização"
+   ],
+   "RE025": [
+    "Composição",
+    "Criação de conceitos"
+   ],
+   "RE088": [
+    "Composição",
+    "Personalização"
+   ],
+   "RE098": [
+    "Diagnóstico",
+    "Otimização"
+   ]
+  },
+  "coverage_exception": null
+ },
+ {
+  "pair_id": "PAIR_REA_COM",
+  "selection_version": "HM_SELECTION_E1_V3",
+  "approval_status": "aprovada",
+  "approved_at": "2026-11-25",
+  "highlight_ids": [
+   "RE062",
+   "RE079",
+   "RE096",
+   "RE069"
+  ],
+  "additional_ids": [
+   "RE095",
+   "RE078",
+   "RE067",
+   "RE083",
+   "RE091",
+   "RE100",
+   "RE039",
+   "RE082"
+  ],
+  "highlight_skill_names": {
+   "RE062": [
+    "Escuta ativa",
+    "Explicação"
+   ],
+   "RE079": [
+    "Comunicação escrita clara",
+    "Explicação"
+   ],
+   "RE096": [
+    "Organização de tarefas"
+   ],
+   "RE069": [
+    "Produção consistente"
+   ]
+  },
+  "coverage_exception": null
+ },
+ {
+  "pair_id": "PAIR_REA_CMD",
+  "selection_version": "HM_SELECTION_E1_V3",
+  "approval_status": "aprovada",
+  "approved_at": "2026-11-25",
+  "highlight_ids": [
+   "RE108",
+   "RE106",
+   "RE085",
+   "RE107"
+  ],
+  "additional_ids": [
+   "RE094",
+   "RE096",
+   "RE105",
+   "RE069",
+   "RE078",
+   "RE100",
+   "RE082",
+   "RE028"
+  ],
+  "highlight_skill_names": {
+   "RE108": [
+    "Acompanhamento de responsabilidades",
+    "Coordenação de tarefas",
+    "Execução sob prazo"
+   ],
+   "RE106": [
+    "Acompanhamento de responsabilidades",
+    "Coordenação de tarefas"
+   ],
+   "RE085": [
+    "Acompanhamento de responsabilidades",
+    "Coordenação de tarefas"
+   ],
+   "RE107": [
+    "Condução de reuniões",
+    "Coordenação de tarefas"
+   ]
+  },
+  "coverage_exception": null
+ },
+ {
+  "pair_id": "PAIR_REA_PIO",
+  "selection_version": "HM_SELECTION_E1_V3",
+  "approval_status": "aprovada",
+  "approved_at": "2026-11-25",
+  "highlight_ids": [
+   "RE097",
+   "RE108",
+   "RE096",
+   "RE098"
+  ],
+  "additional_ids": [
+   "RE069",
+   "RE078",
+   "RE100",
+   "RE107",
+   "RE109",
+   "RE082",
+   "RE105",
+   "RE094"
+  ],
+  "highlight_skill_names": {
+   "RE097": [
+    "Identificação de oportunidades",
+    "Experimentação"
+   ],
+   "RE108": [
+    "Execução sob prazo"
+   ],
+   "RE096": [
+    "Organização de tarefas"
+   ],
+   "RE098": [
+    "Experimentação"
+   ]
+  },
+  "coverage_exception": null
+ },
+ {
+  "pair_id": "PAIR_REA_SOL",
+  "selection_version": "HM_SELECTION_E1_V3",
+  "approval_status": "aprovada",
+  "approved_at": "2026-11-25",
+  "highlight_ids": [
+   "RE098",
+   "RE099",
+   "RE068",
+   "RE096"
+  ],
+  "additional_ids": [
+   "RE100",
+   "RE075",
+   "RE094",
+   "RE056",
+   "RE078",
+   "RE104",
+   "RE069",
+   "RE095"
+  ],
+  "highlight_skill_names": {
+   "RE098": [
+    "Diagnóstico",
+    "Otimização"
+   ],
+   "RE099": [
+    "Diagnóstico"
+   ],
+   "RE068": [
+    "Diagnóstico"
+   ],
+   "RE096": [
+    "Organização de tarefas"
+   ]
+  },
+  "coverage_exception": null
+ },
+ {
+  "pair_id": "PAIR_COM_CMD",
+  "selection_version": "HM_SELECTION_E1_V3",
+  "approval_status": "aprovada",
+  "approved_at": "2026-11-25",
+  "highlight_ids": [
+   "RE106",
+   "RE085",
+   "RE107",
+   "RE062"
+  ],
+  "additional_ids": [
+   "RE079",
+   "RE096",
+   "RE105",
+   "RE067",
+   "RE083",
+   "RE108",
+   "RE094",
+   "RE095"
+  ],
+  "highlight_skill_names": {
+   "RE106": [
+    "Acompanhamento de responsabilidades",
+    "Coordenação de tarefas"
+   ],
+   "RE085": [
+    "Acompanhamento de responsabilidades",
+    "Coordenação de tarefas"
+   ],
+   "RE107": [
+    "Condução de reuniões",
+    "Coordenação de tarefas"
+   ],
+   "RE062": [
+    "Escuta ativa",
+    "Explicação"
+   ]
+  },
+  "coverage_exception": null
+ },
+ {
+  "pair_id": "PAIR_COM_PIO",
+  "selection_version": "HM_SELECTION_E1_V3",
+  "approval_status": "aprovada",
+  "approved_at": "2026-11-25",
+  "highlight_ids": [
+   "RE097",
+   "RE062",
+   "RE079",
+   "RE067"
+  ],
+  "additional_ids": [
+   "RE095",
+   "RE083",
+   "RE109",
+   "RE098",
+   "RE107",
+   "RE039",
+   "RE012",
+   "RE105"
+  ],
+  "highlight_skill_names": {
+   "RE097": [
+    "Identificação de oportunidades",
+    "Experimentação"
+   ],
+   "RE062": [
+    "Escuta ativa",
+    "Explicação"
+   ],
+   "RE079": [
+    "Comunicação escrita clara",
+    "Explicação"
+   ],
+   "RE067": [
+    "Explicação"
+   ]
+  },
+  "coverage_exception": null
+ },
+ {
+  "pair_id": "PAIR_COM_SOL",
+  "selection_version": "HM_SELECTION_E1_V3",
+  "approval_status": "aprovada",
+  "approved_at": "2026-11-25",
+  "highlight_ids": [
+   "RE079",
+   "RE039",
+   "RE062",
+   "RE098"
+  ],
+  "additional_ids": [
+   "RE068",
+   "RE091",
+   "RE099",
+   "RE075",
+   "RE095",
+   "RE067",
+   "RE083",
+   "RE056"
+  ],
+  "highlight_skill_names": {
+   "RE079": [
+    "Comunicação escrita clara",
+    "Explicação"
+   ],
+   "RE039": [
+    "Explicação",
+    "Diagnóstico"
+   ],
+   "RE062": [
+    "Escuta ativa",
+    "Explicação"
+   ],
+   "RE098": [
+    "Diagnóstico",
+    "Otimização"
+   ]
+  },
+  "coverage_exception": null
+ },
+ {
+  "pair_id": "PAIR_CMD_PIO",
+  "selection_version": "HM_SELECTION_E1_V3",
+  "approval_status": "aprovada",
+  "approved_at": "2026-11-25",
+  "highlight_ids": [
+   "RE107",
+   "RE105",
+   "RE106",
+   "RE085"
+  ],
+  "additional_ids": [
+   "RE108",
+   "RE097",
+   "RE094",
+   "RE096",
+   "RE109",
+   "RE098"
+  ],
+  "highlight_skill_names": {
+   "RE107": [
+    "Condução de reuniões",
+    "Coordenação de tarefas",
+    "Adaptação de rota"
+   ],
+   "RE105": [
+    "Coordenação de tarefas",
+    "Identificação de oportunidades"
+   ],
+   "RE106": [
+    "Acompanhamento de responsabilidades",
+    "Coordenação de tarefas"
+   ],
+   "RE085": [
+    "Acompanhamento de responsabilidades",
+    "Coordenação de tarefas"
+   ]
+  },
+  "coverage_exception": {
+   "total_aprovado": 10,
+   "decisao": "2026-11-25",
+   "motivo": "Nenhuma outra oportunidade passou no critério de compradores, acessibilidade e aderência. Por decisão sua, o par mostra 10 rendas sólidas (4 destaques + 6 adicionais), sem preenchimento artificial."
+  }
+ },
+ {
+  "pair_id": "PAIR_CMD_SOL",
+  "selection_version": "HM_SELECTION_E1_V3",
+  "approval_status": "aprovada",
+  "approved_at": "2026-11-25",
+  "highlight_ids": [
+   "RE085",
+   "RE107",
+   "RE106",
+   "RE098"
+  ],
+  "additional_ids": [
+   "RE068",
+   "RE099",
+   "RE075",
+   "RE105",
+   "RE108",
+   "RE094",
+   "RE104",
+   "RE096"
+  ],
+  "highlight_skill_names": {
+   "RE085": [
+    "Acompanhamento de responsabilidades",
+    "Coordenação de tarefas"
+   ],
+   "RE107": [
+    "Condução de reuniões",
+    "Coordenação de tarefas"
+   ],
+   "RE106": [
+    "Acompanhamento de responsabilidades",
+    "Coordenação de tarefas"
+   ],
+   "RE098": [
+    "Diagnóstico",
+    "Otimização"
+   ]
+  },
+  "coverage_exception": null
+ },
+ {
+  "pair_id": "PAIR_PIO_SOL",
+  "selection_version": "HM_SELECTION_E1_V3",
+  "approval_status": "aprovada",
+  "approved_at": "2026-11-25",
+  "highlight_ids": [
+   "RE098",
+   "RE097",
+   "RE075",
+   "RE068"
+  ],
+  "additional_ids": [
+   "RE099",
+   "RE039",
+   "RE107",
+   "RE104",
+   "RE105",
+   "RE100",
+   "RE056",
+   "RE109"
+  ],
+  "highlight_skill_names": {
+   "RE098": [
+    "Experimentação",
+    "Diagnóstico",
+    "Otimização"
+   ],
+   "RE097": [
+    "Identificação de oportunidades",
+    "Experimentação"
+   ],
+   "RE075": [
+    "Diagnóstico"
+   ],
+   "RE068": [
+    "Diagnóstico"
+   ]
+  },
+  "coverage_exception": null
+ }
+]

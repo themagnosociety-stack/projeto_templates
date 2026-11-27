@@ -90,7 +90,15 @@ const esc = (s) =>
  * Nada aqui reescreve conteúdo de metodologia: os nomes dos perfis e o título
  * da combinação saem do banco como estão cadastrados.
  */
-export function montarResultado({ firstName, dominante, complementar, tituloCombinacao, link }) {
+export function montarResultado({
+  firstName,
+  dominante,
+  complementar,
+  tituloCombinacao,
+  link,
+  // O resultado novo (E1) chama os perfis de principal e secundário (doc 09).
+  rotulos = { dominante: 'dominante', complementar: 'complementar' },
+}) {
   const nome = firstName ? esc(firstName) : ''
   const saudacao = nome ? `Oi, ${nome}.` : 'Oi.'
 
@@ -102,7 +110,7 @@ export function montarResultado({ firstName, dominante, complementar, tituloComb
 
   const chamada = empateTecnico
     ? 'Seu resultado ficou pronto.'
-    : `Seu perfil dominante é <strong>${esc(dominante)}</strong>, e o complementar é <strong>${esc(complementar)}</strong>.`
+    : `Seu perfil ${rotulos.dominante} é <strong>${esc(dominante)}</strong>, e o ${rotulos.complementar} é <strong>${esc(complementar)}</strong>.`
 
   const linha = tituloCombinacao ? `<p style="margin:0 0 24px">${esc(tituloCombinacao)}</p>` : ''
 
@@ -130,7 +138,7 @@ ${linha}
     '',
     empateTecnico
       ? 'Seu resultado ficou pronto.'
-      : `Seu perfil dominante é ${dominante}, e o complementar é ${complementar}.`,
+      : `Seu perfil ${rotulos.dominante} é ${dominante}, e o ${rotulos.complementar} é ${complementar}.`,
     tituloCombinacao || '',
     '',
     'Ver seu resultado completo:',

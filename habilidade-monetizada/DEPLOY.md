@@ -244,3 +244,26 @@ Para não haver surpresa:
 - login com senha
 - painel administrativo próprio (por ora, phpMyAdmin)
 - o Mapa de Habilidades Monetizáveis (o botão está lá, sem destino)
+
+---
+
+## Resultado gratuito novo (E1)
+
+**O que muda ao publicar esta versão:**
+
+- **No banco:** ao subir, o servidor acrescenta 5 colunas em `quiz_results` e cria a tabela `map_interest`. Não apaga, renomeia nem altera nada que já existe.
+- **Resultados antigos:** em seguida, o servidor grava em cada resultado antigo uma cópia fixa do texto que a pessoa viu (snapshot). Isso protege o link do e-mail contra qualquer mudança futura no conteúdo.
+  - Os três textos com defeito de importação aparecem corrigidos.
+  - O texto original de cada um fica guardado no próprio snapshot.
+- **Quem termina o quiz a partir daí** recebe o resultado novo. O conteúdo dele fica em `src/data/e1/HM_CONTENT_E1_V3/` e não pode ser editado: o servidor confere a impressão digital de cada arquivo.
+
+**Para voltar ao resultado antigo sem mexer no código:**
+1. No painel, crie a variável `RESULT_VERSION` com o valor `HM_FREE_LEGACY_V1`.
+2. Reinicie a aplicação.
+
+Resultados já gravados não mudam em nenhum dos dois sentidos.
+
+**Conferência depois de publicar:**
+- `/api/health` responde `"ok":true`.
+- `/api/quiz/config` responde `{"layout":"e1"}`.
+- Um link de resultado antigo, de um e-mail, abre o mesmo texto de antes.

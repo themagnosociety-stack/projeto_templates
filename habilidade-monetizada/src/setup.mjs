@@ -15,6 +15,8 @@ import { createHash } from 'node:crypto'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
+import { garantirEstruturaE1 } from './e1/estrutura.mjs'
+
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const seedFile = (f) => JSON.parse(readFileSync(join(ROOT, 'src', 'data', 'seed', f), 'utf8'))
 
@@ -364,6 +366,13 @@ export async function gravarImpressao(db, fingerprint, registros) {
  * @param {(msg: string) => void} log
  */
 export async function prepararBanco(db, log = console.log) {
+  const estado = await prepararConteudo(db, log)
+  // Depois do conteúdo, sempre: acrescenta o que o resultado E1 precisa.
+  await garantirEstruturaE1(db, log)
+  return estado
+}
+
+async function prepararConteudo(db, log) {
   const existem = await tabelasExistem(db)
   const atual = impressaoDigital()
 

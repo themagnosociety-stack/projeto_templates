@@ -13,6 +13,8 @@
 
   var estado = {
     token: null,
+    acesso: null, // código do link do e-mail, quando a pessoa voltou por ele
+    identificada: false, // fez o quiz com nome e e-mail
     perguntas: [],
     indice: 0,
     respostas: {}, // question_id -> option_id
@@ -254,7 +256,152 @@
       })
   }
 
+  /** Os dois formatos de resultado: o novo (E1) e o antigo, para resultados gravados antes. */
   function renderizarResultado(r) {
+    if (r.layout === 'e1') return renderizarResultadoE1(r)
+    return renderizarResultadoAntigo(r)
+  }
+
+  function paragrafos(caixa, lista) {
+    caixa.innerHTML = ''
+    ;(lista || []).forEach(function (t) {
+      var p = document.createElement('p')
+      p.textContent = t
+      caixa.appendChild(p)
+    })
+  }
+
+  function el(tag, classe, conteudo) {
+    var e = document.createElement(tag)
+    if (classe) e.className = classe
+    if (conteudo !== undefined) e.textContent = conteudo
+    return e
+  }
+
+  function habilidades(caixa, lista) {
+    caixa.innerHTML = ''
+    lista.forEach(function (s) {
+      var c = el('div', 'habilidade')
+      c.appendChild(el('h3', null, s.name))
+      c.appendChild(el('p', null, s.phrase))
+      if (s.example) {
+        var ex = el('p', 'habilidade__exemplo')
+        ex.appendChild(el('strong', null, 'Exemplo: '))
+        ex.appendChild(document.createTextNode(s.example))
+        c.appendChild(ex)
+      }
+      caixa.appendChild(c)
+    })
+  }
+
+  function renderizarResultadoE1(r) {
+    $('topo-tag').textContent = 'seu resultado'
+
+    texto($('e1-ola'), r.firstName ? r.firstName + ', aqui está o que suas respostas mostraram.' : 'Aqui está o que suas respostas mostraram.')
+    texto($('e1-principal'), r.primary.name)
+    texto($('e1-principal-frase'), r.primary.identityPhrase)
+    texto($('e1-principal-def'), r.primary.shortDefinition)
+
+    texto($('e1-secundario'), r.secondary.name)
+    texto($('e1-secundario-frase'), r.secondary.identityPhrase)
+    texto($('e1-secundario-def'), r.secondary.shortDefinition)
+
+    texto($('e1-comb-titulo'), r.combination.title)
+    paragrafos($('e1-comb-resumo'), r.combination.summary)
+
+    habilidades($('e1-hab-principal'), r.primarySkills)
+    habilidades($('e1-hab-secundario'), r.secondarySkills)
+    habilidades($('e1-hab-combinacao'), r.combinedSkills)
+
+    texto($('e1-renda-titulo'), r.income.title)
+    texto($('e1-renda-intro'), r.income.intro)
+
+    var dest = $('e1-destaques')
+    dest.innerHTML = ''
+    r.income.highlights.forEach(function (h) {
+      var c = el('article', 'renda renda--destaque')
+      c.appendChild(el('h3', null, h.title))
+      c.appendChild(el('p', null, h.delivery))
+      if (h.skillNames && h.skillNames.length) {
+        var usa = el('p', 'renda__usa')
+        usa.appendChild(el('strong', null, 'Usa: '))
+        usa.appendChild(document.createTextNode(h.skillNames.join(' · ')))
+        c.appendChild(usa)
+      }
+      if (h.typicalRequest) {
+        var ped = el('p', 'renda__pedido')
+        ped.appendChild(el('strong', null, 'Pedido típico: '))
+        ped.appendChild(document.createTextNode('“' + h.typicalRequest + '”'))
+        c.appendChild(ped)
+      }
+      c.appendChild(el('p', 'renda__condicao', h.condition))
+      dest.appendChild(c)
+    })
+
+    var adic = $('e1-adicionais')
+    adic.innerHTML = ''
+    r.income.additional.forEach(function (a) {
+      var c = el('article', 'renda renda--compacta')
+      c.appendChild(el('h3', null, a.title))
+      c.appendChild(el('p', null, a.delivery))
+      if (a.condition) c.appendChild(el('p', 'renda__condicao', a.condition))
+      adic.appendChild(c)
+    })
+
+    texto($('e1-mapa-titulo'), r.map.titulo)
+    paragrafos($('e1-mapa-texto'), r.map.paragrafos)
+    texto($('e1-btn-mapa'), r.map.botao)
+
+    estado.identificada = Boolean(r.firstName)
+    $('e1-interesse').classList.add('oculto')
+    $('e1-btn-mapa').classList.remove('oculto')
+
+    mostrarTela('tela-resultado-e1')
+  }
+
+  // ------------------------------------------- lista de interesse do Mapa
+
+  $('e1-btn-mapa').addEventListener('click', function () {
+    $('e1-btn-mapa').classList.add('oculto')
+    $('e1-interesse').classList.remove('oculto')
+    // Quem fez o quiz com e-mail entra na lista com um clique.
+    $('e1-interesse-campos').classList.toggle('oculto', estado.identificada)
+    if (!estado.identificada) $('e1-interesse-nome').focus()
+  })
+
+  $('e1-form-interesse').addEventListener('submit', function (e) {
+    e.preventDefault()
+    var erro = $('e1-interesse-erro')
+    erro.classList.add('oculto')
+
+    var corpo = estado.acesso ? { acesso: estado.acesso } : { session_token: estado.token }
+    if (!estado.identificada) {
+      corpo.firstName = $('e1-interesse-nome').value.trim()
+      corpo.email = $('e1-interesse-email').value.trim()
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(corpo.email)) {
+        erro.textContent = 'Informe um e-mail válido.'
+        erro.classList.remove('oculto')
+        return
+      }
+    }
+
+    var botao = $('e1-btn-interesse')
+    botao.disabled = true
+    post('/api/mapa/interesse', corpo)
+      .then(function () {
+        $('e1-form-interesse').classList.add('oculto')
+        var ok = $('e1-interesse-ok')
+        ok.textContent = 'Pronto, seu nome está na lista. Avisamos você por e-mail quando o Mapa abrir.'
+        ok.classList.remove('oculto')
+      })
+      .catch(function (err) {
+        botao.disabled = false
+        erro.textContent = err.message || 'Não foi possível registrar agora. Tente de novo.'
+        erro.classList.remove('oculto')
+      })
+  })
+
+  function renderizarResultadoAntigo(r) {
     $('topo-tag').textContent = 'seu resultado'
 
     texto($('res-ola'), r.firstName ? r.firstName + ', aqui está o que suas respostas mostraram.' : 'Aqui está o que suas respostas mostraram.')
@@ -366,6 +513,7 @@
    * é carregado por esse código, sem depender da aba original.
    */
   function abrirPorLink(codigo) {
+    estado.acesso = codigo
     if (codigo === 'expirado') {
       falhar('Este link expirou. Refaça o quiz para gerar um resultado novo.')
       return true
@@ -388,6 +536,19 @@
   }
 
   // ------------------------------------- retomada de uma sessão em andamento
+
+  // Texto da tela inicial conforme a versão do resultado que está ligada.
+  ;(function textoDoInicio() {
+    api('/api/quiz/config')
+      .then(function (c) {
+        if (c.layout !== 'legacy') return
+        texto($('inicio-calcula'), 'Identifica seu perfil dominante e o complementar, e como os dois se combinam.')
+        texto($('inicio-recebe'), '3 habilidades da sua combinação, 3 pontos fortes com seus bloqueios e 3 caminhos de aplicação.')
+      })
+      .catch(function () {
+        /* sem resposta: fica o texto do resultado novo */
+      })
+  })()
 
   ;(function retomar() {
     var acesso = new URLSearchParams(window.location.search).get('acesso')

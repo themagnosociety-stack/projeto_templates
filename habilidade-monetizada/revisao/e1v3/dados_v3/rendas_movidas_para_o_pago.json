@@ -1,0 +1,156 @@
+[
+ {
+  "opportunity_id": "RE101",
+  "title": "Atendimento ao cliente por WhatsApp e chat para lojas online",
+  "delivery": "Responder clientes de lojas online em horários combinados: dúvidas, acompanhamento de pedidos, trocas e atrasos.",
+  "buyer": "Lojas online e vendedores de marketplace.",
+  "typical_request": "Preciso de alguém para responder o WhatsApp da loja das 9h às 13h.",
+  "purchase_reason": "Quem demora a responder perde venda; o dono não consegue atender e cuidar do resto.",
+  "channels": "Workana, grupos de lojistas, indicação.",
+  "gate_conditions": "Disponibilidade em horários fixos e escrita clara; algumas lojas pedem MEI para emitir nota.",
+  "scope_limit": "Seguir as políticas da loja; não prometer prazos ou reembolsos sem autorização.",
+  "opportunity_family": "atendimento_vendas",
+  "delivery_type": "pacote de horas",
+  "delivery_mode": "digital",
+  "execution_barrier": "baixa",
+  "sales_friction": "média",
+  "investment": "baixo ou nenhum",
+  "time_flexibility": "baixa",
+  "standardization": "média",
+  "editorial_priority": "normal",
+  "status": "paid_repertoire",
+  "status_editorial": "pago",
+  "anchor_skill_ids": [
+   "COM_COMUNICACAO_ESCRITA",
+   "COM_ESCUTA",
+   "CS_REA_COM_04",
+   "CS_COM_SOL_05",
+   "REA_GESTAO_PENDENCIAS"
+  ],
+  "support_skill_ids": [
+   "CMD_ACOMP_RESP",
+   "COM_ALINHAMENTO",
+   "CS_REA_COM_05",
+   "CS_COM_SOL_04",
+   "CS_CMD_SOL_04"
+  ],
+  "related_skill_ids": [],
+  "link_reasons": {
+   "COM_COMUNICACAO_ESCRITA": "responder clientes por escrito com clareza",
+   "COM_ESCUTA": "entender o que o cliente realmente precisa",
+   "CS_REA_COM_04": "atender e resolver, sem deixar o cliente sem resposta",
+   "CS_COM_SOL_05": "tratar reclamações de troca e atraso",
+   "CMD_ACOMP_RESP": "acompanhar pedidos junto à loja e à transportadora",
+   "REA_GESTAO_PENDENCIAS": "acompanhar atendimentos abertos até fechar",
+   "COM_ALINHAMENTO": "alinhar o que o cliente espera",
+   "CS_REA_COM_05": "organizar retornos e próximos passos",
+   "CS_COM_SOL_04": "orientar o cliente até resolver",
+   "CS_CMD_SOL_04": "encaminhar cada problema para quem resolve na loja"
+  },
+  "public_condition": "Essa possibilidade faz mais sentido se você já tem disponibilidade em horários fixos e escreve com clareza.",
+  "client_trust_required": "média",
+  "first_buyers_ease": "média",
+  "content_version": "HM_CONTENT_E1_V3",
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-17",
+   "demanda": [],
+   "contratacao": [
+    {
+     "fonte": "Workana — atendimento ao cliente via WhatsApp",
+     "url": "https://www.workana.com/job/atendimento-ao-cliente-e-vendas-pelo-whatsapp",
+     "achado": "Projetos de atendimento com horário fixo."
+    }
+   ],
+   "riscos": [],
+   "lacuna": "A versão pontual (reforço em datas de pico) só tem evidência indireta (guias de varejo); por isso fica no pago."
+  },
+  "viability_estimate": {
+   "fonte": "estimativa editorial (não é medição de mercado)",
+   "execution_barrier": "baixa",
+   "sales_friction": "média",
+   "investment": "baixo ou nenhum",
+   "client_trust_required": "média",
+   "first_buyers_ease": "média",
+   "time_flexibility": "baixa"
+  }
+ },
+ {
+  "opportunity_id": "RE102",
+  "title": "Prospecção e agendamento de reuniões para pequenas empresas",
+  "delivery": "Contato com empresas indicadas pelo contratante por WhatsApp, e-mail ou telefone, para qualificar interessados e agendar reuniões de venda.",
+  "buyer": "Agências, prestadores de serviço e pequenas empresas que vendem para outras empresas.",
+  "typical_request": "Preciso de alguém para fazer 30 contatos por dia e agendar reuniões para a minha agência.",
+  "purchase_reason": "O dono não tem tempo de prospectar, e reunião agendada vira venda.",
+  "channels": "Workana, LinkedIn, agências de marketing.",
+  "gate_conditions": "Gostar de conversar com desconhecidos e aceitar que a remuneração muitas vezes depende de comissão.",
+  "scope_limit": "Combinar por escrito como é a remuneração; evitar contratos só de comissão sem lista de contatos fornecida.",
+  "opportunity_family": "atendimento_vendas",
+  "delivery_type": "pacote de horas ou comissão",
+  "delivery_mode": "digital",
+  "execution_barrier": "baixa",
+  "sales_friction": "média",
+  "investment": "baixo ou nenhum",
+  "time_flexibility": "média",
+  "standardization": "alta",
+  "editorial_priority": "normal",
+  "status": "paid_repertoire",
+  "status_editorial": "pago",
+  "anchor_skill_ids": [
+   "COM_PERGUNTAS",
+   "COM_PERSUASAO",
+   "PIO_DESC_OPORT"
+  ],
+  "support_skill_ids": [
+   "COM_ESCUTA",
+   "COM_COMUNICACAO_ESCRITA",
+   "COM_IDENT_OBJECÕES",
+   "PIO_EXPERIMENTACAO",
+   "REA_PRODUCAO",
+   "CS_COM_PIO_01",
+   "CS_COM_PIO_03",
+   "CS_COM_PIO_05",
+   "CS_EST_PIO_04"
+  ],
+  "related_skill_ids": [],
+  "link_reasons": {
+   "COM_PERGUNTAS": "fazer perguntas que qualificam o interessado",
+   "COM_PERSUASAO": "apresentar razões para a pessoa aceitar uma reunião",
+   "PIO_DESC_OPORT": "identificar empresas que podem precisar do serviço",
+   "COM_ESCUTA": "perceber necessidades durante a conversa",
+   "COM_COMUNICACAO_ESCRITA": "escrever abordagens por WhatsApp e e-mail",
+   "COM_IDENT_OBJECÕES": "perceber resistências",
+   "PIO_EXPERIMENTACAO": "testar abordagens diferentes",
+   "REA_PRODUCAO": "manter um volume diário de contatos",
+   "CS_COM_PIO_01": "descobrir interesse conversando",
+   "CS_COM_PIO_03": "testar mensagens e ajustar",
+   "CS_COM_PIO_05": "descobrir demanda",
+   "CS_EST_PIO_04": "mapear empresas com potencial"
+  },
+  "public_condition": "Essa possibilidade faz mais sentido se você já se sente à vontade abordando desconhecidos e aceita ganhar parte por comissão.",
+  "client_trust_required": "baixa",
+  "first_buyers_ease": "média",
+  "content_version": "HM_CONTENT_E1_V3",
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-17",
+   "demanda": [],
+   "contratacao": [
+    {
+     "fonte": "Workana — SDR freelancer",
+     "url": "https://www.workana.com/job/sdr-freelancer-para-prospeccao-ativa-de-clientes-por-telefone-e-qualificacao-de-leads",
+     "achado": "Prospecção contínua, muitas vezes só por comissão."
+    }
+   ],
+   "riscos": [],
+   "lacuna": "Não encontrei formato pontual viável de \"agendamento\"; fica no pago. A parte pontual virou RE109."
+  },
+  "viability_estimate": {
+   "fonte": "estimativa editorial (não é medição de mercado)",
+   "execution_barrier": "baixa",
+   "sales_friction": "média",
+   "investment": "baixo ou nenhum",
+   "client_trust_required": "baixa",
+   "first_buyers_ease": "média",
+   "time_flexibility": "média"
+  }
+ }
+]

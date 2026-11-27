@@ -61,12 +61,12 @@
           <div class="passo">
             <div class="passo__n">2</div>
             <h3>O sistema calcula</h3>
-            <p>Identifica seu perfil dominante e o complementar, e como os dois se combinam.</p>
+            <p id="inicio-calcula">Identifica seu perfil principal e o secundário, e como os dois se combinam.</p>
           </div>
           <div class="passo">
             <div class="passo__n">3</div>
             <h3>Você recebe</h3>
-            <p>3 habilidades da sua combinação, 3 pontos fortes com seus bloqueios e 3 caminhos de aplicação.</p>
+            <p id="inicio-recebe">Seus dois perfis, 9 habilidades possíveis e até 12 formas de renda extra relacionadas ao seu resultado.</p>
           </div>
         </div>
       </div>
@@ -140,6 +140,85 @@
         <div class="navegacao">
           <button class="btn btn--vazado" id="btn-voltar">Voltar</button>
           <button class="btn btn--principal" id="btn-avancar" disabled>Avançar</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================ TELA: RESULTADO E1 === -->
+  <!-- Resultado gratuito novo (doc 09). O antigo, logo abaixo, continua
+       servindo os resultados gravados antes dele. -->
+  <section id="tela-resultado-e1" class="tela oculto">
+    <div class="res-hero">
+      <div class="wrap">
+        <p class="res-hero__ola" id="e1-ola"></p>
+        <h1>Seu perfil principal é<span class="nome" id="e1-principal"></span></h1>
+        <p class="res-hero__frase" id="e1-principal-frase"></p>
+        <p class="res-hero__def" id="e1-principal-def"></p>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div class="bloco">
+        <h2>Seu perfil secundário é <span class="destaque-nome" id="e1-secundario"></span></h2>
+        <p class="perfil-frase" id="e1-secundario-frase"></p>
+        <p id="e1-secundario-def"></p>
+      </div>
+
+      <div class="bloco">
+        <p class="olho">Como os dois perfis funcionam juntos</p>
+        <h2 id="e1-comb-titulo"></h2>
+        <div class="texto-corrido" id="e1-comb-resumo"></div>
+      </div>
+
+      <div class="bloco">
+        <h2>Habilidades do seu perfil principal</h2>
+        <div class="habilidades" id="e1-hab-principal"></div>
+      </div>
+
+      <div class="bloco">
+        <h2>Habilidades do seu perfil secundário</h2>
+        <div class="habilidades" id="e1-hab-secundario"></div>
+      </div>
+
+      <div class="bloco">
+        <h2>Habilidades da sua combinação</h2>
+        <div class="habilidades" id="e1-hab-combinacao"></div>
+      </div>
+
+      <div class="bloco">
+        <h2 id="e1-renda-titulo"></h2>
+        <p class="bloco__intro" id="e1-renda-intro"></p>
+        <div class="rendas" id="e1-destaques"></div>
+        <p class="olho rendas__mais">Mais formas de renda extra</p>
+        <div class="rendas rendas--compactas" id="e1-adicionais"></div>
+      </div>
+
+      <div class="cta-final" id="e1-mapa">
+        <h2 id="e1-mapa-titulo"></h2>
+        <div id="e1-mapa-texto"></div>
+        <button type="button" class="btn btn--limao" id="e1-btn-mapa"></button>
+
+        <div class="mapa-interesse oculto" id="e1-interesse">
+          <p class="mapa-interesse__aviso">
+            <strong>Em breve.</strong> O Mapa ainda está em desenvolvimento.
+            Deixe seu nome na lista e avisamos você por e-mail quando ele abrir.
+          </p>
+          <form id="e1-form-interesse" novalidate>
+            <div id="e1-interesse-campos" class="oculto">
+              <label class="campo campo--escuro">
+                <span>Seu primeiro nome</span>
+                <input type="text" id="e1-interesse-nome" autocomplete="given-name">
+              </label>
+              <label class="campo campo--escuro">
+                <span>Seu e-mail</span>
+                <input type="email" id="e1-interesse-email" autocomplete="email" placeholder="voce@email.com">
+              </label>
+            </div>
+            <button type="submit" class="btn btn--limao" id="e1-btn-interesse">Quero receber o aviso</button>
+          </form>
+          <p class="mapa-interesse__ok oculto" id="e1-interesse-ok" role="status"></p>
+          <p class="erro oculto" id="e1-interesse-erro" role="alert"></p>
         </div>
       </div>
     </div>

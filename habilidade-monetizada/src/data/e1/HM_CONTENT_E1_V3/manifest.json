@@ -1,0 +1,16 @@
+{
+ "content_version": "HM_CONTENT_E1_V3",
+ "selection_version": "HM_SELECTION_E1_V3",
+ "result_version": "HM_FREE_E1_V3",
+ "quiz_version": "HM_QUIZ_V2_21_PILOT",
+ "approved_at": "2026-11-25",
+ "files": {
+  "profiles.json": "512c4a8061e9ec88fb1209e901afdaab6daf250d4ec8b4945121a685a4b4bf5c",
+  "directional_interpretations.json": "2d0ba9cc13df169c99c92589f00b56087bd755785576e894499fb89d8030d8e5",
+  "profile_skills.json": "efae08a6b2df380a9db52fece08856c7a08cf447b7240bc744d446fa978fe99d",
+  "combined_skills.json": "cab0ff5866a41fd97eef7f5b0e6bb4709d80acdb79aee736ce12f5015e1973fc",
+  "opportunities.json": "3ce03b47cb1aff4fd7ae834c7668fa9a477de7680c586884f3c01bad72fbcbec",
+  "pair_curations.json": "9ccac23819475662991b0338576c6664323cda9d330980f837ccbc001724fd0f",
+  "import_corrections.json": "52f9ae6ec66209a969dd9025571ab02c2f82246956981b621f55f638ea8e7104"
+ }
+}

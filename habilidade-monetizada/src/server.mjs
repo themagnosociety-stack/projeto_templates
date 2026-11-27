@@ -24,9 +24,17 @@ import {
   getCombinationId,
 } from './domain/scoring.mjs'
 import { rankCombinedSkills, rankStrengths, rankApplications } from './domain/selection.mjs'
-import { buildFreeResult, assertResultIntegrity, IntegrityError } from './domain/result.mjs'
+import { assertResultIntegrity, IntegrityError } from './domain/result.mjs'
 import { prepararBanco } from './setup.mjs'
 import { envioLigado, enviar, montarResultado } from './email.mjs'
+import {
+  RESULTADO_LEGADO,
+  VERSOES_E1,
+  versaoDoResultado,
+  carregarConteudoE1,
+} from './e1/conteudo.mjs'
+import { selecionarE1, montarSnapshotE1, snapshotEmpate } from './e1/montagem.mjs'
+import { protegerResultado, protegerResultadosAntigos } from './e1/snapshot-legado.mjs'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const QUIZ_VERSION = process.env.QUIZ_VERSION || 'HM_QUIZ_V2_21_PILOT'
@@ -181,22 +189,17 @@ async function enviarResultadoPorEmail(session, result) {
     const site = (process.env.SITE_URL || '').replace(/\/+$/, '')
     const link = `${site}/r/${bruto}`
 
-    // Nomes e título saem do banco como estão cadastrados (§26).
-    const [dominante, complementar, interpretacao] = result.technicalTie
-      ? [null, null, null]
-      : await Promise.all([
-          db.profile.findUnique({ where: { code: result.dominantProfile } }),
-          db.profile.findUnique({ where: { code: result.secondaryProfile } }),
-          db.directionalInterpretation.findUnique({
-            where: { combinationId: result.combinationId },
-          }),
-        ])
-
+    // Nomes e título saem do snapshot do resultado, exatamente como a
+    // pessoa vê na tela (§26).
+    const snap = await protegerResultado(db, result)
+    const pub = snap.public
+    const e1 = pub.layout === 'e1'
     const { assunto, html, texto } = montarResultado({
       firstName: lead.firstName,
-      dominante: dominante?.name,
-      complementar: complementar?.name,
-      tituloCombinacao: interpretacao?.title,
+      dominante: pub.status === 'ok' ? (e1 ? pub.primary.name : pub.dominant.name) : null,
+      complementar: pub.status === 'ok' ? pub.secondary.name : null,
+      tituloCombinacao: pub.status === 'ok' ? pub.combination.title : null,
+      rotulos: e1 ? { dominante: 'principal', complementar: 'secundário' } : undefined,
       link,
     })
 
@@ -422,8 +425,17 @@ app.post('/api/quiz/finalize', async (req, res, next) => {
 
     const rank = resolveProfileRanking(scores, answers, profilesByQuestion)
 
+    // Versão do resultado que esta sessão recebe. Decidida antes de gravar,
+    // e gravada junto: a reabertura nunca depende da configuração atual.
+    const resultVersion = versaoDoResultado()
+    const conteudoE1 =
+      resultVersion === RESULTADO_LEGADO ? null : carregarConteudoE1(VERSOES_E1[resultVersion])
+
     // --- empate técnico: registra e para aqui (§48) ---
     if (rank.technicalTie) {
+      const snap = conteudoE1
+        ? snapshotEmpate(resultVersion, conteudoE1)
+        : snapshotEmpate(RESULTADO_LEGADO, null)
       const registrado = await db.quizResult.create({
         data: {
           sessionId: session.id,
@@ -431,6 +443,11 @@ app.post('/api/quiz/finalize', async (req, res, next) => {
           profileScores: scores,
           evidenceCounts,
           technicalTie: true,
+          resultVersion: snap.result_version,
+          contentVersion: snap.content_version,
+          selectionVersion: snap.selection_version,
+          resultSnapshot: JSON.stringify(snap),
+          snapshotAt: new Date(),
         },
       })
       await db.quizSession.update({
@@ -451,6 +468,40 @@ app.post('/api/quiz/finalize', async (req, res, next) => {
     const pairId = getPairId(dominant, secondary, pairs)
     const combinationId = getCombinationId(dominant, secondary)
 
+    // --- resultado novo (E1): seleção fixa e snapshot gravados juntos ---
+    if (conteudoE1) {
+      const alvo = { dominant, secondary, pairId, combinationId }
+      const ids = selecionarE1(conteudoE1, alvo)
+      const snap = montarSnapshotE1(conteudoE1, resultVersion, alvo, ids)
+
+      const registrado = await db.quizResult.create({
+        data: {
+          sessionId: session.id,
+          quizVersion: session.quizVersion,
+          profileScores: scores,
+          evidenceCounts,
+          dominantProfile: dominant,
+          secondaryProfile: secondary,
+          pairId,
+          combinationId,
+          technicalTie: false,
+          resultVersion,
+          contentVersion: conteudoE1.contentVersion,
+          selectionVersion: conteudoE1.selectionVersion,
+          resultSnapshot: JSON.stringify(snap),
+          snapshotAt: new Date(),
+        },
+      })
+      await db.quizSession.update({
+        where: { id: session.id },
+        data: { status: 'completed', completedAt: new Date() },
+      })
+      res.json({ status: 'completed' })
+      enviarResultadoPorEmail(session, registrado)
+      return
+    }
+
+    // --- resultado antigo (RESULT_VERSION=HM_FREE_LEGACY_V1) ---
     const interpretation = await db.directionalInterpretation.findUnique({
       where: { combinationId },
     })
@@ -493,6 +544,8 @@ app.post('/api/quiz/finalize', async (req, res, next) => {
         selectedApplicationIds: applications.map((a) => a.applicationId),
       },
     })
+    // Congela o texto na hora, como nos resultados novos.
+    await protegerResultado(db, registrado)
 
     await db.quizSession.update({
       where: { id: session.id },
@@ -532,42 +585,64 @@ app.get('/api/quiz/result', async (req, res, next) => {
     const lead = session.leadId ? await db.lead.findUnique({ where: { id: session.leadId } }) : null
     const firstName = lead?.firstName || ''
 
-    if (result.technicalTie) {
-      return res.json(buildFreeResult({ result, firstName }))
-    }
-
-    // Busca por identificador, sem filtrar por status: conteúdo desativado
-    // depois não pode sumir de um resultado já gerado (§31).
-    const [dominantProfile, secondaryProfile, interpretation, skills, strengths, applications] =
-      await Promise.all([
-        db.profile.findUnique({ where: { code: result.dominantProfile } }),
-        db.profile.findUnique({ where: { code: result.secondaryProfile } }),
-        db.directionalInterpretation.findUnique({ where: { combinationId: result.combinationId } }),
-        db.combinedSkill.findMany({ where: { combinedSkillId: { in: result.selectedSkillIds } } }),
-        db.directionalStrength.findMany({
-          where: { strengthId: { in: result.selectedStrengthIds } },
-        }),
-        db.application.findMany({ where: { applicationId: { in: result.selectedApplicationIds } } }),
-      ])
-
-    // O banco devolve em ordem arbitrária: reordena pela ordem gravada.
-    const inOrder = (rows, ids, key) => ids.map((id) => rows.find((r) => r[key] === id)).filter(Boolean)
-
-    res.json(
-      buildFreeResult({
-        result,
-        dominantProfile,
-        secondaryProfile,
-        interpretation,
-        skills: inOrder(skills, result.selectedSkillIds, 'combinedSkillId'),
-        strengths: inOrder(strengths, result.selectedStrengthIds, 'strengthId'),
-        applications: inOrder(applications, result.selectedApplicationIds, 'applicationId'),
-        firstName,
-      }),
-    )
+    // Reabre pelo snapshot: o texto é o que foi entregue, qualquer que seja
+    // o conteúdo ou a configuração de hoje. Resultados antigos sem snapshot
+    // ganham um agora, montado exatamente como a tela antiga montava.
+    const snap = await protegerResultado(db, result)
+    res.json({ ...snap.public, firstName })
   } catch (err) {
     next(err)
   }
+})
+
+// ---------------------------------------------------------------------------
+// Lista de interesse do Mapa (enquanto ele não abre)
+// ---------------------------------------------------------------------------
+
+const EMAIL_OK = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+
+/**
+ * Registra o interesse no Mapa. Quem fez o quiz com e-mail entra com um clique
+ * (o e-mail vem do cadastro, pela sessão ou pelo link); quem fez sem se
+ * identificar informa nome e e-mail. Pedir de novo não duplica.
+ */
+app.post('/api/mapa/interesse', async (req, res, next) => {
+  try {
+    const { session_token, acesso } = req.body || {}
+    const session = acesso
+      ? await sessionFromAccessToken(acesso)
+      : await sessionFromToken(session_token)
+    if (!session) return res.status(401).json({ error: 'Sessão inválida ou expirada.' })
+
+    const lead = session.leadId ? await db.lead.findUnique({ where: { id: session.leadId } }) : null
+    const email = (lead?.email || String(req.body?.email || '')).toLowerCase().trim()
+    const firstName = (lead?.firstName || String(req.body?.firstName || '')).trim().slice(0, 120) || null
+    if (!EMAIL_OK.test(email) || email.length > 190) {
+      return res.status(400).json({ error: 'Informe um e-mail válido.', code: 'EMAIL' })
+    }
+
+    const result = await db.quizResult.findUnique({ where: { sessionId: session.id }, select: { id: true } })
+    const antes = await db.mapInterest.findUnique({ where: { email } })
+    await db.mapInterest.upsert({
+      where: { email },
+      create: { email, firstName, leadId: lead?.id || null, quizResultId: result?.id || null },
+      update: { firstName: firstName || antes?.firstName || null },
+    })
+    res.json({ ok: true, already: Boolean(antes) })
+  } catch (err) {
+    next(err)
+  }
+})
+
+/** O que a tela inicial precisa saber da configuração (sem nada interno). */
+app.get('/api/quiz/config', (_req, res) => {
+  let layout = 'e1'
+  try {
+    layout = versaoDoResultado() === RESULTADO_LEGADO ? 'legacy' : 'e1'
+  } catch {
+    /* versão inválida: a finalização vai recusar; a tela inicial segue com o texto novo */
+  }
+  res.json({ layout })
 })
 
 // ---------------------------------------------------------------------------
@@ -638,6 +713,11 @@ async function tentarPrepararBanco() {
     banco.pronto = true
     banco.erro = null
     console.log('banco pronto.')
+    // Congela o texto dos resultados antigos. Roda depois de liberar a API:
+    // um resultado aberto antes de ser protegido é protegido na própria abertura.
+    protegerResultadosAntigos(db).catch((err) =>
+      console.error('falha ao proteger resultados antigos:', err.message),
+    )
   } catch (err) {
     banco.erro = err.message
     banco.pronto = false

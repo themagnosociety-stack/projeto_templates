@@ -1,0 +1,962 @@
+[
+ {
+  "opportunity_id": "RE004",
+  "title": "Planilhas simples sob encomenda",
+  "delivery": "Planilha pronta para organizar uma necessidade específica, como gastos, estoque, pedidos ou entregas.",
+  "typical_request": "Preciso controlar encomendas, pagamentos e entregas.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já sabe usar Excel ou Google Sheets, inclusive fórmulas.",
+  "opportunity_family": "planilhas",
+  "anchor_skill_ids": [
+   "EST_ORG_INFO"
+  ],
+  "support_skill_ids": [
+   "EST_PLANEJAMENTO",
+   "EST_MAPEAMENTO",
+   "SOL_MELHORIA_PROCESSO",
+   "CS_CRI_SOL_02"
+  ],
+  "status": "active"
+ },
+ {
+  "opportunity_id": "RE006",
+  "title": "Planilha financeira pronta e nichada",
+  "delivery": "Planilha padronizada para uma necessidade financeira organizacional específica, vendida a vários compradores.",
+  "typical_request": "Quero uma planilha para acompanhar os gastos da reforma.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já sabe montar planilhas com fórmulas e tem disposição para divulgar um produto digital.",
+  "opportunity_family": "planilhas",
+  "anchor_skill_ids": [
+   "EST_ORG_INFO"
+  ],
+  "support_skill_ids": [
+   "EST_PLANEJAMENTO",
+   "CRI_DESENV_PRODUTO",
+   "CS_CRI_REA_05",
+   "PIO_EXPERIMENTO_COMERCIAL"
+  ],
+  "status": "active"
+ },
+ {
+  "opportunity_id": "RE009",
+  "title": "Roteiro de viagem personalizado",
+  "delivery": "Roteiro por dia, com passeios, regiões, deslocamentos e ordem das atividades ajustados ao estilo e orçamento da viagem.",
+  "typical_request": "Vou passar 7 dias em Buenos Aires; quero um roteiro organizado para aproveitar bem cada região.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já gosta de pesquisar destinos e consegue checar informações em fontes atualizadas.",
+  "opportunity_family": "pesquisa_organização",
+  "anchor_skill_ids": [
+   "EST_PESQUISA_APLICADA",
+   "EST_PLANEJAMENTO",
+   "EST_ORG_INFO"
+  ],
+  "support_skill_ids": [
+   "REA_SEQUENCIAMENTO",
+   "EST_COMPARACAO",
+   "CRI_CURADORIA",
+   "CS_EST_CRI_02",
+   "CS_EST_COM_04",
+   "CS_EST_PIO_02"
+  ],
+  "status": "active"
+ },
+ {
+  "opportunity_id": "RE010",
+  "title": "Planner digital para uma necessidade específica",
+  "delivery": "Planner digital ou PDF para organização de uma rotina ou processo delimitado.",
+  "typical_request": "Quero um planner de estudos para o ENEM.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já sabe usar uma ferramenta de design e tem disposição para divulgar um produto digital.",
+  "opportunity_family": "produtos_digitais",
+  "anchor_skill_ids": [
+   "CRI_COMPOSICAO",
+   "EST_PLANEJAMENTO"
+  ],
+  "support_skill_ids": [
+   "REA_ORGANIZACAO_TAREFAS",
+   "CRI_DESENV_PRODUTO",
+   "CS_CRI_REA_05"
+  ],
+  "status": "active"
+ },
+ {
+  "opportunity_id": "RE012",
+  "title": "Revisão de textos",
+  "delivery": "Texto revisado, com correções de português e ajustes de clareza, preservando o conteúdo do autor.",
+  "typical_request": "Terminei meu artigo e quero revisar o português antes da entrega.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já domina bem a língua portuguesa e a gramática.",
+  "opportunity_family": "documentos",
+  "anchor_skill_ids": [
+   "COM_COMUNICACAO_ESCRITA"
+  ],
+  "support_skill_ids": [
+   "CRI_REFINAMENTO",
+   "CS_CRI_REA_04",
+   "COM_ADAPTACAO_LING"
+  ],
+  "status": "active"
+ },
+ {
+  "opportunity_id": "RE021",
+  "title": "Criação e reformatação de apresentações",
+  "delivery": "Slides organizados a partir de conteúdo já fornecido ou apresentação existente revisada.",
+  "typical_request": "Já tenho o conteúdo do TCC, quero slides organizados e bonitos.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já sabe usar Canva, PowerPoint ou Google Slides.",
+  "opportunity_family": "design_documentos",
+  "anchor_skill_ids": [
+   "CRI_COMPOSICAO",
+   "EST_ORG_INFO"
+  ],
+  "support_skill_ids": [
+   "CRI_NARRATIVA",
+   "COM_SINTESE_RECEPTOR",
+   "CS_EST_CRI_05",
+   "CS_EST_COM_02",
+   "CS_CRI_SOL_02"
+  ],
+  "status": "active"
+ },
+ {
+  "opportunity_id": "RE024",
+  "title": "Convites digitais personalizados",
+  "delivery": "Convite digital com nome, data, horário, local e tema, pronto para enviar.",
+  "typical_request": "Quero um convite digital para a festa de 5 anos da minha filha.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já sabe usar uma ferramenta de design, como o Canva.",
+  "opportunity_family": "festas_design",
+  "anchor_skill_ids": [
+   "CRI_PERSONALIZACAO",
+   "CRI_COMPOSICAO"
+  ],
+  "support_skill_ids": [
+   "CRI_IDENTIDADE",
+   "CS_CRI_REA_01"
+  ],
+  "status": "active"
+ },
+ {
+  "opportunity_id": "RE025",
+  "title": "Logo básico para negócio iniciante",
+  "delivery": "Logo simples e pacote visual inicial de escopo fechado, sem projeto de branding completo.",
+  "typical_request": "Estou vendendo bolos e quero um logo simples para divulgação.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já tem prática com design e uma ferramenta como Canva ou Illustrator.",
+  "opportunity_family": "design_identidade",
+  "anchor_skill_ids": [
+   "CRI_CONCEITUACAO",
+   "CRI_IDENTIDADE",
+   "CRI_COMPOSICAO"
+  ],
+  "support_skill_ids": [
+   "CRI_PERSONALIZACAO",
+   "CRI_DIFERENCIACAO",
+   "CS_EST_CRI_04",
+   "CS_CRI_CMD_01",
+   "CS_CRI_CMD_04"
+  ],
+  "status": "active"
+ },
+ {
+  "opportunity_id": "RE028",
+  "title": "Tratamento de fotos de produtos",
+  "delivery": "Pacote de imagens com ajustes de luz, cor, enquadramento, recorte ou fundo.",
+  "typical_request": "Tenho fotos de 20 produtos; quero padronizá-las para a loja.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já tem prática com edição de imagens ou aplicativos de remoção de fundo.",
+  "opportunity_family": "video_imagem",
+  "anchor_skill_ids": [
+   "CRI_COMPOSICAO",
+   "REA_PRODUCAO"
+  ],
+  "support_skill_ids": [
+   "CRI_REFINAMENTO",
+   "CS_CRI_CMD_04",
+   "CS_CRI_SOL_02"
+  ],
+  "status": "active"
+ },
+ {
+  "opportunity_id": "RE029",
+  "title": "Capas para vídeos do YouTube",
+  "delivery": "Miniaturas prontas a partir do tema, título, fotos e identidade do canal.",
+  "typical_request": "Gravei um vídeo; preciso de uma capa clara e atraente.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já sabe usar uma ferramenta de design, como o Canva.",
+  "opportunity_family": "video_imagem",
+  "anchor_skill_ids": [
+   "CRI_COMPOSICAO",
+   "CRI_CONCEITUACAO"
+  ],
+  "support_skill_ids": [
+   "CRI_DIFERENCIACAO",
+   "PIO_EXPERIMENTACAO",
+   "CS_CRI_PIO_01",
+   "CS_CRI_PIO_03"
+  ],
+  "status": "active"
+ },
+ {
+  "opportunity_id": "RE030",
+  "title": "Refazer currículo",
+  "delivery": "Currículo reorganizado, escrito com clareza, em um formato limpo e fácil de ler.",
+  "typical_request": "Meu currículo está desatualizado; quero começar a mandar para vagas.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já escreve com clareza e sabe usar um editor de documentos.",
+  "opportunity_family": "documentos",
+  "anchor_skill_ids": [
+   "COM_COMUNICACAO_ESCRITA",
+   "EST_ORG_INFO"
+  ],
+  "support_skill_ids": [
+   "EST_SINTESE",
+   "COM_SINTESE_RECEPTOR",
+   "CS_EST_COM_02",
+   "CS_CRI_COM_04"
+  ],
+  "status": "active"
+ },
+ {
+  "opportunity_id": "RE031",
+  "title": "Cardápios digitais",
+  "delivery": "Cardápio visualmente claro a partir de produtos e preços fornecidos, pronto para compartilhar.",
+  "typical_request": "Tenho produtos e preços; preciso de um cardápio fácil de mandar aos clientes.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já sabe usar uma ferramenta de design, como o Canva.",
+  "opportunity_family": "design_documentos",
+  "anchor_skill_ids": [
+   "CRI_COMPOSICAO",
+   "EST_ORG_INFO"
+  ],
+  "support_skill_ids": [
+   "CRI_IDENTIDADE",
+   "CS_CRI_SOL_02"
+  ],
+  "status": "active"
+ },
+ {
+  "opportunity_id": "RE032",
+  "title": "Edição de vídeos curtos",
+  "delivery": "Vídeo curto já gravado, editado com cortes, ritmo, textos e ajustes básicos.",
+  "typical_request": "Gravei três vídeos no celular; quero que fiquem prontos para postar.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já tem prática com algum aplicativo de edição de vídeo.",
+  "opportunity_family": "video_imagem",
+  "anchor_skill_ids": [
+   "CRI_COMPOSICAO",
+   "CRI_NARRATIVA"
+  ],
+  "support_skill_ids": [
+   "REA_PRODUCAO",
+   "REA_EXECUCAO_PRAZO",
+   "CS_CRI_COM_04",
+   "CS_CRI_PIO_03"
+  ],
+  "status": "active"
+ },
+ {
+  "opportunity_id": "RE039",
+  "title": "Suporte de tecnologia por videochamada",
+  "delivery": "Ajuda pontual para resolver problemas simples de aparelhos, aplicativos ou contas, por videochamada.",
+  "typical_request": "Não consigo configurar um aplicativo; dá para me orientar por chamada?",
+  "public_condition": "Essa possibilidade faz mais sentido se você já resolve com facilidade problemas de celular, computador e aplicativos.",
+  "opportunity_family": "tecnologia_suporte",
+  "anchor_skill_ids": [
+   "SOL_DIAGNOSTICO",
+   "COM_EXPLICACAO"
+  ],
+  "support_skill_ids": [
+   "SOL_TESTE_HIPOTESES",
+   "COM_PERGUNTAS",
+   "COM_ADAPTACAO_LING",
+   "CS_COM_SOL_06",
+   "CS_COM_SOL_04",
+   "CS_COM_SOL_02",
+   "CS_PIO_SOL_02"
+  ],
+  "status": "active"
+ },
+ {
+  "opportunity_id": "RE056",
+  "title": "Configuração do WhatsApp Business",
+  "delivery": "Configuração pontual de perfil, catálogo, etiquetas e mensagens de um pequeno negócio.",
+  "typical_request": "Quero deixar o WhatsApp Business do negócio organizado.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já conhece bem os recursos do WhatsApp Business.",
+  "opportunity_family": "presenca_digital",
+  "anchor_skill_ids": [
+   "EST_ORG_INFO",
+   "SOL_MELHORIA_PROCESSO"
+  ],
+  "support_skill_ids": [
+   "COM_COMUNICACAO_ESCRITA",
+   "CS_REA_SOL_02"
+  ],
+  "status": "active"
+ },
+ {
+  "opportunity_id": "RE062",
+  "title": "Aulas particulares",
+  "delivery": "Aula individual ou em pequeno grupo sobre um conteúdo que a pessoa domina; exemplos: matérias escolares, Excel, IA e outras habilidades.",
+  "typical_request": "Preciso de uma aula para aprender fórmulas básicas no Excel.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já domina o conteúdo que vai ensinar.",
+  "opportunity_family": "ensino",
+  "anchor_skill_ids": [
+   "COM_EXPLICACAO",
+   "COM_ESCUTA",
+   "COM_ADAPTACAO_LING"
+  ],
+  "support_skill_ids": [
+   "COM_FEEDBACK",
+   "EST_PLANEJAMENTO",
+   "CS_COM_SOL_04",
+   "CS_EST_COM_01"
+  ],
+  "status": "active"
+ },
+ {
+  "opportunity_id": "RE067",
+  "title": "Vídeos UGC para marcas",
+  "delivery": "Vídeos curtos de demonstração realista de produto, entregues à marca para divulgação.",
+  "typical_request": "Precisamos de três vídeos mostrando como usar o produto.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já se sente à vontade gravando vídeos e falando para a câmera.",
+  "opportunity_family": "video_imagem",
+  "anchor_skill_ids": [
+   "COM_EXPLICACAO",
+   "COM_APRESENTACAO_ORAL"
+  ],
+  "support_skill_ids": [
+   "CRI_NARRATIVA",
+   "CS_COM_PIO_02",
+   "CS_CRI_COM_01",
+   "CS_CRI_COM_05"
+  ],
+  "status": "active"
+ },
+ {
+  "opportunity_id": "RE068",
+  "title": "Correção de planilhas com erro",
+  "delivery": "Planilha existente revisada e corrigida quando fórmulas, referências e totais falham.",
+  "typical_request": "Minha planilha está calculando o total errado.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já conhece bem fórmulas de Excel ou Google Sheets.",
+  "opportunity_family": "planilhas",
+  "anchor_skill_ids": [
+   "SOL_DIAGNOSTICO",
+   "SOL_REPARO"
+  ],
+  "support_skill_ids": [
+   "SOL_CAUSA_RAIZ",
+   "SOL_TESTE_HIPOTESES",
+   "SOL_OTIMIZACAO_FUNC",
+   "CS_EST_SOL_03",
+   "CS_PIO_SOL_01",
+   "CS_PIO_SOL_02"
+  ],
+  "status": "active"
+ },
+ {
+  "opportunity_id": "RE069",
+  "title": "Cadastro de produtos em marketplaces",
+  "delivery": "Pacote fechado de cadastros com fotos, títulos, descrições, preços e variações fornecidos pelo vendedor.",
+  "typical_request": "Tenho 60 produtos para cadastrar na plataforma.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já tem familiaridade com o painel de vendedor do Mercado Livre, da Shopee ou de outro marketplace.",
+  "opportunity_family": "operacao_digital",
+  "anchor_skill_ids": [
+   "REA_PRODUCAO",
+   "EST_ORG_INFO"
+  ],
+  "support_skill_ids": [
+   "REA_EXECUCAO_PRAZO",
+   "REA_GESTAO_PENDENCIAS",
+   "COM_COMUNICACAO_ESCRITA"
+  ],
+  "status": "active"
+ },
+ {
+  "opportunity_id": "RE075",
+  "title": "Suporte de informática no bairro",
+  "delivery": "Ajuda presencial com problemas simples de computador, internet e impressora, restrita ao conhecimento disponível.",
+  "typical_request": "Minha impressora parou de conectar ao computador.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já resolve com facilidade problemas de computador, internet e impressora e pode atender presencialmente.",
+  "opportunity_family": "tecnologia_suporte",
+  "anchor_skill_ids": [
+   "SOL_DIAGNOSTICO",
+   "SOL_REPARO"
+  ],
+  "support_skill_ids": [
+   "SOL_TESTE_HIPOTESES",
+   "SOL_MANUTENCAO",
+   "CS_PIO_SOL_02",
+   "CS_PIO_SOL_03",
+   "CS_PIO_SOL_04"
+  ],
+  "status": "active"
+ },
+ {
+  "opportunity_id": "RE077",
+  "title": "Configuração do Perfil da Empresa no Google",
+  "delivery": "Criação ou organização de categoria, horário, contato, fotos e dados básicos de um negócio elegível.",
+  "typical_request": "Meu negócio não aparece direito no Google.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já conhece o Perfil da Empresa no Google e suas regras.",
+  "opportunity_family": "presenca_digital",
+  "anchor_skill_ids": [
+   "EST_ORG_INFO"
+  ],
+  "support_skill_ids": [
+   "COM_COMUNICACAO_ESCRITA",
+   "SOL_VERIFICACAO"
+  ],
+  "status": "active"
+ },
+ {
+  "opportunity_id": "RE078",
+  "title": "Formatação de trabalhos nas normas ABNT",
+  "delivery": "Trabalho já escrito, formatado conforme as normas aplicáveis e orientações da instituição.",
+  "typical_request": "O TCC está pronto; preciso formatá-lo antes da entrega.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já conhece as normas da ABNT e usa bem o Word ou o Google Docs.",
+  "opportunity_family": "documentos",
+  "anchor_skill_ids": [
+   "EST_ORG_INFO",
+   "REA_PRODUCAO"
+  ],
+  "support_skill_ids": [
+   "REA_EXECUCAO_PRAZO",
+   "REA_FINALIZACAO",
+   "SOL_VERIFICACAO",
+   "CS_CRI_REA_04"
+  ],
+  "status": "active"
+ },
+ {
+  "opportunity_id": "RE079",
+  "title": "Correção de redações para ENEM e vestibular",
+  "delivery": "Redação avaliada conforme os critérios da prova, com comentários concretos de melhoria.",
+  "typical_request": "Quero receber a correção da minha redação com os pontos que preciso melhorar.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já domina os critérios de correção do ENEM e escreve muito bem.",
+  "opportunity_family": "ensino",
+  "anchor_skill_ids": [
+   "COM_EXPLICACAO",
+   "COM_COMUNICACAO_ESCRITA",
+   "COM_FEEDBACK"
+  ],
+  "support_skill_ids": [
+   "SOL_DIAGNOSTICO",
+   "CS_COM_SOL_04"
+  ],
+  "status": "active"
+ },
+ {
+  "opportunity_id": "RE082",
+  "title": "Digitalização e organização de documentos e recordações",
+  "delivery": "Digitalização, digitação, nomeação e organização de materiais físicos em arquivos digitais.",
+  "typical_request": "Tenho o caderno de receitas da minha avó; queria um arquivo organizado.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já tem um scanner ou um bom aplicativo de digitalização e cuidado com documentos.",
+  "opportunity_family": "memoria",
+  "anchor_skill_ids": [
+   "EST_ORG_INFO",
+   "REA_PRODUCAO"
+  ],
+  "support_skill_ids": [
+   "REA_SEQUENCIAMENTO"
+  ],
+  "status": "active"
+ },
+ {
+  "opportunity_id": "RE083",
+  "title": "Tradução de textos",
+  "delivery": "Tradução de materiais simples, como currículos, descrições ou textos não juramentados.",
+  "typical_request": "Preciso traduzir meu currículo para inglês.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já domina bem outro idioma, além do português.",
+  "opportunity_family": "documentos",
+  "anchor_skill_ids": [
+   "COM_COMUNICACAO_ESCRITA",
+   "COM_ADAPTACAO_LING"
+  ],
+  "support_skill_ids": [
+   "CS_CRI_COM_04"
+  ],
+  "status": "active"
+ },
+ {
+  "opportunity_id": "RE084",
+  "title": "Diagramação de e-books e apostilas",
+  "delivery": "Conteúdo já escrito, diagramado em arquivo visualmente organizado com páginas, títulos e imagens.",
+  "typical_request": "Meu e-book está no Word; quero um PDF organizado e bonito.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já sabe usar uma ferramenta de diagramação ou design.",
+  "opportunity_family": "design_documentos",
+  "anchor_skill_ids": [
+   "CRI_COMPOSICAO",
+   "EST_ORG_INFO"
+  ],
+  "support_skill_ids": [
+   "REA_PRODUCAO",
+   "CRI_REFINAMENTO",
+   "CS_CRI_SOL_02",
+   "CS_CRI_CMD_04"
+  ],
+  "status": "active"
+ },
+ {
+  "opportunity_id": "RE085",
+  "title": "Assessoria no dia de festas e casamentos",
+  "delivery": "Coordenação de fornecedores, horários e imprevistos no dia do evento, a partir de um cronograma combinado.",
+  "typical_request": "Quero alguém que cuide de tudo no dia do casamento, para eu não me preocupar.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já tem disponibilidade em fins de semana e alguma experiência com eventos.",
+  "opportunity_family": "eventos",
+  "anchor_skill_ids": [
+   "CMD_COORD_TAREFAS",
+   "CMD_ACOMP_RESP",
+   "CMD_COORD_EVENTO",
+   "CMD_RESPOSTA_IMPREV"
+  ],
+  "support_skill_ids": [
+   "CMD_CONDUCAO_REUNIAO",
+   "EST_PLANEJAMENTO",
+   "REA_EXECUCAO_PRAZO",
+   "COM_ALINHAMENTO",
+   "CS_CMD_SOL_02",
+   "CS_CMD_PIO_05",
+   "CS_REA_CMD_02",
+   "CS_REA_SOL_01"
+  ],
+  "status": "active"
+ },
+ {
+  "opportunity_id": "RE087",
+  "title": "Kit digital personalizado para festas",
+  "delivery": "Conjunto coordenado de convite, tags, etiquetas, toppers e peças digitais para imprimir.",
+  "typical_request": "Quero um kit completo com o mesmo tema do convite.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já sabe usar uma ferramenta de design e preparar arquivos para impressão.",
+  "opportunity_family": "festas_design",
+  "anchor_skill_ids": [
+   "CRI_PERSONALIZACAO",
+   "CRI_COMPOSICAO",
+   "CRI_CONCEITUACAO"
+  ],
+  "support_skill_ids": [
+   "CRI_IDENTIDADE",
+   "CS_CRI_CMD_04",
+   "CS_CRI_REA_01",
+   "CS_CRI_REA_05"
+  ],
+  "status": "active"
+ },
+ {
+  "opportunity_id": "RE088",
+  "title": "Montagem de vídeo de aniversário, casamento ou viagem",
+  "delivery": "Vídeo curto a partir de fotografias e gravações pessoais, pronto para compartilhar ou guardar.",
+  "typical_request": "Tenho fotos e vídeos da viagem e queria montar uma lembrança de alguns minutos.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já tem prática com algum aplicativo de edição de vídeo.",
+  "opportunity_family": "memoria",
+  "anchor_skill_ids": [
+   "CRI_PERSONALIZACAO",
+   "CRI_COMPOSICAO",
+   "CRI_NARRATIVA"
+  ],
+  "support_skill_ids": [
+   "CRI_CURADORIA",
+   "EST_ORG_INFO",
+   "CS_CRI_COM_02"
+  ],
+  "status": "active"
+ },
+ {
+  "opportunity_id": "RE089",
+  "title": "Restauração e melhoria de fotos antigas",
+  "delivery": "Fotos digitalizadas com correções de manchas, riscos, contraste, cor e pequenos defeitos.",
+  "typical_request": "Esta foto dos meus avós está manchada; dá para recuperá-la?",
+  "public_condition": "Essa possibilidade faz mais sentido se você já tem prática com edição de imagens.",
+  "opportunity_family": "memoria",
+  "anchor_skill_ids": [
+   "SOL_REPARO",
+   "CRI_REFINAMENTO"
+  ],
+  "support_skill_ids": [
+   "CS_CRI_SOL_01"
+  ],
+  "status": "active"
+ },
+ {
+  "opportunity_id": "RE090",
+  "title": "Montagem de álbum digital",
+  "delivery": "Álbum organizado e diagramado com fotos do cliente, pronto para visualizar ou mandar imprimir.",
+  "typical_request": "Tenho fotos do primeiro ano do meu filho; queria transformá-las em um álbum.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já sabe usar uma ferramenta de design ou de diagramação.",
+  "opportunity_family": "memoria",
+  "anchor_skill_ids": [
+   "CRI_COMPOSICAO",
+   "CRI_PERSONALIZACAO",
+   "EST_ORG_INFO"
+  ],
+  "support_skill_ids": [
+   "CRI_CURADORIA",
+   "CRI_NARRATIVA",
+   "CS_CRI_COM_02"
+  ],
+  "status": "active"
+ },
+ {
+  "opportunity_id": "RE091",
+  "title": "Configuração de celular novo e transferência de arquivos",
+  "delivery": "Configuração assistida do celular, contas, contatos, fotos e aplicativos após backup adequado.",
+  "typical_request": "Comprei um celular novo; preciso transferir WhatsApp, fotos e contatos.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já conhece bem Android ou iPhone e sabe fazer backup e transferência de dados.",
+  "opportunity_family": "tecnologia_suporte",
+  "anchor_skill_ids": [
+   "REA_SEQUENCIAMENTO",
+   "COM_EXPLICACAO"
+  ],
+  "support_skill_ids": [
+   "EST_ORG_INFO",
+   "SOL_DIAGNOSTICO",
+   "SOL_VERIFICACAO",
+   "CS_COM_SOL_04"
+  ],
+  "status": "active"
+ },
+ {
+  "opportunity_id": "RE092",
+  "title": "Kit de festa imprimível para vender",
+  "delivery": "Kit digital padronizado para uma ocasião, com peças coordenadas para editar ou imprimir.",
+  "typical_request": "Quero um kit pronto de dinossauros para imprimir.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já sabe usar uma ferramenta de design e tem disposição para divulgar um produto digital.",
+  "opportunity_family": "festas_design",
+  "anchor_skill_ids": [
+   "CRI_COMPOSICAO",
+   "CRI_CONCEITUACAO"
+  ],
+  "support_skill_ids": [
+   "CRI_DESENV_PRODUTO",
+   "CS_CRI_REA_05",
+   "CS_CRI_CMD_04",
+   "PIO_EXPERIMENTO_COMERCIAL"
+  ],
+  "status": "active"
+ },
+ {
+  "opportunity_id": "RE093",
+  "title": "Personal organizer residencial",
+  "delivery": "Organização de espaço da casa com escopo definido, como guarda-roupa, cozinha ou despensa.",
+  "typical_request": "Meu guarda-roupa está desorganizado; preciso de ajuda para separar e arrumar.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já pode atender presencialmente e tem jeito para organizar espaços.",
+  "opportunity_family": "organizacao_presencial",
+  "anchor_skill_ids": [
+   "EST_PLANEJAMENTO"
+  ],
+  "support_skill_ids": [
+   "SOL_OTIMIZACAO_FUNC",
+   "SOL_ADAPT_FUNCIONAL",
+   "CRI_PERSONALIZACAO",
+   "PIO_DESCOBERTA_USO"
+  ],
+  "status": "active"
+ },
+ {
+  "opportunity_id": "RE094",
+  "title": "Organização de mudança",
+  "delivery": "Apoio na separação e identificação de itens, etapas, caixas e desempacotamento, com escopo limitado.",
+  "typical_request": "Vou me mudar; preciso de ajuda para separar e organizar caixas.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já pode atender presencialmente e tem disposição física para o trabalho.",
+  "opportunity_family": "organizacao_presencial",
+  "anchor_skill_ids": [
+   "EST_PLANEJAMENTO",
+   "REA_SEQUENCIAMENTO",
+   "CMD_COORD_TAREFAS"
+  ],
+  "support_skill_ids": [
+   "CMD_ACOMP_RESP",
+   "CMD_COORD_EVENTO",
+   "REA_EXECUCAO_PRAZO",
+   "CS_EST_CMD_03",
+   "CS_REA_CMD_02",
+   "CS_REA_SOL_01"
+  ],
+  "status": "active"
+ },
+ {
+  "opportunity_id": "RE095",
+  "title": "Recepção ou apoio de evento por diária",
+  "delivery": "Apoio presencial por período definido: receber convidados, conferir lista, orientar e auxiliar a equipe.",
+  "typical_request": "Preciso de duas pessoas por seis horas para receber os convidados.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já tem disponibilidade em fins de semana e gosta de lidar com o público.",
+  "opportunity_family": "eventos",
+  "anchor_skill_ids": [
+   "COM_RELACIONAMENTO"
+  ],
+  "support_skill_ids": [
+   "COM_ESCUTA",
+   "COM_EXPLICACAO",
+   "REA_EXECUCAO_PRAZO",
+   "CS_REA_COM_01",
+   "CS_REA_SOL_01"
+  ],
+  "status": "active"
+ },
+ {
+  "opportunity_id": "RE096",
+  "title": "Assistente virtual para pequenos negócios",
+  "delivery": "Pacote pontual e de escopo definido: organizar agenda, responder e-mails, acompanhar retornos de clientes e fornecedores ou montar planilhas de controle.",
+  "typical_request": "Preciso de alguém por 10 horas este mês para organizar minha agenda e cobrar os retornos dos fornecedores.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já tem facilidade para se organizar e usa bem e-mail, agenda e planilhas online.",
+  "opportunity_family": "assistencia_administrativa",
+  "anchor_skill_ids": [
+   "REA_ORGANIZACAO_TAREFAS",
+   "REA_GESTAO_PENDENCIAS",
+   "CMD_ACOMP_RESP"
+  ],
+  "support_skill_ids": [
+   "CMD_COORD_TAREFAS",
+   "COM_COMUNICACAO_ESCRITA",
+   "EST_ORG_INFO",
+   "REA_EXECUCAO_PRAZO",
+   "CS_REA_COM_05",
+   "CS_REA_COM_02",
+   "CS_COM_CMD_05"
+  ],
+  "status": "active"
+ },
+ {
+  "opportunity_id": "RE097",
+  "title": "Revenda de desapegos e brechó online",
+  "delivery": "Compra, seleção, fotos e venda online de roupas e objetos usados em bom estado.",
+  "typical_request": "Tem essa jaqueta no tamanho M? Faz por quanto?",
+  "public_condition": "Essa possibilidade faz mais sentido se você já pode investir um pouco em peças e tem onde guardá-las.",
+  "opportunity_family": "revenda",
+  "anchor_skill_ids": [
+   "PIO_DESC_OPORT",
+   "PIO_EXPERIMENTACAO",
+   "PIO_EXPERIMENTO_COMERCIAL"
+  ],
+  "support_skill_ids": [
+   "PIO_ADAPTACAO",
+   "EST_PESQUISA_APLICADA",
+   "CRI_CURADORIA",
+   "CRI_COMPOSICAO",
+   "COM_COMUNICACAO_ESCRITA",
+   "CS_REA_PIO_01",
+   "CS_REA_PIO_05",
+   "CS_COM_PIO_05",
+   "CS_EST_PIO_04"
+  ],
+  "status": "active"
+ },
+ {
+  "opportunity_id": "RE098",
+  "title": "Otimização de anúncios em marketplaces",
+  "delivery": "Revisão de anúncios que já estão no ar: títulos, fotos, descrições e preço, com ajustes testados para aumentar as vendas.",
+  "typical_request": "Meus anúncios têm visita, mas quase não vendem. Você revisa os 20 principais?",
+  "public_condition": "Essa possibilidade faz mais sentido se você já conhece como funcionam os anúncios e a busca do Mercado Livre, da Shopee ou da Amazon.",
+  "opportunity_family": "marketplace",
+  "anchor_skill_ids": [
+   "SOL_DIAGNOSTICO",
+   "SOL_OTIMIZACAO_FUNC",
+   "PIO_EXPERIMENTACAO"
+  ],
+  "support_skill_ids": [
+   "SOL_TESTE_HIPOTESES",
+   "EST_PESQUISA_APLICADA",
+   "COM_COMUNICACAO_ESCRITA",
+   "CS_EST_PIO_03",
+   "CS_EST_PIO_01",
+   "CS_EST_SOL_02",
+   "CS_PIO_SOL_02",
+   "CS_PIO_SOL_05",
+   "CS_COM_PIO_03",
+   "CS_REA_PIO_01"
+  ],
+  "status": "active"
+ },
+ {
+  "opportunity_id": "RE099",
+  "title": "Pequenos reparos domésticos",
+  "delivery": "Consertos simples em casa: fixar prateleiras e quadros, regular portas e gavetas, trocar torneiras, sifões e vedações.",
+  "typical_request": "Preciso fixar duas prateleiras e trocar a torneira da cozinha.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já sabe fazer pequenos reparos com segurança e tem ferramentas básicas.",
+  "opportunity_family": "casa_reparos",
+  "anchor_skill_ids": [
+   "SOL_DIAGNOSTICO",
+   "SOL_REPARO"
+  ],
+  "support_skill_ids": [
+   "SOL_TESTE_HIPOTESES",
+   "SOL_VERIFICACAO",
+   "SOL_PREVENCAO_FALHAS",
+   "REA_EXECUCAO_RECURSOS",
+   "CS_PIO_SOL_03",
+   "CS_PIO_SOL_04",
+   "CS_REA_SOL_05"
+  ],
+  "status": "active"
+ },
+ {
+  "opportunity_id": "RE100",
+  "title": "Montagem de móveis",
+  "delivery": "Montagem de móveis comprados prontos para montar, seguindo o manual, com fixação e conferência final.",
+  "typical_request": "Comprei um guarda-roupa de 6 portas e preciso montar no sábado.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já sabe montar móveis seguindo o manual e tem ferramentas básicas.",
+  "opportunity_family": "casa_reparos",
+  "anchor_skill_ids": [
+   "REA_SEQUENCIAMENTO",
+   "SOL_ADAPT_FUNCIONAL"
+  ],
+  "support_skill_ids": [
+   "REA_PRODUCAO",
+   "REA_EXECUCAO_PRAZO",
+   "REA_FINALIZACAO",
+   "SOL_DIAGNOSTICO",
+   "SOL_VERIFICACAO",
+   "CS_REA_SOL_04",
+   "CS_REA_SOL_01"
+  ],
+  "status": "active"
+ },
+ {
+  "opportunity_id": "RE103",
+  "title": "Cestas e kits de presente por encomenda",
+  "delivery": "Montagem de cestas e kits de presente personalizados para datas comemorativas, com itens comprados prontos.",
+  "typical_request": "Quero uma cesta de café da manhã para minha mãe no domingo, até R$ 150.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já pode investir um pouco em itens e embalagens a cada pedido.",
+  "opportunity_family": "presentes_encomenda",
+  "anchor_skill_ids": [
+   "CRI_PERSONALIZACAO",
+   "CRI_COMPOSICAO"
+  ],
+  "support_skill_ids": [
+   "CRI_CURADORIA",
+   "PIO_DESC_OPORT",
+   "REA_EXECUCAO_PRAZO",
+   "EST_PESQUISA_APLICADA",
+   "CS_CRI_REA_05",
+   "CS_CRI_REA_01",
+   "PIO_EXPERIMENTO_COMERCIAL"
+  ],
+  "status": "active"
+ },
+ {
+  "opportunity_id": "RE104",
+  "title": "Ajustes e pequenos consertos de roupas",
+  "delivery": "Bainhas, ajustes de cintura, troca de zíper e pequenos consertos em roupas.",
+  "typical_request": "Comprei uma calça pela internet e preciso fazer a barra e ajustar a cintura.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já sabe costurar e tem acesso a uma máquina de costura.",
+  "opportunity_family": "reparos_roupas",
+  "anchor_skill_ids": [
+   "SOL_REPARO",
+   "CRI_PERSONALIZACAO"
+  ],
+  "support_skill_ids": [
+   "CRI_REFINAMENTO",
+   "SOL_DIAGNOSTICO",
+   "SOL_ADAPT_FUNCIONAL",
+   "CRI_TRANSFORMACAO_MATERIAL",
+   "REA_EXECUCAO_PRAZO"
+  ],
+  "status": "active"
+ },
+ {
+  "opportunity_id": "RE105",
+  "title": "Organização de feiras e bazares em condomínios",
+  "delivery": "Organização de feiras ou bazares de moradores e expositores em condomínios: autorização, espaço, expositores, divulgação e o dia do evento.",
+  "typical_request": "Queremos fazer um bazar no salão de festas no próximo mês. Você organiza?",
+  "public_condition": "Essa possibilidade faz mais sentido se você já tem facilidade para negociar com síndicos e reunir expositores.",
+  "opportunity_family": "eventos_comunitarios",
+  "anchor_skill_ids": [
+   "CMD_COORD_TAREFAS",
+   "CMD_COORD_EVENTO",
+   "PIO_DESC_OPORT"
+  ],
+  "support_skill_ids": [
+   "CMD_FECHAMENTO_ACORDOS",
+   "CMD_MOBILIZACAO",
+   "CMD_ACOMP_RESP",
+   "PIO_ABERTURA_CAMINHOS",
+   "PIO_EXPERIMENTACAO",
+   "CS_CMD_PIO_04",
+   "CS_CMD_PIO_03"
+  ],
+  "status": "active"
+ },
+ {
+  "opportunity_id": "RE106",
+  "title": "Coordenação de equipe de apoio para eventos",
+  "delivery": "Liderar, por diária, a equipe de apoio de um evento (garçons, recepção e auxiliares) contratada e paga pelo buffet ou pela assessoria: distribuir funções, acompanhar e resolver faltas no dia.",
+  "typical_request": "Temos um casamento de 200 convidados no sábado e precisamos de alguém para coordenar a equipe de salão.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já trabalhou em eventos e tem contato com buffets ou assessorias que contratam líderes de equipe.",
+  "opportunity_family": "eventos",
+  "anchor_skill_ids": [
+   "CMD_ORG_EQUIPE",
+   "CMD_DELEGACAO",
+   "CMD_SUPERVISAO",
+   "CMD_COORD_TAREFAS",
+   "CMD_ACOMP_RESP"
+  ],
+  "support_skill_ids": [
+   "CMD_RESPOSTA_IMPREV",
+   "REA_EXECUCAO_PRAZO",
+   "CS_REA_CMD_04",
+   "CS_REA_CMD_03",
+   "CS_CMD_PIO_05"
+  ],
+  "status": "active"
+ },
+ {
+  "opportunity_id": "RE107",
+  "title": "Apoio operacional a workshops, aulas e eventos online",
+  "delivery": "Cuidar da operação de uma aula, workshop ou evento online, por sessão: preparar a sala, receber participantes, organizar o chat e as salas de grupo e resolver problemas de acesso enquanto o palestrante conduz.",
+  "typical_request": "Vou dar um workshop de 3 horas no Zoom para 80 pessoas e preciso de alguém cuidando da sala.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já usa com segurança Zoom, Google Meet ou Teams.",
+  "opportunity_family": "eventos_online",
+  "anchor_skill_ids": [
+   "CMD_CONDUCAO_REUNIAO",
+   "CMD_COORD_TAREFAS",
+   "CMD_COORD_EVENTO",
+   "PIO_ADAPTACAO"
+  ],
+  "support_skill_ids": [
+   "PIO_ENTRADA_CONTEXTO",
+   "CMD_ACOMP_RESP",
+   "CMD_RESPOSTA_IMPREV",
+   "SOL_DIAGNOSTICO",
+   "COM_EXPLICACAO",
+   "REA_EXECUCAO_PRAZO",
+   "CS_CMD_PIO_05",
+   "CS_CMD_PIO_02",
+   "CS_CMD_SOL_02"
+  ],
+  "status": "active"
+ },
+ {
+  "opportunity_id": "RE108",
+  "title": "Assistente de lançamento de cursos online",
+  "delivery": "Cuidar das tarefas operacionais de um lançamento, do cronograma até a abertura das vendas: datas, materiais, plataformas e cobrança de entregas das pessoas envolvidas. Contratado por lançamento.",
+  "typical_request": "Vou lançar meu curso em 30 dias e preciso de alguém que organize tudo e cobre os prazos.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já tem facilidade para organizar prazos e conhece ferramentas como Hotmart, Kiwify ou Canva.",
+  "opportunity_family": "eventos_online",
+  "anchor_skill_ids": [
+   "CMD_COORD_TAREFAS",
+   "CMD_ACOMP_RESP",
+   "REA_EXECUCAO_PRAZO"
+  ],
+  "support_skill_ids": [
+   "CMD_COORD_EVENTO",
+   "REA_ORGANIZACAO_TAREFAS",
+   "REA_GESTAO_PENDENCIAS",
+   "EST_PLANEJAMENTO",
+   "PIO_ENTRADA_CONTEXTO",
+   "PIO_ADAPTACAO",
+   "CS_CMD_PIO_02",
+   "CS_CMD_PIO_04",
+   "CS_REA_CMD_02",
+   "CS_EST_CMD_03"
+  ],
+  "status": "active"
+ },
+ {
+  "opportunity_id": "RE109",
+  "title": "Pesquisa e montagem de listas de potenciais clientes",
+  "delivery": "Pesquisar e entregar, por lote, uma lista organizada de empresas que se encaixam no perfil pedido, com dados públicos de contato verificados.",
+  "typical_request": "Preciso de uma lista de 100 clínicas odontológicas de Curitiba com site e telefone comercial.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já sabe pesquisar na internet e organizar dados em planilhas.",
+  "opportunity_family": "pesquisa_organização",
+  "anchor_skill_ids": [
+   "EST_PESQUISA_APLICADA",
+   "EST_ORG_INFO",
+   "PIO_DESC_OPORT"
+  ],
+  "support_skill_ids": [
+   "SOL_VERIFICACAO",
+   "REA_PRODUCAO",
+   "EST_COMPARACAO",
+   "CS_EST_PIO_04",
+   "CS_COM_PIO_05",
+   "PIO_EXPLORACAO"
+  ],
+  "status": "active"
+ }
+]

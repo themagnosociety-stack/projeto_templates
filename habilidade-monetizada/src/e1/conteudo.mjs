@@ -1,0 +1,95 @@
+/**
+ * Conteúdo versionado do resultado gratuito E1.
+ *
+ * Cada versão é uma pasta em src/data/e1/ que não muda depois de publicada:
+ * o manifest.json guarda a impressão digital de cada arquivo, e a leitura
+ * confere uma por uma. Se alguém editar uma versão já publicada, o servidor
+ * recusa montar resultados com ela (erro de integridade) em vez de entregar
+ * um texto diferente do aprovado.
+ *
+ * O conteúdo das versões antigas do resultado (tabelas do banco) não é
+ * tocado: ele continua sendo usado só pelos resultados antigos.
+ */
+
+import { readFileSync } from 'node:fs'
+import { createHash } from 'node:crypto'
+import { join, dirname } from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+import { IntegrityError } from '../domain/result.mjs'
+
+const PASTA = join(dirname(fileURLToPath(import.meta.url)), '..', 'data', 'e1')
+
+/** Versão do resultado antigo (3 habilidades, 3 pontos fortes, 3 aplicações). */
+export const RESULTADO_LEGADO = 'HM_FREE_LEGACY_V1'
+
+/** Versões do resultado novo e o conteúdo que cada uma usa. */
+export const VERSOES_E1 = {
+  HM_FREE_E1_V3: 'HM_CONTENT_E1_V3',
+}
+
+/** Versão usada quando a variável RESULT_VERSION não está definida. */
+export const RESULTADO_PADRAO = 'HM_FREE_E1_V3'
+
+/**
+ * Qual versão do resultado as sessões novas recebem.
+ *
+ * É a chave do rollback leve: RESULT_VERSION=HM_FREE_LEGACY_V1 no painel faz
+ * quem terminar o quiz a partir daí receber o resultado antigo. Resultados já
+ * gravados não mudam, porque cada um reabre pelo próprio snapshot.
+ *
+ * Um valor desconhecido é erro de configuração: o servidor recusa em vez de
+ * escolher uma versão por conta própria.
+ */
+export function versaoDoResultado() {
+  const v = (process.env.RESULT_VERSION || RESULTADO_PADRAO).trim()
+  if (v === RESULTADO_LEGADO || VERSOES_E1[v]) return v
+  throw new IntegrityError(`RESULT_VERSION desconhecida: ${v}`)
+}
+
+const cache = new Map()
+
+/**
+ * Lê e confere uma versão de conteúdo. Devolve índices por ID.
+ * `base` só muda nos testes, para conferir a recusa de uma versão editada.
+ */
+export function carregarConteudoE1(contentVersion, base = PASTA) {
+  const pasta = join(base, contentVersion)
+  if (cache.has(pasta)) return cache.get(pasta)
+
+  let manifesto
+  try {
+    manifesto = JSON.parse(readFileSync(join(pasta, 'manifest.json'), 'utf8'))
+  } catch {
+    throw new IntegrityError(`conteúdo ${contentVersion} não encontrado`)
+  }
+  if (manifesto.content_version !== contentVersion) {
+    throw new IntegrityError(`manifesto de ${contentVersion} aponta para ${manifesto.content_version}`)
+  }
+
+  const ler = (arquivo) => {
+    const bruto = readFileSync(join(pasta, arquivo))
+    const hash = createHash('sha256').update(bruto).digest('hex')
+    if (hash !== manifesto.files[arquivo]) {
+      throw new IntegrityError(`${contentVersion}/${arquivo} foi alterado depois de publicado`)
+    }
+    return JSON.parse(bruto.toString('utf8'))
+  }
+
+  const por = (lista, chave) => new Map(lista.map((x) => [x[chave], x]))
+
+  const c = {
+    manifesto,
+    contentVersion,
+    selectionVersion: manifesto.selection_version,
+    perfis: por(ler('profiles.json'), 'code'),
+    direcoes: por(ler('directional_interpretations.json'), 'combination_id'),
+    habilidades: ler('profile_skills.json'),
+    combinadas: ler('combined_skills.json'),
+    rendas: por(ler('opportunities.json'), 'opportunity_id'),
+    curadorias: por(ler('pair_curations.json'), 'pair_id'),
+    correcoes: por(ler('import_corrections.json'), 'id'),
+  }
+  cache.set(pasta, c)
+  return c
+}

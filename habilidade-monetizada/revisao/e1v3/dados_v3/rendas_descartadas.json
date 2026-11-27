@@ -1,0 +1,107 @@
+[
+ {
+  "atividade": "Revenda por catálogo (venda direta: Natura, Boticário, Avon)",
+  "motivo": "Demanda real e enorme (ABEVD: cerca de 3,1 milhões de revendedores ativos e R$ 50 bi em 2024), mas a viabilidade como renda extra acessível é fraca: comissão de 15% a 35%, kit inicial de cerca de R$ 170 a R$ 200, pedido mínimo por ciclo de cerca de R$ 170 a R$ 200, aprovação de crédito, compra antecipada com venda a prazo (o risco de calote fica com a revendedora) e ganho muito dependente da prospecção na própria rede (Avon cita cerca de R$ 200 por mês para 20 horas). Também se apoia em persuasão e relacionamento, que não estão entre as 9 habilidades exibidas. Recomendação: não incluir no gratuito; avaliar no pago, com o contexto da pessoa.",
+  "fontes": [
+   "https://timesbrasil.com.br/brasil/adriana-colloca-da-abevd-venda-direta-esta-mais-digital-mais-jovem-e-cada-vez-mais-feminina/",
+   "https://www.idinheiro.com.br/ganhar-dinheiro/revenda/como-ser-revendedora-natura-e-ganhar-renda-extra/",
+   "https://neon.com.br/aprenda/mei/como-revender-boticario/",
+   "https://www.serasa.com.br/limpa-nome-online/blog/quanto-ganha-uma-revendedora/"
+  ]
+ },
+ {
+  "atividade": "Instalação de câmeras e interfones",
+  "motivo": "Mantida no repertório do pago, por decisão sua.",
+  "fontes": []
+ },
+ {
+  "atividade": "Testes de software e aplicativos (freelancer)",
+  "motivo": "Existe demanda, mas a maior parte pede inglês técnico, cadastro em plataformas internacionais e tem poucos testes avulsos. Barreira comercial alta para iniciantes. Recomendação: avaliar no pago.",
+  "fontes": [
+   "https://monitordomercado.com.br/noticias/348846-erros-cacados-antes-do-prejuizo-e-pagamento-em-dolar-transformam-esta-funcao-na-porta-de-entrada-do-mercado-global/"
+  ]
+ },
+ {
+  "atividade": "Pesquisa, cotação e negociação com fornecedores (para pequenos negócios)",
+  "motivo": "Hipótese de D1 para Comandante + Pioneiro. Encontrei plataformas de cotação usadas pelas próprias empresas e vagas fixas de comprador, mas nenhum pedido observável de serviço avulso de cotação feito por pessoa física. Sem compradores identificáveis, fica fora.",
+  "fontes": []
+ },
+ {
+  "atividade": "Organização de compras coletivas",
+  "motivo": "Hipótese de D1. Não encontrei demanda observável por alguém que organize compras coletivas como serviço pago; o modelo comum é a própria pessoa revender (sobreposto à revenda por atacado, já descartada) e envolve guardar dinheiro e mercadoria de terceiros. Fica fora.",
+  "fontes": []
+ },
+ {
+  "atividade": "Coordenação de produção de ensaios fotográficos",
+  "motivo": "Hipótese de D1. A demanda é pelo fotógrafo; a produção de ensaio aparece como parte do serviço do próprio fotógrafo ou de agências, sem pedidos avulsos observáveis para quem está começando. Fica fora.",
+  "fontes": []
+ },
+ {
+  "atividade": "Coordenação de inventários de estoque",
+  "motivo": "Hipótese de D1. Inventário é feito por equipe própria da loja ou por empresas especializadas com contrato; não encontrei contratação de pessoa física avulsa para coordenar. Fica fora.",
+  "fontes": []
+ },
+ {
+  "atividade": "Recrutamento de participantes para pesquisas e eventos",
+  "motivo": "Investigada para Comandante + Pioneiro. A demanda existe dentro de institutos e agências, com vínculo; não encontrei serviço avulso acessível. Fica fora.",
+  "fontes": []
+ },
+ {
+  "atividade": "Apoio à inauguração de lojas e ações promocionais",
+  "motivo": "Investigada para Comandante + Pioneiro. As vagas são de promotor por diária, função de execução sobreposta à recepção de eventos (RE095); o vínculo com coordenação e iniciativa seria fraco. Fica fora.",
+  "fontes": []
+ },
+ {
+  "atividade": "Organização de confraternizações e eventos internos de pequenas empresas",
+  "motivo": "Investigada para Comandante + Pioneiro. Existe a categoria no GetNinjas e o oHub cita agências entre R$ 2.000 e R$ 5.000, mas não encontrei dado de volume para quem atua sozinha, e ela se sobrepõe à RE085 (assessoria no dia) e à RE106 (líder de equipe por diária). Por decisão sua, não entra; o par fica com 10.",
+  "fontes": [
+   "https://www.getninjas.com.br/eventos/organizacao-de-eventos/corporativo",
+   "https://www.ohub.com.br/mkt/eventos-corporativos"
+  ]
+ },
+ {
+  "atividade": "Organização de festas infantis em casa",
+  "motivo": "Encontrei preços de referência (GetNinjas: decoração com média de R$ 2.000; recreador a partir de R$ 150 por hora), mas nenhum dado de volume para quem coordena a festa; também se sobrepõe à assessoria do dia (RE085).",
+  "fontes": [
+   "https://www.getninjas.com.br/eventos/decoracao/preco/decoracao-de-festa",
+   "https://www.getninjas.com.br/eventos/animacao-de-festas/recreacao-infantil/sp/sao-paulo"
+  ]
+ },
+ {
+  "atividade": "Apoio de produção de eventos por diária",
+  "motivo": "Existem vagas de diária (ex.: R$ 220), mas a função é de execução e se sobrepõe à recepção de eventos (RE095); o vínculo com coordenação seria fraco.",
+  "fontes": [
+   "https://br.indeed.com/freelancer-para-eventos-vagas-jobs?fromage=3"
+  ]
+ },
+ {
+  "atividade": "Venda de desapegos de terceiros por comissão (consignação)",
+  "motivo": "Não encontrei serviço individual organizado com demanda observável; fica como variação possível da revenda (RE097).",
+  "fontes": []
+ },
+ {
+  "atividade": "Revenda de produtos de atacado em grupos de WhatsApp",
+  "motivo": "Demanda existe, mas exige estoque, viagem ou frete até o atacado e prospecção constante; não encontrei dados confiáveis de margem. Mesmos riscos da venda por catálogo, com mais investimento. Recomendação: avaliar no pago.",
+  "fontes": [
+   "https://braziljournal.com/sacoleiros-do-bras-seus-problemas-acabaram",
+   "https://blog.cielo.com.br/empreender/como-comprar-roupas-direto-da-fabrica-para-revender/"
+  ]
+ },
+ {
+  "atividade": "Criação de loja online em plataformas prontas",
+  "motivo": "As plataformas oferecem criação gratuita e assistida, e não encontrei evidência de demanda por esse serviço avulso para iniciantes. Fica fora.",
+  "fontes": [
+   "https://mercadoeconsumo.com.br/12/06/2023/noticias/nuvemshop-lanca-iniciativa-gratuita-de-criacao-de-lojas-online-para-empreendedores/?noamp=mobile"
+  ]
+ },
+ {
+  "atividade": "Cliente oculto",
+  "motivo": "Excluído por decisão sua.",
+  "fontes": []
+ },
+ {
+  "atividade": "Achadinhos como afiliado (RE086) e automações sem programação (RE057)",
+  "motivo": "Mantidos no repertório do pago, por decisão sua.",
+  "fontes": []
+ }
+]

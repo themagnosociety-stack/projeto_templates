@@ -13,11 +13,14 @@ import { randomBytes, createHash } from 'node:crypto'
 
 process.env.NODE_ENV = 'test'
 const { app, db } = await import('../src/server.mjs')
+const { prepararBanco } = await import('../src/setup.mjs')
 
 let server
 let base
 
 before(async () => {
+  // Deixa o banco de teste pronto sozinho: tabelas, conteúdo e estrutura E1.
+  await prepararBanco(db, () => {})
   server = app.listen(0)
   await new Promise((r) => server.once('listening', r))
   base = `http://127.0.0.1:${server.address().port}`
@@ -51,7 +54,22 @@ async function playQuiz(token, questions, first, second) {
   }
 }
 
-test('percurso completo: sessão → 21 respostas → resultado', async () => {
+/**
+ * Roda o trecho com o resultado antigo ligado (rollback leve) e devolve a
+ * configuração como estava, mesmo se o trecho falhar.
+ */
+async function comResultadoAntigo(fn) {
+  const antes = process.env.RESULT_VERSION
+  process.env.RESULT_VERSION = 'HM_FREE_LEGACY_V1'
+  try {
+    return await fn()
+  } finally {
+    if (antes === undefined) delete process.env.RESULT_VERSION
+    else process.env.RESULT_VERSION = antes
+  }
+}
+
+test('percurso completo (resultado antigo): sessão → 21 respostas → resultado', () => comResultadoAntigo(async () => {
   // Sessão
   const s = await (await post('/api/quiz/session', { firstName: 'Teste', email: `t${Date.now()}@ex.com` })).json()
   assert.ok(s.session_token)
@@ -112,7 +130,7 @@ test('percurso completo: sessão → 21 respostas → resultado', async () => {
   ]) {
     assert.ok(!out.includes(proibido), `não pode aparecer no resultado: ${proibido}`)
   }
-})
+}))
 
 test('resultado reaberto é idêntico e não recalcula', async () => {
   const s = await (await post('/api/quiz/session', {})).json()
@@ -413,10 +431,11 @@ test('com o envio ligado, manda uma vez só e registra o que aconteceu', async (
     assert.ok(link, 'o e-mail precisa trazer o link')
     const pelaLink = await (await get(`/api/quiz/result?acesso=${link[1]}`)).json()
     assert.equal(pelaLink.status, 'ok')
-    assert.equal(pelaLink.dominant.name, 'Realizador')
+    assert.equal(pelaLink.primary.name, 'Realizador')
 
-    // O assunto traz os dois perfis, como cadastrados no banco.
+    // O assunto e o texto trazem os dois perfis, com os nomes do resultado novo.
     assert.match(enviado.subject, /Realizador/)
+    assert.match(enviado.text, /Seu perfil principal é Realizador, e o secundário é Comunicador\./)
 
     // Nenhum dado interno vaza no e-mail (§33).
     const bruto = JSON.stringify(enviado)
@@ -466,4 +485,232 @@ test('falha do Resend não derruba o quiz, e fica registrada', async () => {
     setResendEndpoint(null)
     quebrado.close()
   }
+})
+
+// ---------------------------------------------------------------------------
+// Resultado gratuito E1, versionamento e proteção dos resultados antigos
+// ---------------------------------------------------------------------------
+
+const { buildFreeResult } = await import('../src/domain/result.mjs')
+const { protegerResultadosAntigos } = await import('../src/e1/snapshot-legado.mjs')
+const { carregarConteudoE1 } = await import('../src/e1/conteudo.mjs')
+
+const sessaoDe = async (token) =>
+  db.quizSession.findUnique({ where: { sessionTokenHash: createHash('sha256').update(token).digest('hex') } })
+const resultadoDe = async (token) => db.quizResult.findUnique({ where: { sessionId: (await sessaoDe(token)).id } })
+
+/** Faz o resultado parecer gravado pela versão anterior do código (sem snapshot). */
+async function comoSeFosseAntigo(id) {
+  await db.quizResult.update({
+    where: { id },
+    data: { resultVersion: null, contentVersion: null, selectionVersion: null, resultSnapshot: null, snapshotAt: null },
+  })
+}
+
+/** O que a tela antiga mostrava para um resultado, montado do jeito antigo. */
+async function comoATelaAntigaMostrava(result, firstName) {
+  const inOrder = (rows, ids, key) => ids.map((id) => rows.find((r) => r[key] === id)).filter(Boolean)
+  const [dominantProfile, secondaryProfile, interpretation, skills, strengths, applications] = await Promise.all([
+    db.profile.findUnique({ where: { code: result.dominantProfile } }),
+    db.profile.findUnique({ where: { code: result.secondaryProfile } }),
+    db.directionalInterpretation.findUnique({ where: { combinationId: result.combinationId } }),
+    db.combinedSkill.findMany({ where: { combinedSkillId: { in: result.selectedSkillIds } } }),
+    db.directionalStrength.findMany({ where: { strengthId: { in: result.selectedStrengthIds } } }),
+    db.application.findMany({ where: { applicationId: { in: result.selectedApplicationIds } } }),
+  ])
+  return buildFreeResult({
+    result, dominantProfile, secondaryProfile, interpretation, firstName,
+    skills: inOrder(skills, result.selectedSkillIds, 'combinedSkillId'),
+    strengths: inOrder(strengths, result.selectedStrengthIds, 'strengthId'),
+    applications: inOrder(applications, result.selectedApplicationIds, 'applicationId'),
+  })
+}
+
+test('E1: percurso completo entrega 2 perfis, 3+3+3 habilidades, 12 rendas e o Mapa', async () => {
+  const token = await quizCompleto(`e1-${Date.now()}@ex.com`, 'EST', 'CRI')
+  const r = await (await get(`/api/quiz/result?token=${token}`)).json()
+
+  assert.equal(r.status, 'ok')
+  assert.equal(r.layout, 'e1')
+  assert.equal(r.firstName, 'Teste')
+  assert.equal(r.primary.name, 'Estrategista')
+  assert.equal(r.secondary.name, 'Criador')
+  assert.ok(r.primary.identityPhrase && r.primary.shortDefinition)
+  assert.equal(r.combination.title, 'Estrategista + Criador')
+  assert.ok(r.combination.summary.length >= 1)
+  assert.equal(r.primarySkills.length, 3)
+  assert.equal(r.secondarySkills.length, 3)
+  assert.equal(r.combinedSkills.length, 3)
+  assert.equal(r.income.title, '12 formas de começar uma renda extra')
+  assert.equal(r.income.highlights.length, 4)
+  assert.equal(r.income.additional.length, 8)
+  assert.equal(r.map.botao, 'Quero conhecer o Mapa')
+  // Nada do resultado antigo aparece no novo.
+  for (const antigo of ['strengths', 'applications', 'skills', 'characteristics', 'modifier']) {
+    assert.ok(!(antigo in r) && !(antigo in r.combination), `não deveria ter ${antigo}`)
+  }
+  const out = JSON.stringify(r)
+  for (const proibido of ['profileScores', 'evidence', 'PAIR_', 'CS_', 'EST_', 'RE0', 'RE1', 'HM_']) {
+    assert.ok(!out.includes(proibido), `não pode aparecer no resultado: ${proibido}`)
+  }
+
+  // No banco: versões e IDs gravados com o resultado, na ordem da curadoria.
+  const row = await resultadoDe(token)
+  assert.equal(row.resultVersion, 'HM_FREE_E1_V3')
+  assert.equal(row.contentVersion, 'HM_CONTENT_E1_V3')
+  assert.equal(row.selectionVersion, 'HM_SELECTION_E1_V3')
+  assert.equal(row.selectedSkillIds, null)
+  const snap = JSON.parse(row.resultSnapshot)
+  const cur = carregarConteudoE1('HM_CONTENT_E1_V3').curadorias.get('PAIR_EST_CRI')
+  assert.deepEqual(snap.ids.opportunity_ids, [...cur.highlight_ids, ...cur.additional_ids])
+  assert.deepEqual(snap.ids.highlighted_opportunity_ids, cur.highlight_ids)
+  assert.equal(snap.ids.primary_skill_ids.length, 3)
+})
+
+test('E1: Comandante + Pioneiro mostra as 10 rendas aprovadas', async () => {
+  const token = await quizCompleto(`cmdpio-${Date.now()}@ex.com`, 'CMD', 'PIO')
+  const r = await (await get(`/api/quiz/result?token=${token}`)).json()
+  assert.equal(r.primary.name, 'Comandante')
+  assert.equal(r.secondary.name, 'Pioneiro')
+  assert.equal(r.income.title, '10 formas de começar uma renda extra')
+  assert.equal(r.income.highlights.length + r.income.additional.length, 10)
+})
+
+test('E1: reabrir pela aba ou pelo link do e-mail devolve exatamente a mesma entrega', async () => {
+  const token = await quizCompleto(`reabre-${Date.now()}@ex.com`, 'SOL', 'COM')
+  const a = await (await get(`/api/quiz/result?token=${token}`)).json()
+  const row = await resultadoDe(token)
+  const bruto = randomBytes(32).toString('hex')
+  await db.accessToken.create({
+    data: {
+      leadId: (await sessaoDe(token)).leadId, purpose: 'view_results', status: 'active',
+      tokenHash: createHash('sha256').update(bruto).digest('hex'),
+      expiresAt: new Date(Date.now() + 86400000), quizSessionId: row.sessionId, quizResultId: row.id,
+    },
+  })
+  const b = await (await get(`/api/quiz/result?acesso=${bruto}`)).json()
+  assert.deepEqual(a, b)
+  assert.equal(a.layout, 'e1')
+})
+
+test('rollback leve: trocar RESULT_VERSION muda só as sessões novas', async () => {
+  const antigo = await comResultadoAntigo(() => quizCompleto(`flag-a-${Date.now()}@ex.com`, 'EST', 'CRI'))
+  const novo = await quizCompleto(`flag-b-${Date.now()}@ex.com`, 'EST', 'CRI')
+
+  const ra = await (await get(`/api/quiz/result?token=${antigo}`)).json()
+  const rb = await (await get(`/api/quiz/result?token=${novo}`)).json()
+  assert.equal(ra.layout, 'legacy')
+  assert.equal(ra.applications.length, 3)
+  assert.equal(rb.layout, 'e1')
+  assert.equal((await resultadoDe(antigo)).resultVersion, 'HM_FREE_LEGACY_V1')
+
+  // Com a chave de volta no antigo, o resultado novo continua novo, e vice-versa.
+  await comResultadoAntigo(async () => {
+    assert.deepEqual(await (await get(`/api/quiz/result?token=${novo}`)).json(), rb)
+    const cfg = await (await get('/api/quiz/config')).json()
+    assert.equal(cfg.layout, 'legacy')
+  })
+  assert.deepEqual(await (await get(`/api/quiz/result?token=${antigo}`)).json(), ra)
+  assert.equal((await (await get('/api/quiz/config')).json()).layout, 'e1')
+})
+
+test('resultado gravado antes do E1 reabre com o mesmo texto e fica protegido', async () => {
+  const token = await comResultadoAntigo(() => quizCompleto(`pre-${Date.now()}@ex.com`, 'REA', 'CMD'))
+  const row = await resultadoDe(token)
+  await comoSeFosseAntigo(row.id)
+
+  const esperado = await comoATelaAntigaMostrava(row, 'Teste')
+  const r = await (await get(`/api/quiz/result?token=${token}`)).json()
+  const { layout, ...semLayout } = r
+  assert.equal(layout, 'legacy')
+  assert.deepEqual(semLayout, esperado, 'mesmo texto que a tela antiga mostrava')
+
+  const protegido = await db.quizResult.findUnique({ where: { id: row.id } })
+  assert.equal(protegido.resultVersion, 'HM_FREE_LEGACY_V1')
+  assert.ok(protegido.resultSnapshot)
+
+  // Uma mudança futura no conteúdo antigo não altera o resultado já entregue.
+  const skillId = row.selectedSkillIds[0]
+  const original = await db.combinedSkill.findUnique({ where: { combinedSkillId: skillId } })
+  await db.combinedSkill.update({ where: { combinedSkillId: skillId }, data: { description: 'TEXTO MUDADO' } })
+  try {
+    assert.deepEqual(await (await get(`/api/quiz/result?token=${token}`)).json(), r)
+  } finally {
+    await db.combinedSkill.update({ where: { combinedSkillId: skillId }, data: { description: original.description } })
+  }
+})
+
+test('correções de importação: o resultado mostra o texto limpo e guarda o original', async () => {
+  const token = await comResultadoAntigo(() => quizCompleto(`corr-${Date.now()}@ex.com`, 'PIO', 'SOL'))
+  const row = await resultadoDe(token)
+  // Um resultado antigo que exibiu os dois textos com defeito.
+  const skills = ['CS_PIO_SOL_05', ...row.selectedSkillIds.filter((s) => s !== 'CS_PIO_SOL_05')].slice(0, 3)
+  const apps = ['APP096', ...row.selectedApplicationIds.filter((a) => a !== 'APP096')].slice(0, 3)
+  await db.quizResult.update({ where: { id: row.id }, data: { selectedSkillIds: skills, selectedApplicationIds: apps } })
+  await comoSeFosseAntigo(row.id)
+
+  const [cs, app] = await Promise.all([
+    db.combinedSkill.findUnique({ where: { combinedSkillId: 'CS_PIO_SOL_05' } }),
+    db.application.findUnique({ where: { applicationId: 'APP096' } }),
+  ])
+  const r = await (await get(`/api/quiz/result?token=${token}`)).json()
+  assert.equal(r.skills[0].description, cs.description.split(' Cada um dos 21 pares')[0])
+  assert.ok(!r.applications[0].description.includes('|'), 'sem a tabela colada')
+
+  const snap = JSON.parse((await db.quizResult.findUnique({ where: { id: row.id } })).resultSnapshot)
+  assert.deepEqual(snap.corrections.map((c) => c.id).sort(), ['APP096', 'CS_PIO_SOL_05'])
+  assert.equal(snap.corrections.find((c) => c.id === 'CS_PIO_SOL_05').original, cs.description)
+  assert.equal(snap.corrections.find((c) => c.id === 'APP096').original, app.description)
+
+  // As tabelas de conteúdo continuam com o registro original.
+  const depois = await db.combinedSkill.findUnique({ where: { combinedSkillId: 'CS_PIO_SOL_05' } })
+  assert.equal(depois.description, cs.description)
+})
+
+test('proteção em lote: congela os resultados antigos uma vez só', async () => {
+  const t1 = await comResultadoAntigo(() => quizCompleto(`lote1-${Date.now()}@ex.com`, 'COM', 'EST'))
+  const t2 = await quizCompleto(`lote2-${Date.now()}@ex.com`, 'COM', 'EST')
+  const [r1, r2] = [await resultadoDe(t1), await resultadoDe(t2)]
+  const r2antes = r2.resultSnapshot
+  await comoSeFosseAntigo(r1.id)
+
+  const primeira = await protegerResultadosAntigos(db, () => {})
+  assert.ok(primeira.feitos >= 1)
+  assert.equal(primeira.falhas.length, 0)
+  assert.equal((await db.quizResult.findUnique({ where: { id: r1.id } })).resultVersion, 'HM_FREE_LEGACY_V1')
+  assert.equal((await db.quizResult.findUnique({ where: { id: r2.id } })).resultSnapshot, r2antes, 'resultado E1 intocado')
+  assert.equal((await protegerResultadosAntigos(db, () => {})).feitos, 0, 'rodar de novo não muda nada')
+})
+
+test('empate técnico no E1 fica registrado com a versão', async () => {
+  const tie = await db.quizResult.findFirst({ where: { technicalTie: true, resultVersion: 'HM_FREE_E1_V3' } })
+  assert.ok(tie, 'o teste de empate acima roda com o E1 ligado')
+  assert.equal(JSON.parse(tie.resultSnapshot).public.status, 'technical_tie')
+})
+
+test('lista de interesse do Mapa: um clique para quem tem cadastro, sem duplicar', async () => {
+  const email = `mapa-${Date.now()}@ex.com`
+  const token = await quizCompleto(email, 'EST', 'CRI')
+  const a = await (await post('/api/mapa/interesse', { session_token: token })).json()
+  assert.deepEqual(a, { ok: true, already: false })
+  const b = await (await post('/api/mapa/interesse', { session_token: token })).json()
+  assert.deepEqual(b, { ok: true, already: true })
+  const linhas = await db.mapInterest.findMany({ where: { email } })
+  assert.equal(linhas.length, 1)
+  assert.equal(linhas[0].firstName, 'Teste')
+  assert.equal(linhas[0].quizResultId, (await resultadoDe(token)).id)
+})
+
+test('lista de interesse do Mapa: quem fez sem se identificar informa o e-mail', async () => {
+  const s = await (await post('/api/quiz/session', {})).json()
+  const sem = await post('/api/mapa/interesse', { session_token: s.session_token })
+  assert.equal(sem.status, 400)
+  const invalido = await post('/api/mapa/interesse', { session_token: s.session_token, email: 'nao-e-email' })
+  assert.equal(invalido.status, 400)
+  const email = `anon-${Date.now()}@ex.com`
+  const ok = await (await post('/api/mapa/interesse', { session_token: s.session_token, email: email.toUpperCase(), firstName: 'Ana' })).json()
+  assert.equal(ok.ok, true)
+  assert.ok(await db.mapInterest.findUnique({ where: { email } }), 'e-mail guardado em minúsculas')
+  const forjado = await post('/api/mapa/interesse', { session_token: 'x'.repeat(64), email })
+  assert.equal(forjado.status, 401)
 })

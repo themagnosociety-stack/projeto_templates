@@ -1,0 +1,2206 @@
+[
+ {
+  "combined_skill_id": "CS_EST_CRI_01",
+  "pair_id": "PAIR_EST_CRI",
+  "profiles": [
+   "EST",
+   "CRI"
+  ],
+  "name": "Conceituação estratégica",
+  "description": "Transformar um objetivo ou problema em uma ideia central clara, coerente e com identidade.",
+  "evidence_tags": [
+   "EST_DIRECTION",
+   "EST_PRIORITY",
+   "CRI_FORM",
+   "CRI_IDENTITY"
+  ],
+  "content_version": "HM_CONTENT_E1_20261117",
+  "free_display": false,
+  "free_order": null,
+  "public_phrase": null,
+  "public_example": null,
+  "status": "active"
+ },
+ {
+  "combined_skill_id": "CS_EST_CRI_02",
+  "pair_id": "PAIR_EST_CRI",
+  "profiles": [
+   "EST",
+   "CRI"
+  ],
+  "name": "Curadoria estratégica",
+  "description": "Selecionar referências, ideias ou possibilidades levando em conta tanto a identidade quanto o objetivo.",
+  "evidence_tags": [
+   "EST_PRIORITY",
+   "CRI_RECOMBINATION",
+   "CRI_IDENTITY"
+  ],
+  "content_version": "HM_CONTENT_E1_20261117",
+  "free_display": true,
+  "free_order": 1,
+  "public_phrase": "Escolher, entre várias opções, as que fazem mais sentido para um objetivo e funcionam bem juntas.",
+  "public_example": "Pesquisar dezenas de passeios de uma cidade e selecionar apenas os que realmente cabem no roteiro e no estilo de viagem de uma família.",
+  "status": "active"
+ },
+ {
+  "combined_skill_id": "CS_EST_CRI_03",
+  "pair_id": "PAIR_EST_CRI",
+  "profiles": [
+   "EST",
+   "CRI"
+  ],
+  "name": "Estruturação criativa",
+  "description": "Organizar ideias, referências ou conteúdos mantendo lógica, clareza e identidade.",
+  "evidence_tags": [
+   "EST_CAUSALITY",
+   "CRI_FORM",
+   "CRI_REFINEMENT"
+  ],
+  "content_version": "HM_CONTENT_E1_20261117",
+  "free_display": false,
+  "free_order": null,
+  "public_phrase": null,
+  "public_example": null,
+  "status": "active"
+ },
+ {
+  "combined_skill_id": "CS_EST_CRI_04",
+  "pair_id": "PAIR_EST_CRI",
+  "profiles": [
+   "EST",
+   "CRI"
+  ],
+  "name": "Diferenciação estratégica",
+  "description": "Encontrar uma maneira de tornar algo distinto considerando objetivo, público e contexto.",
+  "evidence_tags": [
+   "EST_DIRECTION",
+   "CRI_IDENTITY",
+   "CRI_REFINEMENT"
+  ],
+  "content_version": "HM_CONTENT_E1_20261117",
+  "free_display": true,
+  "free_order": 2,
+  "public_phrase": "Encontrar uma forma de tornar algo mais reconhecível e interessante sem perder de vista para quem aquilo serve.",
+  "public_example": "Perceber que uma confeiteira pode transformar seus kits de aniversário em opções temáticas personalizadas para se destacar de outras da região.",
+  "status": "active"
+ },
+ {
+  "combined_skill_id": "CS_EST_CRI_05",
+  "pair_id": "PAIR_EST_CRI",
+  "profiles": [
+   "EST",
+   "CRI"
+  ],
+  "name": "Transformação de ideia em proposta",
+  "description": "Pegar uma ideia ainda abstrata e transformá-la em algo claro o suficiente para apresentar, decidir ou desenvolver.",
+  "evidence_tags": [
+   "EST_PRIORITY",
+   "EST_DIRECTION",
+   "CRI_FORM"
+  ],
+  "content_version": "HM_CONTENT_E1_20261117",
+  "free_display": true,
+  "free_order": 3,
+  "public_phrase": "Pegar uma ideia ainda solta e organizar até ficar claro o que ela é, para quem serve e como pode ser apresentada.",
+  "public_example": "Transformar a ideia de “fazer lembrancinhas digitais” em um kit definido, com peças, preço e forma de entrega.",
+  "status": "active"
+ },
+ {
+  "combined_skill_id": "CS_EST_REA_01",
+  "pair_id": "PAIR_EST_REA",
+  "profiles": [
+   "EST",
+   "REA"
+  ],
+  "name": "Planejamento executável",
+  "description": "Transformar um objetivo em etapas práticas que possam ser iniciadas e concluídas.",
+  "evidence_tags": [
+   "EST_PRIORITY",
+   "EST_DIRECTION",
+   "REA_SEQUENCE",
+   "REA_INITIATION"
+  ],
+  "content_version": "HM_CONTENT_E1_20261117",
+  "free_display": false,
+  "free_order": null,
+  "public_phrase": null,
+  "public_example": null,
+  "status": "active"
+ },
+ {
+  "combined_skill_id": "CS_EST_REA_02",
+  "pair_id": "PAIR_EST_REA",
+  "profiles": [
+   "EST",
+   "REA"
+  ],
+  "name": "Priorização para ação",
+  "description": "Decidir o que precisa ser feito primeiro considerando impacto, urgência e objetivo.",
+  "evidence_tags": [
+   "EST_PRIORITY",
+   "REA_PROGRESS"
+  ],
+  "content_version": "HM_CONTENT_E1_20261117",
+  "free_display": true,
+  "free_order": 1,
+  "public_phrase": "Identificar o que precisa ser feito primeiro para sair do planejamento e começar a avançar.",
+  "public_example": "Organizar uma mudança começando pelas tarefas que precisam acontecer antes de todas as outras.",
+  "status": "active"
+ },
+ {
+  "combined_skill_id": "CS_EST_REA_03",
+  "pair_id": "PAIR_EST_REA",
+  "profiles": [
+   "EST",
+   "REA"
+  ],
+  "name": "Transformação de análise em ação",
+  "description": "Sair da avaliação e converter uma conclusão em movimento concreto.",
+  "evidence_tags": [
+   "EST_DIRECTION",
+   "REA_INITIATION"
+  ],
+  "content_version": "HM_CONTENT_E1_20261117",
+  "free_display": true,
+  "free_order": 2,
+  "public_phrase": "Usar o que você descobriu ou analisou para definir ações concretas.",
+  "public_example": "Depois de comparar diferentes opções de viagem, transformar a pesquisa em um roteiro pronto por dia.",
+  "status": "active"
+ },
+ {
+  "combined_skill_id": "CS_EST_REA_04",
+  "pair_id": "PAIR_EST_REA",
+  "profiles": [
+   "EST",
+   "REA"
+  ],
+  "name": "Execução orientada por objetivo",
+  "description": "Manter a execução alinhada ao que realmente precisa ser alcançado.",
+  "evidence_tags": [
+   "EST_PRIORITY",
+   "REA_PROGRESS",
+   "REA_CLOSURE"
+  ],
+  "content_version": "HM_CONTENT_E1_20261117",
+  "free_display": false,
+  "free_order": null,
+  "public_phrase": null,
+  "public_example": null,
+  "status": "active"
+ },
+ {
+  "combined_skill_id": "CS_EST_REA_05",
+  "pair_id": "PAIR_EST_REA",
+  "profiles": [
+   "EST",
+   "REA"
+  ],
+  "name": "Redução estratégica de escopo",
+  "description": "Simplificar o que será feito sem perder o que é essencial para o resultado.",
+  "evidence_tags": [
+   "EST_PRIORITY",
+   "REA_CLOSURE"
+  ],
+  "content_version": "HM_CONTENT_E1_20261117",
+  "free_display": true,
+  "free_order": 3,
+  "public_phrase": "Simplificar uma tarefa ou projeto até ficar possível concluir bem com o tempo e os recursos disponíveis.",
+  "public_example": "Em vez de criar um planner enorme, começar com uma versão específica para organização de estudos.",
+  "status": "active"
+ },
+ {
+  "combined_skill_id": "CS_EST_COM_01",
+  "pair_id": "PAIR_EST_COM",
+  "profiles": [
+   "EST",
+   "COM"
+  ],
+  "name": "Tradução estratégica",
+  "description": "Transformar um raciocínio complexo em uma mensagem clara sem perder o que é essencial.",
+  "evidence_tags": [
+   "EST_CAUSALITY",
+   "EST_PRIORITY",
+   "COM_TRANSLATION"
+  ],
+  "content_version": "HM_CONTENT_E1_20261117",
+  "free_display": false,
+  "free_order": null,
+  "public_phrase": null,
+  "public_example": null,
+  "status": "active"
+ },
+ {
+  "combined_skill_id": "CS_EST_COM_02",
+  "pair_id": "PAIR_EST_COM",
+  "profiles": [
+   "EST",
+   "COM"
+  ],
+  "name": "Estruturação de argumentos",
+  "description": "Organizar informações e razões em uma sequência que facilite compreensão e decisão.",
+  "evidence_tags": [
+   "EST_DIRECTION",
+   "COM_TRANSLATION",
+   "COM_ALIGNMENT"
+  ],
+  "content_version": "HM_CONTENT_E1_20261117",
+  "free_display": true,
+  "free_order": 1,
+  "public_phrase": "Organizar razões e informações numa sequência que ajuda outra pessoa a entender um ponto de vista.",
+  "public_example": "Reorganizar um currículo para que as experiências mais importantes para aquela vaga apareçam com mais clareza.",
+  "status": "active"
+ },
+ {
+  "combined_skill_id": "CS_EST_COM_03",
+  "pair_id": "PAIR_EST_COM",
+  "profiles": [
+   "EST",
+   "COM"
+  ],
+  "name": "Síntese para decisão",
+  "description": "Selecionar e organizar as informações que alguém precisa para tomar uma decisão, deixando claro o que pesa a favor e contra cada opção.",
+  "evidence_tags": [
+   "EST_PRIORITY",
+   "COM_RECEPTOR",
+   "COM_TRANSLATION"
+  ],
+  "content_version": "HM_CONTENT_E1_20261117",
+  "free_display": true,
+  "free_order": 2,
+  "public_phrase": "Reduzir muitas informações ao que realmente ajuda alguém a escolher ou decidir.",
+  "public_example": "Comparar várias opções de hospedagem e apresentar as três que melhor atendem ao orçamento e à localização desejada.",
+  "status": "active"
+ },
+ {
+  "combined_skill_id": "CS_EST_COM_04",
+  "pair_id": "PAIR_EST_COM",
+  "profiles": [
+   "EST",
+   "COM"
+  ],
+  "name": "Comunicação de cenários",
+  "description": "Explicar alternativas, consequências e possibilidades de forma compreensível.",
+  "evidence_tags": [
+   "EST_ANTICIPATION",
+   "EST_DIRECTION",
+   "COM_TRANSLATION"
+  ],
+  "content_version": "HM_CONTENT_E1_20261117",
+  "free_display": true,
+  "free_order": 3,
+  "public_phrase": "Explicar diferentes possibilidades e o que pode acontecer em cada uma delas.",
+  "public_example": "Mostrar para alguém duas formas de organizar uma viagem, uma mais econômica e outra mais confortável, explicando o que muda em cada escolha.",
+  "status": "active"
+ },
+ {
+  "combined_skill_id": "CS_EST_COM_05",
+  "pair_id": "PAIR_EST_COM",
+  "profiles": [
+   "EST",
+   "COM"
+  ],
+  "name": "Alinhamento de entendimento",
+  "description": "Ajudar pessoas a chegar a uma compreensão comum sobre objetivos, critérios e diferenças de interpretação.",
+  "evidence_tags": [
+   "EST_PRIORITY",
+   "COM_CONNECTION",
+   "COM_ALIGNMENT"
+  ],
+  "content_version": "HM_CONTENT_E1_20261117",
+  "free_display": false,
+  "free_order": null,
+  "public_phrase": null,
+  "public_example": null,
+  "status": "active"
+ },
+ {
+  "combined_skill_id": "CS_EST_CMD_01",
+  "pair_id": "PAIR_EST_CMD",
+  "profiles": [
+   "EST",
+   "CMD"
+  ],
+  "name": "Coordenação por prioridades",
+  "description": "Organizar pessoas e recursos de acordo com o que é mais importante para o objetivo.",
+  "evidence_tags": [
+   "EST_PRIORITY",
+   "CMD_DISTRIBUTION",
+   "CMD_MOBILIZATION"
+  ],
+  "content_version": "HM_CONTENT_E1_20261117",
+  "free_display": false,
+  "free_order": null,
+  "public_phrase": null,
+  "public_example": null,
+  "status": "active"
+ },
+ {
+  "combined_skill_id": "CS_EST_CMD_02",
+  "pair_id": "PAIR_EST_CMD",
+  "profiles": [
+   "EST",
+   "CMD"
+  ],
+  "name": "Tomada de decisão estruturada",
+  "description": "Fechar decisões considerando contexto, critérios e consequências.",
+  "evidence_tags": [
+   "EST_DIRECTION",
+   "EST_ANTICIPATION",
+   "CMD_DECISION"
+  ],
+  "content_version": "HM_CONTENT_E1_20261117",
+  "free_display": true,
+  "free_order": 1,
+  "public_phrase": "Comparar informações importantes e chegar a uma decisão usando critérios claros.",
+  "public_example": "Escolher entre três fornecedores de uma festa considerando preço, prazo, avaliações e o que cada um entrega.",
+  "status": "active"
+ },
+ {
+  "combined_skill_id": "CS_EST_CMD_03",
+  "pair_id": "PAIR_EST_CMD",
+  "profiles": [
+   "EST",
+   "CMD"
+  ],
+  "name": "Transformação de direção em ação",
+  "description": "Pegar uma prioridade estratégica e desdobrá-la em responsáveis, decisões e frentes de trabalho.",
+  "evidence_tags": [
+   "EST_DIRECTION",
+   "CMD_RESPONSIBILITY",
+   "CMD_DISTRIBUTION"
+  ],
+  "content_version": "HM_CONTENT_E1_20261117",
+  "free_display": true,
+  "free_order": 2,
+  "public_phrase": "Pegar um objetivo geral e transformar em tarefas concretas, responsáveis e próximos passos.",
+  "public_example": "Transformar “organizar a mudança até sábado” em uma sequência de tarefas distribuídas entre as pessoas da casa.",
+  "status": "active"
+ },
+ {
+  "combined_skill_id": "CS_EST_CMD_04",
+  "pair_id": "PAIR_EST_CMD",
+  "profiles": [
+   "EST",
+   "CMD"
+  ],
+  "name": "Distribuição estratégica de recursos",
+  "description": "Decidir como usar pessoas, tempo, dinheiro ou materiais conforme prioridade e impacto.",
+  "evidence_tags": [
+   "EST_PRIORITY",
+   "CMD_DISTRIBUTION",
+   "CMD_DECISION"
+  ],
+  "content_version": "HM_CONTENT_E1_20261117",
+  "free_display": true,
+  "free_order": 3,
+  "public_phrase": "Decidir onde usar melhor tempo, dinheiro, pessoas ou materiais para conseguir um resultado.",
+  "public_example": "Organizar o orçamento de uma festa decidindo em quais itens vale gastar mais e quais podem ser simplificados.",
+  "status": "active"
+ },
+ {
+  "combined_skill_id": "CS_EST_CMD_05",
+  "pair_id": "PAIR_EST_CMD",
+  "profiles": [
+   "EST",
+   "CMD"
+  ],
+  "name": "Coordenação do todo",
+  "description": "Organizar várias partes de uma atividade considerando dependências, responsabilidades e efeito sobre o conjunto.",
+  "evidence_tags": [
+   "EST_CAUSALITY",
+   "CMD_MOBILIZATION",
+   "CMD_RESPONSIBILITY"
+  ],
+  "content_version": "HM_CONTENT_E1_20261117",
+  "free_display": false,
+  "free_order": null,
+  "public_phrase": null,
+  "public_example": null,
+  "status": "active"
+ },
+ {
+  "combined_skill_id": "CS_EST_PIO_01",
+  "pair_id": "PAIR_EST_PIO",
+  "profiles": [
+   "EST",
+   "PIO"
+  ],
+  "name": "Experimentação orientada",
+  "description": "Testar uma possibilidade com um objetivo claro e critérios para interpretar o resultado.",
+  "evidence_tags": [
+   "EST_DIRECTION",
+   "PIO_EXPERIMENTATION"
+  ],
+  "content_version": "HM_CONTENT_E1_20261117",
+  "free_display": false,
+  "free_order": null,
+  "public_phrase": null,
+  "public_example": null,
+  "status": "active"
+ },
+ {
+  "combined_skill_id": "CS_EST_PIO_02",
+  "pair_id": "PAIR_EST_PIO",
+  "profiles": [
+   "EST",
+   "PIO"
+  ],
+  "name": "Exploração com critérios",
+  "description": "Investigar caminhos novos sem tratar todas as possibilidades como igualmente relevantes.",
+  "evidence_tags": [
+   "EST_PRIORITY",
+   "PIO_EXPLORATION"
+  ],
+  "content_version": "HM_CONTENT_E1_20261117",
+  "free_display": true,
+  "free_order": 1,
+  "public_phrase": "Procurar novas possibilidades sem sair testando qualquer coisa, usando critérios para escolher onde vale investigar.",
+  "public_example": "Pesquisar diferentes tipos de produto digital e escolher testar primeiro aquele que exige menos investimento e atende uma necessidade clara.",
+  "status": "active"
+ },
+ {
+  "combined_skill_id": "CS_EST_PIO_03",
+  "pair_id": "PAIR_EST_PIO",
+  "profiles": [
+   "EST",
+   "PIO"
+  ],
+  "name": "Leitura estratégica de testes",
+  "description": "Analisar o resultado de experimentos para decidir quais caminhos merecem continuidade.",
+  "evidence_tags": [
+   "EST_CAUSALITY",
+   "EST_DIRECTION",
+   "PIO_EXPERIMENTATION"
+  ],
+  "content_version": "HM_CONTENT_E1_20261117",
+  "free_display": true,
+  "free_order": 2,
+  "public_phrase": "Observar o resultado de uma tentativa e usar isso para decidir o próximo passo.",
+  "public_example": "Colocar dois modelos de convite à venda e comparar qual recebe mais pedidos antes de criar uma coleção inteira.",
+  "status": "active"
+ },
+ {
+  "combined_skill_id": "CS_EST_PIO_04",
+  "pair_id": "PAIR_EST_PIO",
+  "profiles": [
+   "EST",
+   "PIO"
+  ],
+  "name": "Mapeamento de oportunidades",
+  "description": "Identificar e organizar possibilidades considerando potencial, risco, recursos e aderência ao objetivo.",
+  "evidence_tags": [
+   "EST_PRIORITY",
+   "EST_ANTICIPATION",
+   "PIO_EXPLORATION"
+  ],
+  "content_version": "HM_CONTENT_E1_20261117",
+  "free_display": false,
+  "free_order": null,
+  "public_phrase": null,
+  "public_example": null,
+  "status": "active"
+ },
+ {
+  "combined_skill_id": "CS_EST_PIO_05",
+  "pair_id": "PAIR_EST_PIO",
+  "profiles": [
+   "EST",
+   "PIO"
+  ],
+  "name": "Validação antes de expandir",
+  "description": "Usar testes pequenos para reduzir incerteza antes de investir mais tempo, dinheiro ou recursos em uma direção.",
+  "evidence_tags": [
+   "EST_ANTICIPATION",
+   "PIO_EXPERIMENTATION",
+   "PIO_UNCERTAINTY"
+  ],
+  "content_version": "HM_CONTENT_E1_20261117",
+  "free_display": true,
+  "free_order": 3,
+  "public_phrase": "Testar uma ideia em pequena escala antes de investir mais tempo, dinheiro ou esforço nela.",
+  "public_example": "Oferecer primeiro a organização de um único guarda-roupa antes de estruturar um serviço residencial maior.",
+  "status": "active"
+ },
+ {
+  "combined_skill_id": "CS_EST_SOL_01",
+  "pair_id": "PAIR_EST_SOL",
+  "profiles": [
+   "EST",
+   "SOL"
+  ],
+  "name": "Diagnóstico sistêmico",
+  "description": "Entender um problema considerando também o sistema e as relações ao redor dele, evitando tratar apenas o sintoma.",
+  "evidence_tags": [
+   "EST_CAUSALITY",
+   "SOL_DIAGNOSIS",
+   "SOL_BOTTLENECK"
+  ],
+  "content_version": "HM_CONTENT_E1_20261117",
+  "free_display": false,
+  "free_order": null,
+  "public_phrase": null,
+  "public_example": null,
+  "status": "active"
+ },
+ {
+  "combined_skill_id": "CS_EST_SOL_02",
+  "pair_id": "PAIR_EST_SOL",
+  "profiles": [
+   "EST",
+   "SOL"
+  ],
+  "name": "Priorização de gargalos",
+  "description": "Identificar quais problemas realmente limitam o resultado e precisam ser corrigidos primeiro.",
+  "evidence_tags": [
+   "EST_PRIORITY",
+   "SOL_BOTTLENECK"
+  ],
+  "content_version": "HM_CONTENT_E1_20261117",
+  "free_display": true,
+  "free_order": 1,
+  "public_phrase": "Identificar qual problema está atrapalhando mais o resultado e começar por ele.",
+  "public_example": "Perceber que uma planilha não precisa ser refeita inteira porque o erro principal está em uma única fórmula.",
+  "status": "active"
+ },
+ {
+  "combined_skill_id": "CS_EST_SOL_03",
+  "pair_id": "PAIR_EST_SOL",
+  "profiles": [
+   "EST",
+   "SOL"
+  ],
+  "name": "Resolução pela causa",
+  "description": "Investigar o que está provocando o problema antes de escolher a correção.",
+  "evidence_tags": [
+   "EST_CAUSALITY",
+   "SOL_DIAGNOSIS",
+   "SOL_TESTING"
+  ],
+  "content_version": "HM_CONTENT_E1_20261117",
+  "free_display": true,
+  "free_order": 2,
+  "public_phrase": "Descobrir o motivo de um problema antes de escolher como corrigi-lo.",
+  "public_example": "Investigar por que um celular não está fazendo backup antes de começar a apagar arquivos ou alterar configurações.",
+  "status": "active"
+ },
+ {
+  "combined_skill_id": "CS_EST_SOL_04",
+  "pair_id": "PAIR_EST_SOL",
+  "profiles": [
+   "EST",
+   "SOL"
+  ],
+  "name": "Melhoria estrutural",
+  "description": "Usar problemas recorrentes como sinal de que um processo, sistema ou rotina precisa ser revisto.",
+  "evidence_tags": [
+   "EST_CAUSALITY",
+   "EST_DIRECTION",
+   "SOL_RESTORATION"
+  ],
+  "content_version": "HM_CONTENT_E1_20261117",
+  "free_display": false,
+  "free_order": null,
+  "public_phrase": null,
+  "public_example": null,
+  "status": "active"
+ },
+ {
+  "combined_skill_id": "CS_EST_SOL_05",
+  "pair_id": "PAIR_EST_SOL",
+  "profiles": [
+   "EST",
+   "SOL"
+  ],
+  "name": "Avaliação de impacto da solução",
+  "description": "Considerar efeitos e consequências antes de implementar uma correção.",
+  "evidence_tags": [
+   "EST_ANTICIPATION",
+   "SOL_TESTING"
+  ],
+  "content_version": "HM_CONTENT_E1_20261117",
+  "free_display": true,
+  "free_order": 3,
+  "public_phrase": "Verificar se uma solução realmente resolveu o problema e se criou algum efeito novo.",
+  "public_example": "Depois de reorganizar uma planilha, conferir se os cálculos continuam corretos quando novos dados são adicionados.",
+  "status": "active"
+ },
+ {
+  "combined_skill_id": "CS_CRI_REA_01",
+  "pair_id": "PAIR_CRI_REA",
+  "profiles": [
+   "CRI",
+   "REA"
+  ],
+  "name": "Materialização de ideias",
+  "description": "Transformar uma ideia, conceito ou referência em algo concreto e utilizável.",
+  "evidence_tags": [
+   "CRI_FORM",
+   "REA_INITIATION",
+   "REA_CLOSURE"
+  ],
+  "content_version": "HM_CONTENT_E1_20261117",
+  "free_display": true,
+  "free_order": 1,
+  "public_phrase": "Transformar uma ideia em algo concreto que possa ser usado, entregue ou vendido.",
+  "public_example": "Pegar a ideia de uma festa temática e transformar em convite, tags e toppers digitais prontos.",
+  "status": "active"
+ },
+ {
+  "combined_skill_id": "CS_CRI_REA_02",
+  "pair_id": "PAIR_CRI_REA",
+  "profiles": [
+   "CRI",
+   "REA"
+  ],
+  "name": "Produção com identidade",
+  "description": "Executar de forma consistente sem perder as características que tornam a entrega reconhecível.",
+  "evidence_tags": [
+   "CRI_IDENTITY",
+   "REA_SEQUENCE",
+   "REA_PROGRESS"
+  ],
+  "content_version": "HM_CONTENT_E1_20261117",
+  "free_display": false,
+  "free_order": null,
+  "public_phrase": null,
+  "public_example": null,
+  "status": "active"
+ },
+ {
+  "combined_skill_id": "CS_CRI_REA_03",
+  "pair_id": "PAIR_CRI_REA",
+  "profiles": [
+   "CRI",
+   "REA"
+  ],
+  "name": "Prototipagem criativa",
+  "description": "Criar rapidamente uma primeira versão de uma ideia para torná-la visível, testável ou utilizável.",
+  "evidence_tags": [
+   "CRI_FORM",
+   "REA_INITIATION",
+   "REA_PROGRESS"
+  ],
+  "content_version": "HM_CONTENT_E1_20261117",
+  "free_display": false,
+  "free_order": null,
+  "public_phrase": null,
+  "public_example": null,
+  "status": "active"
+ },
+ {
+  "combined_skill_id": "CS_CRI_REA_04",
+  "pair_id": "PAIR_CRI_REA",
+  "profiles": [
+   "CRI",
+   "REA"
+  ],
+  "name": "Refinamento para entrega",
+  "description": "Melhorar detalhes sem perder o compromisso com conclusão e prazo.",
+  "evidence_tags": [
+   "CRI_REFINEMENT",
+   "REA_CLOSURE"
+  ],
+  "content_version": "HM_CONTENT_E1_20261117",
+  "free_display": true,
+  "free_order": 2,
+  "public_phrase": "Melhorar os detalhes de algo até chegar a uma versão pronta para entregar.",
+  "public_example": "Ajustar cortes, textos e ritmo de um vídeo até ele ficar pronto para ser enviado ao cliente.",
+  "status": "active"
+ },
+ {
+  "combined_skill_id": "CS_CRI_REA_05",
+  "pair_id": "PAIR_CRI_REA",
+  "profiles": [
+   "CRI",
+   "REA"
+  ],
+  "name": "Desenvolvimento de produto autoral",
+  "description": "Transformar uma ideia em algo vendável ou utilizável, combinando criação, acabamento e execução.",
+  "evidence_tags": [
+   "CRI_FORM",
+   "CRI_IDENTITY",
+   "REA_SEQUENCE",
+   "REA_CLOSURE"
+  ],
+  "content_version": "HM_CONTENT_E1_20261117",
+  "free_display": true,
+  "free_order": 3,
+  "public_phrase": "Transformar algo criado por você em um produto definido que outras pessoas possam comprar.",
+  "public_example": "Criar um planner de estudos completo e disponibilizá-lo como arquivo digital.",
+  "status": "active"
+ },
+ {
+  "combined_skill_id": "CS_CRI_COM_01",
+  "pair_id": "PAIR_CRI_COM",
+  "profiles": [
+   "CRI",
+   "COM"
+  ],
+  "name": "Expressão para o público",
+  "description": "Criar formas, mensagens ou experiências considerando como serão percebidas e compreendidas.",
+  "evidence_tags": [
+   "CRI_FORM",
+   "COM_RECEPTOR"
+  ],
+  "content_version": "HM_CONTENT_E1_20261117",
+  "free_display": false,
+  "free_order": null,
+  "public_phrase": null,
+  "public_example": null,
+  "status": "active"
+ },
+ {
+  "combined_skill_id": "CS_CRI_COM_02",
+  "pair_id": "PAIR_CRI_COM",
+  "profiles": [
+   "CRI",
+   "COM"
+  ],
+  "name": "Narrativa com identidade",
+  "description": "Organizar uma mensagem de forma autoral, clara e memorável.",
+  "evidence_tags": [
+   "CRI_IDENTITY",
+   "COM_TRANSLATION",
+   "COM_CONNECTION"
+  ],
+  "content_version": "HM_CONTENT_E1_20261117",
+  "free_display": true,
+  "free_order": 1,
+  "public_phrase": "Organizar uma mensagem de um jeito que conte uma história e tenha uma forma própria de expressão.",
+  "public_example": "Montar um vídeo de aniversário em que as fotos e gravações seguem a história da pessoa ao longo dos anos.",
+  "status": "active"
+ },
+ {
+  "combined_skill_id": "CS_CRI_COM_03",
+  "pair_id": "PAIR_CRI_COM",
+  "profiles": [
+   "CRI",
+   "COM"
+  ],
+  "name": "Criação de experiências comunicativas",
+  "description": "Combinar elementos visuais, verbais ou sensoriais para transmitir uma intenção de forma marcante.",
+  "evidence_tags": [
+   "CRI_FORM",
+   "CRI_REFINEMENT",
+   "COM_CONNECTION"
+  ],
+  "content_version": "HM_CONTENT_E1_20261117",
+  "free_display": false,
+  "free_order": null,
+  "public_phrase": null,
+  "public_example": null,
+  "status": "active"
+ },
+ {
+  "combined_skill_id": "CS_CRI_COM_04",
+  "pair_id": "PAIR_CRI_COM",
+  "profiles": [
+   "CRI",
+   "COM"
+  ],
+  "name": "Adaptação criativa de mensagem",
+  "description": "Reformular uma ideia para diferentes públicos sem perder sua identidade central.",
+  "evidence_tags": [
+   "CRI_RECOMBINATION",
+   "COM_RECEPTOR",
+   "COM_TRANSLATION"
+  ],
+  "content_version": "HM_CONTENT_E1_20261117",
+  "free_display": true,
+  "free_order": 2,
+  "public_phrase": "Mudar a forma de apresentar uma ideia para combinar melhor com quem vai recebê-la ou com o formato usado.",
+  "public_example": "Transformar as informações de um restaurante em um cardápio simples para leitura pelo celular.",
+  "status": "active"
+ },
+ {
+  "combined_skill_id": "CS_CRI_COM_05",
+  "pair_id": "PAIR_CRI_COM",
+  "profiles": [
+   "CRI",
+   "COM"
+  ],
+  "name": "Conceituação de comunicação",
+  "description": "Transformar uma intenção de comunicação em conceito, linguagem e forma reconhecível.",
+  "evidence_tags": [
+   "CRI_FORM",
+   "CRI_IDENTITY",
+   "COM_ALIGNMENT"
+  ],
+  "content_version": "HM_CONTENT_E1_20261117",
+  "free_display": true,
+  "free_order": 3,
+  "public_phrase": "Definir a ideia central que vai orientar como uma mensagem será apresentada.",
+  "public_example": "Criar o conceito de um convite infantil a partir do tema, da idade e do estilo escolhido pela família.",
+  "status": "active"
+ },
+ {
+  "combined_skill_id": "CS_CRI_CMD_01",
+  "pair_id": "PAIR_CRI_CMD",
+  "profiles": [
+   "CRI",
+   "CMD"
+  ],
+  "name": "Direção criativa",
+  "description": "Definir uma visão e orientar outras pessoas para que diferentes entregas mantenham coerência.",
+  "evidence_tags": [
+   "CRI_IDENTITY",
+   "CRI_FORM",
+   "CMD_DISTRIBUTION",
+   "CMD_MOBILIZATION"
+  ],
+  "content_version": "HM_CONTENT_E1_20261117",
+  "free_display": true,
+  "free_order": 1,
+  "public_phrase": "Definir como algo deve parecer e orientar as escolhas para que todas as partes mantenham a mesma ideia.",
+  "public_example": "Definir cores, estilo e referências de um kit digital antes de produzir todas as peças.",
+  "status": "active"
+ },
+ {
+  "combined_skill_id": "CS_CRI_CMD_02",
+  "pair_id": "PAIR_CRI_CMD",
+  "profiles": [
+   "CRI",
+   "CMD"
+  ],
+  "name": "Coordenação de produção criativa",
+  "description": "Distribuir responsabilidades e acompanhar as etapas de criação até a entrega.",
+  "evidence_tags": [
+   "CRI_FORM",
+   "CMD_RESPONSIBILITY",
+   "CMD_DISTRIBUTION"
+  ],
+  "content_version": "HM_CONTENT_E1_20261117",
+  "free_display": false,
+  "free_order": null,
+  "public_phrase": null,
+  "public_example": null,
+  "status": "active"
+ },
+ {
+  "combined_skill_id": "CS_CRI_CMD_03",
+  "pair_id": "PAIR_CRI_CMD",
+  "profiles": [
+   "CRI",
+   "CMD"
+  ],
+  "name": "Transformação de visão em briefing",
+  "description": "Traduzir uma ideia criativa em orientações claras para outras pessoas executarem.",
+  "evidence_tags": [
+   "CRI_FORM",
+   "CMD_DECISION",
+   "CMD_DISTRIBUTION"
+  ],
+  "content_version": "HM_CONTENT_E1_20261117",
+  "free_display": true,
+  "free_order": 2,
+  "public_phrase": "Pegar uma ideia que alguém tem na cabeça e transformá-la em instruções claras para produzir.",
+  "public_example": "Ouvir como uma cliente imagina seu convite e organizar essas referências em orientações objetivas para a criação.",
+  "status": "active"
+ },
+ {
+  "combined_skill_id": "CS_CRI_CMD_04",
+  "pair_id": "PAIR_CRI_CMD",
+  "profiles": [
+   "CRI",
+   "CMD"
+  ],
+  "name": "Padronização de identidade",
+  "description": "Definir critérios de forma e apresentação para preservar consistência quando várias pessoas participam da execução.",
+  "evidence_tags": [
+   "CRI_IDENTITY",
+   "CRI_REFINEMENT",
+   "CMD_DECISION"
+  ],
+  "content_version": "HM_CONTENT_E1_20261117",
+  "free_display": true,
+  "free_order": 3,
+  "public_phrase": "Criar regras simples para que diferentes materiais mantenham a mesma aparência.",
+  "public_example": "Definir cores, fontes e padrões para todos os itens de um kit de festa combinarem entre si.",
+  "status": "active"
+ },
+ {
+  "combined_skill_id": "CS_CRI_CMD_05",
+  "pair_id": "PAIR_CRI_CMD",
+  "profiles": [
+   "CRI",
+   "CMD"
+  ],
+  "name": "Mobilização em torno de uma ideia",
+  "description": "Organizar pessoas e recursos para materializar uma visão ou proposta criativa.",
+  "evidence_tags": [
+   "CRI_FORM",
+   "CMD_MOBILIZATION"
+  ],
+  "content_version": "HM_CONTENT_E1_20261117",
+  "free_display": false,
+  "free_order": null,
+  "public_phrase": null,
+  "public_example": null,
+  "status": "active"
+ },
+ {
+  "combined_skill_id": "CS_CRI_PIO_01",
+  "pair_id": "PAIR_CRI_PIO",
+  "profiles": [
+   "CRI",
+   "PIO"
+  ],
+  "name": "Experimentação criativa",
+  "description": "Testar materiais, referências, formatos ou conceitos para descobrir novas formas de expressão.",
+  "evidence_tags": [
+   "CRI_RECOMBINATION",
+   "PIO_EXPERIMENTATION"
+  ],
+  "content_version": "HM_CONTENT_E1_20261117",
+  "free_display": false,
+  "free_order": null,
+  "public_phrase": null,
+  "public_example": null,
+  "status": "active"
+ },
+ {
+  "combined_skill_id": "CS_CRI_PIO_02",
+  "pair_id": "PAIR_CRI_PIO",
+  "profiles": [
+   "CRI",
+   "PIO"
+  ],
+  "name": "Criação por descoberta",
+  "description": "Transformar experiências e descobertas novas em conceitos, produtos ou formas com identidade.",
+  "evidence_tags": [
+   "CRI_FORM",
+   "CRI_IDENTITY",
+   "PIO_EXPLORATION"
+  ],
+  "content_version": "HM_CONTENT_E1_20261117",
+  "free_display": false,
+  "free_order": null,
+  "public_phrase": null,
+  "public_example": null,
+  "status": "active"
+ },
+ {
+  "combined_skill_id": "CS_CRI_PIO_03",
+  "pair_id": "PAIR_CRI_PIO",
+  "profiles": [
+   "CRI",
+   "PIO"
+  ],
+  "name": "Desenvolvimento de novos formatos",
+  "description": "Explorar maneiras diferentes de apresentar, combinar ou entregar algo até encontrar uma forma promissora.",
+  "evidence_tags": [
+   "CRI_FORM",
+   "PIO_ALTERNATIVES",
+   "PIO_EXPERIMENTATION"
+  ],
+  "content_version": "HM_CONTENT_E1_20261117",
+  "free_display": true,
+  "free_order": 1,
+  "public_phrase": "Encontrar uma forma diferente de apresentar, entregar ou transformar algo.",
+  "public_example": "Perceber que um álbum de viagem pode virar também um vídeo curto para compartilhar com a família.",
+  "status": "active"
+ },
+ {
+  "combined_skill_id": "CS_CRI_PIO_04",
+  "pair_id": "PAIR_CRI_PIO",
+  "profiles": [
+   "CRI",
+   "PIO"
+  ],
+  "name": "Exploração de combinações",
+  "description": "Misturar referências, elementos ou caminhos pouco usuais para gerar novas possibilidades.",
+  "evidence_tags": [
+   "CRI_RECOMBINATION",
+   "PIO_EXPLORATION",
+   "PIO_ALTERNATIVES"
+  ],
+  "content_version": "HM_CONTENT_E1_20261117",
+  "free_display": true,
+  "free_order": 2,
+  "public_phrase": "Misturar referências, ideias ou recursos diferentes para descobrir novas possibilidades.",
+  "public_example": "Combinar elementos de dois temas que a criança gosta para criar um kit de aniversário personalizado.",
+  "status": "active"
+ },
+ {
+  "combined_skill_id": "CS_CRI_PIO_05",
+  "pair_id": "PAIR_CRI_PIO",
+  "profiles": [
+   "CRI",
+   "PIO"
+  ],
+  "name": "Prototipagem autoral",
+  "description": "Criar versões experimentais com identidade própria para aprender pela prática antes de refinar.",
+  "evidence_tags": [
+   "CRI_IDENTITY",
+   "PIO_EXPERIMENTATION"
+  ],
+  "content_version": "HM_CONTENT_E1_20261117",
+  "free_display": true,
+  "free_order": 3,
+  "public_phrase": "Criar rapidamente uma primeira versão de uma ideia própria para ver como ela funciona na prática.",
+  "public_example": "Fazer três páginas de um planner novo antes de produzir o arquivo inteiro.",
+  "status": "active"
+ },
+ {
+  "combined_skill_id": "CS_CRI_SOL_01",
+  "pair_id": "PAIR_CRI_SOL",
+  "profiles": [
+   "CRI",
+   "SOL"
+  ],
+  "name": "Resolução criativa de problemas",
+  "description": "Gerar alternativas menos óbvias e testá-las diante de uma necessidade concreta.",
+  "evidence_tags": [
+   "CRI_RECOMBINATION",
+   "SOL_TESTING",
+   "SOL_RESTORATION"
+  ],
+  "content_version": "HM_CONTENT_E1_20261117",
+  "free_display": true,
+  "free_order": 1,
+  "public_phrase": "Encontrar uma solução prática usando possibilidades que não seriam a primeira escolha óbvia.",
+  "public_example": "Recuperar uma foto antiga muito danificada combinando diferentes formas de correção e reconstrução.",
+  "status": "active"
+ },
+ {
+  "combined_skill_id": "CS_CRI_SOL_02",
+  "pair_id": "PAIR_CRI_SOL",
+  "profiles": [
+   "CRI",
+   "SOL"
+  ],
+  "name": "Design funcional",
+  "description": "Combinar forma, uso e funcionamento para melhorar uma solução prática.",
+  "evidence_tags": [
+   "CRI_FORM",
+   "CRI_REFINEMENT",
+   "SOL_RESTORATION"
+  ],
+  "content_version": "HM_CONTENT_E1_20261117",
+  "free_display": true,
+  "free_order": 2,
+  "public_phrase": "Organizar forma e aparência para que algo fique agradável e também fácil de usar.",
+  "public_example": "Refazer um cardápio digital para o cliente encontrar rapidamente categorias, preços e formas de pedir.",
+  "status": "active"
+ },
+ {
+  "combined_skill_id": "CS_CRI_SOL_03",
+  "pair_id": "PAIR_CRI_SOL",
+  "profiles": [
+   "CRI",
+   "SOL"
+  ],
+  "name": "Adaptação criativa de recursos",
+  "description": "Reorganizar materiais, ferramentas ou meios disponíveis para superar uma limitação.",
+  "evidence_tags": [
+   "CRI_RECOMBINATION",
+   "SOL_BOTTLENECK",
+   "SOL_RESTORATION"
+  ],
+  "content_version": "HM_CONTENT_E1_20261117",
+  "free_display": false,
+  "free_order": null,
+  "public_phrase": null,
+  "public_example": null,
+  "status": "active"
+ },
+ {
+  "combined_skill_id": "CS_CRI_SOL_04",
+  "pair_id": "PAIR_CRI_SOL",
+  "profiles": [
+   "CRI",
+   "SOL"
+  ],
+  "name": "Redesenho de solução",
+  "description": "Reformular algo quando a forma atual está impedindo o funcionamento desejado.",
+  "evidence_tags": [
+   "CRI_FORM",
+   "SOL_DIAGNOSIS",
+   "SOL_RESTORATION"
+  ],
+  "content_version": "HM_CONTENT_E1_20261117",
+  "free_display": true,
+  "free_order": 3,
+  "public_phrase": "Modificar algo que já existe quando o formato atual não está resolvendo bem a necessidade.",
+  "public_example": "Transformar uma planilha confusa em uma versão mais simples, visual e fácil de preencher.",
+  "status": "active"
+ },
+ {
+  "combined_skill_id": "CS_CRI_SOL_05",
+  "pair_id": "PAIR_CRI_SOL",
+  "profiles": [
+   "CRI",
+   "SOL"
+  ],
+  "name": "Melhoria de experiência",
+  "description": "Aprimorar ao mesmo tempo a utilidade e a forma como uma pessoa percebe ou utiliza um produto, serviço, ambiente ou processo.",
+  "evidence_tags": [
+   "CRI_REFINEMENT",
+   "CRI_IDENTITY",
+   "SOL_RESTORATION"
+  ],
+  "content_version": "HM_CONTENT_E1_20261117",
+  "free_display": false,
+  "free_order": null,
+  "public_phrase": null,
+  "public_example": null,
+  "status": "active"
+ },
+ {
+  "combined_skill_id": "CS_REA_COM_01",
+  "pair_id": "PAIR_REA_COM",
+  "profiles": [
+   "REA",
+   "COM"
+  ],
+  "name": "Comunicação para ação",
+  "description": "Explicar o que precisa acontecer de forma que a outra pessoa consiga agir.",
+  "evidence_tags": [
+   "REA_INITIATION",
+   "COM_TRANSLATION",
+   "COM_ALIGNMENT"
+  ],
+  "content_version": "HM_CONTENT_E1_20261117",
+  "free_display": true,
+  "free_order": 1,
+  "public_phrase": "Explicar alguma coisa de forma que a outra pessoa saiba exatamente o que fazer depois.",
+  "public_example": "Enviar para um cliente as instruções claras do que ele precisa mandar para ter o currículo reorganizado.",
+  "status": "active"
+ },
+ {
+  "combined_skill_id": "CS_REA_COM_02",
+  "pair_id": "PAIR_REA_COM",
+  "profiles": [
+   "REA",
+   "COM"
+  ],
+  "name": "Acompanhamento com clareza",
+  "description": "Manter pessoas informadas sobre andamento, pendências e próximos passos durante a execução.",
+  "evidence_tags": [
+   "REA_PROGRESS",
+   "COM_ALIGNMENT"
+  ],
+  "content_version": "HM_CONTENT_E1_20261117",
+  "free_display": false,
+  "free_order": null,
+  "public_phrase": null,
+  "public_example": null,
+  "status": "active"
+ },
+ {
+  "combined_skill_id": "CS_REA_COM_03",
+  "pair_id": "PAIR_REA_COM",
+  "profiles": [
+   "REA",
+   "COM"
+  ],
+  "name": "Transformação de acordo em ação",
+  "description": "Converter uma conversa ou alinhamento em tarefas concretas, responsáveis e próximos passos.",
+  "evidence_tags": [
+   "REA_INITIATION",
+   "REA_SEQUENCE",
+   "COM_ALIGNMENT"
+  ],
+  "content_version": "HM_CONTENT_E1_20261117",
+  "free_display": true,
+  "free_order": 2,
+  "public_phrase": "Pegar o que foi combinado numa conversa e transformar em próximos passos concretos.",
+  "public_example": "Depois de conversar com uma família sobre uma mudança, organizar o que será separado, encaixotado e levado primeiro.",
+  "status": "active"
+ },
+ {
+  "combined_skill_id": "CS_REA_COM_04",
+  "pair_id": "PAIR_REA_COM",
+  "profiles": [
+   "REA",
+   "COM"
+  ],
+  "name": "Atendimento resolutivo",
+  "description": "Compreender uma necessidade, orientar a pessoa e conduzir a demanda até uma resposta concreta.",
+  "evidence_tags": [
+   "REA_CLOSURE",
+   "COM_RECEPTOR",
+   "COM_TRANSLATION"
+  ],
+  "content_version": "HM_CONTENT_E1_20261117",
+  "free_display": true,
+  "free_order": 3,
+  "public_phrase": "Entender o que a pessoa precisa e conduzir a conversa até uma solução prática.",
+  "public_example": "Ajudar alguém por videochamada a configurar um aplicativo até ele conseguir utilizá-lo sozinho.",
+  "status": "active"
+ },
+ {
+  "combined_skill_id": "CS_REA_COM_05",
+  "pair_id": "PAIR_REA_COM",
+  "profiles": [
+   "REA",
+   "COM"
+  ],
+  "name": "Organização de retornos e próximos passos",
+  "description": "Organizar mensagens, confirmações e retornos para evitar que uma entrega fique parada por falta de comunicação.",
+  "evidence_tags": [
+   "REA_PROGRESS",
+   "COM_CONNECTION",
+   "COM_ALIGNMENT"
+  ],
+  "content_version": "HM_CONTENT_E1_20261117",
+  "free_display": false,
+  "free_order": null,
+  "public_phrase": null,
+  "public_example": null,
+  "status": "active"
+ },
+ {
+  "combined_skill_id": "CS_REA_CMD_01",
+  "pair_id": "PAIR_REA_CMD",
+  "profiles": [
+   "REA",
+   "CMD"
+  ],
+  "name": "Coordenação de execução",
+  "description": "Distribuir responsabilidades e manter atenção no que precisa ser concluído.",
+  "evidence_tags": [
+   "REA_PROGRESS",
+   "REA_CLOSURE",
+   "CMD_DISTRIBUTION"
+  ],
+  "content_version": "HM_CONTENT_E1_20261117",
+  "free_display": false,
+  "free_order": null,
+  "public_phrase": null,
+  "public_example": null,
+  "status": "active"
+ },
+ {
+  "combined_skill_id": "CS_REA_CMD_02",
+  "pair_id": "PAIR_REA_CMD",
+  "profiles": [
+   "REA",
+   "CMD"
+  ],
+  "name": "Gestão de entregas coletivas",
+  "description": "Acompanhar várias pessoas ou frentes garantindo que cada parte avance até a entrega.",
+  "evidence_tags": [
+   "REA_PROGRESS",
+   "CMD_RESPONSIBILITY",
+   "CMD_MOBILIZATION"
+  ],
+  "content_version": "HM_CONTENT_E1_20261117",
+  "free_display": true,
+  "free_order": 1,
+  "public_phrase": "Acompanhar várias pessoas e tarefas até que tudo necessário esteja concluído.",
+  "public_example": "No dia de uma festa, conferir se decoração, buffet e fotografia estão seguindo os horários combinados.",
+  "status": "active"
+ },
+ {
+  "combined_skill_id": "CS_REA_CMD_03",
+  "pair_id": "PAIR_REA_CMD",
+  "profiles": [
+   "REA",
+   "CMD"
+  ],
+  "name": "Mobilização para resultado",
+  "description": "Transformar um objetivo em movimento coletivo com responsáveis e próximos passos claros.",
+  "evidence_tags": [
+   "REA_INITIATION",
+   "CMD_MOBILIZATION",
+   "CMD_DISTRIBUTION"
+  ],
+  "content_version": "HM_CONTENT_E1_20261117",
+  "free_display": true,
+  "free_order": 2,
+  "public_phrase": "Fazer um grupo sair da intenção e começar a executar o que precisa ser feito.",
+  "public_example": "Durante uma mudança, organizar quem desmonta, quem separa caixas e quem acompanha o transporte.",
+  "status": "active"
+ },
+ {
+  "combined_skill_id": "CS_REA_CMD_04",
+  "pair_id": "PAIR_REA_CMD",
+  "profiles": [
+   "REA",
+   "CMD"
+  ],
+  "name": "Redistribuição de trabalho",
+  "description": "Reorganizar tarefas quando a execução está atrasada, desequilibrada ou sobrecarregada.",
+  "evidence_tags": [
+   "REA_PROGRESS",
+   "CMD_DISTRIBUTION",
+   "CMD_DECISION"
+  ],
+  "content_version": "HM_CONTENT_E1_20261117",
+  "free_display": true,
+  "free_order": 3,
+  "public_phrase": "Reorganizar tarefas entre as pessoas quando o plano inicial deixa de funcionar.",
+  "public_example": "Redistribuir as funções de uma equipe de evento quando uma pessoa falta no dia.",
+  "status": "active"
+ },
+ {
+  "combined_skill_id": "CS_REA_CMD_05",
+  "pair_id": "PAIR_REA_CMD",
+  "profiles": [
+   "REA",
+   "CMD"
+  ],
+  "name": "Fechamento de pendências coletivas",
+  "description": "Conduzir pendências de várias pessoas até um ponto claro de conclusão.",
+  "evidence_tags": [
+   "REA_CLOSURE",
+   "CMD_RESPONSIBILITY",
+   "CMD_MOBILIZATION"
+  ],
+  "content_version": "HM_CONTENT_E1_20261117",
+  "free_display": false,
+  "free_order": null,
+  "public_phrase": null,
+  "public_example": null,
+  "status": "active"
+ },
+ {
+  "combined_skill_id": "CS_REA_PIO_01",
+  "pair_id": "PAIR_REA_PIO",
+  "profiles": [
+   "REA",
+   "PIO"
+  ],
+  "name": "Teste rápido em ação",
+  "description": "Transformar uma ideia nova em uma experiência concreta com baixo custo de entrada.",
+  "evidence_tags": [
+   "REA_INITIATION",
+   "PIO_EXPERIMENTATION"
+  ],
+  "content_version": "HM_CONTENT_E1_20261117",
+  "free_display": true,
+  "free_order": 1,
+  "public_phrase": "Colocar uma ideia em prática de forma pequena e rápida para descobrir se funciona.",
+  "public_example": "Oferecer uma primeira aula individual de uma habilidade antes de montar um pacote completo.",
+  "status": "active"
+ },
+ {
+  "combined_skill_id": "CS_REA_PIO_02",
+  "pair_id": "PAIR_REA_PIO",
+  "profiles": [
+   "REA",
+   "PIO"
+  ],
+  "name": "Execução adaptativa",
+  "description": "Continuar avançando enquanto ajusta o caminho de acordo com novas informações.",
+  "evidence_tags": [
+   "REA_PROGRESS",
+   "PIO_UNCERTAINTY",
+   "PIO_ALTERNATIVES"
+  ],
+  "content_version": "HM_CONTENT_E1_20261117",
+  "free_display": false,
+  "free_order": null,
+  "public_phrase": null,
+  "public_example": null,
+  "status": "active"
+ },
+ {
+  "combined_skill_id": "CS_REA_PIO_03",
+  "pair_id": "PAIR_REA_PIO",
+  "profiles": [
+   "REA",
+   "PIO"
+  ],
+  "name": "Validação pela prática",
+  "description": "Executar uma versão simples para observar o que acontece no mundo real antes de investir mais.",
+  "evidence_tags": [
+   "REA_INITIATION",
+   "REA_PROGRESS",
+   "PIO_EXPERIMENTATION"
+  ],
+  "content_version": "HM_CONTENT_E1_20261117",
+  "free_display": true,
+  "free_order": 2,
+  "public_phrase": "Descobrir se alguma coisa funciona usando em uma situação real.",
+  "public_example": "Criar uma planilha para uma pessoa usar durante uma semana e observar o que precisa ser ajustado.",
+  "status": "active"
+ },
+ {
+  "combined_skill_id": "CS_REA_PIO_04",
+  "pair_id": "PAIR_REA_PIO",
+  "profiles": [
+   "REA",
+   "PIO"
+  ],
+  "name": "Implementação de novidade",
+  "description": "Colocar uma solução nova em uso de forma controlada e ajustá-la durante a execução.",
+  "evidence_tags": [
+   "REA_SEQUENCE",
+   "PIO_EXPERIMENTATION"
+  ],
+  "content_version": "HM_CONTENT_E1_20261117",
+  "free_display": true,
+  "free_order": 3,
+  "public_phrase": "Aprender o necessário sobre algo novo e colocar em funcionamento.",
+  "public_example": "Configurar pela primeira vez um catálogo no WhatsApp Business para um pequeno negócio.",
+  "status": "active"
+ },
+ {
+  "combined_skill_id": "CS_REA_PIO_05",
+  "pair_id": "PAIR_REA_PIO",
+  "profiles": [
+   "REA",
+   "PIO"
+  ],
+  "name": "Conversão de oportunidade em ação",
+  "description": "Reconhecer uma possibilidade e rapidamente transformá-la em um primeiro passo concreto.",
+  "evidence_tags": [
+   "REA_INITIATION",
+   "PIO_EXPLORATION"
+  ],
+  "content_version": "HM_CONTENT_E1_20261117",
+  "free_display": false,
+  "free_order": null,
+  "public_phrase": null,
+  "public_example": null,
+  "status": "active"
+ },
+ {
+  "combined_skill_id": "CS_REA_SOL_01",
+  "pair_id": "PAIR_REA_SOL",
+  "profiles": [
+   "REA",
+   "SOL"
+  ],
+  "name": "Resolução de imprevistos",
+  "description": "Manter uma entrega em andamento enquanto identifica e corrige obstáculos concretos.",
+  "evidence_tags": [
+   "REA_PROGRESS",
+   "SOL_BOTTLENECK",
+   "SOL_RESTORATION"
+  ],
+  "content_version": "HM_CONTENT_E1_20261117",
+  "free_display": true,
+  "free_order": 1,
+  "public_phrase": "Resolver rapidamente problemas que surgem enquanto uma tarefa está sendo executada.",
+  "public_example": "Durante a configuração de um celular novo, encontrar outra forma de transferir as fotos quando o método inicial não funciona.",
+  "status": "active"
+ },
+ {
+  "combined_skill_id": "CS_REA_SOL_02",
+  "pair_id": "PAIR_REA_SOL",
+  "profiles": [
+   "REA",
+   "SOL"
+  ],
+  "name": "Implementação de soluções",
+  "description": "Transformar uma correção identificada em ação concreta até o funcionamento ser restabelecido.",
+  "evidence_tags": [
+   "REA_INITIATION",
+   "REA_CLOSURE",
+   "SOL_RESTORATION"
+  ],
+  "content_version": "HM_CONTENT_E1_20261117",
+  "free_display": true,
+  "free_order": 2,
+  "public_phrase": "Pegar uma solução definida e aplicar até ela realmente funcionar.",
+  "public_example": "Corrigir uma planilha e testar todas as fórmulas antes de devolver o arquivo.",
+  "status": "active"
+ },
+ {
+  "combined_skill_id": "CS_REA_SOL_03",
+  "pair_id": "PAIR_REA_SOL",
+  "profiles": [
+   "REA",
+   "SOL"
+  ],
+  "name": "Continuidade de funcionamento",
+  "description": "Resolver falhas com rapidez suficiente para impedir que uma atividade ou produção pare.",
+  "evidence_tags": [
+   "REA_PROGRESS",
+   "SOL_RESTORATION"
+  ],
+  "content_version": "HM_CONTENT_E1_20261117",
+  "free_display": false,
+  "free_order": null,
+  "public_phrase": null,
+  "public_example": null,
+  "status": "active"
+ },
+ {
+  "combined_skill_id": "CS_REA_SOL_04",
+  "pair_id": "PAIR_REA_SOL",
+  "profiles": [
+   "REA",
+   "SOL"
+  ],
+  "name": "Ajuste durante a execução",
+  "description": "Perceber um problema no processo e corrigir o necessário enquanto o trabalho continua.",
+  "evidence_tags": [
+   "REA_PROGRESS",
+   "SOL_DIAGNOSIS",
+   "SOL_TESTING"
+  ],
+  "content_version": "HM_CONTENT_E1_20261117",
+  "free_display": true,
+  "free_order": 3,
+  "public_phrase": "Perceber um problema enquanto faz algo e adaptar o trabalho sem precisar começar novamente.",
+  "public_example": "Reorganizar a ordem de um vídeo durante a edição quando percebe que a história fica mais clara de outra forma.",
+  "status": "active"
+ },
+ {
+  "combined_skill_id": "CS_REA_SOL_05",
+  "pair_id": "PAIR_REA_SOL",
+  "profiles": [
+   "REA",
+   "SOL"
+  ],
+  "name": "Resolução completa de problemas",
+  "description": "Levar um problema desde a identificação até uma solução aplicada e verificada.",
+  "evidence_tags": [
+   "REA_CLOSURE",
+   "SOL_DIAGNOSIS",
+   "SOL_RESTORATION"
+  ],
+  "content_version": "HM_CONTENT_E1_20261117",
+  "free_display": false,
+  "free_order": null,
+  "public_phrase": null,
+  "public_example": null,
+  "status": "active"
+ },
+ {
+  "combined_skill_id": "CS_COM_CMD_01",
+  "pair_id": "PAIR_COM_CMD",
+  "profiles": [
+   "COM",
+   "CMD"
+  ],
+  "name": "Mobilização pela comunicação",
+  "description": "Usar clareza, contexto e alinhamento para levar pessoas a uma ação coordenada.",
+  "evidence_tags": [
+   "COM_ALIGNMENT",
+   "COM_CONNECTION",
+   "CMD_MOBILIZATION"
+  ],
+  "content_version": "HM_CONTENT_E1_20261117",
+  "free_display": true,
+  "free_order": 1,
+  "public_phrase": "Usar comunicação clara para fazer várias pessoas entenderem o que precisa acontecer e participarem.",
+  "public_example": "Orientar convidados e fornecedores durante um evento para cada pessoa saber onde precisa estar.",
+  "status": "active"
+ },
+ {
+  "combined_skill_id": "CS_COM_CMD_02",
+  "pair_id": "PAIR_COM_CMD",
+  "profiles": [
+   "COM",
+   "CMD"
+  ],
+  "name": "Condução de alinhamentos",
+  "description": "Organizar conversas coletivas para chegar a decisões, responsáveis e próximos passos.",
+  "evidence_tags": [
+   "COM_TRANSLATION",
+   "COM_ALIGNMENT",
+   "CMD_DECISION",
+   "CMD_RESPONSIBILITY"
+  ],
+  "content_version": "HM_CONTENT_E1_20261117",
+  "free_display": false,
+  "free_order": null,
+  "public_phrase": null,
+  "public_example": null,
+  "status": "active"
+ },
+ {
+  "combined_skill_id": "CS_COM_CMD_03",
+  "pair_id": "PAIR_COM_CMD",
+  "profiles": [
+   "COM",
+   "CMD"
+  ],
+  "name": "Delegação com clareza",
+  "description": "Distribuir responsabilidades explicando objetivo, expectativa e contexto de forma compreensível.",
+  "evidence_tags": [
+   "COM_TRANSLATION",
+   "CMD_DISTRIBUTION"
+  ],
+  "content_version": "HM_CONTENT_E1_20261117",
+  "free_display": true,
+  "free_order": 2,
+  "public_phrase": "Passar uma tarefa explicando claramente o que precisa ser feito, por quem e até quando.",
+  "public_example": "Durante uma mudança, combinar com cada pessoa da família quais cômodos e caixas ficarão sob sua responsabilidade.",
+  "status": "active"
+ },
+ {
+  "combined_skill_id": "CS_COM_CMD_04",
+  "pair_id": "PAIR_COM_CMD",
+  "profiles": [
+   "COM",
+   "CMD"
+  ],
+  "name": "Mediação para decisão",
+  "description": "Ajudar diferentes partes a se compreenderem o suficiente para chegar a uma definição.",
+  "evidence_tags": [
+   "COM_CONNECTION",
+   "COM_ALIGNMENT",
+   "CMD_DECISION"
+  ],
+  "content_version": "HM_CONTENT_E1_20261117",
+  "free_display": true,
+  "free_order": 3,
+  "public_phrase": "Organizar uma conversa para que diferentes opiniões consigam chegar a uma decisão prática.",
+  "public_example": "Ajudar uma família a decidir quais móveis vão para a casa nova quando cada pessoa tem uma preferência diferente.",
+  "status": "active"
+ },
+ {
+  "combined_skill_id": "CS_COM_CMD_05",
+  "pair_id": "PAIR_COM_CMD",
+  "profiles": [
+   "COM",
+   "CMD"
+  ],
+  "name": "Clareza de responsabilidades",
+  "description": "Tornar explícito quem responde por cada parte e o que precisa acontecer depois.",
+  "evidence_tags": [
+   "COM_ALIGNMENT",
+   "CMD_RESPONSIBILITY"
+  ],
+  "content_version": "HM_CONTENT_E1_20261117",
+  "free_display": false,
+  "free_order": null,
+  "public_phrase": null,
+  "public_example": null,
+  "status": "active"
+ },
+ {
+  "combined_skill_id": "CS_COM_PIO_01",
+  "pair_id": "PAIR_COM_PIO",
+  "profiles": [
+   "COM",
+   "PIO"
+  ],
+  "name": "Exploração por interação",
+  "description": "Descobrir necessidades, percepções ou oportunidades conversando com pessoas e observando suas reações.",
+  "evidence_tags": [
+   "COM_RECEPTOR",
+   "COM_CONNECTION",
+   "PIO_EXPLORATION"
+  ],
+  "content_version": "HM_CONTENT_E1_20261117",
+  "free_display": true,
+  "free_order": 1,
+  "public_phrase": "Descobrir possibilidades conversando com pessoas, fazendo perguntas e observando suas respostas.",
+  "public_example": "Conversar com moradores do bairro e perceber que várias pessoas mais velhas precisam de ajuda para usar o celular.",
+  "status": "active"
+ },
+ {
+  "combined_skill_id": "CS_COM_PIO_02",
+  "pair_id": "PAIR_COM_PIO",
+  "profiles": [
+   "COM",
+   "PIO"
+  ],
+  "name": "Comunicação de novidade",
+  "description": "Apresentar ideias, formatos ou possibilidades ainda pouco conhecidos de maneira acessível.",
+  "evidence_tags": [
+   "COM_TRANSLATION",
+   "PIO_EXPLORATION"
+  ],
+  "content_version": "HM_CONTENT_E1_20261117",
+  "free_display": true,
+  "free_order": 2,
+  "public_phrase": "Explicar algo novo de um jeito que facilite a compreensão e diminua a insegurança de quem está aprendendo.",
+  "public_example": "Ensinar alguém a usar uma ferramenta de inteligência artificial pela primeira vez.",
+  "status": "active"
+ },
+ {
+  "combined_skill_id": "CS_COM_PIO_03",
+  "pair_id": "PAIR_COM_PIO",
+  "profiles": [
+   "COM",
+   "PIO"
+  ],
+  "name": "Teste de mensagens",
+  "description": "Experimentar diferentes abordagens de comunicação e ajustar conforme a resposta real das pessoas.",
+  "evidence_tags": [
+   "COM_RECEPTOR",
+   "PIO_EXPERIMENTATION"
+  ],
+  "content_version": "HM_CONTENT_E1_20261117",
+  "free_display": false,
+  "free_order": null,
+  "public_phrase": null,
+  "public_example": null,
+  "status": "active"
+ },
+ {
+  "combined_skill_id": "CS_COM_PIO_04",
+  "pair_id": "PAIR_COM_PIO",
+  "profiles": [
+   "COM",
+   "PIO"
+  ],
+  "name": "Conexão em contextos novos",
+  "description": "Construir rapidamente entendimento e relação em ambientes pouco familiares.",
+  "evidence_tags": [
+   "COM_CONNECTION",
+   "PIO_UNCERTAINTY"
+  ],
+  "content_version": "HM_CONTENT_E1_20261117",
+  "free_display": false,
+  "free_order": null,
+  "public_phrase": null,
+  "public_example": null,
+  "status": "active"
+ },
+ {
+  "combined_skill_id": "CS_COM_PIO_05",
+  "pair_id": "PAIR_COM_PIO",
+  "profiles": [
+   "COM",
+   "PIO"
+  ],
+  "name": "Descoberta de demanda",
+  "description": "Usar interação e experimentação para perceber interesses, objeções e necessidades ainda pouco claras.",
+  "evidence_tags": [
+   "COM_RECEPTOR",
+   "PIO_EXPLORATION",
+   "PIO_EXPERIMENTATION"
+  ],
+  "content_version": "HM_CONTENT_E1_20261117",
+  "free_display": true,
+  "free_order": 3,
+  "public_phrase": "Perceber necessidades pelas perguntas, pedidos e problemas que as pessoas repetem.",
+  "public_example": "Notar que várias pessoas perguntam se você pode revisar currículos e perceber ali uma possibilidade de serviço.",
+  "status": "active"
+ },
+ {
+  "combined_skill_id": "CS_COM_SOL_01",
+  "pair_id": "PAIR_COM_SOL",
+  "profiles": [
+   "COM",
+   "SOL"
+  ],
+  "name": "Diagnóstico por escuta",
+  "description": "Usar perguntas e escuta para entender o problema percebido antes de investigar sua causa concreta.",
+  "evidence_tags": [
+   "COM_RECEPTOR",
+   "COM_CONNECTION",
+   "SOL_DIAGNOSIS"
+  ],
+  "content_version": "HM_CONTENT_E1_20261117",
+  "free_display": false,
+  "free_order": null,
+  "public_phrase": null,
+  "public_example": null,
+  "status": "active"
+ },
+ {
+  "combined_skill_id": "CS_COM_SOL_02",
+  "pair_id": "PAIR_COM_SOL",
+  "profiles": [
+   "COM",
+   "SOL"
+  ],
+  "name": "Explicação de soluções",
+  "description": "Explicar uma correção ou procedimento de forma que outra pessoa consiga compreender e utilizar.",
+  "evidence_tags": [
+   "COM_TRANSLATION",
+   "SOL_RESTORATION"
+  ],
+  "content_version": "HM_CONTENT_E1_20261117",
+  "free_display": false,
+  "free_order": null,
+  "public_phrase": null,
+  "public_example": null,
+  "status": "active"
+ },
+ {
+  "combined_skill_id": "CS_COM_SOL_06",
+  "pair_id": "PAIR_COM_SOL",
+  "profiles": [
+   "COM",
+   "SOL"
+  ],
+  "name": "Investigação por perguntas e testes",
+  "description": "Combinar conversa, perguntas e verificações práticas para entender um problema e chegar à sua causa.",
+  "evidence_tags": [
+   "COM_RECEPTOR",
+   "SOL_DIAGNOSIS",
+   "SOL_RESTORATION"
+  ],
+  "content_version": "HM_CONTENT_E1_20261117",
+  "free_display": true,
+  "free_order": 1,
+  "public_phrase": "Fazer perguntas e pequenas verificações até entender o que realmente está causando um problema.",
+  "public_example": "Durante uma chamada, perguntar o que aparece na tela e testar configurações até descobrir por que um aplicativo não abre.",
+  "status": "active"
+ },
+ {
+  "combined_skill_id": "CS_COM_SOL_03",
+  "pair_id": "PAIR_COM_SOL",
+  "profiles": [
+   "COM",
+   "SOL"
+  ],
+  "name": "Atendimento técnico ou funcional",
+  "description": "Combinar compreensão da demanda com investigação prática até chegar a uma solução.",
+  "evidence_tags": [
+   "COM_RECEPTOR",
+   "SOL_DIAGNOSIS",
+   "SOL_RESTORATION"
+  ],
+  "free_display": false,
+  "free_order": null,
+  "public_phrase": null,
+  "public_example": null,
+  "status": "legacy",
+  "content_version": "HM_CONTENT_LEGACY_V1"
+ },
+ {
+  "combined_skill_id": "CS_COM_SOL_04",
+  "pair_id": "PAIR_COM_SOL",
+  "profiles": [
+   "COM",
+   "SOL"
+  ],
+  "name": "Orientação para resolução",
+  "description": "Conduzir outra pessoa por etapas claras de teste ou correção até o problema ser resolvido.",
+  "evidence_tags": [
+   "COM_TRANSLATION",
+   "SOL_TESTING",
+   "SOL_RESTORATION"
+  ],
+  "content_version": "HM_CONTENT_E1_20261117",
+  "free_display": true,
+  "free_order": 2,
+  "public_phrase": "Explicar passo a passo o que a pessoa precisa fazer para resolver um problema.",
+  "public_example": "Guiar alguém por chamada para recuperar o acesso a uma conta ou configurar um aparelho.",
+  "status": "active"
+ },
+ {
+  "combined_skill_id": "CS_COM_SOL_05",
+  "pair_id": "PAIR_COM_SOL",
+  "profiles": [
+   "COM",
+   "SOL"
+  ],
+  "name": "Tratamento de reclamações",
+  "description": "Entender uma insatisfação, separar percepção, sintoma e causa e conduzir a situação para uma resposta funcional.",
+  "evidence_tags": [
+   "COM_RECEPTOR",
+   "COM_ALIGNMENT",
+   "SOL_DIAGNOSIS"
+  ],
+  "content_version": "HM_CONTENT_E1_20261117",
+  "free_display": true,
+  "free_order": 3,
+  "public_phrase": "Entender o problema por trás de uma reclamação e conduzir a conversa até uma resposta adequada.",
+  "public_example": "Receber a reclamação de um convidado durante um evento, entender o que aconteceu e encaminhar rapidamente para quem consegue resolver.",
+  "status": "active"
+ },
+ {
+  "combined_skill_id": "CS_CMD_PIO_01",
+  "pair_id": "PAIR_CMD_PIO",
+  "profiles": [
+   "CMD",
+   "PIO"
+  ],
+  "name": "Mobilização para testes",
+  "description": "Organizar pessoas e recursos para experimentar uma possibilidade ainda não validada.",
+  "evidence_tags": [
+   "CMD_MOBILIZATION",
+   "CMD_DISTRIBUTION",
+   "PIO_EXPERIMENTATION"
+  ],
+  "content_version": "HM_CONTENT_E1_20261117",
+  "free_display": false,
+  "free_order": null,
+  "public_phrase": null,
+  "public_example": null,
+  "status": "active"
+ },
+ {
+  "combined_skill_id": "CS_CMD_PIO_02",
+  "pair_id": "PAIR_CMD_PIO",
+  "profiles": [
+   "CMD",
+   "PIO"
+  ],
+  "name": "Coordenação na incerteza",
+  "description": "Criar responsabilidade e movimento mesmo quando parte do caminho ainda precisa ser descoberta.",
+  "evidence_tags": [
+   "CMD_RESPONSIBILITY",
+   "PIO_UNCERTAINTY"
+  ],
+  "content_version": "HM_CONTENT_E1_20261117",
+  "free_display": false,
+  "free_order": null,
+  "public_phrase": null,
+  "public_example": null,
+  "status": "active"
+ },
+ {
+  "combined_skill_id": "CS_CMD_PIO_03",
+  "pair_id": "PAIR_CMD_PIO",
+  "profiles": [
+   "CMD",
+   "PIO"
+  ],
+  "name": "Liderança de testes-piloto",
+  "description": "Estruturar uma pequena execução experimental com responsáveis, recursos e critérios de continuidade.",
+  "evidence_tags": [
+   "CMD_DISTRIBUTION",
+   "CMD_DECISION",
+   "PIO_EXPERIMENTATION"
+  ],
+  "content_version": "HM_CONTENT_E1_20261117",
+  "free_display": true,
+  "free_order": 1,
+  "public_phrase": "Organizar uma pequena experiência, definir quem participa e acompanhar o que acontece antes de ampliar.",
+  "public_example": "Coordenar um primeiro evento pequeno para testar um formato antes de organizar outros maiores.",
+  "status": "active"
+ },
+ {
+  "combined_skill_id": "CS_CMD_PIO_04",
+  "pair_id": "PAIR_CMD_PIO",
+  "profiles": [
+   "CMD",
+   "PIO"
+  ],
+  "name": "Abertura de novas frentes",
+  "description": "Transformar uma oportunidade em iniciativa coletiva sem exigir que todas as respostas existam previamente.",
+  "evidence_tags": [
+   "CMD_MOBILIZATION",
+   "PIO_EXPLORATION"
+  ],
+  "content_version": "HM_CONTENT_E1_20261117",
+  "free_display": true,
+  "free_order": 2,
+  "public_phrase": "Transformar uma nova possibilidade em algo organizado que possa começar a funcionar.",
+  "public_example": "Perceber demanda por apoio em mudanças e estruturar uma primeira entrega com tarefas, tempo e forma de atendimento definidos.",
+  "status": "active"
+ },
+ {
+  "combined_skill_id": "CS_CMD_PIO_05",
+  "pair_id": "PAIR_CMD_PIO",
+  "profiles": [
+   "CMD",
+   "PIO"
+  ],
+  "name": "Reorganização rápida de recursos",
+  "description": "Redistribuir pessoas e recursos quando uma tentativa revela um caminho diferente.",
+  "evidence_tags": [
+   "CMD_DISTRIBUTION",
+   "CMD_DECISION",
+   "PIO_ALTERNATIVES"
+  ],
+  "content_version": "HM_CONTENT_E1_20261117",
+  "free_display": true,
+  "free_order": 3,
+  "public_phrase": "Mudar rapidamente a distribuição de pessoas, tempo ou materiais quando aparece uma situação nova.",
+  "public_example": "Num evento, reorganizar a equipe quando começa a chover e parte da recepção precisa mudar de lugar.",
+  "status": "active"
+ },
+ {
+  "combined_skill_id": "CS_CMD_SOL_01",
+  "pair_id": "PAIR_CMD_SOL",
+  "profiles": [
+   "CMD",
+   "SOL"
+  ],
+  "name": "Coordenação de resposta a problemas",
+  "description": "Distribuir responsabilidades e recursos para corrigir rapidamente uma falha relevante.",
+  "evidence_tags": [
+   "CMD_DISTRIBUTION",
+   "CMD_MOBILIZATION",
+   "SOL_BOTTLENECK"
+  ],
+  "content_version": "HM_CONTENT_E1_20261117",
+  "free_display": false,
+  "free_order": null,
+  "public_phrase": null,
+  "public_example": null,
+  "status": "active"
+ },
+ {
+  "combined_skill_id": "CS_CMD_SOL_02",
+  "pair_id": "PAIR_CMD_SOL",
+  "profiles": [
+   "CMD",
+   "SOL"
+  ],
+  "name": "Gestão de incidentes",
+  "description": "Organizar pessoas, decisões e ações quando um problema concreto ameaça interromper o funcionamento.",
+  "evidence_tags": [
+   "CMD_DECISION",
+   "CMD_RESPONSIBILITY",
+   "SOL_RESTORATION"
+  ],
+  "content_version": "HM_CONTENT_E1_20261117",
+  "free_display": true,
+  "free_order": 1,
+  "public_phrase": "Organizar rapidamente pessoas e ações quando surge um problema que precisa ser resolvido.",
+  "public_example": "Durante uma festa, coordenar fornecedor, espaço e equipe quando um equipamento importante deixa de funcionar.",
+  "status": "active"
+ },
+ {
+  "combined_skill_id": "CS_CMD_SOL_03",
+  "pair_id": "PAIR_CMD_SOL",
+  "profiles": [
+   "CMD",
+   "SOL"
+  ],
+  "name": "Transformação de diagnóstico em ação",
+  "description": "Converter um diagnóstico em tarefas, responsáveis e ações até a solução ser aplicada.",
+  "evidence_tags": [
+   "CMD_MOBILIZATION",
+   "SOL_DIAGNOSIS",
+   "SOL_RESTORATION"
+  ],
+  "content_version": "HM_CONTENT_E1_20261117",
+  "free_display": true,
+  "free_order": 2,
+  "public_phrase": "Depois de entender o problema, definir quem precisa fazer o quê para corrigir.",
+  "public_example": "Identificar por que uma mudança está atrasada e reorganizar imediatamente as tarefas entre as pessoas envolvidas.",
+  "status": "active"
+ },
+ {
+  "combined_skill_id": "CS_CMD_SOL_04",
+  "pair_id": "PAIR_CMD_SOL",
+  "profiles": [
+   "CMD",
+   "SOL"
+  ],
+  "name": "Direcionamento de problemas",
+  "description": "Encaminhar cada falha para quem possui condição, responsabilidade ou autoridade para resolvê-la.",
+  "evidence_tags": [
+   "CMD_RESPONSIBILITY",
+   "CMD_DISTRIBUTION",
+   "SOL_BOTTLENECK"
+  ],
+  "content_version": "HM_CONTENT_E1_20261117",
+  "free_display": true,
+  "free_order": 3,
+  "public_phrase": "Identificar que tipo de problema existe e encaminhá-lo para quem tem melhores condições de resolver.",
+  "public_example": "Durante um evento, separar rapidamente o que precisa ser resolvido pelo buffet, pelo espaço ou pela equipe de organização.",
+  "status": "active"
+ },
+ {
+  "combined_skill_id": "CS_CMD_SOL_05",
+  "pair_id": "PAIR_CMD_SOL",
+  "profiles": [
+   "CMD",
+   "SOL"
+  ],
+  "name": "Coordenação de melhorias",
+  "description": "Organizar várias correções ou ajustes para melhorar o funcionamento de uma atividade coletiva.",
+  "evidence_tags": [
+   "CMD_MOBILIZATION",
+   "SOL_RESTORATION"
+  ],
+  "content_version": "HM_CONTENT_E1_20261117",
+  "free_display": false,
+  "free_order": null,
+  "public_phrase": null,
+  "public_example": null,
+  "status": "active"
+ },
+ {
+  "combined_skill_id": "CS_PIO_SOL_01",
+  "pair_id": "PAIR_PIO_SOL",
+  "profiles": [
+   "PIO",
+   "SOL"
+  ],
+  "name": "Diagnóstico por experimentação",
+  "description": "Testar diferentes hipóteses para descobrir por que algo não funciona.",
+  "evidence_tags": [
+   "PIO_EXPERIMENTATION",
+   "SOL_DIAGNOSIS",
+   "SOL_TESTING"
+  ],
+  "content_version": "HM_CONTENT_E1_20261117",
+  "free_display": false,
+  "free_order": null,
+  "public_phrase": null,
+  "public_example": null,
+  "status": "active"
+ },
+ {
+  "combined_skill_id": "CS_PIO_SOL_02",
+  "pair_id": "PAIR_PIO_SOL",
+  "profiles": [
+   "PIO",
+   "SOL"
+  ],
+  "name": "Resolução por testes",
+  "description": "Explorar alternativas e observar resultados até encontrar uma solução funcional.",
+  "evidence_tags": [
+   "PIO_ALTERNATIVES",
+   "SOL_TESTING",
+   "SOL_RESTORATION"
+  ],
+  "content_version": "HM_CONTENT_E1_20261117",
+  "free_display": true,
+  "free_order": 1,
+  "public_phrase": "Testar possibilidades de forma organizada até encontrar a que realmente resolve o problema.",
+  "public_example": "Experimentar diferentes ajustes numa planilha até descobrir qual fórmula está causando o erro.",
+  "status": "active"
+ },
+ {
+  "combined_skill_id": "CS_PIO_SOL_03",
+  "pair_id": "PAIR_PIO_SOL",
+  "profiles": [
+   "PIO",
+   "SOL"
+  ],
+  "name": "Improvisação funcional",
+  "description": "Criar uma saída não convencional com os recursos disponíveis para restaurar o funcionamento.",
+  "evidence_tags": [
+   "PIO_ALTERNATIVES",
+   "SOL_RESTORATION"
+  ],
+  "content_version": "HM_CONTENT_E1_20261117",
+  "free_display": true,
+  "free_order": 2,
+  "public_phrase": "Encontrar uma forma prática de fazer algo funcionar usando os recursos disponíveis naquele momento.",
+  "public_example": "Conseguir transferir arquivos de um celular por outro método quando a ferramenta habitual não funciona.",
+  "status": "active"
+ },
+ {
+  "combined_skill_id": "CS_PIO_SOL_04",
+  "pair_id": "PAIR_PIO_SOL",
+  "profiles": [
+   "PIO",
+   "SOL"
+  ],
+  "name": "Busca de soluções alternativas",
+  "description": "Procurar caminhos fora do procedimento habitual quando as correções conhecidas não resolvem.",
+  "evidence_tags": [
+   "PIO_EXPLORATION",
+   "SOL_BOTTLENECK",
+   "SOL_TESTING"
+  ],
+  "content_version": "HM_CONTENT_E1_20261117",
+  "free_display": true,
+  "free_order": 3,
+  "public_phrase": "Procurar outro caminho quando a solução mais comum não funciona ou não está disponível.",
+  "public_example": "Encontrar uma ferramenta gratuita diferente para realizar uma tarefa quando o aplicativo original não atende à necessidade.",
+  "status": "active"
+ },
+ {
+  "combined_skill_id": "CS_PIO_SOL_05",
+  "pair_id": "PAIR_PIO_SOL",
+  "profiles": [
+   "PIO",
+   "SOL"
+  ],
+  "name": "Ajuste progressivo de soluções",
+  "description": "Aprimorar uma resposta por meio de testes e ajustes sucessivos até atingir um funcionamento satisfatório.",
+  "evidence_tags": [
+   "PIO_EXPERIMENTATION",
+   "SOL_TESTING",
+   "SOL_RESTORATION"
+  ],
+  "content_version": "HM_CONTENT_E1_20261117",
+  "free_display": false,
+  "free_order": null,
+  "public_phrase": null,
+  "public_example": null,
+  "status": "active"
+ }
+]

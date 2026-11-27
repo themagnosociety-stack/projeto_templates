@@ -1,0 +1,3503 @@
+[
+ {
+  "opportunity_id": "RE004",
+  "title": "Planilhas simples sob encomenda",
+  "delivery": "Planilha pronta para organizar uma necessidade específica, como gastos, estoque, pedidos ou entregas.",
+  "buyer": "Pessoas, autônomos e pequenos negócios.",
+  "typical_request": "Preciso controlar encomendas, pagamentos e entregas.",
+  "purchase_reason": "A pessoa sabe o que controlar, mas não quer montar a estrutura.",
+  "channels": "Indicação, pequenos negócios, plataformas de serviços.",
+  "gate_conditions": "Dominar Excel ou Google Sheets para a entrega; limitar complexidade e testar os cálculos.",
+  "opportunity_family": "planilhas",
+  "delivery_type": "serviço avulso",
+  "delivery_mode": "digital",
+  "execution_barrier": "média",
+  "sales_friction": "média",
+  "investment": "baixo ou nenhum",
+  "time_flexibility": "alta",
+  "standardization": "média",
+  "anchor_skill_ids": [
+   "EST_ORG_INFO"
+  ],
+  "support_skill_ids": [
+   "EST_PLANEJAMENTO",
+   "EST_MAPEAMENTO",
+   "SOL_MELHORIA_PROCESSO",
+   "CS_CRI_SOL_02"
+  ],
+  "related_skill_ids": [],
+  "content_version": "HM_CONTENT_E1_V3",
+  "status": "active",
+  "editorial_priority": "normal",
+  "buyer_type": "misto",
+  "status_editorial": "aprovada",
+  "scope_limit": null,
+  "link_reasons": {
+   "EST_ORG_INFO": "estruturar os dados da planilha",
+   "EST_PLANEJAMENTO": "prever o que o cliente vai precisar controlar",
+   "EST_MAPEAMENTO": "entender o fluxo de pedidos, estoque ou gastos",
+   "SOL_MELHORIA_PROCESSO": "reduzir o retrabalho de controle do cliente",
+   "CS_CRI_SOL_02": "deixar a planilha fácil de usar"
+  },
+  "public_condition": "Essa possibilidade faz mais sentido se você já sabe usar Excel ou Google Sheets, inclusive fórmulas.",
+  "client_trust_required": "média",
+  "first_buyers_ease": "média",
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-17",
+   "demanda": [],
+   "contratacao": [
+    {
+     "fonte": "Workana — planilha sob encomenda",
+     "url": "https://www.workana.com/job/planilha-apresentacao-consorcio-imobiliario",
+     "achado": "Empresas contratam planilhas com cálculos automáticos."
+    }
+   ],
+   "riscos": [],
+   "lacuna": null
+  },
+  "viability_estimate": {
+   "fonte": "estimativa editorial (não é medição de mercado)",
+   "execution_barrier": "média",
+   "sales_friction": "média",
+   "investment": "baixo ou nenhum",
+   "client_trust_required": "média",
+   "first_buyers_ease": "média",
+   "time_flexibility": "alta"
+  }
+ },
+ {
+  "opportunity_id": "RE006",
+  "title": "Planilha financeira pronta e nichada",
+  "delivery": "Planilha padronizada para uma necessidade financeira organizacional específica, vendida a vários compradores.",
+  "buyer": "Pessoas que querem organizar um aspecto das finanças.",
+  "typical_request": "Quero uma planilha para acompanhar os gastos da reforma.",
+  "purchase_reason": "Uma estrutura pronta poupa tempo de organização.",
+  "channels": "Redes sociais, plataformas de produtos digitais.",
+  "gate_conditions": "Saber construir e testar a planilha; ter canal de distribuição; não prestar consultoria financeira.",
+  "opportunity_family": "planilhas",
+  "delivery_type": "produto digital",
+  "delivery_mode": "digital",
+  "execution_barrier": "baixa",
+  "sales_friction": "alta",
+  "investment": "baixo ou nenhum",
+  "time_flexibility": "alta",
+  "standardization": "alta",
+  "anchor_skill_ids": [
+   "EST_ORG_INFO"
+  ],
+  "support_skill_ids": [
+   "EST_PLANEJAMENTO",
+   "CRI_DESENV_PRODUTO",
+   "CS_CRI_REA_05",
+   "PIO_EXPERIMENTO_COMERCIAL"
+  ],
+  "related_skill_ids": [],
+  "content_version": "HM_CONTENT_E1_V3",
+  "status": "active",
+  "editorial_priority": "baixa",
+  "buyer_type": "consumidor",
+  "status_editorial": "aprovada",
+  "scope_limit": null,
+  "link_reasons": {
+   "EST_ORG_INFO": "estruturar categorias e cálculos da planilha",
+   "EST_PLANEJAMENTO": "pensar no uso mês a mês",
+   "CRI_DESENV_PRODUTO": "transformar a planilha em produto padronizado",
+   "CS_CRI_REA_05": "transformar uma ideia em algo vendável",
+   "PIO_EXPERIMENTO_COMERCIAL": "testar se o público compra antes de investir mais"
+  },
+  "public_condition": "Essa possibilidade faz mais sentido se você já sabe montar planilhas com fórmulas e tem disposição para divulgar um produto digital.",
+  "client_trust_required": "baixa",
+  "first_buyers_ease": "baixa",
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-17",
+   "demanda": [],
+   "contratacao": [],
+   "riscos": [],
+   "lacuna": "Não localizei ranking ou dados de venda de planilhas prontas; a prioridade baixa (fricção alta) é mantida."
+  },
+  "viability_estimate": {
+   "fonte": "estimativa editorial (não é medição de mercado)",
+   "execution_barrier": "baixa",
+   "sales_friction": "alta",
+   "investment": "baixo ou nenhum",
+   "client_trust_required": "baixa",
+   "first_buyers_ease": "baixa",
+   "time_flexibility": "alta"
+  }
+ },
+ {
+  "opportunity_id": "RE009",
+  "title": "Roteiro de viagem personalizado",
+  "delivery": "Roteiro por dia, com passeios, regiões, deslocamentos e ordem das atividades ajustados ao estilo e orçamento da viagem.",
+  "buyer": "Pessoas e famílias que já decidiram viajar.",
+  "typical_request": "Vou passar 7 dias em Buenos Aires; quero um roteiro organizado para aproveitar bem cada região.",
+  "purchase_reason": "Economiza pesquisa, comparação e planejamento.",
+  "channels": "Grupos de viagem, indicação, redes sociais, plataformas de serviços.",
+  "gate_conditions": "Saber pesquisar fontes atuais e confiáveis; limitar o serviço ao roteiro, sem venda de passagens ou reservas.",
+  "opportunity_family": "pesquisa_organização",
+  "delivery_type": "serviço avulso",
+  "delivery_mode": "digital",
+  "execution_barrier": "baixa",
+  "sales_friction": "média",
+  "investment": "baixo ou nenhum",
+  "time_flexibility": "alta",
+  "standardization": "média",
+  "anchor_skill_ids": [
+   "EST_PESQUISA_APLICADA",
+   "EST_PLANEJAMENTO",
+   "EST_ORG_INFO"
+  ],
+  "support_skill_ids": [
+   "REA_SEQUENCIAMENTO",
+   "EST_COMPARACAO",
+   "CRI_CURADORIA",
+   "CS_EST_CRI_02",
+   "CS_EST_COM_04",
+   "CS_EST_PIO_02"
+  ],
+  "related_skill_ids": [],
+  "content_version": "HM_CONTENT_E1_V3",
+  "status": "active",
+  "editorial_priority": "normal",
+  "buyer_type": "consumidor",
+  "status_editorial": "aprovada",
+  "scope_limit": null,
+  "link_reasons": {
+   "EST_PESQUISA_APLICADA": "pesquisar atrações, deslocamentos e horários atualizados",
+   "EST_PLANEJAMENTO": "distribuir os passeios pelos dias e pelo orçamento",
+   "EST_ORG_INFO": "entregar um roteiro claro, dia a dia",
+   "REA_SEQUENCIAMENTO": "definir a ordem prática das atividades de cada dia",
+   "EST_COMPARACAO": "comparar hospedagens e passeios lado a lado",
+   "CRI_CURADORIA": "escolher só o que combina com o estilo da viagem",
+   "CS_EST_CRI_02": "selecionar opções pelo objetivo e pelo estilo do cliente",
+   "CS_EST_COM_04": "apresentar alternativas com prós e contras para o cliente escolher",
+   "CS_EST_PIO_02": "explorar destinos e passeios com critérios definidos"
+  },
+  "public_condition": "Essa possibilidade faz mais sentido se você já gosta de pesquisar destinos e consegue checar informações em fontes atualizadas.",
+  "client_trust_required": "média",
+  "first_buyers_ease": "média",
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-17",
+   "demanda": [],
+   "contratacao": [
+    {
+     "fonte": "Hotmart — Roteiro de viagem personalizado",
+     "url": "https://hotmart.com/pt-br/marketplace/produtos/roteiro-de-viagem-personalizado/E63497644E",
+     "achado": "Roteiros sob medida vendidos com preço por duração da viagem."
+    },
+    {
+     "fonte": "Nós no Chile — assessoria personalizada",
+     "url": "https://nosnochile.com.br/assessoria-personalizada/",
+     "achado": "Consultoras independentes vendem roteiro e assessoria sob medida."
+    }
+   ],
+   "riscos": [],
+   "lacuna": "Sem preço médio de mercado atual."
+  },
+  "viability_estimate": {
+   "fonte": "estimativa editorial (não é medição de mercado)",
+   "execution_barrier": "baixa",
+   "sales_friction": "média",
+   "investment": "baixo ou nenhum",
+   "client_trust_required": "média",
+   "first_buyers_ease": "média",
+   "time_flexibility": "alta"
+  }
+ },
+ {
+  "opportunity_id": "RE010",
+  "title": "Planner digital para uma necessidade específica",
+  "delivery": "Planner digital ou PDF para organização de uma rotina ou processo delimitado.",
+  "buyer": "Pessoas que buscam organizar estudo, mudança, casamento ou rotina.",
+  "typical_request": "Quero um planner de estudos para o ENEM.",
+  "purchase_reason": "Um material específico dá estrutura pronta para acompanhamento.",
+  "channels": "Redes sociais, Pinterest, plataformas de produtos digitais.",
+  "gate_conditions": "Saber estruturar material funcional e ferramenta de criação; ter canal de distribuição.",
+  "opportunity_family": "produtos_digitais",
+  "delivery_type": "produto digital",
+  "delivery_mode": "digital",
+  "execution_barrier": "baixa",
+  "sales_friction": "alta",
+  "investment": "baixo ou nenhum",
+  "time_flexibility": "alta",
+  "standardization": "alta",
+  "anchor_skill_ids": [
+   "CRI_COMPOSICAO",
+   "EST_PLANEJAMENTO"
+  ],
+  "support_skill_ids": [
+   "REA_ORGANIZACAO_TAREFAS",
+   "CRI_DESENV_PRODUTO",
+   "CS_CRI_REA_05"
+  ],
+  "related_skill_ids": [],
+  "content_version": "HM_CONTENT_E1_V3",
+  "status": "active",
+  "editorial_priority": "baixa",
+  "buyer_type": "consumidor",
+  "status_editorial": "aprovada",
+  "scope_limit": null,
+  "link_reasons": {
+   "CRI_COMPOSICAO": "diagramar as páginas do planner",
+   "EST_PLANEJAMENTO": "entender como o público planeja a rotina",
+   "REA_ORGANIZACAO_TAREFAS": "estruturar listas e tarefas",
+   "CRI_DESENV_PRODUTO": "transformar o planner em produto",
+   "CS_CRI_REA_05": "transformar a ideia em algo vendável"
+  },
+  "public_condition": "Essa possibilidade faz mais sentido se você já sabe usar uma ferramenta de design e tem disposição para divulgar um produto digital.",
+  "client_trust_required": "baixa",
+  "first_buyers_ease": "baixa",
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-17",
+   "demanda": [],
+   "contratacao": [],
+   "riscos": [],
+   "lacuna": "Não localizei ranking ou dados de venda de planners digitais; a prioridade baixa (fricção alta) é mantida."
+  },
+  "viability_estimate": {
+   "fonte": "estimativa editorial (não é medição de mercado)",
+   "execution_barrier": "baixa",
+   "sales_friction": "alta",
+   "investment": "baixo ou nenhum",
+   "client_trust_required": "baixa",
+   "first_buyers_ease": "baixa",
+   "time_flexibility": "alta"
+  }
+ },
+ {
+  "opportunity_id": "RE012",
+  "title": "Revisão de textos",
+  "delivery": "Texto revisado, com correções de português e ajustes de clareza, preservando o conteúdo do autor.",
+  "buyer": "Estudantes, autores e profissionais.",
+  "typical_request": "Terminei meu artigo e quero revisar o português antes da entrega.",
+  "purchase_reason": "Uma segunda leitura cuidadosa encontra erros e melhora a compreensão.",
+  "channels": "Universidades, grupos de estudantes, indicação, plataformas de serviços.",
+  "gate_conditions": "Dominar a língua portuguesa; respeitar autoria e confidencialidade.",
+  "opportunity_family": "documentos",
+  "delivery_type": "serviço avulso",
+  "delivery_mode": "digital",
+  "execution_barrier": "média",
+  "sales_friction": "média",
+  "investment": "baixo ou nenhum",
+  "time_flexibility": "alta",
+  "standardization": "baixa",
+  "anchor_skill_ids": [
+   "COM_COMUNICACAO_ESCRITA"
+  ],
+  "support_skill_ids": [
+   "CRI_REFINAMENTO",
+   "CS_CRI_REA_04",
+   "COM_ADAPTACAO_LING"
+  ],
+  "related_skill_ids": [],
+  "content_version": "HM_CONTENT_E1_V3",
+  "status": "active",
+  "editorial_priority": "normal",
+  "buyer_type": "misto",
+  "status_editorial": "aprovada",
+  "scope_limit": null,
+  "link_reasons": {
+   "COM_COMUNICACAO_ESCRITA": "corrigir e deixar o texto claro",
+   "CRI_REFINAMENTO": "perceber detalhes de forma e acabamento do texto",
+   "CS_CRI_REA_04": "melhorar detalhes sem perder o prazo de entrega",
+   "COM_ADAPTACAO_LING": "ajustar o tom ao tipo de texto e ao leitor"
+  },
+  "public_condition": "Essa possibilidade faz mais sentido se você já domina bem a língua portuguesa e a gramática.",
+  "client_trust_required": "média",
+  "first_buyers_ease": "média",
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-17",
+   "demanda": [],
+   "contratacao": [
+    {
+     "fonte": "GetNinjas — quanto custa revisão de TCC",
+     "url": "https://www.getninjas.com.br/consultoria/producao-padronizacao-e-revisao-de-conteudo/preco/revisao-de-tcc",
+     "achado": "Custo médio estimado R$ 300; de R$ 0,13 a R$ 0,35 por palavra, conforme o prazo."
+    },
+    {
+     "fonte": "GetNinjas — anúncio de revisão por lauda",
+     "url": "https://www.getninjas.com.br/anuncios/consultoria/producao-padronizacao-e-revisao-de-conteudo/servicos-profissionais-de-revisao-correcao-traducao-textual-formatacao-abnt-e-transcricao-de-audio",
+     "achado": "Revisão básica a partir de R$ 4 por lauda."
+    }
+   ],
+   "riscos": [],
+   "lacuna": null
+  },
+  "viability_estimate": {
+   "fonte": "estimativa editorial (não é medição de mercado)",
+   "execution_barrier": "média",
+   "sales_friction": "média",
+   "investment": "baixo ou nenhum",
+   "client_trust_required": "média",
+   "first_buyers_ease": "média",
+   "time_flexibility": "alta"
+  }
+ },
+ {
+  "opportunity_id": "RE021",
+  "title": "Criação e reformatação de apresentações",
+  "delivery": "Slides organizados a partir de conteúdo já fornecido ou apresentação existente revisada.",
+  "buyer": "Estudantes, professores, profissionais e pequenos negócios.",
+  "typical_request": "Já tenho o conteúdo do TCC, quero slides organizados e bonitos.",
+  "purchase_reason": "Transforma conteúdo pronto em material claro e utilizável.",
+  "channels": "Faculdades, indicação, profissionais e plataformas de serviços.",
+  "gate_conditions": "Prática em Canva, PowerPoint, Google Slides ou equivalente.",
+  "opportunity_family": "design_documentos",
+  "delivery_type": "serviço avulso",
+  "delivery_mode": "digital",
+  "execution_barrier": "baixa",
+  "sales_friction": "média",
+  "investment": "baixo ou nenhum",
+  "time_flexibility": "alta",
+  "standardization": "média",
+  "anchor_skill_ids": [
+   "CRI_COMPOSICAO",
+   "EST_ORG_INFO"
+  ],
+  "support_skill_ids": [
+   "CRI_NARRATIVA",
+   "COM_SINTESE_RECEPTOR",
+   "CS_EST_CRI_05",
+   "CS_EST_COM_02",
+   "CS_CRI_SOL_02"
+  ],
+  "related_skill_ids": [],
+  "content_version": "HM_CONTENT_E1_V3",
+  "status": "active",
+  "editorial_priority": "normal",
+  "buyer_type": "misto",
+  "status_editorial": "aprovada",
+  "scope_limit": null,
+  "link_reasons": {
+   "CRI_COMPOSICAO": "montar slides visualmente equilibrados",
+   "EST_ORG_INFO": "organizar o conteúdo em uma sequência lógica",
+   "CRI_NARRATIVA": "dar ritmo e sequência à apresentação",
+   "COM_SINTESE_RECEPTOR": "deixar em cada slide só o que a plateia precisa",
+   "CS_EST_CRI_05": "transformar um conteúdo solto em proposta apresentável",
+   "CS_EST_COM_02": "estruturar os argumentos da apresentação",
+   "CS_CRI_SOL_02": "deixar os slides bonitos e fáceis de acompanhar"
+  },
+  "public_condition": "Essa possibilidade faz mais sentido se você já sabe usar Canva, PowerPoint ou Google Slides.",
+  "client_trust_required": "baixa",
+  "first_buyers_ease": "média",
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-17",
+   "demanda": [],
+   "contratacao": [
+    {
+     "fonte": "Workana — template profissional de PowerPoint",
+     "url": "https://www.workana.com/pt/job/criacao-de-template-profissional-de-powerpoint-com-identidade-visual-da-marca",
+     "achado": "Empresas contratam apresentações e modelos editáveis."
+    },
+    {
+     "fonte": "Workana — design para apresentação",
+     "url": "https://www.workana.com/pt/job/design-para-apresentacao-indesign-powerpoint",
+     "achado": "Pedidos de apresentações com identidade visual."
+    }
+   ],
+   "riscos": [],
+   "lacuna": null
+  },
+  "viability_estimate": {
+   "fonte": "estimativa editorial (não é medição de mercado)",
+   "execution_barrier": "baixa",
+   "sales_friction": "média",
+   "investment": "baixo ou nenhum",
+   "client_trust_required": "baixa",
+   "first_buyers_ease": "média",
+   "time_flexibility": "alta"
+  }
+ },
+ {
+  "opportunity_id": "RE024",
+  "title": "Convites digitais personalizados",
+  "delivery": "Convite digital com nome, data, horário, local e tema, pronto para enviar.",
+  "buyer": "Pessoas organizando comemorações.",
+  "typical_request": "Quero um convite digital para a festa de 5 anos da minha filha.",
+  "purchase_reason": "Compra concreta para ocasião específica; arquivo pronto economiza trabalho.",
+  "channels": "Grupos de festas, redes sociais, marketplaces digitais, indicação.",
+  "gate_conditions": "Saber usar uma ferramenta básica de design e materiais com permissão de uso.",
+  "opportunity_family": "festas_design",
+  "delivery_type": "serviço avulso",
+  "delivery_mode": "digital",
+  "execution_barrier": "baixa",
+  "sales_friction": "baixa",
+  "investment": "baixo ou nenhum",
+  "time_flexibility": "alta",
+  "standardization": "média",
+  "anchor_skill_ids": [
+   "CRI_PERSONALIZACAO",
+   "CRI_COMPOSICAO"
+  ],
+  "support_skill_ids": [
+   "CRI_IDENTIDADE",
+   "CS_CRI_REA_01"
+  ],
+  "related_skill_ids": [],
+  "content_version": "HM_CONTENT_E1_V3",
+  "status": "active",
+  "editorial_priority": "normal",
+  "buyer_type": "consumidor",
+  "status_editorial": "aprovada",
+  "scope_limit": null,
+  "link_reasons": {
+   "CRI_PERSONALIZACAO": "adaptar o convite ao tema e à família",
+   "CRI_COMPOSICAO": "combinar imagem, texto e cores",
+   "CRI_IDENTIDADE": "criar um tema reconhecível para a festa",
+   "CS_CRI_REA_01": "transformar a ideia do cliente em peça pronta"
+  },
+  "public_condition": "Essa possibilidade faz mais sentido se você já sabe usar uma ferramenta de design, como o Canva.",
+  "client_trust_required": "baixa",
+  "first_buyers_ease": "alta",
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-17",
+   "demanda": [],
+   "contratacao": [
+    {
+     "fonte": "Mercado Livre — convites e kits por tema",
+     "url": "https://lista.mercadolivre.com.br/tema-champions-league-para-aniversario",
+     "achado": "Convites digitais personalizados vendidos por cerca de R$ 16 a R$ 19."
+    },
+    {
+     "fonte": "OLX — convites e papelaria",
+     "url": "https://www.olx.com.br/festas-e-casamentos/convites-e-papelaria/novo/all",
+     "achado": "Oferta ampla de convites personalizados."
+    }
+   ],
+   "riscos": [],
+   "lacuna": "Concorrência com modelos gratuitos (ex.: Canva) reduz o preço."
+  },
+  "viability_estimate": {
+   "fonte": "estimativa editorial (não é medição de mercado)",
+   "execution_barrier": "baixa",
+   "sales_friction": "baixa",
+   "investment": "baixo ou nenhum",
+   "client_trust_required": "baixa",
+   "first_buyers_ease": "alta",
+   "time_flexibility": "alta"
+  }
+ },
+ {
+  "opportunity_id": "RE025",
+  "title": "Logo básico para negócio iniciante",
+  "delivery": "Logo simples e pacote visual inicial de escopo fechado, sem projeto de branding completo.",
+  "buyer": "Pessoas iniciando um pequeno negócio.",
+  "typical_request": "Estou vendendo bolos e quero um logo simples para divulgação.",
+  "purchase_reason": "Uma apresentação visual inicial pode resolver uma necessidade imediata.",
+  "channels": "Microempreendedores, indicação, plataformas de serviços.",
+  "gate_conditions": "Dominar fundamentos de design, tipografia e ferramenta; delimitar revisões e licenças; sem prometer registro de marca.",
+  "opportunity_family": "design_identidade",
+  "delivery_type": "serviço avulso",
+  "delivery_mode": "digital",
+  "execution_barrier": "média",
+  "sales_friction": "média",
+  "investment": "baixo ou nenhum",
+  "time_flexibility": "alta",
+  "standardization": "baixa",
+  "anchor_skill_ids": [
+   "CRI_CONCEITUACAO",
+   "CRI_IDENTIDADE",
+   "CRI_COMPOSICAO"
+  ],
+  "support_skill_ids": [
+   "CRI_PERSONALIZACAO",
+   "CRI_DIFERENCIACAO",
+   "CS_EST_CRI_04",
+   "CS_CRI_CMD_01",
+   "CS_CRI_CMD_04"
+  ],
+  "related_skill_ids": [],
+  "content_version": "HM_CONTENT_E1_V3",
+  "status": "active",
+  "editorial_priority": "normal",
+  "buyer_type": "microempreendedor",
+  "status_editorial": "aprovada",
+  "scope_limit": null,
+  "link_reasons": {
+   "CRI_CONCEITUACAO": "transformar a ideia do negócio em conceito visual",
+   "CRI_IDENTIDADE": "definir o que torna a marca reconhecível",
+   "CRI_COMPOSICAO": "compor símbolo, letras e cores",
+   "CRI_PERSONALIZACAO": "adaptar ao público do cliente",
+   "CRI_DIFERENCIACAO": "evitar que o logo pareça genérico",
+   "CS_EST_CRI_04": "diferenciar considerando objetivo e público",
+   "CS_CRI_CMD_01": "definir o estilo que o resto da marca vai seguir",
+   "CS_CRI_CMD_04": "criar regras visuais para manter a identidade"
+  },
+  "public_condition": "Essa possibilidade faz mais sentido se você já tem prática com design e uma ferramenta como Canva ou Illustrator.",
+  "client_trust_required": "baixa",
+  "first_buyers_ease": "média",
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-17",
+   "demanda": [],
+   "contratacao": [
+    {
+     "fonte": "Workana — logo para negócio",
+     "url": "https://www.workana.com/job/criacao-de-logo-criativa-e-profissional-para-marca-negocio",
+     "achado": "Pequenos negócios contratam logo em vários formatos."
+    },
+    {
+     "fonte": "Workana — logotipo e identidade visual",
+     "url": "https://www.workana.com/pt/job/criacao-de-logotipo-e-identidade-visual-da-empresa",
+     "achado": "Pedidos de logo com cartão e assinatura de e-mail."
+    }
+   ],
+   "riscos": [],
+   "lacuna": null
+  },
+  "viability_estimate": {
+   "fonte": "estimativa editorial (não é medição de mercado)",
+   "execution_barrier": "média",
+   "sales_friction": "média",
+   "investment": "baixo ou nenhum",
+   "client_trust_required": "baixa",
+   "first_buyers_ease": "média",
+   "time_flexibility": "alta"
+  }
+ },
+ {
+  "opportunity_id": "RE028",
+  "title": "Tratamento de fotos de produtos",
+  "delivery": "Pacote de imagens com ajustes de luz, cor, enquadramento, recorte ou fundo.",
+  "buyer": "Pequenos vendedores e artesãos.",
+  "typical_request": "Tenho fotos de 20 produtos; quero padronizá-las para a loja.",
+  "purchase_reason": "Vendedores podem fotografar sem ter tempo de tratar as imagens.",
+  "channels": "Vendedores, lojas, artesãos, indicação.",
+  "gate_conditions": "Prática em edição de imagem, respeitar o aspecto real do produto.",
+  "opportunity_family": "video_imagem",
+  "delivery_type": "pacote avulso",
+  "delivery_mode": "digital",
+  "execution_barrier": "média",
+  "sales_friction": "média",
+  "investment": "baixo ou nenhum",
+  "time_flexibility": "alta",
+  "standardization": "média",
+  "anchor_skill_ids": [
+   "CRI_COMPOSICAO",
+   "REA_PRODUCAO"
+  ],
+  "support_skill_ids": [
+   "CRI_REFINAMENTO",
+   "CS_CRI_CMD_04",
+   "CS_CRI_SOL_02"
+  ],
+  "related_skill_ids": [],
+  "content_version": "HM_CONTENT_E1_V3",
+  "status": "active",
+  "editorial_priority": "normal",
+  "buyer_type": "microempreendedor",
+  "status_editorial": "aprovada",
+  "scope_limit": null,
+  "link_reasons": {
+   "CRI_COMPOSICAO": "enquadrar, recortar e ajustar a imagem",
+   "REA_PRODUCAO": "tratar lotes de fotos no mesmo padrão",
+   "CRI_REFINAMENTO": "ajustar luz, cor e detalhes",
+   "CS_CRI_CMD_04": "manter as fotos da loja padronizadas",
+   "CS_CRI_SOL_02": "deixar a foto bonita e útil para vender"
+  },
+  "public_condition": "Essa possibilidade faz mais sentido se você já tem prática com edição de imagens ou aplicativos de remoção de fundo.",
+  "client_trust_required": "baixa",
+  "first_buyers_ease": "média",
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-17",
+   "demanda": [],
+   "contratacao": [
+    {
+     "fonte": "Workana — cadastro com tratamento de fotos",
+     "url": "https://www.workana.com/pt/job/cadastro-de-produto-vtex",
+     "achado": "Remoção de fundo e redimensionamento de fotos de produtos."
+    },
+    {
+     "fonte": "Workana — remoção de fundo",
+     "url": "https://www.workana.com/job/remove-background-quitar-fondo",
+     "achado": "Pedidos avulsos de recorte."
+    }
+   ],
+   "riscos": [],
+   "lacuna": null
+  },
+  "viability_estimate": {
+   "fonte": "estimativa editorial (não é medição de mercado)",
+   "execution_barrier": "média",
+   "sales_friction": "média",
+   "investment": "baixo ou nenhum",
+   "client_trust_required": "baixa",
+   "first_buyers_ease": "média",
+   "time_flexibility": "alta"
+  }
+ },
+ {
+  "opportunity_id": "RE029",
+  "title": "Capas para vídeos do YouTube",
+  "delivery": "Miniaturas prontas a partir do tema, título, fotos e identidade do canal.",
+  "buyer": "Criadores que publicam vídeos.",
+  "typical_request": "Gravei um vídeo; preciso de uma capa clara e atraente.",
+  "purchase_reason": "O criador terceiriza uma entrega específica e limitada.",
+  "channels": "Criadores, redes sociais, plataformas de serviços.",
+  "gate_conditions": "Prática em design de miniaturas e uso autorizado de fotos; não garantir cliques.",
+  "opportunity_family": "video_imagem",
+  "delivery_type": "serviço avulso ou pacote curto",
+  "delivery_mode": "digital",
+  "execution_barrier": "média",
+  "sales_friction": "média",
+  "investment": "baixo ou nenhum",
+  "time_flexibility": "alta",
+  "standardization": "média",
+  "anchor_skill_ids": [
+   "CRI_COMPOSICAO",
+   "CRI_CONCEITUACAO"
+  ],
+  "support_skill_ids": [
+   "CRI_DIFERENCIACAO",
+   "PIO_EXPERIMENTACAO",
+   "CS_CRI_PIO_01",
+   "CS_CRI_PIO_03"
+  ],
+  "related_skill_ids": [],
+  "content_version": "HM_CONTENT_E1_V3",
+  "status": "active",
+  "editorial_priority": "normal",
+  "buyer_type": "microempreendedor",
+  "status_editorial": "aprovada",
+  "scope_limit": null,
+  "link_reasons": {
+   "CRI_COMPOSICAO": "compor imagem e título para chamar o clique",
+   "CRI_CONCEITUACAO": "traduzir o tema do vídeo em uma ideia visual",
+   "CRI_DIFERENCIACAO": "destacar a capa entre outras",
+   "PIO_EXPERIMENTACAO": "testar versões de capa e ver qual funciona",
+   "CS_CRI_PIO_01": "experimentar visualmente",
+   "CS_CRI_PIO_03": "explorar formatos novos de capa"
+  },
+  "public_condition": "Essa possibilidade faz mais sentido se você já sabe usar uma ferramenta de design, como o Canva.",
+  "client_trust_required": "baixa",
+  "first_buyers_ease": "baixa",
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-17",
+   "demanda": [],
+   "contratacao": [
+    {
+     "fonte": "Workana — capa de vídeo para o YouTube",
+     "url": "https://www.workana.com/job/criacao-de-capa-de-video-para-o-youtube",
+     "achado": "Canais contratam capas avulsas ou mensais."
+    },
+    {
+     "fonte": "Workana — thumbnails recorrentes",
+     "url": "https://www.workana.com/job/desenvolver-thumbnails-dos-videos-do-meu-canal-no-youtube",
+     "achado": "Pedidos recorrentes, como 12 capas por mês."
+    }
+   ],
+   "riscos": [],
+   "lacuna": null
+  },
+  "viability_estimate": {
+   "fonte": "estimativa editorial (não é medição de mercado)",
+   "execution_barrier": "média",
+   "sales_friction": "média",
+   "investment": "baixo ou nenhum",
+   "client_trust_required": "baixa",
+   "first_buyers_ease": "baixa",
+   "time_flexibility": "alta"
+  }
+ },
+ {
+  "opportunity_id": "RE030",
+  "title": "Refazer currículo",
+  "delivery": "Currículo reorganizado, escrito com clareza, em um formato limpo e fácil de ler.",
+  "buyer": "Candidatos a emprego, estágio ou mudança de área.",
+  "typical_request": "Meu currículo está desatualizado; quero começar a mandar para vagas.",
+  "purchase_reason": "A pessoa conhece sua experiência, mas precisa apresentá-la adequadamente.",
+  "channels": "Grupos de vagas, LinkedIn, indicação.",
+  "gate_conditions": "Domínio suficiente da escrita e de editor de documentos; não prometer contratação.",
+  "opportunity_family": "documentos",
+  "delivery_type": "serviço avulso",
+  "delivery_mode": "digital",
+  "execution_barrier": "baixa",
+  "sales_friction": "baixa",
+  "investment": "baixo ou nenhum",
+  "time_flexibility": "alta",
+  "standardization": "média",
+  "anchor_skill_ids": [
+   "COM_COMUNICACAO_ESCRITA",
+   "EST_ORG_INFO"
+  ],
+  "support_skill_ids": [
+   "EST_SINTESE",
+   "COM_SINTESE_RECEPTOR",
+   "CS_EST_COM_02",
+   "CS_CRI_COM_04"
+  ],
+  "related_skill_ids": [],
+  "content_version": "HM_CONTENT_E1_V3",
+  "status": "active",
+  "editorial_priority": "normal",
+  "buyer_type": "consumidor",
+  "status_editorial": "aprovada",
+  "scope_limit": null,
+  "link_reasons": {
+   "COM_COMUNICACAO_ESCRITA": "escrever experiências de forma clara e objetiva",
+   "EST_ORG_INFO": "organizar a trajetória em seções fáceis de ler",
+   "EST_SINTESE": "resumir a experiência no que importa para a vaga",
+   "COM_SINTESE_RECEPTOR": "destacar o que o recrutador precisa ver",
+   "CS_EST_COM_02": "estruturar os argumentos de por que contratar a pessoa",
+   "CS_CRI_COM_04": "adaptar o mesmo currículo para vagas diferentes"
+  },
+  "public_condition": "Essa possibilidade faz mais sentido se você já escreve com clareza e sabe usar um editor de documentos.",
+  "client_trust_required": "média",
+  "first_buyers_ease": "alta",
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-17",
+   "demanda": [],
+   "contratacao": [
+    {
+     "fonte": "GetNinjas — consultoria de currículo (preço)",
+     "url": "https://www.getninjas.com.br/consultoria/consultor-pessoal/preco/contratar-consultoria-de-curriculo",
+     "achado": "Custo médio estimado R$ 100; faixa de R$ 30 a R$ 340."
+    },
+    {
+     "fonte": "GetNinjas — categoria currículo e carta de apresentação",
+     "url": "https://www.getninjas.com.br/consultoria/escrita-e-conteudo/curriculo-e-carta-de-apresentacao",
+     "achado": "Categoria ativa com profissionais e pedidos."
+    }
+   ],
+   "riscos": [],
+   "lacuna": null
+  },
+  "viability_estimate": {
+   "fonte": "estimativa editorial (não é medição de mercado)",
+   "execution_barrier": "baixa",
+   "sales_friction": "baixa",
+   "investment": "baixo ou nenhum",
+   "client_trust_required": "média",
+   "first_buyers_ease": "alta",
+   "time_flexibility": "alta"
+  }
+ },
+ {
+  "opportunity_id": "RE031",
+  "title": "Cardápios digitais",
+  "delivery": "Cardápio visualmente claro a partir de produtos e preços fornecidos, pronto para compartilhar.",
+  "buyer": "Restaurantes pequenos, confeitarias, deliveries.",
+  "typical_request": "Tenho produtos e preços; preciso de um cardápio fácil de mandar aos clientes.",
+  "purchase_reason": "Transforma informações já disponíveis em material utilizável.",
+  "channels": "Negócios locais, indicação, redes sociais.",
+  "gate_conditions": "Conhecer ferramenta de design; conferir dados com o cliente.",
+  "opportunity_family": "design_documentos",
+  "delivery_type": "serviço avulso",
+  "delivery_mode": "digital",
+  "execution_barrier": "baixa",
+  "sales_friction": "baixa",
+  "investment": "baixo ou nenhum",
+  "time_flexibility": "alta",
+  "standardization": "média",
+  "anchor_skill_ids": [
+   "CRI_COMPOSICAO",
+   "EST_ORG_INFO"
+  ],
+  "support_skill_ids": [
+   "CRI_IDENTIDADE",
+   "CS_CRI_SOL_02"
+  ],
+  "related_skill_ids": [],
+  "content_version": "HM_CONTENT_E1_V3",
+  "status": "active",
+  "editorial_priority": "normal",
+  "buyer_type": "microempreendedor",
+  "status_editorial": "aprovada",
+  "scope_limit": null,
+  "link_reasons": {
+   "CRI_COMPOSICAO": "montar um cardápio visualmente claro",
+   "EST_ORG_INFO": "organizar categorias, preços e opções",
+   "CRI_IDENTIDADE": "manter a identidade visual do negócio",
+   "CS_CRI_SOL_02": "facilitar a leitura no celular"
+  },
+  "public_condition": "Essa possibilidade faz mais sentido se você já sabe usar uma ferramenta de design, como o Canva.",
+  "client_trust_required": "baixa",
+  "first_buyers_ease": "média",
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-17",
+   "demanda": [],
+   "contratacao": [
+    {
+     "fonte": "Workana — cardápio para pizzaria",
+     "url": "https://www.workana.com/pt/job/preciso-de-alguem-que-faca-cardapio-para-pizzaria",
+     "achado": "Pedido de cardápio editável para impressão e redes."
+    },
+    {
+     "fonte": "Workana — artes e cardápios para alimentação",
+     "url": "https://www.workana.com/job/designer-grafico-urgente-para-criacao-de-artes-e-cardapios-para-negocio-de-alimentacao",
+     "achado": "Orçamento de R$ 150 para 12 artes e 1 cardápio: preço baixo."
+    }
+   ],
+   "riscos": [],
+   "lacuna": null
+  },
+  "viability_estimate": {
+   "fonte": "estimativa editorial (não é medição de mercado)",
+   "execution_barrier": "baixa",
+   "sales_friction": "baixa",
+   "investment": "baixo ou nenhum",
+   "client_trust_required": "baixa",
+   "first_buyers_ease": "média",
+   "time_flexibility": "alta"
+  }
+ },
+ {
+  "opportunity_id": "RE032",
+  "title": "Edição de vídeos curtos",
+  "delivery": "Vídeo curto já gravado, editado com cortes, ritmo, textos e ajustes básicos.",
+  "buyer": "Criadores pequenos, profissionais e microempreendedores.",
+  "typical_request": "Gravei três vídeos no celular; quero que fiquem prontos para postar.",
+  "purchase_reason": "Economiza o tempo de edição em um serviço pontual.",
+  "channels": "Indicação, criadores, plataformas de serviços.",
+  "gate_conditions": "Prática em edição de vídeo; computador ou celular adequado; usar materiais licenciados.",
+  "opportunity_family": "video_imagem",
+  "delivery_type": "serviço avulso ou pacote curto",
+  "delivery_mode": "digital",
+  "execution_barrier": "média",
+  "sales_friction": "média",
+  "investment": "baixo ou nenhum",
+  "time_flexibility": "alta",
+  "standardization": "média",
+  "anchor_skill_ids": [
+   "CRI_COMPOSICAO",
+   "CRI_NARRATIVA"
+  ],
+  "support_skill_ids": [
+   "REA_PRODUCAO",
+   "REA_EXECUCAO_PRAZO",
+   "CS_CRI_COM_04",
+   "CS_CRI_PIO_03"
+  ],
+  "related_skill_ids": [],
+  "content_version": "HM_CONTENT_E1_V3",
+  "status": "active",
+  "editorial_priority": "normal",
+  "buyer_type": "misto",
+  "status_editorial": "aprovada",
+  "scope_limit": null,
+  "link_reasons": {
+   "CRI_COMPOSICAO": "combinar imagem, texto e som no vídeo",
+   "CRI_NARRATIVA": "dar ritmo e sequência ao que foi gravado",
+   "REA_PRODUCAO": "editar vários vídeos mantendo o padrão do cliente",
+   "REA_EXECUCAO_PRAZO": "entregar a tempo da publicação",
+   "CS_CRI_COM_04": "adaptar o conteúdo ao formato curto das redes",
+   "CS_CRI_PIO_03": "experimentar formatos novos de vídeo"
+  },
+  "public_condition": "Essa possibilidade faz mais sentido se você já tem prática com algum aplicativo de edição de vídeo.",
+  "client_trust_required": "média",
+  "first_buyers_ease": "média",
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-17",
+   "demanda": [],
+   "contratacao": [
+    {
+     "fonte": "GetNinjas — pedido de edição de vídeo",
+     "url": "https://www.getninjas.com.br/design-e-tecnologia/audio-e-video/edicao-de-video/df/brasilia/orcamentos/10014273-ola-gostaria-de-alguem-que-faca",
+     "achado": "Pedidos de filmagem e edição para cursos e redes."
+    },
+    {
+     "fonte": "Workana — edição de vídeo para YouTube",
+     "url": "https://www.workana.com/job/edicao-video-youtube-25",
+     "achado": "Canais contratam edição recorrente."
+    }
+   ],
+   "riscos": [],
+   "lacuna": null
+  },
+  "viability_estimate": {
+   "fonte": "estimativa editorial (não é medição de mercado)",
+   "execution_barrier": "média",
+   "sales_friction": "média",
+   "investment": "baixo ou nenhum",
+   "client_trust_required": "média",
+   "first_buyers_ease": "média",
+   "time_flexibility": "alta"
+  }
+ },
+ {
+  "opportunity_id": "RE039",
+  "title": "Suporte de tecnologia por videochamada",
+  "delivery": "Ajuda pontual para resolver problemas simples de aparelhos, aplicativos ou contas, por videochamada.",
+  "buyer": "Pessoas com pouca familiaridade com tecnologia.",
+  "typical_request": "Não consigo configurar um aplicativo; dá para me orientar por chamada?",
+  "purchase_reason": "Ajuda paciente poupa tempo e reduz confusão.",
+  "channels": "Famílias, grupos de bairro, indicação.",
+  "gate_conditions": "Dominar o assunto atendido, preservar privacidade; nunca solicitar senha ou códigos, orientar o cliente a executar ações sensíveis.",
+  "opportunity_family": "tecnologia_suporte",
+  "delivery_type": "serviço avulso",
+  "delivery_mode": "digital",
+  "execution_barrier": "média",
+  "sales_friction": "média",
+  "investment": "baixo ou nenhum",
+  "time_flexibility": "média",
+  "standardization": "baixa",
+  "anchor_skill_ids": [
+   "SOL_DIAGNOSTICO",
+   "COM_EXPLICACAO"
+  ],
+  "support_skill_ids": [
+   "SOL_TESTE_HIPOTESES",
+   "COM_PERGUNTAS",
+   "COM_ADAPTACAO_LING",
+   "CS_COM_SOL_06",
+   "CS_COM_SOL_04",
+   "CS_COM_SOL_02",
+   "CS_PIO_SOL_02"
+  ],
+  "related_skill_ids": [],
+  "content_version": "HM_CONTENT_E1_V3",
+  "status": "active",
+  "editorial_priority": "normal",
+  "buyer_type": "consumidor",
+  "status_editorial": "aprovada",
+  "scope_limit": null,
+  "link_reasons": {
+   "SOL_DIAGNOSTICO": "descobrir a causa do problema no aparelho ou conta",
+   "COM_EXPLICACAO": "explicar o passo a passo para quem não é da área",
+   "SOL_TESTE_HIPOTESES": "testar possíveis causas uma a uma",
+   "COM_PERGUNTAS": "perguntar o que aparece na tela para entender o caso",
+   "COM_ADAPTACAO_LING": "falar sem termos técnicos, principalmente com pessoas mais velhas",
+   "CS_COM_SOL_06": "investigar o problema por perguntas e verificações",
+   "CS_COM_SOL_04": "orientar a pessoa até resolver",
+   "CS_COM_SOL_02": "explicar a solução para a pessoa conseguir repetir",
+   "CS_PIO_SOL_02": "tentar alternativas até achar uma que funcione"
+  },
+  "public_condition": "Essa possibilidade faz mais sentido se você já resolve com facilidade problemas de celular, computador e aplicativos.",
+  "client_trust_required": "média",
+  "first_buyers_ease": "média",
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-17",
+   "demanda": [],
+   "contratacao": [
+    {
+     "fonte": "GetNinjas — categorias de serviços",
+     "url": "https://blog.getninjas.com.br/quais-servicos-o-getninjas-oferece/",
+     "achado": "Assistência técnica de informática e aulas de informática são categorias ativas."
+    }
+   ],
+   "riscos": [],
+   "lacuna": "Não localizei pedidos específicos de suporte por videochamada."
+  },
+  "viability_estimate": {
+   "fonte": "estimativa editorial (não é medição de mercado)",
+   "execution_barrier": "média",
+   "sales_friction": "média",
+   "investment": "baixo ou nenhum",
+   "client_trust_required": "média",
+   "first_buyers_ease": "média",
+   "time_flexibility": "média"
+  }
+ },
+ {
+  "opportunity_id": "RE056",
+  "title": "Configuração do WhatsApp Business",
+  "delivery": "Configuração pontual de perfil, catálogo, etiquetas e mensagens de um pequeno negócio.",
+  "buyer": "Autônomos e pequenos empreendedores.",
+  "typical_request": "Quero deixar o WhatsApp Business do negócio organizado.",
+  "purchase_reason": "O cliente não conhece todos os recursos ou não tem tempo para configurá-los.",
+  "channels": "Negócios locais, autônomos, indicação.",
+  "gate_conditions": "Conhecer os recursos aplicáveis; cliente mantém controle das contas e confirma informações.",
+  "opportunity_family": "presenca_digital",
+  "delivery_type": "serviço avulso",
+  "delivery_mode": "híbrido",
+  "execution_barrier": "baixa",
+  "sales_friction": "baixa",
+  "investment": "baixo ou nenhum",
+  "time_flexibility": "média",
+  "standardization": "média",
+  "anchor_skill_ids": [
+   "EST_ORG_INFO",
+   "SOL_MELHORIA_PROCESSO"
+  ],
+  "support_skill_ids": [
+   "COM_COMUNICACAO_ESCRITA",
+   "CS_REA_SOL_02"
+  ],
+  "related_skill_ids": [],
+  "content_version": "HM_CONTENT_E1_V3",
+  "status": "active",
+  "editorial_priority": "normal",
+  "buyer_type": "microempreendedor",
+  "status_editorial": "aprovada",
+  "scope_limit": null,
+  "link_reasons": {
+   "EST_ORG_INFO": "organizar catálogo, etiquetas e respostas",
+   "SOL_MELHORIA_PROCESSO": "criar mensagens automáticas que reduzem retrabalho",
+   "COM_COMUNICACAO_ESCRITA": "escrever mensagens automáticas claras",
+   "CS_REA_SOL_02": "colocar a configuração em uso no negócio"
+  },
+  "public_condition": "Essa possibilidade faz mais sentido se você já conhece bem os recursos do WhatsApp Business.",
+  "client_trust_required": "média",
+  "first_buyers_ease": "média",
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-17",
+   "demanda": [],
+   "contratacao": [],
+   "riscos": [],
+   "lacuna": "Não localizei evidência de contratação específica; plausível, mas sem prova nesta pesquisa."
+  },
+  "viability_estimate": {
+   "fonte": "estimativa editorial (não é medição de mercado)",
+   "execution_barrier": "baixa",
+   "sales_friction": "baixa",
+   "investment": "baixo ou nenhum",
+   "client_trust_required": "média",
+   "first_buyers_ease": "média",
+   "time_flexibility": "média"
+  }
+ },
+ {
+  "opportunity_id": "RE062",
+  "title": "Aulas particulares",
+  "delivery": "Aula individual ou em pequeno grupo sobre um conteúdo que a pessoa domina; exemplos: matérias escolares, Excel, IA e outras habilidades.",
+  "buyer": "Estudantes e adultos que querem aprender.",
+  "typical_request": "Preciso de uma aula para aprender fórmulas básicas no Excel.",
+  "purchase_reason": "O aluno paga por explicação adaptada à necessidade e apoio em dúvidas específicas.",
+  "channels": "Pais, estudantes, plataformas de aulas, indicação.",
+  "gate_conditions": "Domínio real do conteúdo e capacidade de ensinar; respeitar requisitos legais quando aplicáveis.",
+  "opportunity_family": "ensino",
+  "delivery_type": "aula avulsa ou pacote curto",
+  "delivery_mode": "híbrido",
+  "execution_barrier": "baixa",
+  "sales_friction": "baixa",
+  "investment": "baixo ou nenhum",
+  "time_flexibility": "média",
+  "standardization": "média",
+  "anchor_skill_ids": [
+   "COM_EXPLICACAO",
+   "COM_ESCUTA",
+   "COM_ADAPTACAO_LING"
+  ],
+  "support_skill_ids": [
+   "COM_FEEDBACK",
+   "EST_PLANEJAMENTO",
+   "CS_COM_SOL_04",
+   "CS_EST_COM_01"
+  ],
+  "related_skill_ids": [],
+  "content_version": "HM_CONTENT_E1_V3",
+  "status": "active",
+  "editorial_priority": "normal",
+  "buyer_type": "misto",
+  "status_editorial": "aprovada",
+  "scope_limit": null,
+  "link_reasons": {
+   "COM_EXPLICACAO": "explicar o conteúdo de forma que o aluno entenda",
+   "COM_ESCUTA": "perceber as dúvidas reais do aluno durante a aula",
+   "COM_ADAPTACAO_LING": "ajustar a explicação ao nível de cada aluno",
+   "COM_FEEDBACK": "dar retorno sobre o progresso",
+   "EST_PLANEJAMENTO": "planejar a sequência das aulas",
+   "CS_COM_SOL_04": "orientar o aluno a resolver exercícios",
+   "CS_EST_COM_01": "traduzir assuntos complexos em partes simples"
+  },
+  "public_condition": "Essa possibilidade faz mais sentido se você já domina o conteúdo que vai ensinar.",
+  "client_trust_required": "média",
+  "first_buyers_ease": "alta",
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-17",
+   "demanda": [],
+   "contratacao": [
+    {
+     "fonte": "GetNinjas — reforço escolar",
+     "url": "https://www.getninjas.com.br/aulas/escolares-e-reforco",
+     "achado": "Custo médio estimado R$ 45 por aula."
+    },
+    {
+     "fonte": "GetNinjas — professor de português particular (preço)",
+     "url": "https://www.getninjas.com.br/aulas/escolares-e-reforco/preco/professor-de-portugues-particular",
+     "achado": "Custo médio R$ 85; de R$ 45 a R$ 130."
+    },
+    {
+     "fonte": "GetNinjas — aula de inglês particular (preço)",
+     "url": "https://www.getninjas.com.br/aulas/idiomas/preco/aula-de-ingles-particular",
+     "achado": "Custo médio R$ 65; de R$ 25 a R$ 130 por hora."
+    }
+   ],
+   "riscos": [],
+   "lacuna": null
+  },
+  "viability_estimate": {
+   "fonte": "estimativa editorial (não é medição de mercado)",
+   "execution_barrier": "baixa",
+   "sales_friction": "baixa",
+   "investment": "baixo ou nenhum",
+   "client_trust_required": "média",
+   "first_buyers_ease": "alta",
+   "time_flexibility": "média"
+  }
+ },
+ {
+  "opportunity_id": "RE067",
+  "title": "Vídeos UGC para marcas",
+  "delivery": "Vídeos curtos de demonstração realista de produto, entregues à marca para divulgação.",
+  "buyer": "Marcas que compram conteúdo de criadores.",
+  "typical_request": "Precisamos de três vídeos mostrando como usar o produto.",
+  "purchase_reason": "Marcas compram formatos variados; audiência do criador não é sempre requisito.",
+  "channels": "Plataformas de UGC, marcas, agências, prospecção.",
+  "gate_conditions": "Disposição para gravar/aparecer quando necessário, aparelho adequado, prática básica; cumprir regras de publicidade e autorização de uso.",
+  "opportunity_family": "video_imagem",
+  "delivery_type": "serviço avulso ou pacote curto",
+  "delivery_mode": "digital",
+  "execution_barrier": "média",
+  "sales_friction": "média",
+  "investment": "baixo",
+  "time_flexibility": "alta",
+  "standardization": "média",
+  "anchor_skill_ids": [
+   "COM_EXPLICACAO",
+   "COM_APRESENTACAO_ORAL"
+  ],
+  "support_skill_ids": [
+   "CRI_NARRATIVA",
+   "CS_COM_PIO_02",
+   "CS_CRI_COM_01",
+   "CS_CRI_COM_05"
+  ],
+  "related_skill_ids": [],
+  "content_version": "HM_CONTENT_E1_V3",
+  "status": "active",
+  "editorial_priority": "normal",
+  "buyer_type": "microempreendedor",
+  "status_editorial": "aprovada",
+  "scope_limit": null,
+  "link_reasons": {
+   "COM_EXPLICACAO": "demonstrar o produto de forma clara",
+   "COM_APRESENTACAO_ORAL": "falar com naturalidade para a câmera",
+   "CRI_NARRATIVA": "organizar o vídeo em uma sequência que prende a atenção",
+   "CS_COM_PIO_02": "apresentar uma novidade de forma convincente",
+   "CS_CRI_COM_01": "criar pensando em como o público vai perceber",
+   "CS_CRI_COM_05": "definir o conceito da mensagem"
+  },
+  "public_condition": "Essa possibilidade faz mais sentido se você já se sente à vontade gravando vídeos e falando para a câmera.",
+  "client_trust_required": "média",
+  "first_buyers_ease": "baixa",
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-17",
+   "demanda": [],
+   "contratacao": [
+    {
+     "fonte": "mLabs — UGC creator",
+     "url": "https://www.mlabs.com.br/blog/ugc-creator/",
+     "achado": "No Brasil, de R$ 100 a R$ 1.500 por conteúdo."
+    },
+    {
+     "fonte": "Influee — preços de UGC 2026",
+     "url": "https://influee.co/br/blog/ugc-price",
+     "achado": "Marcas pagam por vídeo; o preço varia com os direitos de uso."
+    }
+   ],
+   "riscos": [],
+   "lacuna": "As fontes são plataformas que vendem UGC: podem superestimar preços."
+  },
+  "viability_estimate": {
+   "fonte": "estimativa editorial (não é medição de mercado)",
+   "execution_barrier": "média",
+   "sales_friction": "média",
+   "investment": "baixo",
+   "client_trust_required": "média",
+   "first_buyers_ease": "baixa",
+   "time_flexibility": "alta"
+  }
+ },
+ {
+  "opportunity_id": "RE068",
+  "title": "Correção de planilhas com erro",
+  "delivery": "Planilha existente revisada e corrigida quando fórmulas, referências e totais falham.",
+  "buyer": "Pessoas e pequenos negócios que já usam planilhas.",
+  "typical_request": "Minha planilha está calculando o total errado.",
+  "purchase_reason": "Um erro impede o uso cotidiano de uma ferramenta importante.",
+  "channels": "Indicação, grupos de Excel, plataformas de serviços.",
+  "gate_conditions": "Dominar as fórmulas necessárias, fazer cópia de segurança e testar resultados.",
+  "opportunity_family": "planilhas",
+  "delivery_type": "serviço avulso",
+  "delivery_mode": "digital",
+  "execution_barrier": "média",
+  "sales_friction": "média",
+  "investment": "baixo ou nenhum",
+  "time_flexibility": "alta",
+  "standardization": "baixa",
+  "anchor_skill_ids": [
+   "SOL_DIAGNOSTICO",
+   "SOL_REPARO"
+  ],
+  "support_skill_ids": [
+   "SOL_CAUSA_RAIZ",
+   "SOL_TESTE_HIPOTESES",
+   "SOL_OTIMIZACAO_FUNC",
+   "CS_EST_SOL_03",
+   "CS_PIO_SOL_01",
+   "CS_PIO_SOL_02"
+  ],
+  "related_skill_ids": [],
+  "content_version": "HM_CONTENT_E1_V3",
+  "status": "active",
+  "editorial_priority": "normal",
+  "buyer_type": "misto",
+  "status_editorial": "aprovada",
+  "scope_limit": null,
+  "link_reasons": {
+   "SOL_DIAGNOSTICO": "descobrir por que o total ou a fórmula está errado",
+   "SOL_REPARO": "corrigir fórmulas e referências",
+   "SOL_CAUSA_RAIZ": "evitar que o erro volte",
+   "SOL_TESTE_HIPOTESES": "testar onde a fórmula falha",
+   "SOL_OTIMIZACAO_FUNC": "simplificar a planilha que já funciona",
+   "CS_EST_SOL_03": "corrigir pela causa, não pelo sintoma",
+   "CS_PIO_SOL_01": "descobrir o erro testando hipóteses",
+   "CS_PIO_SOL_02": "resolver por testes sucessivos"
+  },
+  "public_condition": "Essa possibilidade faz mais sentido se você já conhece bem fórmulas de Excel ou Google Sheets.",
+  "client_trust_required": "média",
+  "first_buyers_ease": "média",
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-17",
+   "demanda": [],
+   "contratacao": [],
+   "riscos": [],
+   "lacuna": "Não localizei pedidos específicos de correção de planilhas; o serviço aparece misturado a planilhas sob encomenda."
+  },
+  "viability_estimate": {
+   "fonte": "estimativa editorial (não é medição de mercado)",
+   "execution_barrier": "média",
+   "sales_friction": "média",
+   "investment": "baixo ou nenhum",
+   "client_trust_required": "média",
+   "first_buyers_ease": "média",
+   "time_flexibility": "alta"
+  }
+ },
+ {
+  "opportunity_id": "RE069",
+  "title": "Cadastro de produtos em marketplaces",
+  "delivery": "Pacote fechado de cadastros com fotos, títulos, descrições, preços e variações fornecidos pelo vendedor.",
+  "buyer": "Pequenos lojistas e vendedores online.",
+  "typical_request": "Tenho 60 produtos para cadastrar na plataforma.",
+  "purchase_reason": "O trabalho repetitivo consome várias horas e atrasa ofertas.",
+  "channels": "Vendedores, lojas pequenas, plataformas de serviços.",
+  "gate_conditions": "Conhecer a plataforma, usar acesso autorizado e não alterar dados sem confirmação.",
+  "opportunity_family": "operacao_digital",
+  "delivery_type": "pacote avulso",
+  "delivery_mode": "digital",
+  "execution_barrier": "baixa",
+  "sales_friction": "baixa",
+  "investment": "baixo ou nenhum",
+  "time_flexibility": "alta",
+  "standardization": "média",
+  "anchor_skill_ids": [
+   "REA_PRODUCAO",
+   "EST_ORG_INFO"
+  ],
+  "support_skill_ids": [
+   "REA_EXECUCAO_PRAZO",
+   "REA_GESTAO_PENDENCIAS",
+   "COM_COMUNICACAO_ESCRITA"
+  ],
+  "related_skill_ids": [],
+  "content_version": "HM_CONTENT_E1_V3",
+  "status": "active",
+  "editorial_priority": "normal",
+  "buyer_type": "microempreendedor",
+  "status_editorial": "aprovada",
+  "scope_limit": null,
+  "link_reasons": {
+   "REA_PRODUCAO": "cadastrar muitos produtos no mesmo padrão",
+   "EST_ORG_INFO": "organizar variações, preços e categorias",
+   "REA_EXECUCAO_PRAZO": "entregar o pacote de cadastros no prazo",
+   "REA_GESTAO_PENDENCIAS": "acompanhar o que falta de fotos e dados",
+   "COM_COMUNICACAO_ESCRITA": "escrever títulos e descrições claros"
+  },
+  "public_condition": "Essa possibilidade faz mais sentido se você já tem familiaridade com o painel de vendedor do Mercado Livre, da Shopee ou de outro marketplace.",
+  "client_trust_required": "média",
+  "first_buyers_ease": "alta",
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-17",
+   "demanda": [],
+   "contratacao": [
+    {
+     "fonte": "Workana — cadastro de produtos no Mercado Livre",
+     "url": "https://www.workana.com/pt/job/cadastro-produtos-mercado-livre-1",
+     "achado": "Pacotes de 80 a 100 cadastros com material fornecido pelo vendedor."
+    },
+    {
+     "fonte": "Workana — cadastramento de produtos",
+     "url": "https://www.workana.com/pt/job/cadastramento-produtos-mercadolivre",
+     "achado": "Pedidos recorrentes desse tipo."
+    }
+   ],
+   "riscos": [],
+   "lacuna": null
+  },
+  "viability_estimate": {
+   "fonte": "estimativa editorial (não é medição de mercado)",
+   "execution_barrier": "baixa",
+   "sales_friction": "baixa",
+   "investment": "baixo ou nenhum",
+   "client_trust_required": "média",
+   "first_buyers_ease": "alta",
+   "time_flexibility": "alta"
+  }
+ },
+ {
+  "opportunity_id": "RE075",
+  "title": "Suporte de informática no bairro",
+  "delivery": "Ajuda presencial com problemas simples de computador, internet e impressora, restrita ao conhecimento disponível.",
+  "buyer": "Pessoas da vizinhança.",
+  "typical_request": "Minha impressora parou de conectar ao computador.",
+  "purchase_reason": "Pequenos problemas domésticos podem exigir ajuda prática.",
+  "channels": "Grupos de bairro e condomínio, indicação.",
+  "gate_conditions": "Conhecimento de informática e limites de reparo; preservar dados, encaminhar hardware, rede ou falhas que exijam especialista.",
+  "opportunity_family": "tecnologia_suporte",
+  "delivery_type": "serviço avulso",
+  "delivery_mode": "presencial",
+  "execution_barrier": "média",
+  "sales_friction": "média",
+  "investment": "baixo",
+  "time_flexibility": "média",
+  "standardization": "baixa",
+  "anchor_skill_ids": [
+   "SOL_DIAGNOSTICO",
+   "SOL_REPARO"
+  ],
+  "support_skill_ids": [
+   "SOL_TESTE_HIPOTESES",
+   "SOL_MANUTENCAO",
+   "CS_PIO_SOL_02",
+   "CS_PIO_SOL_03",
+   "CS_PIO_SOL_04"
+  ],
+  "related_skill_ids": [],
+  "content_version": "HM_CONTENT_E1_V3",
+  "status": "active",
+  "editorial_priority": "normal",
+  "buyer_type": "consumidor",
+  "status_editorial": "aprovada",
+  "scope_limit": null,
+  "link_reasons": {
+   "SOL_DIAGNOSTICO": "descobrir por que o computador, a internet ou a impressora falham",
+   "SOL_REPARO": "corrigir a falha concreta",
+   "SOL_TESTE_HIPOTESES": "testar possíveis causas",
+   "SOL_MANUTENCAO": "fazer ajustes preventivos",
+   "CS_PIO_SOL_02": "resolver por tentativas orientadas",
+   "CS_PIO_SOL_03": "improvisar soluções com o que existe na casa",
+   "CS_PIO_SOL_04": "procurar outro caminho quando a correção padrão não resolve"
+  },
+  "public_condition": "Essa possibilidade faz mais sentido se você já resolve com facilidade problemas de computador, internet e impressora e pode atender presencialmente.",
+  "client_trust_required": "alta",
+  "first_buyers_ease": "média",
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-17",
+   "demanda": [],
+   "contratacao": [
+    {
+     "fonte": "GetNinjas — assistência técnica para computador (Guarulhos)",
+     "url": "https://www.getninjas.com.br/local/sp/guarulhos",
+     "achado": "Profissionais de assistência técnica para computador ativos por cidade."
+    }
+   ],
+   "riscos": [],
+   "lacuna": null
+  },
+  "viability_estimate": {
+   "fonte": "estimativa editorial (não é medição de mercado)",
+   "execution_barrier": "média",
+   "sales_friction": "média",
+   "investment": "baixo",
+   "client_trust_required": "alta",
+   "first_buyers_ease": "média",
+   "time_flexibility": "média"
+  }
+ },
+ {
+  "opportunity_id": "RE077",
+  "title": "Configuração do Perfil da Empresa no Google",
+  "delivery": "Criação ou organização de categoria, horário, contato, fotos e dados básicos de um negócio elegível.",
+  "buyer": "Pequenos negócios locais.",
+  "typical_request": "Meu negócio não aparece direito no Google.",
+  "purchase_reason": "Busca local é útil, e a ferramenta nem sempre é simples para o dono.",
+  "channels": "Negócios de bairro, indicação.",
+  "gate_conditions": "Conhecer regras e verificação do Perfil da Empresa; cliente deve controlar a conta; não garantir ranking nem aprovação.",
+  "opportunity_family": "presenca_digital",
+  "delivery_type": "serviço avulso",
+  "delivery_mode": "digital",
+  "execution_barrier": "média",
+  "sales_friction": "média",
+  "investment": "baixo ou nenhum",
+  "time_flexibility": "média",
+  "standardization": "média",
+  "anchor_skill_ids": [
+   "EST_ORG_INFO"
+  ],
+  "support_skill_ids": [
+   "COM_COMUNICACAO_ESCRITA",
+   "SOL_VERIFICACAO"
+  ],
+  "related_skill_ids": [],
+  "content_version": "HM_CONTENT_E1_V3",
+  "status": "active",
+  "editorial_priority": "normal",
+  "buyer_type": "microempreendedor",
+  "status_editorial": "aprovada",
+  "scope_limit": null,
+  "link_reasons": {
+   "EST_ORG_INFO": "organizar dados, horários, categorias e fotos do negócio",
+   "COM_COMUNICACAO_ESCRITA": "escrever a descrição do negócio",
+   "SOL_VERIFICACAO": "conferir se o perfil foi validado e aparece"
+  },
+  "public_condition": "Essa possibilidade faz mais sentido se você já conhece o Perfil da Empresa no Google e suas regras.",
+  "client_trust_required": "média",
+  "first_buyers_ease": "média",
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-17",
+   "demanda": [],
+   "contratacao": [],
+   "riscos": [],
+   "lacuna": "Não localizei evidência de contratação específica; plausível, mas sem prova nesta pesquisa."
+  },
+  "viability_estimate": {
+   "fonte": "estimativa editorial (não é medição de mercado)",
+   "execution_barrier": "média",
+   "sales_friction": "média",
+   "investment": "baixo ou nenhum",
+   "client_trust_required": "média",
+   "first_buyers_ease": "média",
+   "time_flexibility": "média"
+  }
+ },
+ {
+  "opportunity_id": "RE078",
+  "title": "Formatação de trabalhos nas normas ABNT",
+  "delivery": "Trabalho já escrito, formatado conforme as normas aplicáveis e orientações da instituição.",
+  "buyer": "Universitários finalizando TCCs, artigos e outros trabalhos.",
+  "typical_request": "O TCC está pronto; preciso formatá-lo antes da entrega.",
+  "purchase_reason": "Regras e prazos exigem tempo e atenção.",
+  "channels": "Faculdades, grupos de estudantes, indicação.",
+  "gate_conditions": "Conhecer as normas aplicáveis e o editor de texto; não escrever o trabalho pelo aluno.",
+  "opportunity_family": "documentos",
+  "delivery_type": "serviço avulso",
+  "delivery_mode": "digital",
+  "execution_barrier": "média",
+  "sales_friction": "baixa",
+  "investment": "baixo ou nenhum",
+  "time_flexibility": "alta",
+  "standardization": "média",
+  "anchor_skill_ids": [
+   "EST_ORG_INFO",
+   "REA_PRODUCAO"
+  ],
+  "support_skill_ids": [
+   "REA_EXECUCAO_PRAZO",
+   "REA_FINALIZACAO",
+   "SOL_VERIFICACAO",
+   "CS_CRI_REA_04"
+  ],
+  "related_skill_ids": [],
+  "content_version": "HM_CONTENT_E1_V3",
+  "status": "active",
+  "editorial_priority": "normal",
+  "buyer_type": "consumidor",
+  "status_editorial": "aprovada",
+  "scope_limit": null,
+  "link_reasons": {
+   "EST_ORG_INFO": "estruturar sumário, citações e referências",
+   "REA_PRODUCAO": "aplicar o mesmo padrão em todas as páginas sem falhas",
+   "REA_EXECUCAO_PRAZO": "entregar antes da data de depósito do trabalho",
+   "REA_FINALIZACAO": "levar o documento até a versão final",
+   "SOL_VERIFICACAO": "conferir se as normas foram aplicadas",
+   "CS_CRI_REA_04": "acertar detalhes de formatação sem atrasar a entrega"
+  },
+  "public_condition": "Essa possibilidade faz mais sentido se você já conhece as normas da ABNT e usa bem o Word ou o Google Docs.",
+  "client_trust_required": "média",
+  "first_buyers_ease": "alta",
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-17",
+   "demanda": [],
+   "contratacao": [
+    {
+     "fonte": "GetNinjas — pedido: formatar TCC pronto na ABNT",
+     "url": "https://www.getninjas.com.br/consultoria/producao-padronizacao-e-revisao-de-conteudo/ms/campo-grande/orcamentos/1861636-desejo-orcamento-para-formatar-tcc",
+     "achado": "Pedidos de formatação apenas, com o trabalho já escrito."
+    },
+    {
+     "fonte": "GetNinjas — pedido: trabalho nas normas ABNT",
+     "url": "https://www.getninjas.com.br/consultoria/producao-padronizacao-e-revisao-de-conteudo/online/pr/assai/orcamentos/29958741-preciso-de-um-trabalho-nas-normas",
+     "achado": "Pedidos recorrentes de margens, paginação e citações."
+    }
+   ],
+   "riscos": [],
+   "lacuna": null
+  },
+  "viability_estimate": {
+   "fonte": "estimativa editorial (não é medição de mercado)",
+   "execution_barrier": "média",
+   "sales_friction": "baixa",
+   "investment": "baixo ou nenhum",
+   "client_trust_required": "média",
+   "first_buyers_ease": "alta",
+   "time_flexibility": "alta"
+  }
+ },
+ {
+  "opportunity_id": "RE079",
+  "title": "Correção de redações para ENEM e vestibular",
+  "delivery": "Redação avaliada conforme os critérios da prova, com comentários concretos de melhoria.",
+  "buyer": "Estudantes e famílias.",
+  "typical_request": "Quero receber a correção da minha redação com os pontos que preciso melhorar.",
+  "purchase_reason": "Feedback externo ajuda a identificar dificuldades e orientar estudo.",
+  "channels": "Grupos de estudo, indicação, estudantes e pais.",
+  "gate_conditions": "Dominar os critérios da prova e ter capacidade de orientar; não garantir nota.",
+  "opportunity_family": "ensino",
+  "delivery_type": "serviço avulso ou pacote curto",
+  "delivery_mode": "digital",
+  "execution_barrier": "média",
+  "sales_friction": "média",
+  "investment": "baixo ou nenhum",
+  "time_flexibility": "alta",
+  "standardization": "média",
+  "anchor_skill_ids": [
+   "COM_EXPLICACAO",
+   "COM_COMUNICACAO_ESCRITA",
+   "COM_FEEDBACK"
+  ],
+  "support_skill_ids": [
+   "SOL_DIAGNOSTICO",
+   "CS_COM_SOL_04"
+  ],
+  "related_skill_ids": [],
+  "content_version": "HM_CONTENT_E1_V3",
+  "status": "active",
+  "editorial_priority": "normal",
+  "buyer_type": "consumidor",
+  "status_editorial": "aprovada",
+  "scope_limit": null,
+  "link_reasons": {
+   "COM_EXPLICACAO": "explicar o que tirou ponto e como melhorar",
+   "COM_COMUNICACAO_ESCRITA": "dominar a escrita que está sendo avaliada",
+   "COM_FEEDBACK": "devolver comentários claros e úteis",
+   "SOL_DIAGNOSTICO": "identificar em qual competência a redação perde pontos",
+   "CS_COM_SOL_04": "orientar o passo a passo para corrigir o problema"
+  },
+  "public_condition": "Essa possibilidade faz mais sentido se você já domina os critérios de correção do ENEM e escreve muito bem.",
+  "client_trust_required": "média",
+  "first_buyers_ease": "média",
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-17",
+   "demanda": [],
+   "contratacao": [
+    {
+     "fonte": "Projeto Agatha Edu — correção de redações",
+     "url": "https://projetoagathaedu.com.br/correcao-de-redacoes",
+     "achado": "Estudantes pagam por correção individual de redação."
+    },
+    {
+     "fonte": "Vestibulando Web — corretor de redação do ENEM 2026",
+     "url": "https://www.vestibulandoweb.com.br/enem/corretor-de-redacao-do-enem-2026-inscricoes-estao-abertas/amp/",
+     "achado": "Correção institucional paga por redação (R$ 3,00), mas exige formação em Letras: confirma que a atividade é paga, não que é acessível nesse canal."
+    }
+   ],
+   "riscos": [],
+   "lacuna": "Não encontrei preço médio de corretores autônomos que atendem estudantes diretamente."
+  },
+  "viability_estimate": {
+   "fonte": "estimativa editorial (não é medição de mercado)",
+   "execution_barrier": "média",
+   "sales_friction": "média",
+   "investment": "baixo ou nenhum",
+   "client_trust_required": "média",
+   "first_buyers_ease": "média",
+   "time_flexibility": "alta"
+  }
+ },
+ {
+  "opportunity_id": "RE082",
+  "title": "Digitalização e organização de documentos e recordações",
+  "delivery": "Digitalização, digitação, nomeação e organização de materiais físicos em arquivos digitais.",
+  "buyer": "Famílias e pessoas que querem preservar papéis, cadernos e recordações.",
+  "typical_request": "Tenho o caderno de receitas da minha avó; queria um arquivo organizado.",
+  "purchase_reason": "É uma tarefa demorada, repetitiva e cuidadosa que costuma ser adiada.",
+  "channels": "Famílias, grupos locais, indicação.",
+  "gate_conditions": "Saber digitalizar/fotografar e organizar arquivos; cuidar de documentos confidenciais.",
+  "opportunity_family": "memoria",
+  "delivery_type": "serviço avulso",
+  "delivery_mode": "híbrido",
+  "execution_barrier": "baixa",
+  "sales_friction": "média",
+  "investment": "baixo ou nenhum",
+  "time_flexibility": "alta",
+  "standardization": "média",
+  "anchor_skill_ids": [
+   "EST_ORG_INFO",
+   "REA_PRODUCAO"
+  ],
+  "support_skill_ids": [
+   "REA_SEQUENCIAMENTO"
+  ],
+  "related_skill_ids": [],
+  "content_version": "HM_CONTENT_E1_V3",
+  "status": "active",
+  "editorial_priority": "normal",
+  "buyer_type": "consumidor",
+  "status_editorial": "aprovada",
+  "scope_limit": null,
+  "link_reasons": {
+   "EST_ORG_INFO": "nomear e organizar os arquivos para serem encontrados",
+   "REA_PRODUCAO": "digitalizar e digitar muitos itens no mesmo padrão",
+   "REA_SEQUENCIAMENTO": "definir a ordem de trabalho do acervo"
+  },
+  "public_condition": "Essa possibilidade faz mais sentido se você já tem um scanner ou um bom aplicativo de digitalização e cuidado com documentos.",
+  "client_trust_required": "média",
+  "first_buyers_ease": "média",
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-17",
+   "demanda": [],
+   "contratacao": [
+    {
+     "fonte": "GetNinjas — digitação e digitalização de documentos",
+     "url": "https://www.getninjas.com.br/consultoria/digitacao-e-digitalizacao-de-documentos/mg/belo-horizonte/orcamentos/2791733-formatacao-de-trabalho-tcc-ja",
+     "achado": "A categoria \"Digitação e digitalização de documentos\" recebe pedidos."
+    }
+   ],
+   "riscos": [],
+   "lacuna": "Não localizei pedidos de digitalização de recordações (fotos e cartas) especificamente."
+  },
+  "viability_estimate": {
+   "fonte": "estimativa editorial (não é medição de mercado)",
+   "execution_barrier": "baixa",
+   "sales_friction": "média",
+   "investment": "baixo ou nenhum",
+   "client_trust_required": "média",
+   "first_buyers_ease": "média",
+   "time_flexibility": "alta"
+  }
+ },
+ {
+  "opportunity_id": "RE083",
+  "title": "Tradução de textos",
+  "delivery": "Tradução de materiais simples, como currículos, descrições ou textos não juramentados.",
+  "buyer": "Pessoas, estudantes, profissionais e pequenos negócios.",
+  "typical_request": "Preciso traduzir meu currículo para inglês.",
+  "purchase_reason": "Materiais importantes podem exigir revisão humana e compreensão de contexto.",
+  "channels": "Plataformas de serviços, indicação.",
+  "gate_conditions": "Domínio real dos dois idiomas; excluir tradução juramentada e áreas especializadas sem habilitação.",
+  "opportunity_family": "documentos",
+  "delivery_type": "serviço avulso",
+  "delivery_mode": "digital",
+  "execution_barrier": "média",
+  "sales_friction": "média",
+  "investment": "baixo ou nenhum",
+  "time_flexibility": "alta",
+  "standardization": "baixa",
+  "anchor_skill_ids": [
+   "COM_COMUNICACAO_ESCRITA",
+   "COM_ADAPTACAO_LING"
+  ],
+  "support_skill_ids": [
+   "CS_CRI_COM_04"
+  ],
+  "related_skill_ids": [],
+  "content_version": "HM_CONTENT_E1_V3",
+  "status": "active",
+  "editorial_priority": "normal",
+  "buyer_type": "misto",
+  "status_editorial": "aprovada",
+  "scope_limit": null,
+  "link_reasons": {
+   "COM_COMUNICACAO_ESCRITA": "escrever com clareza no idioma de destino",
+   "COM_ADAPTACAO_LING": "adaptar expressões ao idioma e ao público",
+   "CS_CRI_COM_04": "adaptar a mensagem sem perder o sentido"
+  },
+  "public_condition": "Essa possibilidade faz mais sentido se você já domina bem outro idioma, além do português.",
+  "client_trust_required": "média",
+  "first_buyers_ease": "média",
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-17",
+   "demanda": [],
+   "contratacao": [
+    {
+     "fonte": "GetNinjas — anúncio de revisão e tradução",
+     "url": "https://www.getninjas.com.br/anuncios/consultoria/producao-padronizacao-e-revisao-de-conteudo/servicos-profissionais-de-revisao-correcao-traducao-textual-formatacao-abnt-e-transcricao-de-audio",
+     "achado": "Tradução cobrada por palavra."
+    }
+   ],
+   "riscos": [],
+   "lacuna": "Sem preço médio de mercado nesta pesquisa."
+  },
+  "viability_estimate": {
+   "fonte": "estimativa editorial (não é medição de mercado)",
+   "execution_barrier": "média",
+   "sales_friction": "média",
+   "investment": "baixo ou nenhum",
+   "client_trust_required": "média",
+   "first_buyers_ease": "média",
+   "time_flexibility": "alta"
+  }
+ },
+ {
+  "opportunity_id": "RE084",
+  "title": "Diagramação de e-books e apostilas",
+  "delivery": "Conteúdo já escrito, diagramado em arquivo visualmente organizado com páginas, títulos e imagens.",
+  "buyer": "Professores, autores independentes e profissionais.",
+  "typical_request": "Meu e-book está no Word; quero um PDF organizado e bonito.",
+  "purchase_reason": "O autor já tem conteúdo e precisa converter em material final.",
+  "channels": "Professores, criadores, autores, plataformas de serviços.",
+  "gate_conditions": "Dominar ferramenta de diagramação e respeitar direitos sobre imagens e textos.",
+  "opportunity_family": "design_documentos",
+  "delivery_type": "serviço avulso",
+  "delivery_mode": "digital",
+  "execution_barrier": "média",
+  "sales_friction": "média",
+  "investment": "baixo ou nenhum",
+  "time_flexibility": "alta",
+  "standardization": "média",
+  "anchor_skill_ids": [
+   "CRI_COMPOSICAO",
+   "EST_ORG_INFO"
+  ],
+  "support_skill_ids": [
+   "REA_PRODUCAO",
+   "CRI_REFINAMENTO",
+   "CS_CRI_SOL_02",
+   "CS_CRI_CMD_04"
+  ],
+  "related_skill_ids": [],
+  "content_version": "HM_CONTENT_E1_V3",
+  "status": "active",
+  "editorial_priority": "normal",
+  "buyer_type": "misto",
+  "status_editorial": "aprovada",
+  "scope_limit": null,
+  "link_reasons": {
+   "CRI_COMPOSICAO": "diagramar páginas, títulos e imagens",
+   "EST_ORG_INFO": "organizar a estrutura do conteúdo",
+   "REA_PRODUCAO": "manter o padrão em muitas páginas",
+   "CRI_REFINAMENTO": "cuidar do acabamento",
+   "CS_CRI_SOL_02": "deixar a leitura agradável e prática",
+   "CS_CRI_CMD_04": "padronizar a identidade visual do material"
+  },
+  "public_condition": "Essa possibilidade faz mais sentido se você já sabe usar uma ferramenta de diagramação ou design.",
+  "client_trust_required": "média",
+  "first_buyers_ease": "média",
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-17",
+   "demanda": [],
+   "contratacao": [
+    {
+     "fonte": "Workana — diagramação profissional de ebook",
+     "url": "https://www.workana.com/pt/job/diagramacao-profissional-de-ebook-1",
+     "achado": "Pedidos de diagramação com texto pronto."
+    },
+    {
+     "fonte": "Workana — projeto gráfico de ebook",
+     "url": "https://www.workana.com/pt/job/projeto-grafico-e-diagramacao-de-ebook",
+     "achado": "Diagramação de 50 a 80 páginas com identidade de marca."
+    }
+   ],
+   "riscos": [],
+   "lacuna": null
+  },
+  "viability_estimate": {
+   "fonte": "estimativa editorial (não é medição de mercado)",
+   "execution_barrier": "média",
+   "sales_friction": "média",
+   "investment": "baixo ou nenhum",
+   "client_trust_required": "média",
+   "first_buyers_ease": "média",
+   "time_flexibility": "alta"
+  }
+ },
+ {
+  "opportunity_id": "RE085",
+  "title": "Assessoria no dia de festas e casamentos",
+  "delivery": "Coordenação de fornecedores, horários e imprevistos no dia do evento, a partir de um cronograma combinado.",
+  "buyer": "Noivos e famílias com festas maiores; assessorias que precisam de reforço.",
+  "typical_request": "Quero alguém que cuide de tudo no dia do casamento, para eu não me preocupar.",
+  "purchase_reason": "Os donos da festa querem aproveitar o dia sem resolver problemas.",
+  "channels": "Assessorias e cerimoniais que precisam de reforço, buffets, indicação, grupos de noivas.",
+  "gate_conditions": "Disponibilidade em fins de semana; começar apoiando uma assessoria experiente antes de assumir um evento sozinha.",
+  "scope_limit": "Não assumir planejamento completo nem contratação de fornecedores sem experiência e acordo escrito.",
+  "opportunity_family": "eventos",
+  "delivery_type": "diária ou serviço avulso",
+  "delivery_mode": "presencial",
+  "execution_barrier": "média",
+  "sales_friction": "média",
+  "investment": "baixo ou nenhum",
+  "time_flexibility": "baixa",
+  "standardization": "média",
+  "editorial_priority": "normal",
+  "status": "active",
+  "status_editorial": "aprovada",
+  "anchor_skill_ids": [
+   "CMD_COORD_TAREFAS",
+   "CMD_ACOMP_RESP",
+   "CMD_COORD_EVENTO",
+   "CMD_RESPOSTA_IMPREV"
+  ],
+  "support_skill_ids": [
+   "CMD_CONDUCAO_REUNIAO",
+   "EST_PLANEJAMENTO",
+   "REA_EXECUCAO_PRAZO",
+   "COM_ALINHAMENTO",
+   "CS_CMD_SOL_02",
+   "CS_CMD_PIO_05",
+   "CS_REA_CMD_02",
+   "CS_REA_SOL_01"
+  ],
+  "related_skill_ids": [],
+  "link_reasons": {
+   "CMD_COORD_TAREFAS": "coordenar fornecedores e equipe no dia",
+   "CMD_ACOMP_RESP": "conferir se cada fornecedor cumpriu o combinado",
+   "CMD_COORD_EVENTO": "cuidar de várias frentes ao mesmo tempo",
+   "CMD_RESPOSTA_IMPREV": "reorganizar pessoas e horários quando algo muda",
+   "CMD_CONDUCAO_REUNIAO": "alinhar cronograma com noivos ou família antes do evento",
+   "EST_PLANEJAMENTO": "montar o cronograma do dia",
+   "REA_EXECUCAO_PRAZO": "fazer o cronograma acontecer no horário",
+   "COM_ALINHAMENTO": "alinhar expectativas com contratantes e fornecedores",
+   "CS_CMD_SOL_02": "gerenciar incidentes durante o evento",
+   "CS_CMD_PIO_05": "redistribuir pessoas e recursos rapidamente",
+   "CS_REA_CMD_02": "acompanhar entregas de várias pessoas",
+   "CS_REA_SOL_01": "resolver imprevistos sem parar o evento"
+  },
+  "public_condition": "Essa possibilidade faz mais sentido se você já tem disponibilidade em fins de semana e alguma experiência com eventos.",
+  "client_trust_required": "alta",
+  "first_buyers_ease": "média",
+  "content_version": "HM_CONTENT_E1_V3",
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-17",
+   "demanda": [],
+   "contratacao": [
+    {
+     "fonte": "Cronoshare — quanto custa um cerimonialista",
+     "url": "https://www.cronoshare.com.br/quanto-custa/cerimonialista-casamento",
+     "achado": "Cerimonial do dia: R$ 2.000 a R$ 5.000 em média."
+    },
+    {
+     "fonte": "Casamentos.com.br — assessorias",
+     "url": "https://www.casamentos.com.br/cerimonialista/l&a-assessoria--e174275",
+     "achado": "Muitos fornecedores; faixas a partir de R$ 650."
+    }
+   ],
+   "riscos": [],
+   "lacuna": "Não há dado de volume de demanda; só de oferta e preço."
+  },
+  "viability_estimate": {
+   "fonte": "estimativa editorial (não é medição de mercado)",
+   "execution_barrier": "média",
+   "sales_friction": "média",
+   "investment": "baixo ou nenhum",
+   "client_trust_required": "alta",
+   "first_buyers_ease": "média",
+   "time_flexibility": "baixa"
+  }
+ },
+ {
+  "opportunity_id": "RE087",
+  "title": "Kit digital personalizado para festas",
+  "delivery": "Conjunto coordenado de convite, tags, etiquetas, toppers e peças digitais para imprimir.",
+  "buyer": "Famílias organizando festas.",
+  "typical_request": "Quero um kit completo com o mesmo tema do convite.",
+  "purchase_reason": "Entrega coordenada substitui a montagem de cada peça separadamente.",
+  "channels": "Redes sociais, grupos de festas, marketplaces digitais.",
+  "gate_conditions": "Saber usar ferramenta de design e preparar arquivos para impressão; respeitar licenças.",
+  "opportunity_family": "festas_design",
+  "delivery_type": "serviço avulso",
+  "delivery_mode": "digital",
+  "execution_barrier": "baixa",
+  "sales_friction": "média",
+  "investment": "baixo ou nenhum",
+  "time_flexibility": "alta",
+  "standardization": "média",
+  "anchor_skill_ids": [
+   "CRI_PERSONALIZACAO",
+   "CRI_COMPOSICAO",
+   "CRI_CONCEITUACAO"
+  ],
+  "support_skill_ids": [
+   "CRI_IDENTIDADE",
+   "CS_CRI_CMD_04",
+   "CS_CRI_REA_01",
+   "CS_CRI_REA_05"
+  ],
+  "related_skill_ids": [],
+  "content_version": "HM_CONTENT_E1_V3",
+  "status": "active",
+  "editorial_priority": "normal",
+  "buyer_type": "consumidor",
+  "status_editorial": "aprovada",
+  "scope_limit": null,
+  "link_reasons": {
+   "CRI_PERSONALIZACAO": "adaptar o kit ao tema e ao nome do aniversariante",
+   "CRI_COMPOSICAO": "montar peças visuais que funcionam juntas",
+   "CRI_CONCEITUACAO": "definir o conceito do tema",
+   "CRI_IDENTIDADE": "manter a mesma identidade em todas as peças",
+   "CS_CRI_CMD_04": "padronizar cores e formas em todo o kit",
+   "CS_CRI_REA_01": "materializar a ideia em arquivos prontos para imprimir",
+   "CS_CRI_REA_05": "transformar a ideia em produto entregável"
+  },
+  "public_condition": "Essa possibilidade faz mais sentido se você já sabe usar uma ferramenta de design e preparar arquivos para impressão.",
+  "client_trust_required": "baixa",
+  "first_buyers_ease": "média",
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-17",
+   "demanda": [],
+   "contratacao": [
+    {
+     "fonte": "Mercado Livre — kits imprimíveis para festas (mais vendidos)",
+     "url": "https://www.mercadolivre.com.br/blog/mais-vendidos/kits-imprimiveis-festas",
+     "achado": "Categoria com ranking próprio de mais vendidos."
+    },
+    {
+     "fonte": "Mercado Livre — kit festa personalizado",
+     "url": "https://lista.mercadolivre.com.br/kit-festa-personalizado",
+     "achado": "Kits personalizados de cerca de R$ 40 a R$ 80."
+    }
+   ],
+   "riscos": [],
+   "lacuna": null
+  },
+  "viability_estimate": {
+   "fonte": "estimativa editorial (não é medição de mercado)",
+   "execution_barrier": "baixa",
+   "sales_friction": "média",
+   "investment": "baixo ou nenhum",
+   "client_trust_required": "baixa",
+   "first_buyers_ease": "média",
+   "time_flexibility": "alta"
+  }
+ },
+ {
+  "opportunity_id": "RE088",
+  "title": "Montagem de vídeo de aniversário, casamento ou viagem",
+  "delivery": "Vídeo curto a partir de fotografias e gravações pessoais, pronto para compartilhar ou guardar.",
+  "buyer": "Famílias, casais e pessoas com registros pessoais.",
+  "typical_request": "Tenho fotos e vídeos da viagem e queria montar uma lembrança de alguns minutos.",
+  "purchase_reason": "As pessoas acumulam registros e não dispõem de tempo para selecioná-los e montar o vídeo.",
+  "channels": "Indicação, grupos locais, redes sociais.",
+  "gate_conditions": "Prática básica em edição de vídeo e cuidado com privacidade e direitos sobre as imagens.",
+  "opportunity_family": "memoria",
+  "delivery_type": "serviço avulso",
+  "delivery_mode": "digital",
+  "execution_barrier": "baixa",
+  "sales_friction": "média",
+  "investment": "baixo ou nenhum",
+  "time_flexibility": "alta",
+  "standardization": "média",
+  "anchor_skill_ids": [
+   "CRI_PERSONALIZACAO",
+   "CRI_COMPOSICAO",
+   "CRI_NARRATIVA"
+  ],
+  "support_skill_ids": [
+   "CRI_CURADORIA",
+   "EST_ORG_INFO",
+   "CS_CRI_COM_02"
+  ],
+  "related_skill_ids": [],
+  "content_version": "HM_CONTENT_E1_V3",
+  "status": "active",
+  "editorial_priority": "normal",
+  "buyer_type": "consumidor",
+  "status_editorial": "aprovada",
+  "scope_limit": null,
+  "link_reasons": {
+   "CRI_PERSONALIZACAO": "fazer o vídeo com a cara da pessoa homenageada",
+   "CRI_COMPOSICAO": "combinar fotos, vídeos, música e texto",
+   "CRI_NARRATIVA": "contar a história em sequência",
+   "CRI_CURADORIA": "escolher as melhores fotos e trechos",
+   "EST_ORG_INFO": "organizar o material bruto recebido",
+   "CS_CRI_COM_02": "dar identidade à narrativa"
+  },
+  "public_condition": "Essa possibilidade faz mais sentido se você já tem prática com algum aplicativo de edição de vídeo.",
+  "client_trust_required": "baixa",
+  "first_buyers_ease": "média",
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-17",
+   "demanda": [],
+   "contratacao": [
+    {
+     "fonte": "Casamentos.com.br — serviço de retrospectiva",
+     "url": "https://www.casamentos.com.br/animacao-festa/retroyou--e166825",
+     "achado": "Existem fornecedores de vídeos de retrospectiva para festas."
+    }
+   ],
+   "riscos": [],
+   "lacuna": "Muitas ferramentas gratuitas ou de IA fazem esse vídeo sozinhas (ex.: modelos do CapCut); o risco de substituição é alto e não encontrei volume de pedidos."
+  },
+  "viability_estimate": {
+   "fonte": "estimativa editorial (não é medição de mercado)",
+   "execution_barrier": "baixa",
+   "sales_friction": "média",
+   "investment": "baixo ou nenhum",
+   "client_trust_required": "baixa",
+   "first_buyers_ease": "média",
+   "time_flexibility": "alta"
+  }
+ },
+ {
+  "opportunity_id": "RE089",
+  "title": "Restauração e melhoria de fotos antigas",
+  "delivery": "Fotos digitalizadas com correções de manchas, riscos, contraste, cor e pequenos defeitos.",
+  "buyer": "Pessoas com fotografias antigas de família.",
+  "typical_request": "Esta foto dos meus avós está manchada; dá para recuperá-la?",
+  "purchase_reason": "Valor afetivo torna pertinente contratar um tratamento especializado.",
+  "channels": "Famílias, grupos locais, indicação.",
+  "gate_conditions": "Dominar restauração/edição de imagens e avaliar o que é tecnicamente recuperável; preservar originais.",
+  "opportunity_family": "memoria",
+  "delivery_type": "serviço avulso",
+  "delivery_mode": "digital",
+  "execution_barrier": "média",
+  "sales_friction": "média",
+  "investment": "baixo ou nenhum",
+  "time_flexibility": "alta",
+  "standardization": "baixa",
+  "anchor_skill_ids": [
+   "SOL_REPARO",
+   "CRI_REFINAMENTO"
+  ],
+  "support_skill_ids": [
+   "CS_CRI_SOL_01"
+  ],
+  "related_skill_ids": [],
+  "content_version": "HM_CONTENT_E1_V3",
+  "status": "active",
+  "editorial_priority": "normal",
+  "buyer_type": "consumidor",
+  "status_editorial": "aprovada",
+  "scope_limit": null,
+  "link_reasons": {
+   "SOL_REPARO": "corrigir danos concretos como riscos e manchas",
+   "CRI_REFINAMENTO": "trabalhar detalhes de cor, contraste e acabamento",
+   "CS_CRI_SOL_01": "reconstruir partes perdidas com soluções criativas"
+  },
+  "public_condition": "Essa possibilidade faz mais sentido se você já tem prática com edição de imagens.",
+  "client_trust_required": "média",
+  "first_buyers_ease": "baixa",
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-17",
+   "demanda": [],
+   "contratacao": [
+    {
+     "fonte": "GetNinjas — categoria restauração de fotos",
+     "url": "https://tanya-assets.getninjas.com.br/local/pe/petrolina",
+     "achado": "A categoria \"Restauração de Fotos\" existe na plataforma."
+    }
+   ],
+   "riscos": [],
+   "lacuna": "Sem preço médio nem volume de pedidos."
+  },
+  "viability_estimate": {
+   "fonte": "estimativa editorial (não é medição de mercado)",
+   "execution_barrier": "média",
+   "sales_friction": "média",
+   "investment": "baixo ou nenhum",
+   "client_trust_required": "média",
+   "first_buyers_ease": "baixa",
+   "time_flexibility": "alta"
+  }
+ },
+ {
+  "opportunity_id": "RE090",
+  "title": "Montagem de álbum digital",
+  "delivery": "Álbum organizado e diagramado com fotos do cliente, pronto para visualizar ou mandar imprimir.",
+  "buyer": "Famílias e casais.",
+  "typical_request": "Tenho fotos do primeiro ano do meu filho; queria transformá-las em um álbum.",
+  "purchase_reason": "Selecionar e diagramar muitas fotos consome tempo.",
+  "channels": "Famílias, fotógrafos, indicação.",
+  "gate_conditions": "Prática em ferramenta de diagramação ou design; respeitar privacidade e especificações de impressão.",
+  "opportunity_family": "memoria",
+  "delivery_type": "serviço avulso",
+  "delivery_mode": "digital",
+  "execution_barrier": "baixa",
+  "sales_friction": "média",
+  "investment": "baixo ou nenhum",
+  "time_flexibility": "alta",
+  "standardization": "média",
+  "anchor_skill_ids": [
+   "CRI_COMPOSICAO",
+   "CRI_PERSONALIZACAO",
+   "EST_ORG_INFO"
+  ],
+  "support_skill_ids": [
+   "CRI_CURADORIA",
+   "CRI_NARRATIVA",
+   "CS_CRI_COM_02"
+  ],
+  "related_skill_ids": [],
+  "content_version": "HM_CONTENT_E1_V3",
+  "status": "active",
+  "editorial_priority": "normal",
+  "buyer_type": "consumidor",
+  "status_editorial": "aprovada",
+  "scope_limit": null,
+  "link_reasons": {
+   "CRI_COMPOSICAO": "diagramar fotos e textos nas páginas",
+   "CRI_PERSONALIZACAO": "adaptar o álbum ao estilo do cliente",
+   "EST_ORG_INFO": "organizar as fotos por ordem e tema",
+   "CRI_CURADORIA": "selecionar as fotos que entram",
+   "CRI_NARRATIVA": "contar a história do evento na sequência das páginas",
+   "CS_CRI_COM_02": "dar identidade à narrativa do álbum"
+  },
+  "public_condition": "Essa possibilidade faz mais sentido se você já sabe usar uma ferramenta de design ou de diagramação.",
+  "client_trust_required": "baixa",
+  "first_buyers_ease": "média",
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-17",
+   "demanda": [],
+   "contratacao": [],
+   "riscos": [],
+   "lacuna": "Não localizei evidência de contratação desse serviço avulso nesta pesquisa; a classificação é só uma estimativa editorial."
+  },
+  "viability_estimate": {
+   "fonte": "estimativa editorial (não é medição de mercado)",
+   "execution_barrier": "baixa",
+   "sales_friction": "média",
+   "investment": "baixo ou nenhum",
+   "client_trust_required": "baixa",
+   "first_buyers_ease": "média",
+   "time_flexibility": "alta"
+  }
+ },
+ {
+  "opportunity_id": "RE091",
+  "title": "Configuração de celular novo e transferência de arquivos",
+  "delivery": "Configuração assistida do celular, contas, contatos, fotos e aplicativos após backup adequado.",
+  "buyer": "Pessoas que trocaram de aparelho.",
+  "typical_request": "Comprei um celular novo; preciso transferir WhatsApp, fotos e contatos.",
+  "purchase_reason": "A migração pode ser difícil e envolve receio de perda de dados.",
+  "channels": "Indicação, grupos locais, famílias.",
+  "gate_conditions": "Dominar a plataforma e procedimentos de backup; confirmar cópias antes de alterar dados; cliente controla credenciais.",
+  "opportunity_family": "tecnologia_suporte",
+  "delivery_type": "serviço avulso",
+  "delivery_mode": "híbrido",
+  "execution_barrier": "média",
+  "sales_friction": "baixa",
+  "investment": "baixo ou nenhum",
+  "time_flexibility": "média",
+  "standardization": "média",
+  "anchor_skill_ids": [
+   "REA_SEQUENCIAMENTO",
+   "COM_EXPLICACAO"
+  ],
+  "support_skill_ids": [
+   "EST_ORG_INFO",
+   "SOL_DIAGNOSTICO",
+   "SOL_VERIFICACAO",
+   "CS_COM_SOL_04"
+  ],
+  "related_skill_ids": [],
+  "content_version": "HM_CONTENT_E1_V3",
+  "status": "active",
+  "editorial_priority": "normal",
+  "buyer_type": "consumidor",
+  "status_editorial": "aprovada",
+  "scope_limit": null,
+  "link_reasons": {
+   "REA_SEQUENCIAMENTO": "seguir a ordem certa: backup, transferência, configuração",
+   "COM_EXPLICACAO": "ensinar a pessoa a usar o aparelho novo",
+   "EST_ORG_INFO": "organizar contatos, fotos e arquivos transferidos",
+   "SOL_DIAGNOSTICO": "resolver o que não transferiu",
+   "SOL_VERIFICACAO": "conferir se tudo passou e está funcionando",
+   "CS_COM_SOL_04": "orientar até a pessoa conseguir usar"
+  },
+  "public_condition": "Essa possibilidade faz mais sentido se você já conhece bem Android ou iPhone e sabe fazer backup e transferência de dados.",
+  "client_trust_required": "média",
+  "first_buyers_ease": "alta",
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-17",
+   "demanda": [],
+   "contratacao": [],
+   "riscos": [],
+   "lacuna": "Não localizei evidência específica; o serviço costuma vir dentro de assistência técnica ou de aulas de informática."
+  },
+  "viability_estimate": {
+   "fonte": "estimativa editorial (não é medição de mercado)",
+   "execution_barrier": "média",
+   "sales_friction": "baixa",
+   "investment": "baixo ou nenhum",
+   "client_trust_required": "média",
+   "first_buyers_ease": "alta",
+   "time_flexibility": "média"
+  }
+ },
+ {
+  "opportunity_id": "RE092",
+  "title": "Kit de festa imprimível para vender",
+  "delivery": "Kit digital padronizado para uma ocasião, com peças coordenadas para editar ou imprimir.",
+  "buyer": "Famílias organizando festas.",
+  "typical_request": "Quero um kit pronto de dinossauros para imprimir.",
+  "purchase_reason": "Um conjunto pronto reduz custo e trabalho em uma data concreta.",
+  "channels": "Plataformas de produtos digitais, Pinterest, redes sociais.",
+  "gate_conditions": "Saber preparar arquivos para impressão e usar recursos licenciados; ter canal de distribuição.",
+  "opportunity_family": "festas_design",
+  "delivery_type": "produto digital",
+  "delivery_mode": "digital",
+  "execution_barrier": "baixa",
+  "sales_friction": "alta",
+  "investment": "baixo ou nenhum",
+  "time_flexibility": "alta",
+  "standardization": "alta",
+  "anchor_skill_ids": [
+   "CRI_COMPOSICAO",
+   "CRI_CONCEITUACAO"
+  ],
+  "support_skill_ids": [
+   "CRI_DESENV_PRODUTO",
+   "CS_CRI_REA_05",
+   "CS_CRI_CMD_04",
+   "PIO_EXPERIMENTO_COMERCIAL"
+  ],
+  "related_skill_ids": [],
+  "content_version": "HM_CONTENT_E1_V3",
+  "status": "active",
+  "editorial_priority": "baixa",
+  "buyer_type": "consumidor",
+  "status_editorial": "aprovada",
+  "scope_limit": null,
+  "link_reasons": {
+   "CRI_COMPOSICAO": "montar as peças do kit",
+   "CRI_CONCEITUACAO": "definir o tema do kit",
+   "CRI_DESENV_PRODUTO": "transformar o tema em produto padronizado",
+   "CS_CRI_REA_05": "transformar a ideia em algo vendável",
+   "CS_CRI_CMD_04": "manter as peças coordenadas",
+   "PIO_EXPERIMENTO_COMERCIAL": "testar quais temas vendem"
+  },
+  "public_condition": "Essa possibilidade faz mais sentido se você já sabe usar uma ferramenta de design e tem disposição para divulgar um produto digital.",
+  "client_trust_required": "baixa",
+  "first_buyers_ease": "baixa",
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-17",
+   "demanda": [],
+   "contratacao": [
+    {
+     "fonte": "Mercado Livre — kits imprimíveis para festas (mais vendidos)",
+     "url": "https://www.mercadolivre.com.br/blog/mais-vendidos/kits-imprimiveis-festas",
+     "achado": "Kits padronizados vendidos em volume."
+    },
+    {
+     "fonte": "Payhip — loja de modelos para imprimir",
+     "url": "https://payhip.com/AtelieEncanto",
+     "achado": "Downloads digitais editáveis vendidos por cerca de 3 a 10 euros."
+    }
+   ],
+   "riscos": [],
+   "lacuna": "Venda depende de divulgação própria; sem dado de conversão."
+  },
+  "viability_estimate": {
+   "fonte": "estimativa editorial (não é medição de mercado)",
+   "execution_barrier": "baixa",
+   "sales_friction": "alta",
+   "investment": "baixo ou nenhum",
+   "client_trust_required": "baixa",
+   "first_buyers_ease": "baixa",
+   "time_flexibility": "alta"
+  }
+ },
+ {
+  "opportunity_id": "RE093",
+  "title": "Personal organizer residencial",
+  "delivery": "Organização de espaço da casa com escopo definido, como guarda-roupa, cozinha ou despensa.",
+  "buyer": "Pessoas que precisam colocar um ambiente em ordem.",
+  "typical_request": "Meu guarda-roupa está desorganizado; preciso de ajuda para separar e arrumar.",
+  "purchase_reason": "Economiza tempo e entrega um espaço funcional.",
+  "channels": "Indicação, condomínios, grupos de bairro.",
+  "gate_conditions": "Disponibilidade presencial e consentimento para lidar com pertences; cliente decide descarte.",
+  "opportunity_family": "organizacao_presencial",
+  "delivery_type": "serviço avulso",
+  "delivery_mode": "presencial",
+  "execution_barrier": "baixa",
+  "sales_friction": "média",
+  "investment": "baixo ou nenhum",
+  "time_flexibility": "média",
+  "standardization": "média",
+  "anchor_skill_ids": [
+   "EST_PLANEJAMENTO"
+  ],
+  "support_skill_ids": [
+   "SOL_OTIMIZACAO_FUNC",
+   "SOL_ADAPT_FUNCIONAL",
+   "CRI_PERSONALIZACAO",
+   "PIO_DESCOBERTA_USO"
+  ],
+  "related_skill_ids": [],
+  "content_version": "HM_CONTENT_E1_V3",
+  "status": "active",
+  "editorial_priority": "normal",
+  "buyer_type": "consumidor",
+  "status_editorial": "aprovada",
+  "scope_limit": null,
+  "link_reasons": {
+   "EST_PLANEJAMENTO": "planejar categorias, etapas e o resultado do espaço",
+   "SOL_OTIMIZACAO_FUNC": "fazer o espaço que já é usado ficar mais simples de usar",
+   "SOL_ADAPT_FUNCIONAL": "ajustar a organização ao espaço disponível",
+   "CRI_PERSONALIZACAO": "adaptar ao jeito de cada família",
+   "PIO_DESCOBERTA_USO": "encontrar novos usos para móveis e objetos"
+  },
+  "public_condition": "Essa possibilidade faz mais sentido se você já pode atender presencialmente e tem jeito para organizar espaços.",
+  "client_trust_required": "alta",
+  "first_buyers_ease": "média",
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-17",
+   "demanda": [],
+   "contratacao": [
+    {
+     "fonte": "GetNinjas — quanto custa personal organizer",
+     "url": "https://www.getninjas.com.br/familia/personal-organizer/preco/personal-organizer",
+     "achado": "Custo médio estimado R$ 400; hora de R$ 80 a R$ 200."
+    },
+    {
+     "fonte": "GetNinjas — quanto custa organizar armários",
+     "url": "https://www.getninjas.com.br/familia/personal-organizer/preco/organizar-armarios",
+     "achado": "Organizar uma cozinha: R$ 300 a R$ 400."
+    }
+   ],
+   "riscos": [],
+   "lacuna": null
+  },
+  "viability_estimate": {
+   "fonte": "estimativa editorial (não é medição de mercado)",
+   "execution_barrier": "baixa",
+   "sales_friction": "média",
+   "investment": "baixo ou nenhum",
+   "client_trust_required": "alta",
+   "first_buyers_ease": "média",
+   "time_flexibility": "média"
+  }
+ },
+ {
+  "opportunity_id": "RE094",
+  "title": "Organização de mudança",
+  "delivery": "Apoio na separação e identificação de itens, etapas, caixas e desempacotamento, com escopo limitado.",
+  "buyer": "Pessoas e famílias mudando de casa.",
+  "typical_request": "Vou me mudar; preciso de ajuda para separar e organizar caixas.",
+  "purchase_reason": "Muitas tarefas concentradas em pouco tempo geram retrabalho e estresse.",
+  "channels": "Indicação, condomínios, empresas de mudança.",
+  "gate_conditions": "Disponibilidade presencial e capacidade física compatível; não assumir transporte ou objetos perigosos sem capacidade e acordo.",
+  "opportunity_family": "organizacao_presencial",
+  "delivery_type": "serviço avulso",
+  "delivery_mode": "presencial",
+  "execution_barrier": "média",
+  "sales_friction": "média",
+  "investment": "baixo ou nenhum",
+  "time_flexibility": "média",
+  "standardization": "média",
+  "anchor_skill_ids": [
+   "EST_PLANEJAMENTO",
+   "REA_SEQUENCIAMENTO",
+   "CMD_COORD_TAREFAS"
+  ],
+  "support_skill_ids": [
+   "CMD_ACOMP_RESP",
+   "CMD_COORD_EVENTO",
+   "REA_EXECUCAO_PRAZO",
+   "CS_EST_CMD_03",
+   "CS_REA_CMD_02",
+   "CS_REA_SOL_01"
+  ],
+  "related_skill_ids": [],
+  "content_version": "HM_CONTENT_E1_V3",
+  "status": "active",
+  "editorial_priority": "normal",
+  "buyer_type": "consumidor",
+  "status_editorial": "aprovada",
+  "scope_limit": null,
+  "link_reasons": {
+   "EST_PLANEJAMENTO": "planejar etapas, caixas e prazos da mudança",
+   "REA_SEQUENCIAMENTO": "definir a ordem prática de embalar e desembalar",
+   "CMD_COORD_TAREFAS": "coordenar quem embala, quem transporta e em que ordem",
+   "CMD_ACOMP_RESP": "conferir se cada pessoa ou empresa fez sua parte",
+   "CMD_COORD_EVENTO": "cuidar de várias frentes no mesmo dia",
+   "REA_EXECUCAO_PRAZO": "cumprir a data da mudança",
+   "CS_EST_CMD_03": "transformar o plano em tarefas e responsáveis",
+   "CS_REA_CMD_02": "acompanhar entregas de várias pessoas",
+   "CS_REA_SOL_01": "resolver imprevistos sem parar a mudança"
+  },
+  "public_condition": "Essa possibilidade faz mais sentido se você já pode atender presencialmente e tem disposição física para o trabalho.",
+  "client_trust_required": "alta",
+  "first_buyers_ease": "média",
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-17",
+   "demanda": [],
+   "contratacao": [
+    {
+     "fonte": "GetNinjas — personal organizer",
+     "url": "https://www.getninjas.com.br/familia/personal-organizer",
+     "achado": "Organização residencial é contratada; a organização de mudança é uma variação."
+    }
+   ],
+   "riscos": [],
+   "lacuna": "Não localizei pedidos específicos de \"organização de mudança\"."
+  },
+  "viability_estimate": {
+   "fonte": "estimativa editorial (não é medição de mercado)",
+   "execution_barrier": "média",
+   "sales_friction": "média",
+   "investment": "baixo ou nenhum",
+   "client_trust_required": "alta",
+   "first_buyers_ease": "média",
+   "time_flexibility": "média"
+  }
+ },
+ {
+  "opportunity_id": "RE095",
+  "title": "Recepção ou apoio de evento por diária",
+  "delivery": "Apoio presencial por período definido: receber convidados, conferir lista, orientar e auxiliar a equipe.",
+  "buyer": "Organizadores, assessorias e famílias.",
+  "typical_request": "Preciso de duas pessoas por seis horas para receber os convidados.",
+  "purchase_reason": "Eventos precisam de reforço de equipe por poucas horas.",
+  "channels": "Assessorias, buffets, indicação, empresas de eventos.",
+  "gate_conditions": "Disponibilidade e pontualidade; delimitar funções, sem assumir responsabilidade integral pelo evento.",
+  "opportunity_family": "eventos",
+  "delivery_type": "diária",
+  "delivery_mode": "presencial",
+  "execution_barrier": "baixa",
+  "sales_friction": "baixa",
+  "investment": "baixo ou nenhum",
+  "time_flexibility": "baixa",
+  "standardization": "baixa",
+  "anchor_skill_ids": [
+   "COM_RELACIONAMENTO"
+  ],
+  "support_skill_ids": [
+   "COM_ESCUTA",
+   "COM_EXPLICACAO",
+   "REA_EXECUCAO_PRAZO",
+   "CS_REA_COM_01",
+   "CS_REA_SOL_01"
+  ],
+  "related_skill_ids": [],
+  "content_version": "HM_CONTENT_E1_V3",
+  "status": "active",
+  "editorial_priority": "normal",
+  "buyer_type": "misto",
+  "status_editorial": "aprovada",
+  "scope_limit": null,
+  "link_reasons": {
+   "COM_RELACIONAMENTO": "receber bem e criar confiança com os convidados",
+   "COM_ESCUTA": "entender o que cada convidado precisa",
+   "COM_EXPLICACAO": "orientar convidados com clareza",
+   "REA_EXECUCAO_PRAZO": "cumprir horários do evento",
+   "CS_REA_COM_01": "passar instruções que fazem as pessoas agirem",
+   "CS_REA_SOL_01": "resolver imprevistos sem parar o atendimento"
+  },
+  "public_condition": "Essa possibilidade faz mais sentido se você já tem disponibilidade em fins de semana e gosta de lidar com o público.",
+  "client_trust_required": "média",
+  "first_buyers_ease": "alta",
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-17",
+   "demanda": [],
+   "contratacao": [
+    {
+     "fonte": "GetNinjas — recepcionistas para eventos",
+     "url": "https://www.getninjas.com.br/eventos/recepcionistas-e-cerimonialistas",
+     "achado": "Pedidos de recepcionistas por evento."
+    },
+    {
+     "fonte": "Indeed — freelancer para eventos",
+     "url": "https://br.indeed.com/freelancer-para-eventos-vagas-jobs?fromage=3",
+     "achado": "Diárias de R$ 180 a R$ 220."
+    }
+   ],
+   "riscos": [],
+   "lacuna": null
+  },
+  "viability_estimate": {
+   "fonte": "estimativa editorial (não é medição de mercado)",
+   "execution_barrier": "baixa",
+   "sales_friction": "baixa",
+   "investment": "baixo ou nenhum",
+   "client_trust_required": "média",
+   "first_buyers_ease": "alta",
+   "time_flexibility": "baixa"
+  }
+ },
+ {
+  "opportunity_id": "RE096",
+  "title": "Assistente virtual para pequenos negócios",
+  "delivery": "Pacote pontual e de escopo definido: organizar agenda, responder e-mails, acompanhar retornos de clientes e fornecedores ou montar planilhas de controle.",
+  "buyer": "Pequenos empresários e profissionais liberais sobrecarregados com tarefas administrativas.",
+  "typical_request": "Preciso de alguém por 10 horas este mês para organizar minha agenda e cobrar os retornos dos fornecedores.",
+  "purchase_reason": "Libera o tempo do dono para o trabalho principal.",
+  "channels": "Workana, 99Freelas, LinkedIn, indicação, grupos de empreendedores.",
+  "gate_conditions": "Organização, disponibilidade em horários combinados e familiaridade com e-mail, agenda e planilhas online.",
+  "scope_limit": "Escopo e horas definidos por escrito; não assumir funções contábeis, jurídicas ou financeiras sensíveis.",
+  "opportunity_family": "assistencia_administrativa",
+  "delivery_type": "pacote de horas ou serviço avulso",
+  "delivery_mode": "digital",
+  "execution_barrier": "baixa",
+  "sales_friction": "média",
+  "investment": "baixo ou nenhum",
+  "time_flexibility": "média",
+  "standardization": "média",
+  "editorial_priority": "normal",
+  "status": "active",
+  "status_editorial": "aprovada",
+  "anchor_skill_ids": [
+   "REA_ORGANIZACAO_TAREFAS",
+   "REA_GESTAO_PENDENCIAS",
+   "CMD_ACOMP_RESP"
+  ],
+  "support_skill_ids": [
+   "CMD_COORD_TAREFAS",
+   "COM_COMUNICACAO_ESCRITA",
+   "EST_ORG_INFO",
+   "REA_EXECUCAO_PRAZO",
+   "CS_REA_COM_05",
+   "CS_REA_COM_02",
+   "CS_COM_CMD_05"
+  ],
+  "related_skill_ids": [],
+  "link_reasons": {
+   "REA_ORGANIZACAO_TAREFAS": "transformar pedidos do cliente em tarefas claras",
+   "REA_GESTAO_PENDENCIAS": "acompanhar o que ficou aberto até concluir",
+   "CMD_ACOMP_RESP": "cobrar retornos de fornecedores e clientes em nome do negócio",
+   "CMD_COORD_TAREFAS": "organizar agenda e compromissos entre várias pessoas",
+   "COM_COMUNICACAO_ESCRITA": "responder e-mails e mensagens com clareza",
+   "EST_ORG_INFO": "organizar arquivos, planilhas e informações",
+   "REA_EXECUCAO_PRAZO": "cumprir prazos combinados",
+   "CS_REA_COM_05": "organizar retornos e próximos passos",
+   "CS_REA_COM_02": "acompanhar com clareza o que cada um precisa fazer",
+   "CS_COM_CMD_05": "deixar claro quem responde por cada pendência"
+  },
+  "public_condition": "Essa possibilidade faz mais sentido se você já tem facilidade para se organizar e usa bem e-mail, agenda e planilhas online.",
+  "client_trust_required": "alta",
+  "first_buyers_ease": "média",
+  "content_version": "HM_CONTENT_E1_V3",
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-17",
+   "demanda": [
+    {
+     "fonte": "Sebrae — assistente virtual",
+     "url": "https://sebraen2.tel.inf.br/octagora_473680_558282_20241112140125_e6e7ca16db654e01923c245f1614d9ff.pdf",
+     "achado": "+126,92% de demanda digital entre 02/2020 e 08/2021 (dado antigo)."
+    }
+   ],
+   "contratacao": [
+    {
+     "fonte": "Workana — assistente virtual",
+     "url": "https://www.workana.com/job/assistente-virtual-para-digitacao-e-mail-e-pesquisa-de-mercado",
+     "achado": "Pequenos negócios publicam projetos com escopo definido."
+    }
+   ],
+   "riscos": [],
+   "lacuna": null
+  },
+  "viability_estimate": {
+   "fonte": "estimativa editorial (não é medição de mercado)",
+   "execution_barrier": "baixa",
+   "sales_friction": "média",
+   "investment": "baixo ou nenhum",
+   "client_trust_required": "alta",
+   "first_buyers_ease": "média",
+   "time_flexibility": "média"
+  }
+ },
+ {
+  "opportunity_id": "RE097",
+  "title": "Revenda de desapegos e brechó online",
+  "delivery": "Compra, seleção, fotos e venda online de roupas e objetos usados em bom estado.",
+  "buyer": "Quem compra usados por preço e por consumo consciente.",
+  "typical_request": "Tem essa jaqueta no tamanho M? Faz por quanto?",
+  "purchase_reason": "Peças boas por preço menor; o mercado de segunda mão cresce no Brasil.",
+  "channels": "Enjoei, OLX, Instagram, grupos de WhatsApp e bazares.",
+  "gate_conditions": "Pequeno investimento em peças, espaço para guardar e cuidado para avaliar o estado e a procedência dos itens.",
+  "scope_limit": "Não comprar itens sem procedência; começar com poucas peças.",
+  "opportunity_family": "revenda",
+  "delivery_type": "venda de produtos",
+  "delivery_mode": "híbrido",
+  "execution_barrier": "baixa",
+  "sales_friction": "média",
+  "investment": "pequeno",
+  "time_flexibility": "alta",
+  "standardization": "baixa",
+  "editorial_priority": "normal",
+  "status": "active",
+  "status_editorial": "aprovada",
+  "anchor_skill_ids": [
+   "PIO_DESC_OPORT",
+   "PIO_EXPERIMENTACAO",
+   "PIO_EXPERIMENTO_COMERCIAL"
+  ],
+  "support_skill_ids": [
+   "PIO_ADAPTACAO",
+   "EST_PESQUISA_APLICADA",
+   "CRI_CURADORIA",
+   "CRI_COMPOSICAO",
+   "COM_COMUNICACAO_ESCRITA",
+   "CS_REA_PIO_01",
+   "CS_REA_PIO_05",
+   "CS_COM_PIO_05",
+   "CS_EST_PIO_04"
+  ],
+  "related_skill_ids": [],
+  "link_reasons": {
+   "PIO_DESC_OPORT": "garimpar peças com bom potencial de revenda",
+   "PIO_EXPERIMENTACAO": "começar com poucas peças e aprender com o que vende",
+   "PIO_EXPERIMENTO_COMERCIAL": "testar preço, canal e tipo de peça",
+   "PIO_ADAPTACAO": "mudar o que compra conforme o que sai",
+   "EST_PESQUISA_APLICADA": "pesquisar preços de referência",
+   "CRI_CURADORIA": "selecionar peças que combinam com o público",
+   "CRI_COMPOSICAO": "fotografar e montar anúncios atraentes",
+   "COM_COMUNICACAO_ESCRITA": "escrever anúncios claros",
+   "CS_REA_PIO_01": "colocar peças à venda rapidamente para testar",
+   "CS_REA_PIO_05": "transformar a oportunidade em venda",
+   "CS_COM_PIO_05": "descobrir o que o público procura",
+   "CS_EST_PIO_04": "mapear onde estão as boas oportunidades de compra"
+  },
+  "public_condition": "Essa possibilidade faz mais sentido se você já pode investir um pouco em peças e tem onde guardá-las.",
+  "client_trust_required": "baixa",
+  "first_buyers_ease": "alta",
+  "content_version": "HM_CONTENT_E1_V3",
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-17",
+   "demanda": [
+    {
+     "fonte": "Enjoei — resultados do 2T26",
+     "url": "https://acionista.com.br/enjoei-enju3-apresenta-resultados-do-2t26-e-projecoes-para-o-mercado-de-moda-secondhand/",
+     "achado": "Moda de segunda mão estimada em R$ 26 bilhões em 2025."
+    },
+    {
+     "fonte": "Band — brechós crescem 32%",
+     "url": "https://www.band.com.br/nacional/brasil/mercado-de-brechos-cresce-32-em-um-ano-no-brasil",
+     "achado": "Alta de 32% em estabelecimentos entre 2024 e 2025."
+    }
+   ],
+   "contratacao": [],
+   "riscos": [],
+   "lacuna": "Fontes de mercado são de empresas interessadas no setor."
+  },
+  "viability_estimate": {
+   "fonte": "estimativa editorial (não é medição de mercado)",
+   "execution_barrier": "baixa",
+   "sales_friction": "média",
+   "investment": "pequeno",
+   "client_trust_required": "baixa",
+   "first_buyers_ease": "alta",
+   "time_flexibility": "alta"
+  }
+ },
+ {
+  "opportunity_id": "RE098",
+  "title": "Otimização de anúncios em marketplaces",
+  "delivery": "Revisão de anúncios que já estão no ar: títulos, fotos, descrições e preço, com ajustes testados para aumentar as vendas.",
+  "buyer": "Vendedores pequenos do Mercado Livre, Shopee e Amazon.",
+  "typical_request": "Meus anúncios têm visita, mas quase não vendem. Você revisa os 20 principais?",
+  "purchase_reason": "Anúncio melhor aparece mais na busca e converte mais.",
+  "channels": "Workana, grupos de vendedores de marketplace, indicação.",
+  "gate_conditions": "Conhecer como funcionam a busca e as regras do marketplace e saber analisar métricas básicas de visitas e vendas.",
+  "scope_limit": "Não prometer aumento de vendas; trabalhar com pacote fechado de anúncios.",
+  "opportunity_family": "marketplace",
+  "delivery_type": "pacote avulso",
+  "delivery_mode": "digital",
+  "execution_barrier": "média",
+  "sales_friction": "média",
+  "investment": "baixo ou nenhum",
+  "time_flexibility": "alta",
+  "standardization": "média",
+  "editorial_priority": "normal",
+  "status": "active",
+  "status_editorial": "aprovada",
+  "anchor_skill_ids": [
+   "SOL_DIAGNOSTICO",
+   "SOL_OTIMIZACAO_FUNC",
+   "PIO_EXPERIMENTACAO"
+  ],
+  "support_skill_ids": [
+   "SOL_TESTE_HIPOTESES",
+   "EST_PESQUISA_APLICADA",
+   "COM_COMUNICACAO_ESCRITA",
+   "CS_EST_PIO_03",
+   "CS_EST_PIO_01",
+   "CS_EST_SOL_02",
+   "CS_PIO_SOL_02",
+   "CS_PIO_SOL_05",
+   "CS_COM_PIO_03",
+   "CS_REA_PIO_01"
+  ],
+  "related_skill_ids": [],
+  "link_reasons": {
+   "SOL_DIAGNOSTICO": "descobrir por que um anúncio não vende",
+   "SOL_OTIMIZACAO_FUNC": "melhorar anúncios que já estão no ar",
+   "PIO_EXPERIMENTACAO": "testar títulos, fotos e preços",
+   "SOL_TESTE_HIPOTESES": "testar qual mudança explica o resultado",
+   "EST_PESQUISA_APLICADA": "pesquisar palavras de busca e concorrentes",
+   "COM_COMUNICACAO_ESCRITA": "reescrever títulos e descrições",
+   "CS_EST_PIO_03": "ler o resultado dos testes",
+   "CS_EST_PIO_01": "experimentar com objetivo definido",
+   "CS_EST_SOL_02": "achar o ponto que mais trava as vendas",
+   "CS_PIO_SOL_02": "resolver por testes sucessivos",
+   "CS_PIO_SOL_05": "ajustar progressivamente até melhorar",
+   "CS_COM_PIO_03": "testar mensagens diferentes",
+   "CS_REA_PIO_01": "aplicar e medir mudanças rapidamente"
+  },
+  "public_condition": "Essa possibilidade faz mais sentido se você já conhece como funcionam os anúncios e a busca do Mercado Livre, da Shopee ou da Amazon.",
+  "client_trust_required": "média",
+  "first_buyers_ease": "média",
+  "content_version": "HM_CONTENT_E1_V3",
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-17",
+   "demanda": [],
+   "contratacao": [
+    {
+     "fonte": "Workana — revisão e otimização de anúncios",
+     "url": "https://www.workana.com/pt/job/revisao-e-otimizacao-anuncios-mercado-livre",
+     "achado": "Títulos, descrições, imagens e palavras-chave."
+    },
+    {
+     "fonte": "Workana — gestão de conta Mercado Livre (05/2026)",
+     "url": "https://www.workana.com/job/gestao-completa-de-conta-mercado-livre-para-aumento-de-vendas-e-otimizacao",
+     "achado": "Demanda recente."
+    }
+   ],
+   "riscos": [],
+   "lacuna": "Algumas vagas pedem experiência com lojistas grandes."
+  },
+  "viability_estimate": {
+   "fonte": "estimativa editorial (não é medição de mercado)",
+   "execution_barrier": "média",
+   "sales_friction": "média",
+   "investment": "baixo ou nenhum",
+   "client_trust_required": "média",
+   "first_buyers_ease": "média",
+   "time_flexibility": "alta"
+  }
+ },
+ {
+  "opportunity_id": "RE099",
+  "title": "Pequenos reparos domésticos",
+  "delivery": "Consertos simples em casa: fixar prateleiras e quadros, regular portas e gavetas, trocar torneiras, sifões e vedações.",
+  "buyer": "Moradores que precisam de pequenos consertos e não encontram profissional para serviços pequenos.",
+  "typical_request": "Preciso fixar duas prateleiras e trocar a torneira da cozinha.",
+  "purchase_reason": "Serviço pequeno demais para chamar empresa, mas que a pessoa não sabe fazer.",
+  "channels": "GetNinjas, indicação, grupos de bairro e de condomínio.",
+  "gate_conditions": "Saber fazer os reparos com segurança e ter ferramentas básicas.",
+  "scope_limit": "Não fazer instalação elétrica, de gás ou estrutural que exija habilitação ou responsável técnico.",
+  "opportunity_family": "casa_reparos",
+  "delivery_type": "serviço avulso",
+  "delivery_mode": "presencial",
+  "execution_barrier": "média",
+  "sales_friction": "baixa",
+  "investment": "pequeno",
+  "time_flexibility": "média",
+  "standardization": "baixa",
+  "editorial_priority": "normal",
+  "status": "active",
+  "status_editorial": "aprovada",
+  "anchor_skill_ids": [
+   "SOL_DIAGNOSTICO",
+   "SOL_REPARO"
+  ],
+  "support_skill_ids": [
+   "SOL_TESTE_HIPOTESES",
+   "SOL_VERIFICACAO",
+   "SOL_PREVENCAO_FALHAS",
+   "REA_EXECUCAO_RECURSOS",
+   "CS_PIO_SOL_03",
+   "CS_PIO_SOL_04",
+   "CS_REA_SOL_05"
+  ],
+  "related_skill_ids": [],
+  "link_reasons": {
+   "SOL_DIAGNOSTICO": "descobrir a causa do problema na casa",
+   "SOL_REPARO": "corrigir a falha concreta",
+   "SOL_TESTE_HIPOTESES": "testar possíveis causas",
+   "SOL_VERIFICACAO": "conferir se o reparo resolveu",
+   "SOL_PREVENCAO_FALHAS": "apontar o que pode dar problema depois",
+   "REA_EXECUCAO_RECURSOS": "resolver com as ferramentas disponíveis",
+   "CS_PIO_SOL_03": "improvisar com segurança com o que existe",
+   "CS_PIO_SOL_04": "procurar outro caminho quando o reparo comum não serve",
+   "CS_REA_SOL_05": "levar o problema até a solução verificada"
+  },
+  "public_condition": "Essa possibilidade faz mais sentido se você já sabe fazer pequenos reparos com segurança e tem ferramentas básicas.",
+  "client_trust_required": "alta",
+  "first_buyers_ease": "alta",
+  "content_version": "HM_CONTENT_E1_V3",
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-17",
+   "demanda": [
+    {
+     "fonte": "Mercado & Consumo — reparos puxam alta de 51% (02/2026)",
+     "url": "https://mercadoeconsumo.com.br/26/02/2026/servicos/servicos-domesticos-e-reparos-puxam-salto-de-51-na-demanda-em-janeiro/amp/",
+     "achado": "Serviços domésticos e reparos lideram a alta de pedidos."
+    }
+   ],
+   "contratacao": [
+    {
+     "fonte": "GetNinjas — marido de aluguel (preço)",
+     "url": "https://www.getninjas.com.br/reformas-e-reparos/marido-de-aluguel/preco/marido-de-aluguel",
+     "achado": "Categoria entre as mais pedidas em várias capitais, com preços de referência."
+    }
+   ],
+   "riscos": [],
+   "lacuna": null
+  },
+  "viability_estimate": {
+   "fonte": "estimativa editorial (não é medição de mercado)",
+   "execution_barrier": "média",
+   "sales_friction": "baixa",
+   "investment": "pequeno",
+   "client_trust_required": "alta",
+   "first_buyers_ease": "alta",
+   "time_flexibility": "média"
+  }
+ },
+ {
+  "opportunity_id": "RE100",
+  "title": "Montagem de móveis",
+  "delivery": "Montagem de móveis comprados prontos para montar, seguindo o manual, com fixação e conferência final.",
+  "buyer": "Quem comprou móveis pela internet ou em lojas sem montagem inclusa.",
+  "typical_request": "Comprei um guarda-roupa de 6 portas e preciso montar no sábado.",
+  "purchase_reason": "Montar exige tempo, ferramenta e jeito; muita gente prefere pagar.",
+  "channels": "GetNinjas, lojas de móveis, indicação, grupos de bairro.",
+  "gate_conditions": "Saber ler manuais de montagem e ter ferramentas básicas, como parafusadeira e nível.",
+  "scope_limit": "Fixação em parede só com material adequado; não fazer marcenaria sob medida.",
+  "opportunity_family": "casa_reparos",
+  "delivery_type": "serviço avulso",
+  "delivery_mode": "presencial",
+  "execution_barrier": "baixa",
+  "sales_friction": "baixa",
+  "investment": "pequeno",
+  "time_flexibility": "média",
+  "standardization": "alta",
+  "editorial_priority": "normal",
+  "status": "active",
+  "status_editorial": "aprovada",
+  "anchor_skill_ids": [
+   "REA_SEQUENCIAMENTO",
+   "SOL_ADAPT_FUNCIONAL"
+  ],
+  "support_skill_ids": [
+   "REA_PRODUCAO",
+   "REA_EXECUCAO_PRAZO",
+   "REA_FINALIZACAO",
+   "SOL_DIAGNOSTICO",
+   "SOL_VERIFICACAO",
+   "CS_REA_SOL_04",
+   "CS_REA_SOL_01"
+  ],
+  "related_skill_ids": [],
+  "link_reasons": {
+   "REA_SEQUENCIAMENTO": "seguir a ordem de montagem do manual",
+   "SOL_ADAPT_FUNCIONAL": "ajustar quando uma peça não encaixa no espaço",
+   "REA_PRODUCAO": "montar várias peças mantendo o padrão",
+   "REA_EXECUCAO_PRAZO": "concluir no horário combinado",
+   "REA_FINALIZACAO": "entregar o móvel pronto e firme",
+   "SOL_DIAGNOSTICO": "descobrir por que uma porta ou gaveta não fecha",
+   "SOL_VERIFICACAO": "conferir nível, fixação e funcionamento",
+   "CS_REA_SOL_04": "corrigir durante a montagem",
+   "CS_REA_SOL_01": "resolver imprevistos sem parar o serviço"
+  },
+  "public_condition": "Essa possibilidade faz mais sentido se você já sabe montar móveis seguindo o manual e tem ferramentas básicas.",
+  "client_trust_required": "alta",
+  "first_buyers_ease": "alta",
+  "content_version": "HM_CONTENT_E1_V3",
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-17",
+   "demanda": [
+    {
+     "fonte": "GetNinjas — montador de móveis",
+     "url": "https://www.getninjas.com.br/reformas-e-reparos/montador-de-moveis",
+     "achado": "Entre os 10 serviços mais pedidos em capitais; a plataforma declara 440 mil pedidos por mês no total."
+    }
+   ],
+   "contratacao": [
+    {
+     "fonte": "Cronoshare — quanto custa a montagem de móveis",
+     "url": "https://www.cronoshare.com.br/quanto-custa/montagens-moveis",
+     "achado": "Preços por peça."
+    }
+   ],
+   "riscos": [],
+   "lacuna": null
+  },
+  "viability_estimate": {
+   "fonte": "estimativa editorial (não é medição de mercado)",
+   "execution_barrier": "baixa",
+   "sales_friction": "baixa",
+   "investment": "pequeno",
+   "client_trust_required": "alta",
+   "first_buyers_ease": "alta",
+   "time_flexibility": "média"
+  }
+ },
+ {
+  "opportunity_id": "RE103",
+  "title": "Cestas e kits de presente por encomenda",
+  "delivery": "Montagem de cestas e kits de presente personalizados para datas comemorativas, com itens comprados prontos.",
+  "buyer": "Quem quer presentear em aniversários, Dia das Mães, Natal e outras datas.",
+  "typical_request": "Quero uma cesta de café da manhã para minha mãe no domingo, até R$ 150.",
+  "purchase_reason": "Presente pronto, personalizado e entregue na data.",
+  "channels": "Instagram, WhatsApp, indicação; picos em datas comemorativas.",
+  "gate_conditions": "Pequeno investimento em itens e embalagens por pedido e cuidado com validade e armazenamento.",
+  "scope_limit": "Usar itens industrializados ou de fornecedores regularizados; produzir alimentos próprios exige cumprir regras sanitárias.",
+  "opportunity_family": "presentes_encomenda",
+  "delivery_type": "produto por encomenda",
+  "delivery_mode": "presencial",
+  "execution_barrier": "baixa",
+  "sales_friction": "média",
+  "investment": "pequeno",
+  "time_flexibility": "média",
+  "standardization": "média",
+  "editorial_priority": "normal",
+  "status": "active",
+  "status_editorial": "aprovada",
+  "anchor_skill_ids": [
+   "CRI_PERSONALIZACAO",
+   "CRI_COMPOSICAO"
+  ],
+  "support_skill_ids": [
+   "CRI_CURADORIA",
+   "PIO_DESC_OPORT",
+   "REA_EXECUCAO_PRAZO",
+   "EST_PESQUISA_APLICADA",
+   "CS_CRI_REA_05",
+   "CS_CRI_REA_01",
+   "PIO_EXPERIMENTO_COMERCIAL"
+  ],
+  "related_skill_ids": [],
+  "link_reasons": {
+   "CRI_PERSONALIZACAO": "montar a cesta para a pessoa presenteada",
+   "CRI_COMPOSICAO": "combinar itens, embalagem e apresentação",
+   "CRI_CURADORIA": "escolher itens que combinam com a ocasião",
+   "PIO_DESC_OPORT": "aproveitar datas comemorativas",
+   "REA_EXECUCAO_PRAZO": "entregar na data exata",
+   "EST_PESQUISA_APLICADA": "pesquisar fornecedores e custos",
+   "CS_CRI_REA_05": "transformar a ideia em produto vendável",
+   "CS_CRI_REA_01": "materializar o pedido do cliente",
+   "PIO_EXPERIMENTO_COMERCIAL": "testar modelos e preços em pequena escala"
+  },
+  "public_condition": "Essa possibilidade faz mais sentido se você já pode investir um pouco em itens e embalagens a cada pedido.",
+  "client_trust_required": "média",
+  "first_buyers_ease": "alta",
+  "content_version": "HM_CONTENT_E1_V3",
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-17",
+   "demanda": [
+    {
+     "fonte": "Diário do Pará — Dia das Mães",
+     "url": "https://diariodopara.com.br/para/dia-das-maes-procura-por-cestas-de-cafe-da-manha-aumenta/",
+     "achado": "Picos de pedidos em datas comemorativas."
+    }
+   ],
+   "contratacao": [
+    {
+     "fonte": "Sebrae MG — produção caseira",
+     "url": "https://www.sebrae.com.br/Sebrae/Portal Sebrae/UFs/MG/Imagens/Produção de Biscoitos, Pães e Bolos Caseiros.pdf",
+     "achado": "Empresas de cestas citadas como canal de compra estabelecido."
+    }
+   ],
+   "riscos": [],
+   "lacuna": null
+  },
+  "viability_estimate": {
+   "fonte": "estimativa editorial (não é medição de mercado)",
+   "execution_barrier": "baixa",
+   "sales_friction": "média",
+   "investment": "pequeno",
+   "client_trust_required": "média",
+   "first_buyers_ease": "alta",
+   "time_flexibility": "média"
+  }
+ },
+ {
+  "opportunity_id": "RE104",
+  "title": "Ajustes e pequenos consertos de roupas",
+  "delivery": "Bainhas, ajustes de cintura, troca de zíper e pequenos consertos em roupas.",
+  "buyer": "Quem compra roupa que não serve perfeitamente ou quer recuperar peças.",
+  "typical_request": "Comprei uma calça pela internet e preciso fazer a barra e ajustar a cintura.",
+  "purchase_reason": "Ajuste é barato perto de comprar outra peça, e falta quem faça.",
+  "channels": "Indicação, grupos de bairro e condomínio, GetNinjas.",
+  "gate_conditions": "Saber costurar e ter acesso a uma máquina de costura.",
+  "scope_limit": "Começar por ajustes simples; não aceitar peças delicadas sem prática.",
+  "opportunity_family": "reparos_roupas",
+  "delivery_type": "serviço avulso",
+  "delivery_mode": "presencial",
+  "execution_barrier": "média",
+  "sales_friction": "baixa",
+  "investment": "pequeno",
+  "time_flexibility": "alta",
+  "standardization": "média",
+  "editorial_priority": "normal",
+  "status": "active",
+  "status_editorial": "aprovada",
+  "anchor_skill_ids": [
+   "SOL_REPARO",
+   "CRI_PERSONALIZACAO"
+  ],
+  "support_skill_ids": [
+   "CRI_REFINAMENTO",
+   "SOL_DIAGNOSTICO",
+   "SOL_ADAPT_FUNCIONAL",
+   "CRI_TRANSFORMACAO_MATERIAL",
+   "REA_EXECUCAO_PRAZO"
+  ],
+  "related_skill_ids": [],
+  "link_reasons": {
+   "SOL_REPARO": "consertar rasgos, zíperes e costuras",
+   "CRI_PERSONALIZACAO": "ajustar a roupa ao corpo da pessoa",
+   "CRI_REFINAMENTO": "cuidar do acabamento",
+   "SOL_DIAGNOSTICO": "avaliar o que precisa ser ajustado",
+   "SOL_ADAPT_FUNCIONAL": "adaptar a peça ao uso",
+   "CRI_TRANSFORMACAO_MATERIAL": "transformar peças em pequenas reformas",
+   "REA_EXECUCAO_PRAZO": "entregar no prazo combinado"
+  },
+  "public_condition": "Essa possibilidade faz mais sentido se você já sabe costurar e tem acesso a uma máquina de costura.",
+  "client_trust_required": "média",
+  "first_buyers_ease": "alta",
+  "content_version": "HM_CONTENT_E1_V3",
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-17",
+   "demanda": [
+    {
+     "fonte": "Correio Braziliense (11/2025)",
+     "url": "https://edicao.correiobraziliense.com.br/correiobraziliense/2025/11/02/1133c7/pdf/R09-REV-0211-DIG.pdf",
+     "achado": "Há mais roupas para ajustar e falta quem faça."
+    }
+   ],
+   "contratacao": [
+    {
+     "fonte": "Cronoshare — quanto custa costureira",
+     "url": "https://cronoshare.com.br/quanto-custa/costureira",
+     "achado": "Pequenos ajustes de R$ 15 a R$ 50."
+    }
+   ],
+   "riscos": [],
+   "lacuna": null
+  },
+  "viability_estimate": {
+   "fonte": "estimativa editorial (não é medição de mercado)",
+   "execution_barrier": "média",
+   "sales_friction": "baixa",
+   "investment": "pequeno",
+   "client_trust_required": "média",
+   "first_buyers_ease": "alta",
+   "time_flexibility": "alta"
+  }
+ },
+ {
+  "opportunity_id": "RE105",
+  "title": "Organização de feiras e bazares em condomínios",
+  "delivery": "Organização de feiras ou bazares de moradores e expositores em condomínios: autorização, espaço, expositores, divulgação e o dia do evento.",
+  "buyer": "Condomínios, expositores locais e moradores que querem vender desapegos ou produtos.",
+  "typical_request": "Queremos fazer um bazar no salão de festas no próximo mês. Você organiza?",
+  "purchase_reason": "Moradores querem vender e comprar perto de casa, e alguém precisa organizar.",
+  "channels": "Síndicos e administradoras, grupos de moradores, expositores de feiras da região.",
+  "gate_conditions": "Facilidade para negociar com síndicos e reunir expositores e disponibilidade em fins de semana.",
+  "scope_limit": "Seguir as regras da convenção do condomínio e combinar por escrito taxas e destinação do dinheiro.",
+  "opportunity_family": "eventos_comunitarios",
+  "delivery_type": "serviço por evento ou taxa por expositor",
+  "delivery_mode": "presencial",
+  "execution_barrier": "média",
+  "sales_friction": "média",
+  "investment": "baixo ou nenhum",
+  "time_flexibility": "média",
+  "standardization": "média",
+  "editorial_priority": "normal",
+  "status": "active",
+  "status_editorial": "aprovada",
+  "anchor_skill_ids": [
+   "CMD_COORD_TAREFAS",
+   "CMD_COORD_EVENTO",
+   "PIO_DESC_OPORT"
+  ],
+  "support_skill_ids": [
+   "CMD_FECHAMENTO_ACORDOS",
+   "CMD_MOBILIZACAO",
+   "CMD_ACOMP_RESP",
+   "PIO_ABERTURA_CAMINHOS",
+   "PIO_EXPERIMENTACAO",
+   "CS_CMD_PIO_04",
+   "CS_CMD_PIO_03"
+  ],
+  "related_skill_ids": [],
+  "link_reasons": {
+   "CMD_COORD_TAREFAS": "coordenar expositores, montagem e horários",
+   "CMD_COORD_EVENTO": "cuidar de várias frentes no dia da feira",
+   "PIO_DESC_OPORT": "perceber condomínios e públicos sem esse tipo de feira",
+   "CMD_FECHAMENTO_ACORDOS": "fechar regras, taxas e espaços com síndico e expositores",
+   "CMD_MOBILIZACAO": "atrair expositores e moradores",
+   "CMD_ACOMP_RESP": "conferir se cada expositor cumpriu o combinado",
+   "PIO_ABERTURA_CAMINHOS": "abrir um canal de venda onde não existia",
+   "PIO_EXPERIMENTACAO": "testar a primeira edição antes de repetir",
+   "CS_CMD_PIO_04": "transformar a oportunidade em iniciativa coletiva",
+   "CS_CMD_PIO_03": "fazer uma edição piloto com responsáveis e critérios"
+  },
+  "public_condition": "Essa possibilidade faz mais sentido se você já tem facilidade para negociar com síndicos e reunir expositores.",
+  "client_trust_required": "média",
+  "first_buyers_ease": "média",
+  "content_version": "HM_CONTENT_E1_V3",
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-17",
+   "demanda": [],
+   "contratacao": [
+    {
+     "fonte": "SíndicoNet — feirinha em condomínio",
+     "url": "https://www.sindiconet.com.br/informese/feirinha-em-condominio-se-torna-fonte-de-renda-noticias-convivencia",
+     "achado": "Taxa por barraca paga por expositores."
+    },
+    {
+     "fonte": "Condomínio SC — organizador de feiras",
+     "url": "https://condominiosc.com.br/radar/3022-empreendedor-fatura-organizando-feira-livre-dentro-de-condominios",
+     "achado": "Há quem organize feiras em condomínios cobrando participação."
+    }
+   ],
+   "riscos": [],
+   "lacuna": "Poucas fontes; depende de autorização do condomínio."
+  },
+  "viability_estimate": {
+   "fonte": "estimativa editorial (não é medição de mercado)",
+   "execution_barrier": "média",
+   "sales_friction": "média",
+   "investment": "baixo ou nenhum",
+   "client_trust_required": "média",
+   "first_buyers_ease": "média",
+   "time_flexibility": "média"
+  }
+ },
+ {
+  "opportunity_id": "RE106",
+  "title": "Coordenação de equipe de apoio para eventos",
+  "delivery": "Liderar, por diária, a equipe de apoio de um evento (garçons, recepção e auxiliares) contratada e paga pelo buffet ou pela assessoria: distribuir funções, acompanhar e resolver faltas no dia.",
+  "buyer": "Buffets e assessorias de eventos que precisam de um líder de equipe no dia.",
+  "typical_request": "Temos um casamento de 200 convidados no sábado e precisamos de alguém para coordenar a equipe de salão.",
+  "purchase_reason": "O buffet ou a assessoria precisa de uma pessoa responsável pela equipe enquanto cuida do resto do evento.",
+  "channels": "Buffets, assessorias e casas de festa; indicação depois de trabalhar em eventos.",
+  "gate_conditions": "Já ter experiência trabalhando em eventos e ser contratada pelo buffet ou pela assessoria, que paga a equipe.",
+  "scope_limit": "Não contratar nem pagar a equipe em nome próprio: isso cria custo antecipado e responsabilidade trabalhista e civil sobre terceiros. Se o cliente pedir que você monte a equipe, cada pessoa precisa ser contratada e paga diretamente por ele, com acordo escrito. Trabalho recorrente para o mesmo contratante pode gerar vínculo de emprego.",
+  "opportunity_family": "eventos",
+  "delivery_type": "diária",
+  "delivery_mode": "presencial",
+  "execution_barrier": "média",
+  "sales_friction": "média",
+  "investment": "baixo ou nenhum",
+  "time_flexibility": "baixa",
+  "standardization": "média",
+  "editorial_priority": "normal",
+  "status": "active",
+  "status_editorial": "aprovada",
+  "anchor_skill_ids": [
+   "CMD_ORG_EQUIPE",
+   "CMD_DELEGACAO",
+   "CMD_SUPERVISAO",
+   "CMD_COORD_TAREFAS",
+   "CMD_ACOMP_RESP"
+  ],
+  "support_skill_ids": [
+   "CMD_RESPOSTA_IMPREV",
+   "REA_EXECUCAO_PRAZO",
+   "CS_REA_CMD_04",
+   "CS_REA_CMD_03",
+   "CS_CMD_PIO_05"
+  ],
+  "related_skill_ids": [],
+  "link_reasons": {
+   "CMD_ORG_EQUIPE": "montar e organizar a equipe de apoio do evento",
+   "CMD_DELEGACAO": "distribuir funções entre garçons, recepção e apoio",
+   "CMD_SUPERVISAO": "acompanhar a equipe durante o evento",
+   "CMD_COORD_TAREFAS": "fazer as funções da equipe funcionarem juntas",
+   "CMD_ACOMP_RESP": "conferir se cada pessoa está cumprindo sua função",
+   "CMD_RESPOSTA_IMPREV": "cobrir faltas e mudanças de última hora",
+   "REA_EXECUCAO_PRAZO": "ter tudo pronto no horário",
+   "CS_REA_CMD_04": "redistribuir trabalho quando um setor sobrecarrega",
+   "CS_REA_CMD_03": "mobilizar a equipe para o resultado do evento",
+   "CS_CMD_PIO_05": "reorganizar a equipe rapidamente"
+  },
+  "public_condition": "Essa possibilidade faz mais sentido se você já trabalhou em eventos e tem contato com buffets ou assessorias que contratam líderes de equipe.",
+  "client_trust_required": "alta",
+  "first_buyers_ease": "média",
+  "content_version": "HM_CONTENT_E1_V3",
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-17",
+   "demanda": [],
+   "contratacao": [
+    {
+     "fonte": "GetNinjas — recepcionistas para eventos",
+     "url": "https://www.getninjas.com.br/eventos/recepcionistas-e-cerimonialistas",
+     "achado": "Pedidos de equipes pontuais."
+    },
+    {
+     "fonte": "Indeed — freelancer para eventos",
+     "url": "https://br.indeed.com/freelancer-para-eventos-vagas-jobs?fromage=3",
+     "achado": "Vagas de coordenação pedem liderança de equipe."
+    }
+   ],
+   "riscos": [
+    {
+     "fonte": "SEDEP — vínculo reconhecido para diarista de eventos (TST)",
+     "url": "https://www.sedep.com.br/?p=65771",
+     "achado": "Trabalho recorrente para o mesmo contratante pode gerar vínculo de emprego."
+    },
+    {
+     "fonte": "Âmbito Jurídico — diarista e vínculo",
+     "url": "https://ambitojuridico.com.br/servico-domestico-diarista/",
+     "achado": "O vínculo é decidido pelos fatos da relação, não só pelo número de dias."
+    }
+   ],
+   "lacuna": null
+  },
+  "viability_estimate": {
+   "fonte": "estimativa editorial (não é medição de mercado)",
+   "execution_barrier": "média",
+   "sales_friction": "média",
+   "investment": "baixo ou nenhum",
+   "client_trust_required": "alta",
+   "first_buyers_ease": "média",
+   "time_flexibility": "baixa"
+  }
+ },
+ {
+  "opportunity_id": "RE107",
+  "title": "Apoio operacional a workshops, aulas e eventos online",
+  "delivery": "Cuidar da operação de uma aula, workshop ou evento online, por sessão: preparar a sala, receber participantes, organizar o chat e as salas de grupo e resolver problemas de acesso enquanto o palestrante conduz.",
+  "buyer": "Professores, mentores, empresas e quem vende cursos ao vivo.",
+  "typical_request": "Vou dar um workshop de 3 horas no Zoom para 80 pessoas e preciso de alguém cuidando da sala.",
+  "purchase_reason": "Quem apresenta não consegue cuidar da tecnologia e das pessoas ao mesmo tempo.",
+  "channels": "Workana, Fiverr, comunidades de professores e mentores, indicação.",
+  "gate_conditions": "Familiaridade com Zoom, Google Meet ou Teams e disponibilidade no horário da sessão.",
+  "scope_limit": "Combinar por sessão o que está incluído; não assumir conteúdo, vendas nem gravação profissional.",
+  "opportunity_family": "eventos_online",
+  "delivery_type": "serviço por sessão",
+  "delivery_mode": "digital",
+  "execution_barrier": "média",
+  "sales_friction": "média",
+  "investment": "baixo ou nenhum",
+  "time_flexibility": "média",
+  "standardization": "alta",
+  "editorial_priority": "normal",
+  "status": "active",
+  "status_editorial": "aprovada",
+  "anchor_skill_ids": [
+   "CMD_CONDUCAO_REUNIAO",
+   "CMD_COORD_TAREFAS",
+   "CMD_COORD_EVENTO",
+   "PIO_ADAPTACAO"
+  ],
+  "support_skill_ids": [
+   "PIO_ENTRADA_CONTEXTO",
+   "CMD_ACOMP_RESP",
+   "CMD_RESPOSTA_IMPREV",
+   "SOL_DIAGNOSTICO",
+   "COM_EXPLICACAO",
+   "REA_EXECUCAO_PRAZO",
+   "CS_CMD_PIO_05",
+   "CS_CMD_PIO_02",
+   "CS_CMD_SOL_02"
+  ],
+  "related_skill_ids": [],
+  "link_reasons": {
+   "CMD_CONDUCAO_REUNIAO": "conduzir a abertura, os intervalos e as dinâmicas da sessão",
+   "CMD_COORD_TAREFAS": "coordenar palestrante, participantes e materiais",
+   "CMD_COORD_EVENTO": "cuidar de chat, salas e inscrições ao mesmo tempo",
+   "PIO_ADAPTACAO": "mudar o plano quando a conexão, a sala ou a programação falham",
+   "PIO_ENTRADA_CONTEXTO": "aprender rapidamente cada plataforma (Zoom, Meet, Teams)",
+   "CMD_ACOMP_RESP": "conferir se cada pessoa fez sua parte antes de começar",
+   "CMD_RESPOSTA_IMPREV": "reorganizar quando algo muda no meio da sessão",
+   "SOL_DIAGNOSTICO": "descobrir por que áudio, vídeo ou acesso não funcionam",
+   "COM_EXPLICACAO": "orientar participantes a entrar e usar a sala",
+   "REA_EXECUCAO_PRAZO": "cumprir o horário de início e de fim",
+   "CS_CMD_PIO_05": "realocar salas e pessoas rapidamente",
+   "CS_CMD_PIO_02": "manter tudo andando mesmo com imprevistos",
+   "CS_CMD_SOL_02": "gerenciar incidentes técnicos ao vivo"
+  },
+  "public_condition": "Essa possibilidade faz mais sentido se você já usa com segurança Zoom, Google Meet ou Teams.",
+  "client_trust_required": "média",
+  "first_buyers_ease": "média",
+  "content_version": "HM_CONTENT_E1_V3",
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-17",
+   "demanda": [],
+   "contratacao": [
+    {
+     "fonte": "Workana — suporte técnico e operacional de aulas online",
+     "url": "https://www.workana.com/job/suporte-tecnico-e-operacional-de-aulas-online",
+     "achado": "Criar salas, configurar grupos, monitorar o chat e resolver conexão durante aulas ao vivo (08/2025)."
+    },
+    {
+     "fonte": "Workana — suporte para Zoom e Google Workspace",
+     "url": "https://www.workana.com/pt/job/freelancer-para-suporte-tecnico-google-workspace-zoom-calendly-e-integracoes",
+     "achado": "Projeto avulso de suporte a equipe não técnica (04/2025)."
+    },
+    {
+     "fonte": "Fiverr — gestão de webinars",
+     "url": "https://br.fiverr.com/competentcorine/be-your-virtual-event-manager-and-help-you-host-exceptional-online-events",
+     "achado": "Serviço vendido por evento."
+    }
+   ],
+   "riscos": [],
+   "lacuna": "Parte das vagas pede experiência prévia em cursos ao vivo."
+  },
+  "viability_estimate": {
+   "fonte": "estimativa editorial (não é medição de mercado)",
+   "execution_barrier": "média",
+   "sales_friction": "média",
+   "investment": "baixo ou nenhum",
+   "client_trust_required": "média",
+   "first_buyers_ease": "média",
+   "time_flexibility": "média"
+  }
+ },
+ {
+  "opportunity_id": "RE108",
+  "title": "Assistente de lançamento de cursos online",
+  "delivery": "Cuidar das tarefas operacionais de um lançamento, do cronograma até a abertura das vendas: datas, materiais, plataformas e cobrança de entregas das pessoas envolvidas. Contratado por lançamento.",
+  "buyer": "Professores, especialistas e pequenos produtores de cursos online.",
+  "typical_request": "Vou lançar meu curso em 30 dias e preciso de alguém que organize tudo e cobre os prazos.",
+  "purchase_reason": "O lançamento tem muitas frentes e prazo fixo; o especialista não dá conta de coordenar sozinho.",
+  "channels": "Workana, comunidades de produtores de cursos, indicação.",
+  "gate_conditions": "Organização com prazos e familiaridade com ferramentas como Hotmart, Kiwify, Canva e planilhas.",
+  "scope_limit": "Escopo por lançamento, definido por escrito; não assumir anúncios pagos, textos de venda ou estratégia.",
+  "opportunity_family": "eventos_online",
+  "delivery_type": "projeto por lançamento",
+  "delivery_mode": "digital",
+  "execution_barrier": "média",
+  "sales_friction": "média",
+  "investment": "baixo ou nenhum",
+  "time_flexibility": "média",
+  "standardization": "média",
+  "editorial_priority": "normal",
+  "status": "active",
+  "status_editorial": "aprovada",
+  "anchor_skill_ids": [
+   "CMD_COORD_TAREFAS",
+   "CMD_ACOMP_RESP",
+   "REA_EXECUCAO_PRAZO"
+  ],
+  "support_skill_ids": [
+   "CMD_COORD_EVENTO",
+   "REA_ORGANIZACAO_TAREFAS",
+   "REA_GESTAO_PENDENCIAS",
+   "EST_PLANEJAMENTO",
+   "PIO_ENTRADA_CONTEXTO",
+   "PIO_ADAPTACAO",
+   "CS_CMD_PIO_02",
+   "CS_CMD_PIO_04",
+   "CS_REA_CMD_02",
+   "CS_EST_CMD_03"
+  ],
+  "related_skill_ids": [],
+  "link_reasons": {
+   "CMD_COORD_TAREFAS": "coordenar tarefas de várias pessoas até a data do lançamento",
+   "CMD_ACOMP_RESP": "cobrar entregas de designer, editor e especialista",
+   "REA_EXECUCAO_PRAZO": "fazer cada etapa acontecer antes da abertura das vendas",
+   "CMD_COORD_EVENTO": "cuidar de várias frentes ao mesmo tempo",
+   "REA_ORGANIZACAO_TAREFAS": "transformar o cronograma em tarefas claras",
+   "REA_GESTAO_PENDENCIAS": "acompanhar pendências até fechar",
+   "EST_PLANEJAMENTO": "montar o cronograma de trás para frente",
+   "PIO_ENTRADA_CONTEXTO": "aprender rapidamente plataformas como Hotmart e Kiwify",
+   "PIO_ADAPTACAO": "ajustar o plano quando algo atrasa",
+   "CS_CMD_PIO_02": "coordenar quando parte do caminho ainda está indefinida",
+   "CS_CMD_PIO_04": "abrir uma nova frente de venda para o cliente",
+   "CS_REA_CMD_02": "acompanhar entregas de várias pessoas",
+   "CS_EST_CMD_03": "transformar a estratégia em tarefas e responsáveis"
+  },
+  "public_condition": "Essa possibilidade faz mais sentido se você já tem facilidade para organizar prazos e conhece ferramentas como Hotmart, Kiwify ou Canva.",
+  "client_trust_required": "média",
+  "first_buyers_ease": "média",
+  "content_version": "HM_CONTENT_E1_V3",
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-17",
+   "demanda": [],
+   "contratacao": [
+    {
+     "fonte": "Workana — assistente de lançamentos",
+     "url": "https://www.workana.com/job/assistente-lancamentos",
+     "achado": "Auxiliar de lançamento com prazo até a data do lançamento."
+    },
+    {
+     "fonte": "Workana — gestor de projetos de lançamento (2025)",
+     "url": "https://www.workana.com/job/gestor-de-projetos-lancamento-de-infoproduto-e-perpetuo",
+     "achado": "Responsável operacional pelo cronograma."
+    }
+   ],
+   "riscos": [],
+   "lacuna": "Muitas vagas são de 2021 a 2025; conferir as atuais."
+  },
+  "viability_estimate": {
+   "fonte": "estimativa editorial (não é medição de mercado)",
+   "execution_barrier": "média",
+   "sales_friction": "média",
+   "investment": "baixo ou nenhum",
+   "client_trust_required": "média",
+   "first_buyers_ease": "média",
+   "time_flexibility": "média"
+  }
+ },
+ {
+  "opportunity_id": "RE109",
+  "title": "Pesquisa e montagem de listas de potenciais clientes",
+  "delivery": "Pesquisar e entregar, por lote, uma lista organizada de empresas que se encaixam no perfil pedido, com dados públicos de contato verificados.",
+  "buyer": "Agências, prestadores de serviço e pequenas empresas que vendem para outras empresas.",
+  "typical_request": "Preciso de uma lista de 100 clínicas odontológicas de Curitiba com site e telefone comercial.",
+  "purchase_reason": "A empresa quer prospectar, mas não tem tempo de pesquisar quem abordar.",
+  "channels": "Workana, 99Freelas, agências de marketing.",
+  "gate_conditions": "Facilidade com pesquisa na internet e planilhas e cuidado para usar só dados públicos de empresas.",
+  "scope_limit": "Não comprar nem vender bases de dados pessoais; seguir a LGPD; preço e volume combinados por lote.",
+  "opportunity_family": "pesquisa_organização",
+  "delivery_type": "pacote por lote",
+  "delivery_mode": "digital",
+  "execution_barrier": "baixa",
+  "sales_friction": "média",
+  "investment": "baixo ou nenhum",
+  "time_flexibility": "alta",
+  "standardization": "alta",
+  "editorial_priority": "normal",
+  "status": "active",
+  "status_editorial": "aprovada",
+  "anchor_skill_ids": [
+   "EST_PESQUISA_APLICADA",
+   "EST_ORG_INFO",
+   "PIO_DESC_OPORT"
+  ],
+  "support_skill_ids": [
+   "SOL_VERIFICACAO",
+   "REA_PRODUCAO",
+   "EST_COMPARACAO",
+   "CS_EST_PIO_04",
+   "CS_COM_PIO_05",
+   "PIO_EXPLORACAO"
+  ],
+  "related_skill_ids": [],
+  "link_reasons": {
+   "EST_PESQUISA_APLICADA": "pesquisar empresas que se encaixam no perfil pedido",
+   "EST_ORG_INFO": "organizar a lista com os dados combinados",
+   "PIO_DESC_OPORT": "identificar empresas com potencial para o cliente",
+   "SOL_VERIFICACAO": "conferir se os contatos são válidos",
+   "REA_PRODUCAO": "entregar o lote no volume combinado",
+   "EST_COMPARACAO": "filtrar pelos critérios do cliente",
+   "CS_EST_PIO_04": "mapear oportunidades de clientes",
+   "CS_COM_PIO_05": "perceber onde está a demanda",
+   "PIO_EXPLORACAO": "explorar fontes e nichos ainda não usados"
+  },
+  "public_condition": "Essa possibilidade faz mais sentido se você já sabe pesquisar na internet e organizar dados em planilhas.",
+  "client_trust_required": "baixa",
+  "first_buyers_ease": "média",
+  "content_version": "HM_CONTENT_E1_V3",
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-17",
+   "demanda": [],
+   "contratacao": [
+    {
+     "fonte": "Workana — criação de lista de 30 contatos",
+     "url": "https://www.workana.com/job/criacao-de-lista-de-30-contatos-para-prospeccao-ativa",
+     "achado": "Lote fechado de contatos para prospecção."
+    },
+    {
+     "fonte": "Workana — mineração e validação de leads B2B (2026)",
+     "url": "https://www.workana.com/job/mineracao-e-validacao-de-leads-b2b-qualificados-whatsapp-pmes-brasil",
+     "achado": "Piloto de 20 contatos e lote de 500 contatos válidos."
+    },
+    {
+     "fonte": "Workana — prospecção de 50 leads",
+     "url": "https://www.workana.com/job/prospeccao-de-50-leads-enviados-como-sdr",
+     "achado": "Pagamento por lote entregue."
+    }
+   ],
+   "riscos": [],
+   "lacuna": "Preços não informados nas vagas; é preciso cuidar da LGPD (usar só dados públicos de empresas)."
+  },
+  "viability_estimate": {
+   "fonte": "estimativa editorial (não é medição de mercado)",
+   "execution_barrier": "baixa",
+   "sales_friction": "média",
+   "investment": "baixo ou nenhum",
+   "client_trust_required": "baixa",
+   "first_buyers_ease": "média",
+   "time_flexibility": "alta"
+  }
+ }
+]

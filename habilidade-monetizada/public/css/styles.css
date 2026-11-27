@@ -679,3 +679,148 @@ button {
     transition: none !important;
   }
 }
+
+/* ------------------------------------------------ resultado novo (E1) */
+
+.res-hero__def {
+  color: #c3c8e8;
+  margin-top: var(--gap-s);
+  max-width: 54ch;
+}
+
+.destaque-nome {
+  display: block;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(1.8rem, 5vw, 2.6rem);
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  margin-top: 6px;
+}
+
+.texto-corrido p + p {
+  margin-top: var(--gap-s);
+}
+
+.bloco__intro {
+  color: var(--texto-suave);
+  max-width: 60ch;
+  margin-bottom: var(--gap-m);
+}
+
+.habilidades {
+  display: grid;
+  gap: var(--gap-s);
+}
+
+.habilidade {
+  border-left: 6px solid var(--limao);
+  padding: 4px 0 4px var(--gap-s);
+}
+
+.habilidade p {
+  margin: 0;
+}
+
+.habilidade__exemplo {
+  margin-top: 8px !important;
+  font-size: 14.5px;
+  color: var(--texto-suave);
+}
+
+.rendas {
+  display: grid;
+  gap: var(--gap-s);
+}
+
+.renda {
+  border: 2px solid var(--borda);
+  border-radius: var(--raio);
+  background: var(--branco);
+  padding: var(--gap-m);
+}
+
+.renda h3 {
+  margin-bottom: 8px;
+}
+
+.renda p {
+  margin: 0;
+  font-size: 15.5px;
+}
+
+.renda p + p {
+  margin-top: 10px;
+}
+
+.renda--destaque {
+  border-width: 2px;
+  box-shadow: 6px 6px 0 var(--limao);
+}
+
+.renda__usa,
+.renda__pedido {
+  font-size: 14.5px !important;
+}
+
+.renda__condicao {
+  font-size: 14px !important;
+  background: var(--salvia);
+  border-radius: var(--raio);
+  padding: 8px 12px;
+}
+
+.rendas__mais {
+  margin-top: var(--gap-g);
+}
+
+.renda--compacta {
+  padding: var(--gap-s) var(--gap-m);
+}
+
+.renda--compacta h3 {
+  font-size: 1rem;
+}
+
+.renda--compacta p {
+  font-size: 14.5px;
+}
+
+@media (min-width: 720px) {
+  .rendas {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.mapa-interesse {
+  max-width: 44ch;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.mapa-interesse__aviso {
+  color: var(--osso) !important;
+  margin: 0 0 var(--gap-m) !important;
+}
+
+.mapa-interesse__aviso strong {
+  color: var(--limao);
+}
+
+.mapa-interesse__ok {
+  color: var(--limao) !important;
+  font-weight: 600;
+  margin: 0 !important;
+}
+
+.mapa-interesse .btn {
+  width: 100%;
+}
+
+.campo--escuro span {
+  color: var(--osso);
+}
+
+.cta-final .erro {
+  color: #ffb4a8;
+}

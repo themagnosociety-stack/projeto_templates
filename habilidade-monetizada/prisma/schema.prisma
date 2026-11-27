@@ -353,6 +353,17 @@ model QuizResult {
   selectedStrengthIds    Json? @map("selected_strength_ids")
   selectedApplicationIds Json? @map("selected_application_ids")
 
+  // Versionamento e snapshot (E1). Colunas acrescentadas por src/e1/estrutura.mjs,
+  // sem mexer nas anteriores. Nulas nos resultados gravados antes delas existirem,
+  // até a proteção dos resultados antigos preencher o snapshot.
+  /// HM_FREE_LEGACY_V1 (resultado antigo) | HM_FREE_E1_V3 (resultado novo)
+  resultVersion    String?   @map("result_version") @db.VarChar(32)
+  contentVersion   String?   @map("content_version") @db.VarChar(32)
+  selectionVersion String?   @map("selection_version") @db.VarChar(32)
+  /// JSON com os IDs escolhidos e todo o texto público entregue. Reabrir lê daqui.
+  resultSnapshot   String?   @map("result_snapshot") @db.LongText
+  snapshotAt       DateTime? @map("snapshot_at")
+
   calculatedAt DateTime @default(now()) @map("calculated_at")
 
   createdAt DateTime @default(now()) @map("created_at")
@@ -360,6 +371,7 @@ model QuizResult {
 
   @@index([combinationId])
   @@index([quizVersion])
+  @@index([resultVersion])
   @@map("quiz_results")
 }
 
@@ -462,6 +474,26 @@ model RateLimit {
   updatedAt DateTime @updatedAt @map("updated_at")
 
   @@map("rate_limits")
+}
+
+/// Lista de interesse do Mapa, enquanto ele não abre (E1).
+/// Uma linha por e-mail: pedir de novo só atualiza.
+model MapInterest {
+  id String @id @default(cuid())
+
+  email     String  @unique @db.VarChar(190)
+  firstName String? @map("first_name") @db.VarChar(120)
+
+  leadId       String? @map("lead_id")
+  quizResultId String? @map("quiz_result_id")
+
+  /// result_page
+  source String @default("result_page") @db.VarChar(32)
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("map_interest")
 }
 
 /// Login por senha. Não é exigido para o quiz gratuito (§15);
