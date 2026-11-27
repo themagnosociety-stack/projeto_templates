@@ -676,6 +676,46 @@ REQUISITOS_Q4 = {
 # Rendas que só funcionam com o mesmo horário reservado todos os dias (pergunta 7).
 HORARIO_FIXO = {'RE101', 'PG002', 'PG006', 'PG012', 'PG015'}
 
+
+# Limites do serviço das rendas do gratuito que não tinham o campo preenchido (escritos em 27/11/2026).
+LIMITES = {
+    'RE004': 'Planilhas simples, sem sistemas complexos; testar os cálculos antes de entregar.',
+    'RE006': 'Planilha de controle, sem orientação contábil, fiscal ou de investimentos.',
+    'RE009': 'Sem vender passagens ou hospedagem; checar horários e preços em fontes atualizadas.',
+    'RE010': 'Produto para organização pessoal, sem promessa de resultado.',
+    'RE012': 'Revisão de gramática e clareza, sem reescrever o conteúdo nem fazer trabalho acadêmico por outra pessoa.',
+    'RE021': 'Formatação e visual; o conteúdo é do cliente.',
+    'RE024': 'Só imagens e fontes com permissão de uso; sem personagens com direitos autorais.',
+    'RE025': 'Logo simples, sem registro de marca nem manual de identidade completo.',
+    'RE028': 'Tratamento de fotos enviadas pelo cliente, sem alterar o produto de forma enganosa.',
+    'RE029': 'Imagens com permissão de uso; sem prometer visualizações.',
+    'RE030': 'Informações sempre verdadeiras; sem prometer emprego.',
+    'RE031': 'Preços e itens fornecidos pelo cliente; o cliente confere antes de publicar.',
+    'RE032': 'Músicas e imagens com licença; número de ajustes combinado.',
+    'RE039': 'Nunca pedir senhas ou códigos; o cliente executa as ações sensíveis; sem conserto de hardware.',
+    'RE056': 'Nunca pedir senhas ou códigos de verificação; configuração feita junto com o cliente.',
+    'RE062': 'Só conteúdos que você domina; sem prometer aprovação.',
+    'RE067': 'Só produtos que você usaria; seguir as regras da marca e da plataforma sobre publicidade.',
+    'RE068': 'Correção de fórmulas e estrutura, sem decisões financeiras pelo cliente.',
+    'RE069': 'Informações e fotos fornecidas pelo cliente; sem acesso à conta além do necessário.',
+    'RE075': 'Sem conserto de placas e peças; nunca pedir senhas; backup antes de mexer.',
+    'RE077': 'Informações verdadeiras do negócio; sem comprar avaliações.',
+    'RE078': 'Formatação nas normas, sem escrever o conteúdo do trabalho.',
+    'RE079': 'Correção e comentários, sem escrever a redação pelo aluno.',
+    'RE082': 'Sigilo sobre documentos e fotos; devolver os originais em ordem.',
+    'RE083': 'Só idiomas que você domina; sem tradução juramentada.',
+    'RE084': 'Diagramação; o conteúdo e os direitos do texto são do cliente.',
+    'RE087': 'Só imagens e fontes com permissão de uso; sem personagens com direitos autorais.',
+    'RE088': 'Fotos e músicas com permissão de uso; número de ajustes combinado.',
+    'RE089': 'Melhoria digital da foto, sem garantir resultado em fotos muito danificadas.',
+    'RE090': 'Fotos fornecidas pelo cliente; álbum digital, sem impressão.',
+    'RE091': 'Nunca pedir senhas; o cliente digita códigos e senhas; backup antes de transferir.',
+    'RE092': 'Só imagens e fontes com permissão de uso; sem personagens com direitos autorais.',
+    'RE093': 'Organização de espaço, sem descartar nada sem autorização do cliente.',
+    'RE094': 'Planejamento e organização; o transporte fica com empresa contratada pelo cliente.',
+    'RE095': 'Função e horário combinados por escrito; sem assumir segurança do evento.',
+}
+
 # --------------------------------------------------------------- montagem
 def main():
     gratuito = {r['opportunity_id']: r for r in ler('revisao', 'e1v3', 'dados_v3', 'rendas_extras_acessiveis.json')}
@@ -690,7 +730,7 @@ def main():
                         title=base['title'], delivery=base['delivery'], buyer=base['buyer'],
                         typical_request=base['typical_request'], purchase_reason=base['purchase_reason'],
                         channels=base['channels'], public_condition=base['public_condition'],
-                        scope_limit=base['scope_limit'], opportunity_family=base['opportunity_family'],
+                        scope_limit=base['scope_limit'] or LIMITES[rid], opportunity_family=base['opportunity_family'],
                         anchor_skill_ids=base['anchor_skill_ids'], support_skill_ids=base['support_skill_ids'],
                         demand_evidence=base['demand_evidence'], **filtros))
     for rid, r in DOC11A.items():
@@ -736,6 +776,8 @@ def main():
         if r['investimento'] not in INVEST: erros.append(f'{rid}: investimento')
         if r['modalidade'] not in MODALIDADE: erros.append(f'{rid}: modalidade')
         if not r['opcoes_diagnostico'] or any(o not in OPCOES for o in r['opcoes_diagnostico']): erros.append(f'{rid}: opções')
+        if not r['scope_limit']:
+            erros.append(f'{rid}: sem limite do serviço')
         if not r['public_condition'].startswith('Essa possibilidade faz mais sentido se você'):
             erros.append(f'{rid}: condição pública fora do padrão')
         ev = r['demand_evidence']

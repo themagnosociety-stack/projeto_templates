@@ -9,7 +9,7 @@
   "purchase_reason": "A pessoa sabe o que controlar, mas não quer montar a estrutura.",
   "channels": "Indicação, pequenos negócios, plataformas de serviços.",
   "public_condition": "Essa possibilidade faz mais sentido se você já sabe usar Excel ou Google Sheets, inclusive fórmulas.",
-  "scope_limit": null,
+  "scope_limit": "Planilhas simples, sem sistemas complexos; testar os cálculos antes de entregar.",
   "opportunity_family": "planilhas",
   "anchor_skill_ids": [
    "EST_ORG_INFO"
@@ -69,7 +69,7 @@
   "purchase_reason": "Uma estrutura pronta poupa tempo de organização.",
   "channels": "Redes sociais, plataformas de produtos digitais.",
   "public_condition": "Essa possibilidade faz mais sentido se você já sabe montar planilhas com fórmulas e tem disposição para divulgar um produto digital.",
-  "scope_limit": null,
+  "scope_limit": "Planilha de controle, sem orientação contábil, fiscal ou de investimentos.",
   "opportunity_family": "planilhas",
   "anchor_skill_ids": [
    "EST_ORG_INFO"
@@ -122,7 +122,7 @@
   "purchase_reason": "Economiza pesquisa, comparação e planejamento.",
   "channels": "Grupos de viagem, indicação, redes sociais, plataformas de serviços.",
   "public_condition": "Essa possibilidade faz mais sentido se você já gosta de pesquisar destinos e consegue checar informações em fontes atualizadas.",
-  "scope_limit": null,
+  "scope_limit": "Sem vender passagens ou hospedagem; checar horários e preços em fontes atualizadas.",
   "opportunity_family": "pesquisa_organização",
   "anchor_skill_ids": [
    "EST_PESQUISA_APLICADA",
@@ -190,7 +190,7 @@
   "purchase_reason": "Um material específico dá estrutura pronta para acompanhamento.",
   "channels": "Redes sociais, Pinterest, plataformas de produtos digitais.",
   "public_condition": "Essa possibilidade faz mais sentido se você já sabe usar uma ferramenta de design e tem disposição para divulgar um produto digital.",
-  "scope_limit": null,
+  "scope_limit": "Produto para organização pessoal, sem promessa de resultado.",
   "opportunity_family": "produtos_digitais",
   "anchor_skill_ids": [
    "CRI_COMPOSICAO",
@@ -243,7 +243,7 @@
   "purchase_reason": "Uma segunda leitura cuidadosa encontra erros e melhora a compreensão.",
   "channels": "Universidades, grupos de estudantes, indicação, plataformas de serviços.",
   "public_condition": "Essa possibilidade faz mais sentido se você já domina bem a língua portuguesa e a gramática.",
-  "scope_limit": null,
+  "scope_limit": "Revisão de gramática e clareza, sem reescrever o conteúdo nem fazer trabalho acadêmico por outra pessoa.",
   "opportunity_family": "documentos",
   "anchor_skill_ids": [
    "COM_COMUNICACAO_ESCRITA"
@@ -309,7 +309,7 @@
   "purchase_reason": "Transforma conteúdo pronto em material claro e utilizável.",
   "channels": "Faculdades, indicação, profissionais e plataformas de serviços.",
   "public_condition": "Essa possibilidade faz mais sentido se você já sabe usar Canva, PowerPoint ou Google Slides.",
-  "scope_limit": null,
+  "scope_limit": "Formatação e visual; o conteúdo é do cliente.",
   "opportunity_family": "design_documentos",
   "anchor_skill_ids": [
    "CRI_COMPOSICAO",
@@ -375,7 +375,7 @@
   "purchase_reason": "Compra concreta para ocasião específica; arquivo pronto economiza trabalho.",
   "channels": "Grupos de festas, redes sociais, marketplaces digitais, indicação.",
   "public_condition": "Essa possibilidade faz mais sentido se você já sabe usar uma ferramenta de design, como o Canva.",
-  "scope_limit": null,
+  "scope_limit": "Só imagens e fontes com permissão de uso; sem personagens com direitos autorais.",
   "opportunity_family": "festas_design",
   "anchor_skill_ids": [
    "CRI_PERSONALIZACAO",
@@ -438,7 +438,7 @@
   "purchase_reason": "Uma apresentação visual inicial pode resolver uma necessidade imediata.",
   "channels": "Microempreendedores, indicação, plataformas de serviços.",
   "public_condition": "Essa possibilidade faz mais sentido se você já tem prática com design e uma ferramenta como Canva ou Illustrator.",
-  "scope_limit": null,
+  "scope_limit": "Logo simples, sem registro de marca nem manual de identidade completo.",
   "opportunity_family": "design_identidade",
   "anchor_skill_ids": [
    "CRI_CONCEITUACAO",
@@ -505,7 +505,7 @@
   "purchase_reason": "Vendedores podem fotografar sem ter tempo de tratar as imagens.",
   "channels": "Vendedores, lojas, artesãos, indicação.",
   "public_condition": "Essa possibilidade faz mais sentido se você já tem prática com edição de imagens ou aplicativos de remoção de fundo.",
-  "scope_limit": null,
+  "scope_limit": "Tratamento de fotos enviadas pelo cliente, sem alterar o produto de forma enganosa.",
   "opportunity_family": "video_imagem",
   "anchor_skill_ids": [
    "CRI_COMPOSICAO",
@@ -569,7 +569,7 @@
   "purchase_reason": "O criador terceiriza uma entrega específica e limitada.",
   "channels": "Criadores, redes sociais, plataformas de serviços.",
   "public_condition": "Essa possibilidade faz mais sentido se você já sabe usar uma ferramenta de design, como o Canva.",
-  "scope_limit": null,
+  "scope_limit": "Imagens com permissão de uso; sem prometer visualizações.",
   "opportunity_family": "video_imagem",
   "anchor_skill_ids": [
    "CRI_COMPOSICAO",
@@ -635,7 +635,7 @@
   "purchase_reason": "A pessoa conhece sua experiência, mas precisa apresentá-la adequadamente.",
   "channels": "Grupos de vagas, LinkedIn, indicação.",
   "public_condition": "Essa possibilidade faz mais sentido se você já escreve com clareza e sabe usar um editor de documentos.",
-  "scope_limit": null,
+  "scope_limit": "Informações sempre verdadeiras; sem prometer emprego.",
   "opportunity_family": "documentos",
   "anchor_skill_ids": [
    "COM_COMUNICACAO_ESCRITA",
@@ -700,7 +700,7 @@
   "purchase_reason": "Transforma informações já disponíveis em material utilizável.",
   "channels": "Negócios locais, indicação, redes sociais.",
   "public_condition": "Essa possibilidade faz mais sentido se você já sabe usar uma ferramenta de design, como o Canva.",
-  "scope_limit": null,
+  "scope_limit": "Preços e itens fornecidos pelo cliente; o cliente confere antes de publicar.",
   "opportunity_family": "design_documentos",
   "anchor_skill_ids": [
    "CRI_COMPOSICAO",
@@ -763,7 +763,7 @@
   "purchase_reason": "Economiza o tempo de edição em um serviço pontual.",
   "channels": "Indicação, criadores, plataformas de serviços.",
   "public_condition": "Essa possibilidade faz mais sentido se você já tem prática com algum aplicativo de edição de vídeo.",
-  "scope_limit": null,
+  "scope_limit": "Músicas e imagens com licença; número de ajustes combinado.",
   "opportunity_family": "video_imagem",
   "anchor_skill_ids": [
    "CRI_COMPOSICAO",
@@ -829,7 +829,7 @@
   "purchase_reason": "Ajuda paciente poupa tempo e reduz confusão.",
   "channels": "Famílias, grupos de bairro, indicação.",
   "public_condition": "Essa possibilidade faz mais sentido se você já resolve com facilidade problemas de celular, computador e aplicativos.",
-  "scope_limit": null,
+  "scope_limit": "Nunca pedir senhas ou códigos; o cliente executa as ações sensíveis; sem conserto de hardware.",
   "opportunity_family": "tecnologia_suporte",
   "anchor_skill_ids": [
    "SOL_DIAGNOSTICO",
@@ -892,7 +892,7 @@
   "purchase_reason": "O cliente não conhece todos os recursos ou não tem tempo para configurá-los.",
   "channels": "Negócios locais, autônomos, indicação.",
   "public_condition": "Essa possibilidade faz mais sentido se você já conhece bem os recursos do WhatsApp Business.",
-  "scope_limit": null,
+  "scope_limit": "Nunca pedir senhas ou códigos de verificação; configuração feita junto com o cliente.",
   "opportunity_family": "presenca_digital",
   "anchor_skill_ids": [
    "EST_ORG_INFO",
@@ -944,7 +944,7 @@
   "purchase_reason": "O aluno paga por explicação adaptada à necessidade e apoio em dúvidas específicas.",
   "channels": "Pais, estudantes, plataformas de aulas, indicação.",
   "public_condition": "Essa possibilidade faz mais sentido se você já domina o conteúdo que vai ensinar.",
-  "scope_limit": null,
+  "scope_limit": "Só conteúdos que você domina; sem prometer aprovação.",
   "opportunity_family": "ensino",
   "anchor_skill_ids": [
    "COM_EXPLICACAO",
@@ -1016,7 +1016,7 @@
   "purchase_reason": "Marcas compram formatos variados; audiência do criador não é sempre requisito.",
   "channels": "Plataformas de UGC, marcas, agências, prospecção.",
   "public_condition": "Essa possibilidade faz mais sentido se você já se sente à vontade gravando vídeos e falando para a câmera.",
-  "scope_limit": null,
+  "scope_limit": "Só produtos que você usaria; seguir as regras da marca e da plataforma sobre publicidade.",
   "opportunity_family": "video_imagem",
   "anchor_skill_ids": [
    "COM_EXPLICACAO",
@@ -1082,7 +1082,7 @@
   "purchase_reason": "Um erro impede o uso cotidiano de uma ferramenta importante.",
   "channels": "Indicação, grupos de Excel, plataformas de serviços.",
   "public_condition": "Essa possibilidade faz mais sentido se você já conhece bem fórmulas de Excel ou Google Sheets.",
-  "scope_limit": null,
+  "scope_limit": "Correção de fórmulas e estrutura, sem decisões financeiras pelo cliente.",
   "opportunity_family": "planilhas",
   "anchor_skill_ids": [
    "SOL_DIAGNOSTICO",
@@ -1138,7 +1138,7 @@
   "purchase_reason": "O trabalho repetitivo consome várias horas e atrasa ofertas.",
   "channels": "Vendedores, lojas pequenas, plataformas de serviços.",
   "public_condition": "Essa possibilidade faz mais sentido se você já tem familiaridade com o painel de vendedor do Mercado Livre, da Shopee ou de outro marketplace.",
-  "scope_limit": null,
+  "scope_limit": "Informações e fotos fornecidas pelo cliente; sem acesso à conta além do necessário.",
   "opportunity_family": "operacao_digital",
   "anchor_skill_ids": [
    "REA_PRODUCAO",
@@ -1203,7 +1203,7 @@
   "purchase_reason": "Pequenos problemas domésticos podem exigir ajuda prática.",
   "channels": "Grupos de bairro e condomínio, indicação.",
   "public_condition": "Essa possibilidade faz mais sentido se você já resolve com facilidade problemas de computador, internet e impressora e pode atender presencialmente.",
-  "scope_limit": null,
+  "scope_limit": "Sem conserto de placas e peças; nunca pedir senhas; backup antes de mexer.",
   "opportunity_family": "tecnologia_suporte",
   "anchor_skill_ids": [
    "SOL_DIAGNOSTICO",
@@ -1264,7 +1264,7 @@
   "purchase_reason": "Busca local é útil, e a ferramenta nem sempre é simples para o dono.",
   "channels": "Negócios de bairro, indicação.",
   "public_condition": "Essa possibilidade faz mais sentido se você já conhece o Perfil da Empresa no Google e suas regras.",
-  "scope_limit": null,
+  "scope_limit": "Informações verdadeiras do negócio; sem comprar avaliações.",
   "opportunity_family": "presenca_digital",
   "anchor_skill_ids": [
    "EST_ORG_INFO"
@@ -1315,7 +1315,7 @@
   "purchase_reason": "Regras e prazos exigem tempo e atenção.",
   "channels": "Faculdades, grupos de estudantes, indicação.",
   "public_condition": "Essa possibilidade faz mais sentido se você já conhece as normas da ABNT e usa bem o Word ou o Google Docs.",
-  "scope_limit": null,
+  "scope_limit": "Formatação nas normas, sem escrever o conteúdo do trabalho.",
   "opportunity_family": "documentos",
   "anchor_skill_ids": [
    "EST_ORG_INFO",
@@ -1383,7 +1383,7 @@
   "purchase_reason": "Feedback externo ajuda a identificar dificuldades e orientar estudo.",
   "channels": "Grupos de estudo, indicação, estudantes e pais.",
   "public_condition": "Essa possibilidade faz mais sentido se você já domina os critérios de correção do ENEM e escreve muito bem.",
-  "scope_limit": null,
+  "scope_limit": "Correção e comentários, sem escrever a redação pelo aluno.",
   "opportunity_family": "ensino",
   "anchor_skill_ids": [
    "COM_EXPLICACAO",
@@ -1451,7 +1451,7 @@
   "purchase_reason": "É uma tarefa demorada, repetitiva e cuidadosa que costuma ser adiada.",
   "channels": "Famílias, grupos locais, indicação.",
   "public_condition": "Essa possibilidade faz mais sentido se você já tem um scanner ou um bom aplicativo de digitalização e cuidado com documentos.",
-  "scope_limit": null,
+  "scope_limit": "Sigilo sobre documentos e fotos; devolver os originais em ordem.",
   "opportunity_family": "memoria",
   "anchor_skill_ids": [
    "EST_ORG_INFO",
@@ -1504,7 +1504,7 @@
   "purchase_reason": "Materiais importantes podem exigir revisão humana e compreensão de contexto.",
   "channels": "Plataformas de serviços, indicação.",
   "public_condition": "Essa possibilidade faz mais sentido se você já domina bem outro idioma, além do português.",
-  "scope_limit": null,
+  "scope_limit": "Só idiomas que você domina; sem tradução juramentada.",
   "opportunity_family": "documentos",
   "anchor_skill_ids": [
    "COM_COMUNICACAO_ESCRITA",
@@ -1565,7 +1565,7 @@
   "purchase_reason": "O autor já tem conteúdo e precisa converter em material final.",
   "channels": "Professores, criadores, autores, plataformas de serviços.",
   "public_condition": "Essa possibilidade faz mais sentido se você já sabe usar uma ferramenta de diagramação ou design.",
-  "scope_limit": null,
+  "scope_limit": "Diagramação; o conteúdo e os direitos do texto são do cliente.",
   "opportunity_family": "design_documentos",
   "anchor_skill_ids": [
    "CRI_COMPOSICAO",
@@ -1695,7 +1695,7 @@
   "purchase_reason": "Entrega coordenada substitui a montagem de cada peça separadamente.",
   "channels": "Redes sociais, grupos de festas, marketplaces digitais.",
   "public_condition": "Essa possibilidade faz mais sentido se você já sabe usar uma ferramenta de design e preparar arquivos para impressão.",
-  "scope_limit": null,
+  "scope_limit": "Só imagens e fontes com permissão de uso; sem personagens com direitos autorais.",
   "opportunity_family": "festas_design",
   "anchor_skill_ids": [
    "CRI_PERSONALIZACAO",
@@ -1761,7 +1761,7 @@
   "purchase_reason": "As pessoas acumulam registros e não dispõem de tempo para selecioná-los e montar o vídeo.",
   "channels": "Indicação, grupos locais, redes sociais.",
   "public_condition": "Essa possibilidade faz mais sentido se você já tem prática com algum aplicativo de edição de vídeo.",
-  "scope_limit": null,
+  "scope_limit": "Fotos e músicas com permissão de uso; número de ajustes combinado.",
   "opportunity_family": "memoria",
   "anchor_skill_ids": [
    "CRI_PERSONALIZACAO",
@@ -1821,7 +1821,7 @@
   "purchase_reason": "Valor afetivo torna pertinente contratar um tratamento especializado.",
   "channels": "Famílias, grupos locais, indicação.",
   "public_condition": "Essa possibilidade faz mais sentido se você já tem prática com edição de imagens.",
-  "scope_limit": null,
+  "scope_limit": "Melhoria digital da foto, sem garantir resultado em fotos muito danificadas.",
   "opportunity_family": "memoria",
   "anchor_skill_ids": [
    "SOL_REPARO",
@@ -1878,7 +1878,7 @@
   "purchase_reason": "Selecionar e diagramar muitas fotos consome tempo.",
   "channels": "Famílias, fotógrafos, indicação.",
   "public_condition": "Essa possibilidade faz mais sentido se você já sabe usar uma ferramenta de design ou de diagramação.",
-  "scope_limit": null,
+  "scope_limit": "Fotos fornecidas pelo cliente; álbum digital, sem impressão.",
   "opportunity_family": "memoria",
   "anchor_skill_ids": [
    "CRI_COMPOSICAO",
@@ -1933,7 +1933,7 @@
   "purchase_reason": "A migração pode ser difícil e envolve receio de perda de dados.",
   "channels": "Indicação, grupos locais, famílias.",
   "public_condition": "Essa possibilidade faz mais sentido se você já conhece bem Android ou iPhone e sabe fazer backup e transferência de dados.",
-  "scope_limit": null,
+  "scope_limit": "Nunca pedir senhas; o cliente digita códigos e senhas; backup antes de transferir.",
   "opportunity_family": "tecnologia_suporte",
   "anchor_skill_ids": [
    "REA_SEQUENCIAMENTO",
@@ -1987,7 +1987,7 @@
   "purchase_reason": "Um conjunto pronto reduz custo e trabalho em uma data concreta.",
   "channels": "Plataformas de produtos digitais, Pinterest, redes sociais.",
   "public_condition": "Essa possibilidade faz mais sentido se você já sabe usar uma ferramenta de design e tem disposição para divulgar um produto digital.",
-  "scope_limit": null,
+  "scope_limit": "Só imagens e fontes com permissão de uso; sem personagens com direitos autorais.",
   "opportunity_family": "festas_design",
   "anchor_skill_ids": [
    "CRI_COMPOSICAO",
@@ -2053,7 +2053,7 @@
   "purchase_reason": "Economiza tempo e entrega um espaço funcional.",
   "channels": "Indicação, condomínios, grupos de bairro.",
   "public_condition": "Essa possibilidade faz mais sentido se você já pode atender presencialmente e tem jeito para organizar espaços.",
-  "scope_limit": null,
+  "scope_limit": "Organização de espaço, sem descartar nada sem autorização do cliente.",
   "opportunity_family": "organizacao_presencial",
   "anchor_skill_ids": [
    "EST_PLANEJAMENTO"
@@ -2111,7 +2111,7 @@
   "purchase_reason": "Muitas tarefas concentradas em pouco tempo geram retrabalho e estresse.",
   "channels": "Indicação, condomínios, empresas de mudança.",
   "public_condition": "Essa possibilidade faz mais sentido se você já pode atender presencialmente e tem disposição física para o trabalho.",
-  "scope_limit": null,
+  "scope_limit": "Planejamento e organização; o transporte fica com empresa contratada pelo cliente.",
   "opportunity_family": "organizacao_presencial",
   "anchor_skill_ids": [
    "EST_PLANEJAMENTO",
@@ -2168,7 +2168,7 @@
   "purchase_reason": "Eventos precisam de reforço de equipe por poucas horas.",
   "channels": "Assessorias, buffets, indicação, empresas de eventos.",
   "public_condition": "Essa possibilidade faz mais sentido se você já tem disponibilidade em fins de semana e gosta de lidar com o público.",
-  "scope_limit": null,
+  "scope_limit": "Função e horário combinados por escrito; sem assumir segurança do evento.",
   "opportunity_family": "eventos",
   "anchor_skill_ids": [
    "COM_RELACIONAMENTO"
