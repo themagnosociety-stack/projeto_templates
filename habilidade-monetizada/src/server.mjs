@@ -35,6 +35,9 @@ import {
 } from './e1/conteudo.mjs'
 import { selecionarE1, montarSnapshotE1, snapshotEmpate } from './e1/montagem.mjs'
 import { protegerResultado, protegerResultadosAntigos } from './e1/snapshot-legado.mjs'
+import { criarConta } from './pago/conta.mjs'
+import { criarCobranca, vendasAbertas, pendenciasDeVenda } from './pago/mercadopago.mjs'
+import { criarCaderno } from './pago/caderno.mjs'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const QUIZ_VERSION = process.env.QUIZ_VERSION || 'HM_QUIZ_V2_21_PILOT'
@@ -73,6 +76,8 @@ montarUrlDoBanco()
 
 const db = new PrismaClient()
 const app = express()
+// A Hostinger entrega os pedidos por um proxy: o IP de quem acessa vem no cabeçalho.
+app.set('trust proxy', 1)
 app.use(express.json({ limit: '32kb' }))
 
 /**
@@ -634,6 +639,15 @@ app.post('/api/mapa/interesse', async (req, res, next) => {
   }
 })
 
+// ---------------------------------------------------------------------------
+// Produto pago: conta, cobrança e caderno (src/pago/)
+// ---------------------------------------------------------------------------
+
+const conta = criarConta(db)
+app.use('/api/conta', conta.router)
+app.use('/api', criarCobranca(db, conta).router)
+app.use('/api/caderno', criarCaderno(db, conta).router)
+
 /** O que a tela inicial precisa saber da configuração (sem nada interno). */
 app.get('/api/quiz/config', (_req, res) => {
   let layout = 'e1'
@@ -666,7 +680,9 @@ app.get('/api/health', async (_req, res) => {
     })
   }
   const profiles = await db.profile.count()
-  res.json({ ok: true, quiz_version: QUIZ_VERSION, profiles })
+  // Só nomes de variáveis que faltam, nunca valores.
+  const mapa = { vendas_abertas: vendasAbertas(), falta_configurar: pendenciasDeVenda() }
+  res.json({ ok: true, quiz_version: QUIZ_VERSION, profiles, mapa })
 })
 
 // Telas prontas (geradas pelo build do front-end).

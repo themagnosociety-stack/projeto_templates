@@ -1,0 +1,3125 @@
+[
+ {
+  "opportunity_id": "RE004",
+  "title": "Planilhas simples sob encomenda",
+  "delivery": "Planilha pronta para organizar uma necessidade específica, como gastos, estoque, pedidos ou entregas.",
+  "typical_request": "Preciso controlar encomendas, pagamentos e entregas.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já sabe usar Excel ou Google Sheets, inclusive fórmulas.",
+  "scope_limit": "Planilhas simples, sem sistemas complexos; testar os cálculos antes de entregar.",
+  "channels": "Indicação, pequenos negócios, plataformas de serviços.",
+  "opportunity_family": "planilhas",
+  "anchor_skill_ids": [
+   "EST_ORG_INFO"
+  ],
+  "aparelho": "computador",
+  "horas_semana": "até 5",
+  "video_audio": "não",
+  "conversar_clientes": "pouco",
+  "prospectar": "pouco",
+  "formato": [
+   "avulso"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   1,
+   4,
+   16
+  ],
+  "remuneracao": "por trabalho",
+  "requisitos_q4": [
+   [
+    8
+   ]
+  ],
+  "horario_fixo": false,
+  "tem_evidencia_contratacao": true,
+  "modelo_plano": "servico_avulso"
+ },
+ {
+  "opportunity_id": "RE006",
+  "title": "Planilha financeira pronta e nichada",
+  "delivery": "Planilha padronizada para uma necessidade financeira organizacional específica, vendida a vários compradores.",
+  "typical_request": "Quero uma planilha para acompanhar os gastos da reforma.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já sabe montar planilhas com fórmulas e tem disposição para divulgar um produto digital.",
+  "scope_limit": "Planilha de controle, sem orientação contábil, fiscal ou de investimentos.",
+  "channels": "Redes sociais, plataformas de produtos digitais.",
+  "opportunity_family": "planilhas",
+  "anchor_skill_ids": [
+   "EST_ORG_INFO"
+  ],
+  "aparelho": "computador",
+  "horas_semana": "até 5",
+  "video_audio": "não",
+  "conversar_clientes": "pouco",
+  "prospectar": "sim",
+  "formato": [
+   "produto"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   4,
+   1
+  ],
+  "remuneracao": "vendas próprias",
+  "requisitos_q4": [
+   [
+    8
+   ]
+  ],
+  "horario_fixo": false,
+  "tem_evidencia_contratacao": false,
+  "modelo_plano": "produto_digital"
+ },
+ {
+  "opportunity_id": "RE009",
+  "title": "Roteiro de viagem personalizado",
+  "delivery": "Roteiro por dia, com passeios, regiões, deslocamentos e ordem das atividades ajustados ao estilo e orçamento da viagem.",
+  "typical_request": "Vou passar 7 dias em Buenos Aires; quero um roteiro organizado para aproveitar bem cada região.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já gosta de pesquisar destinos e consegue checar informações em fontes atualizadas.",
+  "scope_limit": "Sem vender passagens ou hospedagem; checar horários e preços em fontes atualizadas.",
+  "channels": "Grupos de viagem, indicação, redes sociais, plataformas de serviços.",
+  "opportunity_family": "pesquisa_organização",
+  "anchor_skill_ids": [
+   "EST_PESQUISA_APLICADA",
+   "EST_PLANEJAMENTO",
+   "EST_ORG_INFO"
+  ],
+  "aparelho": "computador",
+  "horas_semana": "até 5",
+  "video_audio": "não",
+  "conversar_clientes": "sim",
+  "prospectar": "sim",
+  "formato": [
+   "avulso"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   2,
+   3
+  ],
+  "remuneracao": "por trabalho",
+  "requisitos_q4": [
+   [
+    6
+   ]
+  ],
+  "horario_fixo": false,
+  "tem_evidencia_contratacao": true,
+  "modelo_plano": "servico_avulso"
+ },
+ {
+  "opportunity_id": "RE010",
+  "title": "Planner digital para uma necessidade específica",
+  "delivery": "Planner digital ou PDF para organização de uma rotina ou processo delimitado.",
+  "typical_request": "Quero um planner de estudos para o ENEM.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já sabe usar uma ferramenta de design e tem disposição para divulgar um produto digital.",
+  "scope_limit": "Produto para organização pessoal, sem promessa de resultado.",
+  "channels": "Redes sociais, Pinterest, plataformas de produtos digitais.",
+  "opportunity_family": "produtos_digitais",
+  "anchor_skill_ids": [
+   "CRI_COMPOSICAO",
+   "EST_PLANEJAMENTO"
+  ],
+  "aparelho": "computador",
+  "horas_semana": "até 5",
+  "video_audio": "não",
+  "conversar_clientes": "pouco",
+  "prospectar": "sim",
+  "formato": [
+   "produto"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   3,
+   9
+  ],
+  "remuneracao": "vendas próprias",
+  "requisitos_q4": [
+   [
+    1
+   ]
+  ],
+  "horario_fixo": false,
+  "tem_evidencia_contratacao": false,
+  "modelo_plano": "produto_digital"
+ },
+ {
+  "opportunity_id": "RE012",
+  "title": "Revisão de textos",
+  "delivery": "Texto revisado, com correções de português e ajustes de clareza, preservando o conteúdo do autor.",
+  "typical_request": "Terminei meu artigo e quero revisar o português antes da entrega.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já domina bem a língua portuguesa e a gramática.",
+  "scope_limit": "Revisão de gramática e clareza, sem reescrever o conteúdo nem fazer trabalho acadêmico por outra pessoa.",
+  "channels": "Universidades, grupos de estudantes, indicação, plataformas de serviços.",
+  "opportunity_family": "documentos",
+  "anchor_skill_ids": [
+   "COM_COMUNICACAO_ESCRITA"
+  ],
+  "aparelho": "computador",
+  "horas_semana": "até 5",
+  "video_audio": "não",
+  "conversar_clientes": "pouco",
+  "prospectar": "sim",
+  "formato": [
+   "avulso"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   5,
+   16
+  ],
+  "remuneracao": "por trabalho",
+  "requisitos_q4": [
+   [
+    6
+   ],
+   [
+    7
+   ]
+  ],
+  "horario_fixo": false,
+  "tem_evidencia_contratacao": true,
+  "modelo_plano": "servico_avulso"
+ },
+ {
+  "opportunity_id": "RE021",
+  "title": "Criação e reformatação de apresentações",
+  "delivery": "Slides organizados a partir de conteúdo já fornecido ou apresentação existente revisada.",
+  "typical_request": "Já tenho o conteúdo do TCC, quero slides organizados e bonitos.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já sabe usar Canva, PowerPoint ou Google Slides.",
+  "scope_limit": "Formatação e visual; o conteúdo é do cliente.",
+  "channels": "Faculdades, indicação, profissionais e plataformas de serviços.",
+  "opportunity_family": "design_documentos",
+  "anchor_skill_ids": [
+   "CRI_COMPOSICAO",
+   "EST_ORG_INFO"
+  ],
+  "aparelho": "computador",
+  "horas_semana": "até 5",
+  "video_audio": "não",
+  "conversar_clientes": "sim",
+  "prospectar": "sim",
+  "formato": [
+   "avulso"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   9,
+   1
+  ],
+  "remuneracao": "por trabalho",
+  "requisitos_q4": [
+   [
+    1
+   ]
+  ],
+  "horario_fixo": false,
+  "tem_evidencia_contratacao": true,
+  "modelo_plano": "servico_avulso"
+ },
+ {
+  "opportunity_id": "RE024",
+  "title": "Convites digitais personalizados",
+  "delivery": "Convite digital com nome, data, horário, local e tema, pronto para enviar.",
+  "typical_request": "Quero um convite digital para a festa de 5 anos da minha filha.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já sabe usar uma ferramenta de design, como o Canva.",
+  "scope_limit": "Só imagens e fontes com permissão de uso; sem personagens com direitos autorais.",
+  "channels": "Grupos de festas, redes sociais, marketplaces digitais, indicação.",
+  "opportunity_family": "festas_design",
+  "anchor_skill_ids": [
+   "CRI_PERSONALIZACAO",
+   "CRI_COMPOSICAO"
+  ],
+  "aparelho": "celular",
+  "horas_semana": "até 5",
+  "video_audio": "não",
+  "conversar_clientes": "sim",
+  "prospectar": "sim",
+  "formato": [
+   "avulso"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   10,
+   9
+  ],
+  "remuneracao": "por trabalho",
+  "requisitos_q4": [
+   [
+    1
+   ]
+  ],
+  "horario_fixo": false,
+  "tem_evidencia_contratacao": true,
+  "modelo_plano": "servico_avulso"
+ },
+ {
+  "opportunity_id": "RE025",
+  "title": "Logo básico para negócio iniciante",
+  "delivery": "Logo simples e pacote visual inicial de escopo fechado, sem projeto de branding completo.",
+  "typical_request": "Estou vendendo bolos e quero um logo simples para divulgação.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já tem prática com design e uma ferramenta como Canva ou Illustrator.",
+  "scope_limit": "Logo simples, sem registro de marca nem manual de identidade completo.",
+  "channels": "Microempreendedores, indicação, plataformas de serviços.",
+  "opportunity_family": "design_identidade",
+  "anchor_skill_ids": [
+   "CRI_CONCEITUACAO",
+   "CRI_IDENTIDADE",
+   "CRI_COMPOSICAO"
+  ],
+  "aparelho": "celular",
+  "horas_semana": "até 5",
+  "video_audio": "não",
+  "conversar_clientes": "sim",
+  "prospectar": "sim",
+  "formato": [
+   "avulso"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   9,
+   10
+  ],
+  "remuneracao": "por trabalho",
+  "requisitos_q4": [
+   [
+    1
+   ]
+  ],
+  "horario_fixo": false,
+  "tem_evidencia_contratacao": true,
+  "modelo_plano": "servico_avulso"
+ },
+ {
+  "opportunity_id": "RE028",
+  "title": "Tratamento de fotos de produtos",
+  "delivery": "Pacote de imagens com ajustes de luz, cor, enquadramento, recorte ou fundo.",
+  "typical_request": "Tenho fotos de 20 produtos; quero padronizá-las para a loja.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já tem prática com edição de imagens ou aplicativos de remoção de fundo.",
+  "scope_limit": "Tratamento de fotos enviadas pelo cliente, sem alterar o produto de forma enganosa.",
+  "channels": "Vendedores, lojas, artesãos, indicação.",
+  "opportunity_family": "video_imagem",
+  "anchor_skill_ids": [
+   "CRI_COMPOSICAO",
+   "REA_PRODUCAO"
+  ],
+  "aparelho": "celular",
+  "horas_semana": "até 5",
+  "video_audio": "não",
+  "conversar_clientes": "sim",
+  "prospectar": "sim",
+  "formato": [
+   "avulso"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   11,
+   16
+  ],
+  "remuneracao": "por trabalho",
+  "requisitos_q4": [
+   [
+    3
+   ]
+  ],
+  "horario_fixo": false,
+  "tem_evidencia_contratacao": true,
+  "modelo_plano": "servico_avulso"
+ },
+ {
+  "opportunity_id": "RE029",
+  "title": "Capas para vídeos do YouTube",
+  "delivery": "Miniaturas prontas a partir do tema, título, fotos e identidade do canal.",
+  "typical_request": "Gravei um vídeo; preciso de uma capa clara e atraente.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já sabe usar uma ferramenta de design, como o Canva.",
+  "scope_limit": "Imagens com permissão de uso; sem prometer visualizações.",
+  "channels": "Criadores, redes sociais, plataformas de serviços.",
+  "opportunity_family": "video_imagem",
+  "anchor_skill_ids": [
+   "CRI_COMPOSICAO",
+   "CRI_CONCEITUACAO"
+  ],
+  "aparelho": "celular",
+  "horas_semana": "até 5",
+  "video_audio": "não",
+  "conversar_clientes": "sim",
+  "prospectar": "sim",
+  "formato": [
+   "avulso",
+   "clientes fixos"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   9,
+   11
+  ],
+  "remuneracao": "por trabalho",
+  "requisitos_q4": [
+   [
+    1
+   ]
+  ],
+  "horario_fixo": false,
+  "tem_evidencia_contratacao": true,
+  "modelo_plano": "servico_avulso"
+ },
+ {
+  "opportunity_id": "RE030",
+  "title": "Refazer currículo",
+  "delivery": "Currículo reorganizado, escrito com clareza, em um formato limpo e fácil de ler.",
+  "typical_request": "Meu currículo está desatualizado; quero começar a mandar para vagas.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já escreve com clareza e sabe usar um editor de documentos.",
+  "scope_limit": "Informações sempre verdadeiras; sem prometer emprego.",
+  "channels": "Grupos de vagas, LinkedIn, indicação.",
+  "opportunity_family": "documentos",
+  "anchor_skill_ids": [
+   "COM_COMUNICACAO_ESCRITA",
+   "EST_ORG_INFO"
+  ],
+  "aparelho": "celular",
+  "horas_semana": "até 5",
+  "video_audio": "não",
+  "conversar_clientes": "sim",
+  "prospectar": "sim",
+  "formato": [
+   "avulso"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   5,
+   1
+  ],
+  "remuneracao": "por trabalho",
+  "requisitos_q4": [
+   [
+    1
+   ]
+  ],
+  "horario_fixo": false,
+  "tem_evidencia_contratacao": true,
+  "modelo_plano": "servico_avulso"
+ },
+ {
+  "opportunity_id": "RE031",
+  "title": "Cardápios digitais",
+  "delivery": "Cardápio visualmente claro a partir de produtos e preços fornecidos, pronto para compartilhar.",
+  "typical_request": "Tenho produtos e preços; preciso de um cardápio fácil de mandar aos clientes.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já sabe usar uma ferramenta de design, como o Canva.",
+  "scope_limit": "Preços e itens fornecidos pelo cliente; o cliente confere antes de publicar.",
+  "channels": "Negócios locais, indicação, redes sociais.",
+  "opportunity_family": "design_documentos",
+  "anchor_skill_ids": [
+   "CRI_COMPOSICAO",
+   "EST_ORG_INFO"
+  ],
+  "aparelho": "celular",
+  "horas_semana": "até 5",
+  "video_audio": "não",
+  "conversar_clientes": "sim",
+  "prospectar": "sim",
+  "formato": [
+   "avulso"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   9,
+   1
+  ],
+  "remuneracao": "por trabalho",
+  "requisitos_q4": [
+   [
+    1
+   ]
+  ],
+  "horario_fixo": false,
+  "tem_evidencia_contratacao": true,
+  "modelo_plano": "servico_avulso"
+ },
+ {
+  "opportunity_id": "RE032",
+  "title": "Edição de vídeos curtos",
+  "delivery": "Vídeo curto já gravado, editado com cortes, ritmo, textos e ajustes básicos.",
+  "typical_request": "Gravei três vídeos no celular; quero que fiquem prontos para postar.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já tem prática com algum aplicativo de edição de vídeo.",
+  "scope_limit": "Músicas e imagens com licença; número de ajustes combinado.",
+  "channels": "Indicação, criadores, plataformas de serviços.",
+  "opportunity_family": "video_imagem",
+  "anchor_skill_ids": [
+   "CRI_COMPOSICAO",
+   "CRI_NARRATIVA"
+  ],
+  "aparelho": "celular",
+  "horas_semana": "5 a 10",
+  "video_audio": "não",
+  "conversar_clientes": "sim",
+  "prospectar": "sim",
+  "formato": [
+   "avulso",
+   "clientes fixos"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   11,
+   12
+  ],
+  "remuneracao": "por trabalho",
+  "requisitos_q4": [
+   [
+    2
+   ]
+  ],
+  "horario_fixo": false,
+  "tem_evidencia_contratacao": true,
+  "modelo_plano": "servico_avulso"
+ },
+ {
+  "opportunity_id": "RE039",
+  "title": "Suporte de tecnologia por videochamada",
+  "delivery": "Ajuda pontual para resolver problemas simples de aparelhos, aplicativos ou contas, por videochamada.",
+  "typical_request": "Não consigo configurar um aplicativo; dá para me orientar por chamada?",
+  "public_condition": "Essa possibilidade faz mais sentido se você já resolve com facilidade problemas de celular, computador e aplicativos.",
+  "scope_limit": "Nunca pedir senhas ou códigos; o cliente executa as ações sensíveis; sem conserto de hardware.",
+  "channels": "Famílias, grupos de bairro, indicação.",
+  "opportunity_family": "tecnologia_suporte",
+  "anchor_skill_ids": [
+   "SOL_DIAGNOSTICO",
+   "COM_EXPLICACAO"
+  ],
+  "aparelho": "celular",
+  "horas_semana": "até 5",
+  "video_audio": "não",
+  "conversar_clientes": "sim",
+  "prospectar": "sim",
+  "formato": [
+   "avulso"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   13,
+   6
+  ],
+  "remuneracao": "por trabalho",
+  "requisitos_q4": [
+   [
+    25
+   ]
+  ],
+  "horario_fixo": false,
+  "tem_evidencia_contratacao": true,
+  "modelo_plano": "servico_avulso"
+ },
+ {
+  "opportunity_id": "RE056",
+  "title": "Configuração do WhatsApp Business",
+  "delivery": "Configuração pontual de perfil, catálogo, etiquetas e mensagens de um pequeno negócio.",
+  "typical_request": "Quero deixar o WhatsApp Business do negócio organizado.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já conhece bem os recursos do WhatsApp Business.",
+  "scope_limit": "Nunca pedir senhas ou códigos de verificação; configuração feita junto com o cliente.",
+  "channels": "Negócios locais, autônomos, indicação.",
+  "opportunity_family": "presenca_digital",
+  "anchor_skill_ids": [
+   "EST_ORG_INFO",
+   "SOL_MELHORIA_PROCESSO"
+  ],
+  "aparelho": "celular",
+  "horas_semana": "até 5",
+  "video_audio": "não",
+  "conversar_clientes": "sim",
+  "prospectar": "sim",
+  "formato": [
+   "avulso"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   13,
+   1
+  ],
+  "remuneracao": "por trabalho",
+  "requisitos_q4": [
+   [
+    12
+   ]
+  ],
+  "horario_fixo": false,
+  "tem_evidencia_contratacao": false,
+  "modelo_plano": "servico_avulso"
+ },
+ {
+  "opportunity_id": "RE062",
+  "title": "Aulas particulares",
+  "delivery": "Aula individual ou em pequeno grupo sobre um conteúdo que a pessoa domina; exemplos: matérias escolares, Excel, IA e outras habilidades.",
+  "typical_request": "Preciso de uma aula para aprender fórmulas básicas no Excel.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já domina o conteúdo que vai ensinar.",
+  "scope_limit": "Só conteúdos que você domina; sem prometer aprovação.",
+  "channels": "Pais, estudantes, plataformas de aulas, indicação.",
+  "opportunity_family": "ensino",
+  "anchor_skill_ids": [
+   "COM_EXPLICACAO",
+   "COM_ESCUTA",
+   "COM_ADAPTACAO_LING"
+  ],
+  "aparelho": "celular",
+  "horas_semana": "5 a 10",
+  "video_audio": "obrigatório",
+  "conversar_clientes": "sim",
+  "prospectar": "sim",
+  "formato": [
+   "avulso",
+   "clientes fixos"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   6,
+   8
+  ],
+  "remuneracao": "por trabalho",
+  "requisitos_q4": [
+   [
+    20
+   ]
+  ],
+  "horario_fixo": false,
+  "tem_evidencia_contratacao": true,
+  "modelo_plano": "ensino_consultoria"
+ },
+ {
+  "opportunity_id": "RE067",
+  "title": "Vídeos UGC para marcas",
+  "delivery": "Vídeos curtos de demonstração realista de produto, entregues à marca para divulgação.",
+  "typical_request": "Precisamos de três vídeos mostrando como usar o produto.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já se sente à vontade gravando vídeos e falando para a câmera.",
+  "scope_limit": "Só produtos que você usaria; seguir as regras da marca e da plataforma sobre publicidade.",
+  "channels": "Plataformas de UGC, marcas, agências, prospecção.",
+  "opportunity_family": "video_imagem",
+  "anchor_skill_ids": [
+   "COM_EXPLICACAO",
+   "COM_APRESENTACAO_ORAL"
+  ],
+  "aparelho": "celular",
+  "horas_semana": "até 5",
+  "video_audio": "obrigatório",
+  "conversar_clientes": "sim",
+  "prospectar": "sim",
+  "formato": [
+   "avulso"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   8,
+   18
+  ],
+  "remuneracao": "por trabalho",
+  "requisitos_q4": [
+   [
+    2
+   ]
+  ],
+  "horario_fixo": false,
+  "tem_evidencia_contratacao": true,
+  "modelo_plano": "servico_avulso"
+ },
+ {
+  "opportunity_id": "RE068",
+  "title": "Correção de planilhas com erro",
+  "delivery": "Planilha existente revisada e corrigida quando fórmulas, referências e totais falham.",
+  "typical_request": "Minha planilha está calculando o total errado.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já conhece bem fórmulas de Excel ou Google Sheets.",
+  "scope_limit": "Correção de fórmulas e estrutura, sem decisões financeiras pelo cliente.",
+  "channels": "Indicação, grupos de Excel, plataformas de serviços.",
+  "opportunity_family": "planilhas",
+  "anchor_skill_ids": [
+   "SOL_DIAGNOSTICO",
+   "SOL_REPARO"
+  ],
+  "aparelho": "computador",
+  "horas_semana": "até 5",
+  "video_audio": "não",
+  "conversar_clientes": "sim",
+  "prospectar": "sim",
+  "formato": [
+   "avulso"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   14,
+   13
+  ],
+  "remuneracao": "por trabalho",
+  "requisitos_q4": [
+   [
+    8
+   ]
+  ],
+  "horario_fixo": false,
+  "tem_evidencia_contratacao": false,
+  "modelo_plano": "servico_avulso"
+ },
+ {
+  "opportunity_id": "RE069",
+  "title": "Cadastro de produtos em marketplaces",
+  "delivery": "Pacote fechado de cadastros com fotos, títulos, descrições, preços e variações fornecidos pelo vendedor.",
+  "typical_request": "Tenho 60 produtos para cadastrar na plataforma.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já tem familiaridade com o painel de vendedor do Mercado Livre, da Shopee ou de outro marketplace.",
+  "scope_limit": "Informações e fotos fornecidas pelo cliente; sem acesso à conta além do necessário.",
+  "channels": "Vendedores, lojas pequenas, plataformas de serviços.",
+  "opportunity_family": "operacao_digital",
+  "anchor_skill_ids": [
+   "REA_PRODUCAO",
+   "EST_ORG_INFO"
+  ],
+  "aparelho": "computador",
+  "horas_semana": "5 a 10",
+  "video_audio": "não",
+  "conversar_clientes": "pouco",
+  "prospectar": "sim",
+  "formato": [
+   "avulso",
+   "clientes fixos"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   16,
+   1
+  ],
+  "remuneracao": "por trabalho",
+  "requisitos_q4": [
+   [
+    13
+   ]
+  ],
+  "horario_fixo": false,
+  "tem_evidencia_contratacao": true,
+  "modelo_plano": "servico_avulso"
+ },
+ {
+  "opportunity_id": "RE075",
+  "title": "Suporte de informática no bairro",
+  "delivery": "Ajuda presencial com problemas simples de computador, internet e impressora, restrita ao conhecimento disponível.",
+  "typical_request": "Minha impressora parou de conectar ao computador.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já resolve com facilidade problemas de computador, internet e impressora e pode atender presencialmente.",
+  "scope_limit": "Sem conserto de placas e peças; nunca pedir senhas; backup antes de mexer.",
+  "channels": "Grupos de bairro e condomínio, indicação.",
+  "opportunity_family": "tecnologia_suporte",
+  "anchor_skill_ids": [
+   "SOL_DIAGNOSTICO",
+   "SOL_REPARO"
+  ],
+  "aparelho": "celular",
+  "horas_semana": "até 5",
+  "video_audio": "não",
+  "conversar_clientes": "sim",
+  "prospectar": "sim",
+  "formato": [
+   "avulso"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "presencial",
+  "opcoes_diagnostico": [
+   13,
+   14
+  ],
+  "remuneracao": "por trabalho",
+  "requisitos_q4": [
+   [
+    25
+   ]
+  ],
+  "horario_fixo": false,
+  "tem_evidencia_contratacao": true,
+  "modelo_plano": "presencial"
+ },
+ {
+  "opportunity_id": "RE077",
+  "title": "Configuração do Perfil da Empresa no Google",
+  "delivery": "Criação ou organização de categoria, horário, contato, fotos e dados básicos de um negócio elegível.",
+  "typical_request": "Meu negócio não aparece direito no Google.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já conhece o Perfil da Empresa no Google e suas regras.",
+  "scope_limit": "Informações verdadeiras do negócio; sem comprar avaliações.",
+  "channels": "Negócios de bairro, indicação.",
+  "opportunity_family": "presenca_digital",
+  "anchor_skill_ids": [
+   "EST_ORG_INFO"
+  ],
+  "aparelho": "computador",
+  "horas_semana": "até 5",
+  "video_audio": "não",
+  "conversar_clientes": "sim",
+  "prospectar": "sim",
+  "formato": [
+   "avulso"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   1,
+   13
+  ],
+  "remuneracao": "por trabalho",
+  "requisitos_q4": [
+   [
+    15
+   ]
+  ],
+  "horario_fixo": false,
+  "tem_evidencia_contratacao": false,
+  "modelo_plano": "servico_avulso"
+ },
+ {
+  "opportunity_id": "RE078",
+  "title": "Formatação de trabalhos nas normas ABNT",
+  "delivery": "Trabalho já escrito, formatado conforme as normas aplicáveis e orientações da instituição.",
+  "typical_request": "O TCC está pronto; preciso formatá-lo antes da entrega.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já conhece as normas da ABNT e usa bem o Word ou o Google Docs.",
+  "scope_limit": "Formatação nas normas, sem escrever o conteúdo do trabalho.",
+  "channels": "Faculdades, grupos de estudantes, indicação.",
+  "opportunity_family": "documentos",
+  "anchor_skill_ids": [
+   "EST_ORG_INFO",
+   "REA_PRODUCAO"
+  ],
+  "aparelho": "computador",
+  "horas_semana": "até 5",
+  "video_audio": "não",
+  "conversar_clientes": "pouco",
+  "prospectar": "sim",
+  "formato": [
+   "avulso"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   16,
+   1
+  ],
+  "remuneracao": "por trabalho",
+  "requisitos_q4": [
+   [
+    6
+   ],
+   [
+    7
+   ]
+  ],
+  "horario_fixo": false,
+  "tem_evidencia_contratacao": true,
+  "modelo_plano": "servico_avulso"
+ },
+ {
+  "opportunity_id": "RE079",
+  "title": "Correção de redações para ENEM e vestibular",
+  "delivery": "Redação avaliada conforme os critérios da prova, com comentários concretos de melhoria.",
+  "typical_request": "Quero receber a correção da minha redação com os pontos que preciso melhorar.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já domina os critérios de correção do ENEM e escreve muito bem.",
+  "scope_limit": "Correção e comentários, sem escrever a redação pelo aluno.",
+  "channels": "Grupos de estudo, indicação, estudantes e pais.",
+  "opportunity_family": "ensino",
+  "anchor_skill_ids": [
+   "COM_EXPLICACAO",
+   "COM_COMUNICACAO_ESCRITA",
+   "COM_FEEDBACK"
+  ],
+  "aparelho": "computador",
+  "horas_semana": "5 a 10",
+  "video_audio": "não",
+  "conversar_clientes": "sim",
+  "prospectar": "sim",
+  "formato": [
+   "avulso",
+   "clientes fixos"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   5,
+   6
+  ],
+  "remuneracao": "por trabalho",
+  "requisitos_q4": [
+   [
+    6
+   ],
+   [
+    7
+   ]
+  ],
+  "horario_fixo": false,
+  "tem_evidencia_contratacao": true,
+  "modelo_plano": "servico_avulso"
+ },
+ {
+  "opportunity_id": "RE082",
+  "title": "Digitalização e organização de documentos e recordações",
+  "delivery": "Digitalização, digitação, nomeação e organização de materiais físicos em arquivos digitais.",
+  "typical_request": "Tenho o caderno de receitas da minha avó; queria um arquivo organizado.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já tem um scanner ou um bom aplicativo de digitalização e cuidado com documentos.",
+  "scope_limit": "Sigilo sobre documentos e fotos; devolver os originais em ordem.",
+  "channels": "Famílias, grupos locais, indicação.",
+  "opportunity_family": "memoria",
+  "anchor_skill_ids": [
+   "EST_ORG_INFO",
+   "REA_PRODUCAO"
+  ],
+  "aparelho": "celular",
+  "horas_semana": "5 a 10",
+  "video_audio": "não",
+  "conversar_clientes": "sim",
+  "prospectar": "sim",
+  "formato": [
+   "avulso"
+  ],
+  "investimento": "até R$ 100",
+  "modalidade": "presencial",
+  "opcoes_diagnostico": [
+   1,
+   16
+  ],
+  "remuneracao": "por trabalho",
+  "requisitos_q4": [],
+  "horario_fixo": false,
+  "tem_evidencia_contratacao": true,
+  "modelo_plano": "presencial"
+ },
+ {
+  "opportunity_id": "RE083",
+  "title": "Tradução de textos",
+  "delivery": "Tradução de materiais simples, como currículos, descrições ou textos não juramentados.",
+  "typical_request": "Preciso traduzir meu currículo para inglês.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já domina bem outro idioma, além do português.",
+  "scope_limit": "Só idiomas que você domina; sem tradução juramentada.",
+  "channels": "Plataformas de serviços, indicação.",
+  "opportunity_family": "documentos",
+  "anchor_skill_ids": [
+   "COM_COMUNICACAO_ESCRITA",
+   "COM_ADAPTACAO_LING"
+  ],
+  "aparelho": "computador",
+  "horas_semana": "5 a 10",
+  "video_audio": "não",
+  "conversar_clientes": "pouco",
+  "prospectar": "sim",
+  "formato": [
+   "avulso"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   5,
+   6
+  ],
+  "remuneracao": "por trabalho",
+  "requisitos_q4": [
+   [
+    19
+   ],
+   [
+    6
+   ]
+  ],
+  "horario_fixo": false,
+  "tem_evidencia_contratacao": true,
+  "modelo_plano": "servico_avulso"
+ },
+ {
+  "opportunity_id": "RE084",
+  "title": "Diagramação de e-books e apostilas",
+  "delivery": "Conteúdo já escrito, diagramado em arquivo visualmente organizado com páginas, títulos e imagens.",
+  "typical_request": "Meu e-book está no Word; quero um PDF organizado e bonito.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já sabe usar uma ferramenta de diagramação ou design.",
+  "scope_limit": "Diagramação; o conteúdo e os direitos do texto são do cliente.",
+  "channels": "Professores, criadores, autores, plataformas de serviços.",
+  "opportunity_family": "design_documentos",
+  "anchor_skill_ids": [
+   "CRI_COMPOSICAO",
+   "EST_ORG_INFO"
+  ],
+  "aparelho": "computador",
+  "horas_semana": "5 a 10",
+  "video_audio": "não",
+  "conversar_clientes": "pouco",
+  "prospectar": "sim",
+  "formato": [
+   "avulso"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   9,
+   1
+  ],
+  "remuneracao": "por trabalho",
+  "requisitos_q4": [
+   [
+    1
+   ]
+  ],
+  "horario_fixo": false,
+  "tem_evidencia_contratacao": true,
+  "modelo_plano": "servico_avulso"
+ },
+ {
+  "opportunity_id": "RE085",
+  "title": "Assessoria no dia de festas e casamentos",
+  "delivery": "Coordenação de fornecedores, horários e imprevistos no dia do evento, a partir de um cronograma combinado.",
+  "typical_request": "Quero alguém que cuide de tudo no dia do casamento, para eu não me preocupar.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já tem disponibilidade em fins de semana e alguma experiência com eventos.",
+  "scope_limit": "Não assumir planejamento completo nem contratação de fornecedores sem experiência e acordo escrito.",
+  "channels": "Assessorias e cerimoniais que precisam de reforço, buffets, indicação, grupos de noivas.",
+  "opportunity_family": "eventos",
+  "anchor_skill_ids": [
+   "CMD_COORD_TAREFAS",
+   "CMD_ACOMP_RESP",
+   "CMD_COORD_EVENTO",
+   "CMD_RESPOSTA_IMPREV"
+  ],
+  "aparelho": "celular",
+  "horas_semana": "5 a 10",
+  "video_audio": "não",
+  "conversar_clientes": "sim",
+  "prospectar": "sim",
+  "formato": [
+   "avulso"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "presencial",
+  "opcoes_diagnostico": [
+   17,
+   3
+  ],
+  "remuneracao": "por trabalho",
+  "requisitos_q4": [],
+  "horario_fixo": false,
+  "tem_evidencia_contratacao": true,
+  "modelo_plano": "presencial"
+ },
+ {
+  "opportunity_id": "RE087",
+  "title": "Kit digital personalizado para festas",
+  "delivery": "Conjunto coordenado de convite, tags, etiquetas, toppers e peças digitais para imprimir.",
+  "typical_request": "Quero um kit completo com o mesmo tema do convite.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já sabe usar uma ferramenta de design e preparar arquivos para impressão.",
+  "scope_limit": "Só imagens e fontes com permissão de uso; sem personagens com direitos autorais.",
+  "channels": "Redes sociais, grupos de festas, marketplaces digitais.",
+  "opportunity_family": "festas_design",
+  "anchor_skill_ids": [
+   "CRI_PERSONALIZACAO",
+   "CRI_COMPOSICAO",
+   "CRI_CONCEITUACAO"
+  ],
+  "aparelho": "celular",
+  "horas_semana": "até 5",
+  "video_audio": "não",
+  "conversar_clientes": "sim",
+  "prospectar": "sim",
+  "formato": [
+   "avulso"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   10,
+   9
+  ],
+  "remuneracao": "por trabalho",
+  "requisitos_q4": [
+   [
+    1
+   ]
+  ],
+  "horario_fixo": false,
+  "tem_evidencia_contratacao": true,
+  "modelo_plano": "servico_avulso"
+ },
+ {
+  "opportunity_id": "RE088",
+  "title": "Montagem de vídeo de aniversário, casamento ou viagem",
+  "delivery": "Vídeo curto a partir de fotografias e gravações pessoais, pronto para compartilhar ou guardar.",
+  "typical_request": "Tenho fotos e vídeos da viagem e queria montar uma lembrança de alguns minutos.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já tem prática com algum aplicativo de edição de vídeo.",
+  "scope_limit": "Fotos e músicas com permissão de uso; número de ajustes combinado.",
+  "channels": "Indicação, grupos locais, redes sociais.",
+  "opportunity_family": "memoria",
+  "anchor_skill_ids": [
+   "CRI_PERSONALIZACAO",
+   "CRI_COMPOSICAO",
+   "CRI_NARRATIVA"
+  ],
+  "aparelho": "celular",
+  "horas_semana": "até 5",
+  "video_audio": "não",
+  "conversar_clientes": "sim",
+  "prospectar": "sim",
+  "formato": [
+   "avulso"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   11,
+   10
+  ],
+  "remuneracao": "por trabalho",
+  "requisitos_q4": [
+   [
+    2
+   ]
+  ],
+  "horario_fixo": false,
+  "tem_evidencia_contratacao": true,
+  "modelo_plano": "servico_avulso"
+ },
+ {
+  "opportunity_id": "RE089",
+  "title": "Restauração e melhoria de fotos antigas",
+  "delivery": "Fotos digitalizadas com correções de manchas, riscos, contraste, cor e pequenos defeitos.",
+  "typical_request": "Esta foto dos meus avós está manchada; dá para recuperá-la?",
+  "public_condition": "Essa possibilidade faz mais sentido se você já tem prática com edição de imagens.",
+  "scope_limit": "Melhoria digital da foto, sem garantir resultado em fotos muito danificadas.",
+  "channels": "Famílias, grupos locais, indicação.",
+  "opportunity_family": "memoria",
+  "anchor_skill_ids": [
+   "SOL_REPARO",
+   "CRI_REFINAMENTO"
+  ],
+  "aparelho": "celular",
+  "horas_semana": "até 5",
+  "video_audio": "não",
+  "conversar_clientes": "pouco",
+  "prospectar": "sim",
+  "formato": [
+   "avulso"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   11,
+   14
+  ],
+  "remuneracao": "por trabalho",
+  "requisitos_q4": [
+   [
+    3
+   ]
+  ],
+  "horario_fixo": false,
+  "tem_evidencia_contratacao": true,
+  "modelo_plano": "servico_avulso"
+ },
+ {
+  "opportunity_id": "RE090",
+  "title": "Montagem de álbum digital",
+  "delivery": "Álbum organizado e diagramado com fotos do cliente, pronto para visualizar ou mandar imprimir.",
+  "typical_request": "Tenho fotos do primeiro ano do meu filho; queria transformá-las em um álbum.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já sabe usar uma ferramenta de design ou de diagramação.",
+  "scope_limit": "Fotos fornecidas pelo cliente; álbum digital, sem impressão.",
+  "channels": "Famílias, fotógrafos, indicação.",
+  "opportunity_family": "memoria",
+  "anchor_skill_ids": [
+   "CRI_COMPOSICAO",
+   "CRI_PERSONALIZACAO",
+   "EST_ORG_INFO"
+  ],
+  "aparelho": "celular",
+  "horas_semana": "até 5",
+  "video_audio": "não",
+  "conversar_clientes": "sim",
+  "prospectar": "sim",
+  "formato": [
+   "avulso"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   10,
+   9,
+   1
+  ],
+  "remuneracao": "por trabalho",
+  "requisitos_q4": [
+   [
+    1
+   ]
+  ],
+  "horario_fixo": false,
+  "tem_evidencia_contratacao": false,
+  "modelo_plano": "servico_avulso"
+ },
+ {
+  "opportunity_id": "RE091",
+  "title": "Configuração de celular novo e transferência de arquivos",
+  "delivery": "Configuração assistida do celular, contas, contatos, fotos e aplicativos após backup adequado.",
+  "typical_request": "Comprei um celular novo; preciso transferir WhatsApp, fotos e contatos.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já conhece bem Android ou iPhone e sabe fazer backup e transferência de dados.",
+  "scope_limit": "Nunca pedir senhas; o cliente digita códigos e senhas; backup antes de transferir.",
+  "channels": "Indicação, grupos locais, famílias.",
+  "opportunity_family": "tecnologia_suporte",
+  "anchor_skill_ids": [
+   "REA_SEQUENCIAMENTO",
+   "COM_EXPLICACAO"
+  ],
+  "aparelho": "celular",
+  "horas_semana": "até 5",
+  "video_audio": "não",
+  "conversar_clientes": "sim",
+  "prospectar": "sim",
+  "formato": [
+   "avulso"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "presencial",
+  "opcoes_diagnostico": [
+   13,
+   6
+  ],
+  "remuneracao": "por trabalho",
+  "requisitos_q4": [
+   [
+    25
+   ]
+  ],
+  "horario_fixo": false,
+  "tem_evidencia_contratacao": false,
+  "modelo_plano": "presencial"
+ },
+ {
+  "opportunity_id": "RE092",
+  "title": "Kit de festa imprimível para vender",
+  "delivery": "Kit digital padronizado para uma ocasião, com peças coordenadas para editar ou imprimir.",
+  "typical_request": "Quero um kit pronto de dinossauros para imprimir.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já sabe usar uma ferramenta de design e tem disposição para divulgar um produto digital.",
+  "scope_limit": "Só imagens e fontes com permissão de uso; sem personagens com direitos autorais.",
+  "channels": "Plataformas de produtos digitais, Pinterest, redes sociais.",
+  "opportunity_family": "festas_design",
+  "anchor_skill_ids": [
+   "CRI_COMPOSICAO",
+   "CRI_CONCEITUACAO"
+  ],
+  "aparelho": "celular",
+  "horas_semana": "até 5",
+  "video_audio": "não",
+  "conversar_clientes": "pouco",
+  "prospectar": "sim",
+  "formato": [
+   "produto"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   10,
+   9,
+   19
+  ],
+  "remuneracao": "vendas próprias",
+  "requisitos_q4": [
+   [
+    1
+   ]
+  ],
+  "horario_fixo": false,
+  "tem_evidencia_contratacao": true,
+  "modelo_plano": "produto_digital"
+ },
+ {
+  "opportunity_id": "RE093",
+  "title": "Personal organizer residencial",
+  "delivery": "Organização de espaço da casa com escopo definido, como guarda-roupa, cozinha ou despensa.",
+  "typical_request": "Meu guarda-roupa está desorganizado; preciso de ajuda para separar e arrumar.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já pode atender presencialmente e tem jeito para organizar espaços.",
+  "scope_limit": "Organização de espaço, sem descartar nada sem autorização do cliente.",
+  "channels": "Indicação, condomínios, grupos de bairro.",
+  "opportunity_family": "organizacao_presencial",
+  "anchor_skill_ids": [
+   "EST_PLANEJAMENTO"
+  ],
+  "aparelho": "celular",
+  "horas_semana": "5 a 10",
+  "video_audio": "não",
+  "conversar_clientes": "sim",
+  "prospectar": "sim",
+  "formato": [
+   "avulso"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "presencial",
+  "opcoes_diagnostico": [
+   1,
+   3
+  ],
+  "remuneracao": "por trabalho",
+  "requisitos_q4": [],
+  "horario_fixo": false,
+  "tem_evidencia_contratacao": true,
+  "modelo_plano": "presencial"
+ },
+ {
+  "opportunity_id": "RE094",
+  "title": "Organização de mudança",
+  "delivery": "Apoio na separação e identificação de itens, etapas, caixas e desempacotamento, com escopo limitado.",
+  "typical_request": "Vou me mudar; preciso de ajuda para separar e organizar caixas.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já pode atender presencialmente e tem disposição física para o trabalho.",
+  "scope_limit": "Planejamento e organização; o transporte fica com empresa contratada pelo cliente.",
+  "channels": "Indicação, condomínios, empresas de mudança.",
+  "opportunity_family": "organizacao_presencial",
+  "anchor_skill_ids": [
+   "EST_PLANEJAMENTO",
+   "REA_SEQUENCIAMENTO",
+   "CMD_COORD_TAREFAS"
+  ],
+  "aparelho": "celular",
+  "horas_semana": "5 a 10",
+  "video_audio": "não",
+  "conversar_clientes": "sim",
+  "prospectar": "sim",
+  "formato": [
+   "avulso"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "presencial",
+  "opcoes_diagnostico": [
+   3,
+   17
+  ],
+  "remuneracao": "por trabalho",
+  "requisitos_q4": [],
+  "horario_fixo": false,
+  "tem_evidencia_contratacao": true,
+  "modelo_plano": "presencial"
+ },
+ {
+  "opportunity_id": "RE095",
+  "title": "Recepção ou apoio de evento por diária",
+  "delivery": "Apoio presencial por período definido: receber convidados, conferir lista, orientar e auxiliar a equipe.",
+  "typical_request": "Preciso de duas pessoas por seis horas para receber os convidados.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já tem disponibilidade em fins de semana e gosta de lidar com o público.",
+  "scope_limit": "Função e horário combinados por escrito; sem assumir segurança do evento.",
+  "channels": "Assessorias, buffets, indicação, empresas de eventos.",
+  "opportunity_family": "eventos",
+  "anchor_skill_ids": [
+   "COM_RELACIONAMENTO"
+  ],
+  "aparelho": "celular",
+  "horas_semana": "5 a 10",
+  "video_audio": "não",
+  "conversar_clientes": "sim",
+  "prospectar": "pouco",
+  "formato": [
+   "avulso"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "presencial",
+  "opcoes_diagnostico": [
+   7,
+   17
+  ],
+  "remuneracao": "por trabalho",
+  "requisitos_q4": [],
+  "horario_fixo": false,
+  "tem_evidencia_contratacao": true,
+  "modelo_plano": "presencial"
+ },
+ {
+  "opportunity_id": "RE096",
+  "title": "Assistente virtual para pequenos negócios",
+  "delivery": "Pacote pontual e de escopo definido: organizar agenda, responder e-mails, acompanhar retornos de clientes e fornecedores ou montar planilhas de controle.",
+  "typical_request": "Preciso de alguém por 10 horas este mês para organizar minha agenda e cobrar os retornos dos fornecedores.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já tem facilidade para se organizar e usa bem e-mail, agenda e planilhas online.",
+  "scope_limit": "Escopo e horas definidos por escrito; não assumir funções contábeis, jurídicas ou financeiras sensíveis.",
+  "channels": "Workana, 99Freelas, LinkedIn, indicação, grupos de empreendedores.",
+  "opportunity_family": "assistencia_administrativa",
+  "anchor_skill_ids": [
+   "REA_ORGANIZACAO_TAREFAS",
+   "REA_GESTAO_PENDENCIAS",
+   "CMD_ACOMP_RESP"
+  ],
+  "aparelho": "computador",
+  "horas_semana": "5 a 10",
+  "video_audio": "não",
+  "conversar_clientes": "sim",
+  "prospectar": "sim",
+  "formato": [
+   "clientes fixos"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   15,
+   7,
+   1
+  ],
+  "remuneracao": "por trabalho",
+  "requisitos_q4": [
+   [
+    9
+   ]
+  ],
+  "horario_fixo": false,
+  "tem_evidencia_contratacao": true,
+  "modelo_plano": "clientes_fixos"
+ },
+ {
+  "opportunity_id": "RE097",
+  "title": "Revenda de desapegos e brechó online",
+  "delivery": "Compra, seleção, fotos e venda online de roupas e objetos usados em bom estado.",
+  "typical_request": "Tem essa jaqueta no tamanho M? Faz por quanto?",
+  "public_condition": "Essa possibilidade faz mais sentido se você já pode investir um pouco em peças e tem onde guardá-las.",
+  "scope_limit": "Não comprar itens sem procedência; começar com poucas peças.",
+  "channels": "Enjoei, OLX, Instagram, grupos de WhatsApp e bazares.",
+  "opportunity_family": "revenda",
+  "anchor_skill_ids": [
+   "PIO_DESC_OPORT",
+   "PIO_EXPERIMENTACAO",
+   "PIO_EXPERIMENTO_COMERCIAL"
+  ],
+  "aparelho": "celular",
+  "horas_semana": "5 a 10",
+  "video_audio": "opcional",
+  "conversar_clientes": "pouco",
+  "prospectar": "sim",
+  "formato": [
+   "produto"
+  ],
+  "investimento": "até R$ 500",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   19,
+   18
+  ],
+  "remuneracao": "vendas próprias",
+  "requisitos_q4": [
+   [
+    13,
+    11
+   ]
+  ],
+  "horario_fixo": false,
+  "tem_evidencia_contratacao": false,
+  "modelo_plano": "produto_fisico"
+ },
+ {
+  "opportunity_id": "RE098",
+  "title": "Otimização de anúncios em marketplaces",
+  "delivery": "Revisão de anúncios que já estão no ar: títulos, fotos, descrições e preço, com ajustes testados para aumentar as vendas.",
+  "typical_request": "Meus anúncios têm visita, mas quase não vendem. Você revisa os 20 principais?",
+  "public_condition": "Essa possibilidade faz mais sentido se você já conhece como funcionam os anúncios e a busca do Mercado Livre, da Shopee ou da Amazon.",
+  "scope_limit": "Não prometer aumento de vendas; trabalhar com pacote fechado de anúncios.",
+  "channels": "Workana, grupos de vendedores de marketplace, indicação.",
+  "opportunity_family": "marketplace",
+  "anchor_skill_ids": [
+   "SOL_DIAGNOSTICO",
+   "SOL_OTIMIZACAO_FUNC",
+   "PIO_EXPERIMENTACAO"
+  ],
+  "aparelho": "computador",
+  "horas_semana": "até 5",
+  "video_audio": "não",
+  "conversar_clientes": "sim",
+  "prospectar": "sim",
+  "formato": [
+   "avulso"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   14,
+   19,
+   20
+  ],
+  "remuneracao": "por trabalho",
+  "requisitos_q4": [
+   [
+    13
+   ]
+  ],
+  "horario_fixo": false,
+  "tem_evidencia_contratacao": true,
+  "modelo_plano": "servico_avulso"
+ },
+ {
+  "opportunity_id": "RE099",
+  "title": "Pequenos reparos domésticos",
+  "delivery": "Consertos simples em casa: fixar prateleiras e quadros, regular portas e gavetas, trocar torneiras, sifões e vedações.",
+  "typical_request": "Preciso fixar duas prateleiras e trocar a torneira da cozinha.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já sabe fazer pequenos reparos com segurança e tem ferramentas básicas.",
+  "scope_limit": "Não fazer instalação elétrica, de gás ou estrutural que exija habilitação ou responsável técnico.",
+  "channels": "GetNinjas, indicação, grupos de bairro e de condomínio.",
+  "opportunity_family": "casa_reparos",
+  "anchor_skill_ids": [
+   "SOL_DIAGNOSTICO",
+   "SOL_REPARO"
+  ],
+  "aparelho": "celular",
+  "horas_semana": "5 a 10",
+  "video_audio": "não",
+  "conversar_clientes": "sim",
+  "prospectar": "sim",
+  "formato": [
+   "avulso"
+  ],
+  "investimento": "até R$ 500",
+  "modalidade": "presencial",
+  "opcoes_diagnostico": [
+   13,
+   14
+  ],
+  "remuneracao": "por trabalho",
+  "requisitos_q4": [
+   [
+    24
+   ]
+  ],
+  "horario_fixo": false,
+  "tem_evidencia_contratacao": true,
+  "modelo_plano": "presencial"
+ },
+ {
+  "opportunity_id": "RE100",
+  "title": "Montagem de móveis",
+  "delivery": "Montagem de móveis comprados prontos para montar, seguindo o manual, com fixação e conferência final.",
+  "typical_request": "Comprei um guarda-roupa de 6 portas e preciso montar no sábado.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já sabe montar móveis seguindo o manual e tem ferramentas básicas.",
+  "scope_limit": "Fixação em parede só com material adequado; não fazer marcenaria sob medida.",
+  "channels": "GetNinjas, lojas de móveis, indicação, grupos de bairro.",
+  "opportunity_family": "casa_reparos",
+  "anchor_skill_ids": [
+   "REA_SEQUENCIAMENTO",
+   "SOL_ADAPT_FUNCIONAL"
+  ],
+  "aparelho": "celular",
+  "horas_semana": "5 a 10",
+  "video_audio": "não",
+  "conversar_clientes": "sim",
+  "prospectar": "sim",
+  "formato": [
+   "avulso"
+  ],
+  "investimento": "até R$ 500",
+  "modalidade": "presencial",
+  "opcoes_diagnostico": [
+   13,
+   16
+  ],
+  "remuneracao": "por trabalho",
+  "requisitos_q4": [
+   [
+    24
+   ]
+  ],
+  "horario_fixo": false,
+  "tem_evidencia_contratacao": true,
+  "modelo_plano": "presencial"
+ },
+ {
+  "opportunity_id": "RE103",
+  "title": "Cestas e kits de presente por encomenda",
+  "delivery": "Montagem de cestas e kits de presente personalizados para datas comemorativas, com itens comprados prontos.",
+  "typical_request": "Quero uma cesta de café da manhã para minha mãe no domingo, até R$ 150.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já pode investir um pouco em itens e embalagens a cada pedido.",
+  "scope_limit": "Usar itens industrializados ou de fornecedores regularizados; produzir alimentos próprios exige cumprir regras sanitárias.",
+  "channels": "Instagram, WhatsApp, indicação; picos em datas comemorativas.",
+  "opportunity_family": "presentes_encomenda",
+  "anchor_skill_ids": [
+   "CRI_PERSONALIZACAO",
+   "CRI_COMPOSICAO"
+  ],
+  "aparelho": "celular",
+  "horas_semana": "até 5",
+  "video_audio": "não",
+  "conversar_clientes": "sim",
+  "prospectar": "sim",
+  "formato": [
+   "produto"
+  ],
+  "investimento": "até R$ 500",
+  "modalidade": "presencial",
+  "opcoes_diagnostico": [
+   10,
+   9
+  ],
+  "remuneracao": "vendas próprias",
+  "requisitos_q4": [],
+  "horario_fixo": false,
+  "tem_evidencia_contratacao": true,
+  "modelo_plano": "presencial"
+ },
+ {
+  "opportunity_id": "RE104",
+  "title": "Ajustes e pequenos consertos de roupas",
+  "delivery": "Bainhas, ajustes de cintura, troca de zíper e pequenos consertos em roupas.",
+  "typical_request": "Comprei uma calça pela internet e preciso fazer a barra e ajustar a cintura.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já sabe costurar e tem acesso a uma máquina de costura.",
+  "scope_limit": "Começar por ajustes simples; não aceitar peças delicadas sem prática.",
+  "channels": "Indicação, grupos de bairro e condomínio, GetNinjas.",
+  "opportunity_family": "reparos_roupas",
+  "anchor_skill_ids": [
+   "SOL_REPARO",
+   "CRI_PERSONALIZACAO"
+  ],
+  "aparelho": "celular",
+  "horas_semana": "5 a 10",
+  "video_audio": "não",
+  "conversar_clientes": "sim",
+  "prospectar": "sim",
+  "formato": [
+   "avulso"
+  ],
+  "investimento": "até R$ 500",
+  "modalidade": "presencial",
+  "opcoes_diagnostico": [
+   10,
+   16
+  ],
+  "remuneracao": "por trabalho",
+  "requisitos_q4": [
+   [
+    23
+   ]
+  ],
+  "horario_fixo": false,
+  "tem_evidencia_contratacao": true,
+  "modelo_plano": "presencial"
+ },
+ {
+  "opportunity_id": "RE105",
+  "title": "Organização de feiras e bazares em condomínios",
+  "delivery": "Organização de feiras ou bazares de moradores e expositores em condomínios: autorização, espaço, expositores, divulgação e o dia do evento.",
+  "typical_request": "Queremos fazer um bazar no salão de festas no próximo mês. Você organiza?",
+  "public_condition": "Essa possibilidade faz mais sentido se você já tem facilidade para negociar com síndicos e reunir expositores.",
+  "scope_limit": "Seguir as regras da convenção do condomínio e combinar por escrito taxas e destinação do dinheiro.",
+  "channels": "Síndicos e administradoras, grupos de moradores, expositores de feiras da região.",
+  "opportunity_family": "eventos_comunitarios",
+  "anchor_skill_ids": [
+   "CMD_COORD_TAREFAS",
+   "CMD_COORD_EVENTO",
+   "PIO_DESC_OPORT"
+  ],
+  "aparelho": "celular",
+  "horas_semana": "5 a 10",
+  "video_audio": "não",
+  "conversar_clientes": "sim",
+  "prospectar": "sim",
+  "formato": [
+   "avulso"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "presencial",
+  "opcoes_diagnostico": [
+   17,
+   19
+  ],
+  "remuneracao": "por trabalho",
+  "requisitos_q4": [],
+  "horario_fixo": false,
+  "tem_evidencia_contratacao": true,
+  "modelo_plano": "presencial"
+ },
+ {
+  "opportunity_id": "RE106",
+  "title": "Coordenação de equipe de apoio para eventos",
+  "delivery": "Liderar, por diária, a equipe de apoio de um evento (garçons, recepção e auxiliares) contratada e paga pelo buffet ou pela assessoria: distribuir funções, acompanhar e resolver faltas no dia.",
+  "typical_request": "Temos um casamento de 200 convidados no sábado e precisamos de alguém para coordenar a equipe de salão.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já trabalhou em eventos e tem contato com buffets ou assessorias que contratam líderes de equipe.",
+  "scope_limit": "Não contratar nem pagar a equipe em nome próprio: isso cria custo antecipado e responsabilidade trabalhista e civil sobre terceiros. Se o cliente pedir que você monte a equipe, cada pessoa precisa ser contratada e paga diretamente por ele, com acordo escrito. Trabalho recorrente para o mesmo contratante pode gerar vínculo de emprego.",
+  "channels": "Buffets, assessorias e casas de festa; indicação depois de trabalhar em eventos.",
+  "opportunity_family": "eventos",
+  "anchor_skill_ids": [
+   "CMD_ORG_EQUIPE",
+   "CMD_DELEGACAO",
+   "CMD_SUPERVISAO",
+   "CMD_COORD_TAREFAS",
+   "CMD_ACOMP_RESP"
+  ],
+  "aparelho": "celular",
+  "horas_semana": "5 a 10",
+  "video_audio": "não",
+  "conversar_clientes": "sim",
+  "prospectar": "sim",
+  "formato": [
+   "avulso"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "presencial",
+  "opcoes_diagnostico": [
+   17,
+   15
+  ],
+  "remuneracao": "por trabalho",
+  "requisitos_q4": [],
+  "horario_fixo": false,
+  "tem_evidencia_contratacao": true,
+  "modelo_plano": "presencial"
+ },
+ {
+  "opportunity_id": "RE107",
+  "title": "Apoio operacional a workshops, aulas e eventos online",
+  "delivery": "Cuidar da operação de uma aula, workshop ou evento online, por sessão: preparar a sala, receber participantes, organizar o chat e as salas de grupo e resolver problemas de acesso enquanto o palestrante conduz.",
+  "typical_request": "Vou dar um workshop de 3 horas no Zoom para 80 pessoas e preciso de alguém cuidando da sala.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já usa com segurança Zoom, Google Meet ou Teams.",
+  "scope_limit": "Combinar por sessão o que está incluído; não assumir conteúdo, vendas nem gravação profissional.",
+  "channels": "Workana, Fiverr, comunidades de professores e mentores, indicação.",
+  "opportunity_family": "eventos_online",
+  "anchor_skill_ids": [
+   "CMD_CONDUCAO_REUNIAO",
+   "CMD_COORD_TAREFAS",
+   "CMD_COORD_EVENTO",
+   "PIO_ADAPTACAO"
+  ],
+  "aparelho": "computador",
+  "horas_semana": "até 5",
+  "video_audio": "opcional",
+  "conversar_clientes": "sim",
+  "prospectar": "sim",
+  "formato": [
+   "avulso"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   17,
+   13,
+   15
+  ],
+  "remuneracao": "por trabalho",
+  "requisitos_q4": [
+   [
+    17
+   ]
+  ],
+  "horario_fixo": false,
+  "tem_evidencia_contratacao": true,
+  "modelo_plano": "servico_avulso"
+ },
+ {
+  "opportunity_id": "RE108",
+  "title": "Assistente de lançamento de cursos online",
+  "delivery": "Cuidar das tarefas operacionais de um lançamento, do cronograma até a abertura das vendas: datas, materiais, plataformas e cobrança de entregas das pessoas envolvidas. Contratado por lançamento.",
+  "typical_request": "Vou lançar meu curso em 30 dias e preciso de alguém que organize tudo e cobre os prazos.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já tem facilidade para organizar prazos e conhece ferramentas como Hotmart, Kiwify ou Canva.",
+  "scope_limit": "Escopo por lançamento, definido por escrito; não assumir anúncios pagos, textos de venda ou estratégia.",
+  "channels": "Workana, comunidades de produtores de cursos, indicação.",
+  "opportunity_family": "eventos_online",
+  "anchor_skill_ids": [
+   "CMD_COORD_TAREFAS",
+   "CMD_ACOMP_RESP",
+   "REA_EXECUCAO_PRAZO"
+  ],
+  "aparelho": "computador",
+  "horas_semana": "5 a 10",
+  "video_audio": "não",
+  "conversar_clientes": "sim",
+  "prospectar": "sim",
+  "formato": [
+   "avulso"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   15,
+   17
+  ],
+  "remuneracao": "por trabalho",
+  "requisitos_q4": [
+   [
+    9
+   ]
+  ],
+  "horario_fixo": false,
+  "tem_evidencia_contratacao": true,
+  "modelo_plano": "servico_avulso"
+ },
+ {
+  "opportunity_id": "RE109",
+  "title": "Pesquisa e montagem de listas de potenciais clientes",
+  "delivery": "Pesquisar e entregar, por lote, uma lista organizada de empresas que se encaixam no perfil pedido, com dados públicos de contato verificados.",
+  "typical_request": "Preciso de uma lista de 100 clínicas odontológicas de Curitiba com site e telefone comercial.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já sabe pesquisar na internet e organizar dados em planilhas.",
+  "scope_limit": "Não comprar nem vender bases de dados pessoais; seguir a LGPD; preço e volume combinados por lote.",
+  "channels": "Workana, 99Freelas, agências de marketing.",
+  "opportunity_family": "pesquisa_organização",
+  "anchor_skill_ids": [
+   "EST_PESQUISA_APLICADA",
+   "EST_ORG_INFO",
+   "PIO_DESC_OPORT"
+  ],
+  "aparelho": "computador",
+  "horas_semana": "até 5",
+  "video_audio": "não",
+  "conversar_clientes": "pouco",
+  "prospectar": "sim",
+  "formato": [
+   "avulso"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   2,
+   19,
+   1
+  ],
+  "remuneracao": "por trabalho",
+  "requisitos_q4": [
+   [
+    9
+   ]
+  ],
+  "horario_fixo": false,
+  "tem_evidencia_contratacao": true,
+  "modelo_plano": "servico_avulso"
+ },
+ {
+  "opportunity_id": "RE101",
+  "title": "Atendimento ao cliente por WhatsApp e chat para lojas online",
+  "delivery": "Responder clientes de lojas online em horários combinados: dúvidas, acompanhamento de pedidos, trocas e atrasos.",
+  "typical_request": "Preciso de alguém para responder o WhatsApp da loja das 9h às 13h.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já tem disponibilidade em horários fixos e escreve com clareza.",
+  "scope_limit": "Seguir as políticas da loja; não prometer prazos ou reembolsos sem autorização.",
+  "channels": "Workana, grupos de lojistas, indicação.",
+  "opportunity_family": "atendimento_vendas",
+  "anchor_skill_ids": [
+   "COM_COMUNICACAO_ESCRITA",
+   "COM_ESCUTA",
+   "CS_REA_COM_04",
+   "CS_COM_SOL_05",
+   "REA_GESTAO_PENDENCIAS"
+  ],
+  "aparelho": "celular",
+  "horas_semana": "mais de 10",
+  "video_audio": "não",
+  "conversar_clientes": "sim",
+  "prospectar": "pouco",
+  "formato": [
+   "clientes fixos"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   7,
+   15
+  ],
+  "remuneracao": "por trabalho",
+  "requisitos_q4": [
+   [
+    12
+   ]
+  ],
+  "horario_fixo": true,
+  "tem_evidencia_contratacao": true,
+  "modelo_plano": "clientes_fixos"
+ },
+ {
+  "opportunity_id": "RE102",
+  "title": "Prospecção e agendamento de reuniões para pequenas empresas",
+  "delivery": "Contato com empresas indicadas pelo contratante por WhatsApp, e-mail ou telefone, para qualificar interessados e agendar reuniões de venda.",
+  "typical_request": "Preciso de alguém para fazer 30 contatos por dia e agendar reuniões para a minha agência.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já se sente à vontade abordando desconhecidos e aceita ganhar parte por comissão.",
+  "scope_limit": "Combinar por escrito como é a remuneração; evitar contratos só de comissão sem lista de contatos fornecida.",
+  "channels": "Workana, LinkedIn, agências de marketing.",
+  "opportunity_family": "atendimento_vendas",
+  "anchor_skill_ids": [
+   "COM_PERGUNTAS",
+   "COM_PERSUASAO",
+   "PIO_DESC_OPORT"
+  ],
+  "aparelho": "celular",
+  "horas_semana": "5 a 10",
+  "video_audio": "não",
+  "conversar_clientes": "sim",
+  "prospectar": "sim",
+  "formato": [
+   "clientes fixos"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   18,
+   19
+  ],
+  "remuneracao": "comissão",
+  "requisitos_q4": [],
+  "horario_fixo": false,
+  "tem_evidencia_contratacao": true,
+  "modelo_plano": "comissao"
+ },
+ {
+  "opportunity_id": "RE071",
+  "title": "Site de uma página para profissionais",
+  "delivery": "Uma página simples com serviços, fotos e contato, feita em ferramentas prontas como Wix, Canva Sites ou Google Sites.",
+  "typical_request": "Quero um site simples para mandar para os meus clientes.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já montou alguma página em ferramentas prontas, como Wix, Canva ou Google Sites.",
+  "scope_limit": "Sem programação sob medida; sem prometer posição no Google; domínio e hospedagem pagos pelo cliente.",
+  "channels": "Profissionais autônomos, indicação, Workana.",
+  "opportunity_family": "presenca_digital",
+  "anchor_skill_ids": [
+   "CRI_COMPOSICAO"
+  ],
+  "aparelho": "computador",
+  "horas_semana": "até 5",
+  "video_audio": "não",
+  "conversar_clientes": "sim",
+  "prospectar": "sim",
+  "formato": [
+   "avulso"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   9,
+   13,
+   20
+  ],
+  "remuneracao": "por trabalho",
+  "requisitos_q4": [
+   [
+    5
+   ]
+  ],
+  "horario_fixo": false,
+  "tem_evidencia_contratacao": true,
+  "modelo_plano": "servico_avulso"
+ },
+ {
+  "opportunity_id": "RE057",
+  "title": "Automações simples sem programar",
+  "delivery": "Fazer tarefas repetidas acontecerem sozinhas, como um formulário que preenche a planilha e manda e-mail.",
+  "typical_request": "Toda inscrição eu copio à mão para a planilha. Tem como automatizar?",
+  "public_condition": "Essa possibilidade faz mais sentido se você já usa Google Forms, planilhas e alguma ferramenta de automação, como Zapier ou Make.",
+  "scope_limit": "Sem acesso a dados sensíveis sem autorização por escrito; documentar o que foi automatizado.",
+  "channels": "Pequenos negócios, profissionais autônomos, Workana.",
+  "opportunity_family": "tecnologia_suporte",
+  "anchor_skill_ids": [
+   "SOL_MELHORIA_PROCESSO"
+  ],
+  "aparelho": "computador",
+  "horas_semana": "até 5",
+  "video_audio": "não",
+  "conversar_clientes": "sim",
+  "prospectar": "sim",
+  "formato": [
+   "avulso"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   14,
+   20,
+   13
+  ],
+  "remuneracao": "por trabalho",
+  "requisitos_q4": [
+   [
+    10
+   ]
+  ],
+  "horario_fixo": false,
+  "tem_evidencia_contratacao": true,
+  "modelo_plano": "servico_avulso"
+ },
+ {
+  "opportunity_id": "RE011",
+  "title": "Modelo pronto no Notion para vender",
+  "delivery": "Um sistema pronto no Notion para organizar clientes, tarefas e prazos, vendido para muitas pessoas.",
+  "typical_request": "Quero um sistema pronto no Notion para controlar meus clientes e entregas.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já usa o Notion para se organizar.",
+  "scope_limit": "Venda de produto pronto; suporte limitado ao uso do modelo.",
+  "channels": "Comunidades de freelancers, Instagram, lojas de templates.",
+  "opportunity_family": "produtos_digitais",
+  "anchor_skill_ids": [
+   "REA_ORGANIZACAO_TAREFAS",
+   "EST_ORG_INFO"
+  ],
+  "aparelho": "computador",
+  "horas_semana": "até 5",
+  "video_audio": "não",
+  "conversar_clientes": "pouco",
+  "prospectar": "sim",
+  "formato": [
+   "produto"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   1,
+   3,
+   19
+  ],
+  "remuneracao": "vendas próprias",
+  "requisitos_q4": [
+   [
+    10
+   ]
+  ],
+  "horario_fixo": false,
+  "tem_evidencia_contratacao": false,
+  "modelo_plano": "produto_digital"
+ },
+ {
+  "opportunity_id": "RE072",
+  "title": "Modelos de posts no Canva para vender",
+  "delivery": "Pacotes de modelos de posts ou stories no Canva, para outras pessoas editarem.",
+  "typical_request": "Procuro modelos de posts prontos para a minha loja de roupas.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já cria artes bonitas no Canva.",
+  "scope_limit": "Respeitar as regras de licença do Canva para modelos vendidos.",
+  "channels": "Instagram, Pinterest, Hotmart, lojas de templates.",
+  "opportunity_family": "produtos_digitais",
+  "anchor_skill_ids": [
+   "CRI_COMPOSICAO"
+  ],
+  "aparelho": "celular",
+  "horas_semana": "até 5",
+  "video_audio": "não",
+  "conversar_clientes": "pouco",
+  "prospectar": "sim",
+  "formato": [
+   "produto"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   9,
+   12,
+   19
+  ],
+  "remuneracao": "vendas próprias",
+  "requisitos_q4": [
+   [
+    1
+   ]
+  ],
+  "horario_fixo": false,
+  "tem_evidencia_contratacao": false,
+  "modelo_plano": "produto_digital"
+ },
+ {
+  "opportunity_id": "RE065",
+  "title": "E-book prático",
+  "delivery": "Um e-book curto que ensina algo útil, como receitas, o roteiro de uma cidade ou um passo a passo.",
+  "typical_request": "Procuro um guia de Gramado com os lugares que valem a pena.",
+  "public_condition": "Essa possibilidade faz mais sentido se você domina um assunto prático e escreve com clareza.",
+  "scope_limit": "Sem conteúdo de saúde, finanças ou direito que exija profissional habilitado.",
+  "channels": "Instagram, Pinterest, Hotmart, Kiwify.",
+  "opportunity_family": "produtos_digitais",
+  "anchor_skill_ids": [
+   "COM_COMUNICACAO_ESCRITA"
+  ],
+  "aparelho": "computador",
+  "horas_semana": "até 5",
+  "video_audio": "não",
+  "conversar_clientes": "pouco",
+  "prospectar": "sim",
+  "formato": [
+   "produto"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   5,
+   6,
+   2
+  ],
+  "remuneracao": "vendas próprias",
+  "requisitos_q4": [
+   [
+    20
+   ],
+   [
+    1,
+    6
+   ]
+  ],
+  "horario_fixo": false,
+  "tem_evidencia_contratacao": false,
+  "modelo_plano": "produto_digital"
+ },
+ {
+  "opportunity_id": "RE064",
+  "title": "Minicurso gravado",
+  "delivery": "Um curso curto gravado sobre algo prático que você sabe fazer, vendido pela internet.",
+  "typical_request": "Procuro um curso rápido de bolo no pote para começar a vender.",
+  "public_condition": "Essa possibilidade faz mais sentido se você domina algo prático e se sente à vontade para gravar explicando.",
+  "scope_limit": "Sem prometer resultado financeiro ao aluno.",
+  "channels": "Hotmart, Kiwify, Instagram, YouTube.",
+  "opportunity_family": "produtos_digitais",
+  "anchor_skill_ids": [
+   "COM_EXPLICACAO"
+  ],
+  "aparelho": "computador",
+  "horas_semana": "5 a 10",
+  "video_audio": "obrigatório",
+  "conversar_clientes": "pouco",
+  "prospectar": "sim",
+  "formato": [
+   "produto"
+  ],
+  "investimento": "até R$ 100",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   6,
+   8
+  ],
+  "remuneracao": "vendas próprias",
+  "requisitos_q4": [
+   [
+    20
+   ],
+   [
+    2
+   ]
+  ],
+  "horario_fixo": false,
+  "tem_evidencia_contratacao": false,
+  "modelo_plano": "produto_digital"
+ },
+ {
+  "opportunity_id": "RE086",
+  "title": "Achadinhos como afiliado",
+  "delivery": "Divulgar produtos de lojas como Shopee e Amazon nas redes e ganhar comissão por cada venda feita pelo seu link.",
+  "typical_request": "Achei um organizador de gaveta por R$ 19 que resolveu minha cozinha — link na bio.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já tem o hábito de garimpar ofertas e postar nas redes com frequência.",
+  "scope_limit": "Ganho depende de construir público: leva meses. Indicar sempre que o link é de afiliado.",
+  "channels": "Instagram, TikTok, grupos de ofertas.",
+  "opportunity_family": "vendas_online",
+  "anchor_skill_ids": [
+   "PIO_DESC_OPORT"
+  ],
+  "aparelho": "celular",
+  "horas_semana": "5 a 10",
+  "video_audio": "opcional",
+  "conversar_clientes": "pouco",
+  "prospectar": "não",
+  "formato": [
+   "produto"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   19,
+   12,
+   18
+  ],
+  "remuneracao": "comissão",
+  "requisitos_q4": [
+   [
+    11
+   ]
+  ],
+  "horario_fixo": false,
+  "tem_evidencia_contratacao": false,
+  "modelo_plano": "comissao"
+ },
+ {
+  "opportunity_id": "PG001",
+  "title": "Redes sociais para pequenos negócios",
+  "delivery": "Posts e stories prontos e publicados no Instagram de um negócio pequeno, num pacote fechado por mês (por exemplo, 12 posts e 8 stories).",
+  "typical_request": "Não tenho tempo de postar. Preciso de alguém que cuide do meu Instagram.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já usa o Instagram com frequência e sabe criar posts no Canva ou em outro aplicativo.",
+  "scope_limit": "Não prometer vendas nem seguidores; anúncios pagos só se combinados à parte; escopo do pacote por escrito.",
+  "channels": "Negócios do bairro, indicação, Workana, Instagram.",
+  "opportunity_family": "redes_sociais",
+  "anchor_skill_ids": [
+   "CRI_COMPOSICAO",
+   "CRI_NARRATIVA"
+  ],
+  "aparelho": "celular",
+  "horas_semana": "5 a 10",
+  "video_audio": "opcional",
+  "conversar_clientes": "sim",
+  "prospectar": "sim",
+  "formato": [
+   "clientes fixos"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   12,
+   9,
+   5
+  ],
+  "remuneracao": "por trabalho",
+  "requisitos_q4": [
+   [
+    1
+   ]
+  ],
+  "horario_fixo": false,
+  "tem_evidencia_contratacao": true,
+  "modelo_plano": "clientes_fixos"
+ },
+ {
+  "opportunity_id": "PG002",
+  "title": "Secretária de agenda por WhatsApp para autônomos",
+  "delivery": "Responder pedidos de horário, marcar, confirmar e remarcar atendimentos de um profissional autônomo pelo WhatsApp dele.",
+  "typical_request": "Perco cliente porque não consigo responder o WhatsApp enquanto atendo.",
+  "public_condition": "Essa possibilidade faz mais sentido se você responde mensagens com rapidez e tem facilidade para organizar horários.",
+  "scope_limit": "Para profissionais de saúde, não fazer triagem nem orientação: só agenda. Horário de resposta combinado por escrito.",
+  "channels": "Indicação, grupos de profissionais, Workana.",
+  "opportunity_family": "atendimento_vendas",
+  "anchor_skill_ids": [
+   "REA_GESTAO_PENDENCIAS",
+   "REA_ORGANIZACAO_TAREFAS"
+  ],
+  "aparelho": "celular",
+  "horas_semana": "5 a 10",
+  "video_audio": "não",
+  "conversar_clientes": "sim",
+  "prospectar": "sim",
+  "formato": [
+   "clientes fixos"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   15,
+   7
+  ],
+  "remuneracao": "por trabalho",
+  "requisitos_q4": [
+   [
+    9
+   ]
+  ],
+  "horario_fixo": true,
+  "tem_evidencia_contratacao": true,
+  "modelo_plano": "clientes_fixos"
+ },
+ {
+  "opportunity_id": "PG003",
+  "title": "Legendas e textos para posts",
+  "delivery": "Escrever as legendas dos posts de um negócio ou profissional, no tom da marca, em pacote mensal ou por lote.",
+  "typical_request": "Eu faço as artes, mas não sei o que escrever na legenda.",
+  "public_condition": "Essa possibilidade faz mais sentido se você escreve bem e gosta de adaptar o texto ao jeito de falar de cada marca.",
+  "scope_limit": "Não prometer engajamento; o cliente aprova antes de publicar.",
+  "channels": "Workana, Instagram, indicação de quem faz social media.",
+  "opportunity_family": "redes_sociais",
+  "anchor_skill_ids": [
+   "COM_COMUNICACAO_ESCRITA"
+  ],
+  "aparelho": "celular",
+  "horas_semana": "até 5",
+  "video_audio": "não",
+  "conversar_clientes": "sim",
+  "prospectar": "sim",
+  "formato": [
+   "avulso",
+   "clientes fixos"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   5,
+   12
+  ],
+  "remuneracao": "por trabalho",
+  "requisitos_q4": [
+   [
+    11
+   ]
+  ],
+  "horario_fixo": false,
+  "tem_evidencia_contratacao": true,
+  "modelo_plano": "servico_avulso"
+ },
+ {
+  "opportunity_id": "PG004",
+  "title": "Gestão de grupos e comunidades online",
+  "delivery": "Cuidar de grupos de WhatsApp ou Telegram de um curso, marca ou comunidade: boas-vindas, avisos, respostas e regras.",
+  "typical_request": "Meu grupo de alunas tem 300 pessoas e eu não dou conta de responder.",
+  "public_condition": "Essa possibilidade faz mais sentido se você participa de grupos com frequência e tem paciência para responder pessoas.",
+  "scope_limit": "Seguir as regras definidas pelo dono do grupo; não divulgar dados dos membros.",
+  "channels": "Infoprodutores, Workana, indicação.",
+  "opportunity_family": "atendimento_vendas",
+  "anchor_skill_ids": [
+   "COM_RELACIONAMENTO",
+   "COM_FACILITACAO"
+  ],
+  "aparelho": "celular",
+  "horas_semana": "5 a 10",
+  "video_audio": "não",
+  "conversar_clientes": "sim",
+  "prospectar": "sim",
+  "formato": [
+   "clientes fixos"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   7,
+   17,
+   12
+  ],
+  "remuneracao": "por trabalho",
+  "requisitos_q4": [],
+  "horario_fixo": false,
+  "tem_evidencia_contratacao": true,
+  "modelo_plano": "clientes_fixos"
+ },
+ {
+  "opportunity_id": "PG005",
+  "title": "Locução e narração de áudios",
+  "delivery": "Gravar narrações curtas, depoimentos, mensagens de espera e áudios de vídeos, com boa voz e sem ruído.",
+  "typical_request": "Preciso de uma voz feminina para narrar um vídeo de 2 minutos.",
+  "public_condition": "Essa possibilidade faz mais sentido se você tem uma voz agradável, lê com naturalidade e consegue gravar num lugar silencioso.",
+  "scope_limit": "Projetos com exigência de estúdio ficam fora até haver equipamento.",
+  "channels": "Workana, 99Freelas, Fiverr.",
+  "opportunity_family": "video_imagem",
+  "anchor_skill_ids": [
+   "COM_APRESENTACAO_ORAL"
+  ],
+  "aparelho": "celular",
+  "horas_semana": "até 5",
+  "video_audio": "obrigatório",
+  "conversar_clientes": "pouco",
+  "prospectar": "sim",
+  "formato": [
+   "avulso"
+  ],
+  "investimento": "até R$ 100",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   8,
+   6
+  ],
+  "remuneracao": "por trabalho",
+  "requisitos_q4": [],
+  "horario_fixo": false,
+  "tem_evidencia_contratacao": true,
+  "modelo_plano": "servico_avulso"
+ },
+ {
+  "opportunity_id": "PG006",
+  "title": "Suporte a alunos de cursos online",
+  "delivery": "Responder dúvidas de acesso e uso da plataforma, acompanhar pedidos e encaminhar o que for de conteúdo, para um curso online.",
+  "typical_request": "Meus alunos mandam mensagem o dia todo e eu preciso de alguém no suporte.",
+  "public_condition": "Essa possibilidade faz mais sentido se você explica as coisas com paciência e se vira bem com aplicativos e plataformas.",
+  "scope_limit": "Não responder sobre conteúdo técnico do curso sem orientação do professor; seguir política de reembolso do cliente.",
+  "channels": "Workana, comunidades de infoprodutores.",
+  "opportunity_family": "atendimento_vendas",
+  "anchor_skill_ids": [
+   "COM_EXPLICACAO",
+   "COM_ESCUTA"
+  ],
+  "aparelho": "celular",
+  "horas_semana": "5 a 10",
+  "video_audio": "não",
+  "conversar_clientes": "sim",
+  "prospectar": "pouco",
+  "formato": [
+   "clientes fixos"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   7,
+   6,
+   13
+  ],
+  "remuneracao": "por trabalho",
+  "requisitos_q4": [
+   [
+    16
+   ]
+  ],
+  "horario_fixo": true,
+  "tem_evidencia_contratacao": true,
+  "modelo_plano": "clientes_fixos"
+ },
+ {
+  "opportunity_id": "PG007",
+  "title": "Pesquisa e compra de presentes por encomenda (personal shopper online)",
+  "delivery": "Pesquisar, sugerir e comprar presentes ou produtos online para quem não tem tempo, dentro do orçamento combinado.",
+  "typical_request": "Preciso de um presente de até R$ 150 para minha sogra, entregue até sexta.",
+  "public_condition": "Essa possibilidade faz mais sentido se você gosta de pesquisar produtos e tem bom olho para escolher presentes.",
+  "scope_limit": "Compra feita com o dinheiro do cliente, com comprovante; sem adiantar dinheiro próprio.",
+  "channels": "Instagram, indicação, GetNinjas.",
+  "opportunity_family": "pesquisa_organização",
+  "anchor_skill_ids": [
+   "EST_PESQUISA_APLICADA",
+   "CRI_CURADORIA"
+  ],
+  "aparelho": "celular",
+  "horas_semana": "até 5",
+  "video_audio": "não",
+  "conversar_clientes": "sim",
+  "prospectar": "sim",
+  "formato": [
+   "avulso"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   2,
+   10,
+   19
+  ],
+  "remuneracao": "por trabalho",
+  "requisitos_q4": [],
+  "horario_fixo": false,
+  "tem_evidencia_contratacao": true,
+  "modelo_plano": "servico_avulso"
+ },
+ {
+  "opportunity_id": "PG008",
+  "title": "Roteiros para vídeos curtos",
+  "delivery": "Escrever roteiros de Reels e TikTok com gancho, fala e chamada final, para quem grava os vídeos.",
+  "typical_request": "Preciso de 8 roteiros de Reels por mês para o meu perfil.",
+  "public_condition": "Essa possibilidade faz mais sentido se você consome muitos vídeos curtos e escreve do jeito que as pessoas falam.",
+  "scope_limit": "Não prometer viralização; cliente aprova os roteiros.",
+  "channels": "Workana, Instagram, agências pequenas.",
+  "opportunity_family": "redes_sociais",
+  "anchor_skill_ids": [
+   "CRI_NARRATIVA",
+   "COM_COMUNICACAO_ESCRITA"
+  ],
+  "aparelho": "celular",
+  "horas_semana": "até 5",
+  "video_audio": "não",
+  "conversar_clientes": "pouco",
+  "prospectar": "sim",
+  "formato": [
+   "avulso",
+   "clientes fixos"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   12,
+   5
+  ],
+  "remuneracao": "por trabalho",
+  "requisitos_q4": [
+   [
+    11
+   ]
+  ],
+  "horario_fixo": false,
+  "tem_evidencia_contratacao": true,
+  "modelo_plano": "servico_avulso"
+ },
+ {
+  "opportunity_id": "PG009",
+  "title": "Coanfitrião de imóveis de temporada (Airbnb)",
+  "delivery": "Cuidar do anúncio, das mensagens com hóspedes, das reservas e da agenda de limpeza de um imóvel de temporada, pelo aplicativo.",
+  "typical_request": "Tenho um apartamento no Airbnb e não consigo responder os hóspedes.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já usou o Airbnb, responde mensagens com rapidez e tem facilidade para organizar agenda.",
+  "scope_limit": "Limpeza e entrega de chaves ficam com equipe local contratada pelo dono; remuneração e responsabilidades em contrato.",
+  "channels": "Rede de Coanfitriões do Airbnb, indicação, grupos de anfitriões.",
+  "opportunity_family": "atendimento_vendas",
+  "anchor_skill_ids": [
+   "CMD_COORD_TAREFAS",
+   "COM_ALINHAMENTO"
+  ],
+  "aparelho": "celular",
+  "horas_semana": "5 a 10",
+  "video_audio": "não",
+  "conversar_clientes": "sim",
+  "prospectar": "sim",
+  "formato": [
+   "clientes fixos"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   17,
+   7,
+   15
+  ],
+  "remuneracao": "por trabalho",
+  "requisitos_q4": [
+   [
+    27
+   ]
+  ],
+  "horario_fixo": false,
+  "tem_evidencia_contratacao": true,
+  "modelo_plano": "clientes_fixos"
+ },
+ {
+  "opportunity_id": "PG010",
+  "title": "Consultoria de estilo online",
+  "delivery": "Montar looks com as roupas que a pessoa já tem, por fotos e videochamada, e sugerir poucas compras que façam falta.",
+  "typical_request": "Tenho o armário cheio e sempre acho que não tenho roupa.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já entende de combinação de roupas e cores e as pessoas pedem sua opinião sobre looks.",
+  "scope_limit": "Sem promessa de mudança de vida; respeitar o orçamento da cliente.",
+  "channels": "Instagram, indicação, Hotmart, GetNinjas.",
+  "opportunity_family": "personalizacao",
+  "anchor_skill_ids": [
+   "CRI_COMBINACAO",
+   "CRI_PERSONALIZACAO"
+  ],
+  "aparelho": "celular",
+  "horas_semana": "até 5",
+  "video_audio": "opcional",
+  "conversar_clientes": "sim",
+  "prospectar": "sim",
+  "formato": [
+   "avulso"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   10,
+   9,
+   2
+  ],
+  "remuneracao": "por trabalho",
+  "requisitos_q4": [
+   [
+    21
+   ]
+  ],
+  "horario_fixo": false,
+  "tem_evidencia_contratacao": true,
+  "modelo_plano": "ensino_consultoria"
+ },
+ {
+  "opportunity_id": "PG011",
+  "title": "Peças artesanais vendidas pela internet",
+  "delivery": "Fazer em casa peças de crochê, bordado, bijuteria ou outro artesanato e vender por Instagram, WhatsApp ou marketplaces, com envio pelo correio.",
+  "typical_request": "Vi seu bolsa de crochê no Instagram. Faz em outra cor?",
+  "public_condition": "Essa possibilidade faz mais sentido se você já faz algum artesanato com capricho, como crochê, bordado ou bijuteria.",
+  "scope_limit": "Calcular material e tempo no preço; fotos reais das peças.",
+  "channels": "Instagram, WhatsApp, Shopee, Mercado Livre.",
+  "opportunity_family": "produto_fisico_online",
+  "anchor_skill_ids": [
+   "CRI_TRANSFORMACAO_MATERIAL",
+   "REA_PRODUCAO"
+  ],
+  "aparelho": "celular",
+  "horas_semana": "5 a 10",
+  "video_audio": "opcional",
+  "conversar_clientes": "pouco",
+  "prospectar": "sim",
+  "formato": [
+   "produto"
+  ],
+  "investimento": "até R$ 500",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   10,
+   16,
+   19
+  ],
+  "remuneracao": "vendas próprias",
+  "requisitos_q4": [
+   [
+    22
+   ],
+   [
+    11,
+    13
+   ]
+  ],
+  "horario_fixo": false,
+  "tem_evidencia_contratacao": true,
+  "modelo_plano": "produto_fisico"
+ },
+ {
+  "opportunity_id": "PG012",
+  "title": "Fechamento de vendas por WhatsApp (closer)",
+  "delivery": "Conversar com interessados que já chegaram até um negócio e conduzir a venda pelo WhatsApp ou por chamada, ganhando por venda fechada.",
+  "typical_request": "Tenho muitos interessados e ninguém para responder e fechar a venda.",
+  "public_condition": "Essa possibilidade faz mais sentido se você gosta de conversar, convence com facilidade e não se incomoda com metas.",
+  "scope_limit": "Evitar acordo só de comissão sem lista de interessados fornecida; nunca pagar para trabalhar.",
+  "channels": "Infojobs, Indeed, Workana, comunidades de infoprodutores.",
+  "opportunity_family": "atendimento_vendas",
+  "anchor_skill_ids": [
+   "COM_PERSUASAO",
+   "COM_IDENT_OBJECÕES"
+  ],
+  "aparelho": "celular",
+  "horas_semana": "mais de 10",
+  "video_audio": "opcional",
+  "conversar_clientes": "sim",
+  "prospectar": "pouco",
+  "formato": [
+   "clientes fixos"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   18,
+   7
+  ],
+  "remuneracao": "comissão",
+  "requisitos_q4": [],
+  "horario_fixo": true,
+  "tem_evidencia_contratacao": true,
+  "modelo_plano": "comissao"
+ },
+ {
+  "opportunity_id": "PG013",
+  "title": "Arrumação de perfil do Instagram para negócios",
+  "delivery": "Reorganizar o perfil de um negócio: bio, foto, destaques com capas, link de contato e posts fixados, num serviço único.",
+  "typical_request": "Meu Instagram está feio e ninguém entende o que eu vendo.",
+  "public_condition": "Essa possibilidade faz mais sentido se você entende como um perfil bonito e claro funciona e sabe criar capas no Canva.",
+  "scope_limit": "Serviço único com entregáveis listados; acompanhamento mensal é outro serviço.",
+  "channels": "Instagram, Workana, negócios do bairro.",
+  "opportunity_family": "redes_sociais",
+  "anchor_skill_ids": [
+   "CRI_IDENTIDADE",
+   "EST_ORG_INFO"
+  ],
+  "aparelho": "celular",
+  "horas_semana": "até 5",
+  "video_audio": "não",
+  "conversar_clientes": "sim",
+  "prospectar": "sim",
+  "formato": [
+   "avulso"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   9,
+   1,
+   12
+  ],
+  "remuneracao": "por trabalho",
+  "requisitos_q4": [
+   [
+    1
+   ]
+  ],
+  "horario_fixo": false,
+  "tem_evidencia_contratacao": true,
+  "modelo_plano": "servico_avulso"
+ },
+ {
+  "opportunity_id": "PG014",
+  "title": "Consultoria de milhas e passagens",
+  "delivery": "Orientar como juntar pontos e emitir passagens com milhas ou mais baratas, em sessão por videochamada e mensagens.",
+  "typical_request": "Tenho 80 mil pontos no cartão e não sei como transformar em passagem.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já emite passagens com milhas para você e para a família.",
+  "scope_limit": "Consultoria apenas: sem comprar nem vender milhas, o que fere regras das companhias. Sem garantia de emissão.",
+  "channels": "Instagram, Hotmart, indicação.",
+  "opportunity_family": "pesquisa_organização",
+  "anchor_skill_ids": [
+   "EST_PESQUISA_APLICADA",
+   "EST_COMPARACAO"
+  ],
+  "aparelho": "celular",
+  "horas_semana": "até 5",
+  "video_audio": "opcional",
+  "conversar_clientes": "sim",
+  "prospectar": "sim",
+  "formato": [
+   "avulso"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   2,
+   3,
+   4
+  ],
+  "remuneracao": "por trabalho",
+  "requisitos_q4": [
+   [
+    26
+   ]
+  ],
+  "horario_fixo": false,
+  "tem_evidencia_contratacao": true,
+  "modelo_plano": "ensino_consultoria"
+ },
+ {
+  "opportunity_id": "PG015",
+  "title": "Recuperação de vendas e pós-venda por WhatsApp",
+  "delivery": "Falar com quem abandonou a compra ou já comprou, para tirar dúvidas, recuperar a venda e pedir avaliação, para uma loja ou curso online.",
+  "typical_request": "Muita gente coloca no carrinho e não finaliza. Preciso de alguém para chamar essas pessoas.",
+  "public_condition": "Essa possibilidade faz mais sentido se você escreve mensagens simpáticas e sabe insistir sem incomodar.",
+  "scope_limit": "Seguir a LGPD: só contatar quem deixou contato com a loja; sem mensagens em massa não autorizadas.",
+  "channels": "Workana, lojistas, infoprodutores.",
+  "opportunity_family": "atendimento_vendas",
+  "anchor_skill_ids": [
+   "COM_PERSUASAO",
+   "COM_RELACIONAMENTO"
+  ],
+  "aparelho": "celular",
+  "horas_semana": "5 a 10",
+  "video_audio": "não",
+  "conversar_clientes": "sim",
+  "prospectar": "pouco",
+  "formato": [
+   "clientes fixos"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   7,
+   18
+  ],
+  "remuneracao": "por trabalho",
+  "requisitos_q4": [
+   [
+    12
+   ]
+  ],
+  "horario_fixo": true,
+  "tem_evidencia_contratacao": true,
+  "modelo_plano": "clientes_fixos"
+ },
+ {
+  "opportunity_id": "PG016",
+  "title": "Revenda por catálogo (venda direta)",
+  "delivery": "Revender produtos de marcas de venda direta (cosméticos, utilidades) para conhecidos e pelo WhatsApp, ganhando a margem.",
+  "typical_request": "Você ainda vende aquele perfume? Me manda o catálogo.",
+  "public_condition": "Essa possibilidade faz mais sentido se você tem muitos contatos, gosta de vender e consegue cobrar quem compra a prazo.",
+  "scope_limit": "Comprar pouco no começo; evitar vender a prazo para quem não conhece; ganho depende de prospecção constante.",
+  "channels": "WhatsApp, Instagram, círculo de conhecidos.",
+  "opportunity_family": "vendas_online",
+  "anchor_skill_ids": [
+   "COM_PERSUASAO",
+   "COM_RELACIONAMENTO"
+  ],
+  "aparelho": "celular",
+  "horas_semana": "5 a 10",
+  "video_audio": "não",
+  "conversar_clientes": "sim",
+  "prospectar": "sim",
+  "formato": [
+   "produto"
+  ],
+  "investimento": "até R$ 500",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   18,
+   19
+  ],
+  "remuneracao": "vendas próprias",
+  "requisitos_q4": [],
+  "horario_fixo": false,
+  "tem_evidencia_contratacao": true,
+  "modelo_plano": "produto_fisico"
+ },
+ {
+  "opportunity_id": "PG017",
+  "title": "Edição de vídeos para YouTube",
+  "delivery": "Editar vídeos longos de canais do YouTube: cortes, legendas, trilha e capa, num ritmo combinado por semana.",
+  "typical_request": "Gravo dois vídeos por semana e preciso de alguém para editar.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já edita vídeos e tem paciência para trabalhos longos.",
+  "scope_limit": "Número de revisões combinado; música e imagens com licença.",
+  "channels": "Workana, comunidades de criadores.",
+  "opportunity_family": "video_imagem",
+  "anchor_skill_ids": [
+   "CRI_COMPOSICAO",
+   "CRI_NARRATIVA"
+  ],
+  "aparelho": "computador",
+  "horas_semana": "5 a 10",
+  "video_audio": "não",
+  "conversar_clientes": "sim",
+  "prospectar": "sim",
+  "formato": [
+   "clientes fixos"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   11,
+   15
+  ],
+  "remuneracao": "por trabalho",
+  "requisitos_q4": [
+   [
+    2
+   ]
+  ],
+  "horario_fixo": false,
+  "tem_evidencia_contratacao": true,
+  "modelo_plano": "clientes_fixos"
+ },
+ {
+  "opportunity_id": "PG018",
+  "title": "Transcrição de áudios e vídeos",
+  "delivery": "Passar para texto entrevistas, aulas e reuniões gravadas, revisando o que a ferramenta automática errou.",
+  "typical_request": "Preciso transcrever 3 entrevistas de 40 minutos para o meu TCC.",
+  "public_condition": "Essa possibilidade faz mais sentido se você digita rápido, escreve sem erros e tem atenção a detalhes.",
+  "scope_limit": "Sigilo sobre o conteúdo; prazo por minuto de áudio combinado antes.",
+  "channels": "Workana, plataformas de transcrição, universidades.",
+  "opportunity_family": "texto_dados",
+  "anchor_skill_ids": [
+   "REA_PRODUCAO",
+   "COM_COMUNICACAO_ESCRITA"
+  ],
+  "aparelho": "computador",
+  "horas_semana": "até 5",
+  "video_audio": "não",
+  "conversar_clientes": "pouco",
+  "prospectar": "sim",
+  "formato": [
+   "avulso"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   16,
+   5
+  ],
+  "remuneracao": "por trabalho",
+  "requisitos_q4": [
+   [
+    6
+   ]
+  ],
+  "horario_fixo": false,
+  "tem_evidencia_contratacao": true,
+  "modelo_plano": "servico_avulso"
+ },
+ {
+  "opportunity_id": "PG019",
+  "title": "Legendagem de vídeos",
+  "delivery": "Criar legendas sincronizadas para vídeos de aulas, cursos e canais, em arquivo ou embutidas no vídeo.",
+  "typical_request": "Preciso legendar 10 aulas de 15 minutos em português.",
+  "public_condition": "Essa possibilidade faz mais sentido se você escreve sem erros e tem paciência para ajustar o tempo das falas.",
+  "scope_limit": "Legenda em outro idioma só para quem domina o idioma.",
+  "channels": "Workana, Fiverr.",
+  "opportunity_family": "texto_dados",
+  "anchor_skill_ids": [
+   "REA_PRODUCAO"
+  ],
+  "aparelho": "computador",
+  "horas_semana": "até 5",
+  "video_audio": "não",
+  "conversar_clientes": "pouco",
+  "prospectar": "sim",
+  "formato": [
+   "avulso"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   16,
+   11
+  ],
+  "remuneracao": "por trabalho",
+  "requisitos_q4": [
+   [
+    2
+   ]
+  ],
+  "horario_fixo": false,
+  "tem_evidencia_contratacao": true,
+  "modelo_plano": "servico_avulso"
+ },
+ {
+  "opportunity_id": "PG020",
+  "title": "Anúncios pagos para negócios locais (tráfego pago)",
+  "delivery": "Criar e acompanhar anúncios no Instagram e no Facebook de um negócio pequeno, com verba baixa paga pelo cliente.",
+  "typical_request": "Quero anunciar para o meu bairro e não sei mexer no gerenciador de anúncios.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já estudou como funcionam os anúncios do Instagram e do Facebook e gosta de testar e medir.",
+  "scope_limit": "Não prometer vendas; a verba de anúncio é do cliente, paga direto à plataforma.",
+  "channels": "Negócios do bairro, Workana, indicação.",
+  "opportunity_family": "marketing_digital",
+  "anchor_skill_ids": [
+   "PIO_EXPERIMENTACAO",
+   "SOL_OTIMIZACAO_FUNC"
+  ],
+  "aparelho": "computador",
+  "horas_semana": "5 a 10",
+  "video_audio": "não",
+  "conversar_clientes": "sim",
+  "prospectar": "sim",
+  "formato": [
+   "clientes fixos"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   19,
+   14,
+   20
+  ],
+  "remuneracao": "por trabalho",
+  "requisitos_q4": [
+   [
+    14
+   ]
+  ],
+  "horario_fixo": false,
+  "tem_evidencia_contratacao": true,
+  "modelo_plano": "clientes_fixos"
+ },
+ {
+  "opportunity_id": "PG021",
+  "title": "Controle financeiro para pequenos negócios",
+  "delivery": "Lançar contas a pagar e a receber, conferir extratos e montar um resumo mensal do caixa de um negócio pequeno.",
+  "typical_request": "Não sei quanto entra e quanto sai. Preciso de alguém para organizar.",
+  "public_condition": "Essa possibilidade faz mais sentido se você tem facilidade para organizar contas e usa bem planilhas ou aplicativos de controle financeiro.",
+  "scope_limit": "Sem contabilidade, impostos ou declarações: isso é do contador. Acesso só de leitura ao banco.",
+  "channels": "Indicação, contadores, Workana.",
+  "opportunity_family": "pesquisa_organização",
+  "anchor_skill_ids": [
+   "EST_ORG_INFO",
+   "EST_ALOCACAO_RECURSOS"
+  ],
+  "aparelho": "computador",
+  "horas_semana": "5 a 10",
+  "video_audio": "não",
+  "conversar_clientes": "sim",
+  "prospectar": "sim",
+  "formato": [
+   "clientes fixos"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   4,
+   1,
+   16
+  ],
+  "remuneracao": "por trabalho",
+  "requisitos_q4": [
+   [
+    8
+   ]
+  ],
+  "horario_fixo": false,
+  "tem_evidencia_contratacao": true,
+  "modelo_plano": "clientes_fixos"
+ },
+ {
+  "opportunity_id": "PG022",
+  "title": "Edição de podcasts e áudios",
+  "delivery": "Limpar ruídos, cortar erros e montar episódios de podcast com abertura e encerramento.",
+  "typical_request": "Gravo um episódio por semana e preciso de alguém para editar.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já mexeu com edição de áudio e tem ouvido para detalhes.",
+  "scope_limit": "Trilhas com licença; número de revisões combinado.",
+  "channels": "Workana, Fiverr, comunidades de podcast.",
+  "opportunity_family": "video_imagem",
+  "anchor_skill_ids": [
+   "CRI_REFINAMENTO",
+   "CRI_COMPOSICAO"
+  ],
+  "aparelho": "computador",
+  "horas_semana": "até 5",
+  "video_audio": "não",
+  "conversar_clientes": "pouco",
+  "prospectar": "sim",
+  "formato": [
+   "avulso",
+   "clientes fixos"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   11,
+   16
+  ],
+  "remuneracao": "por trabalho",
+  "requisitos_q4": [
+   [
+    4
+   ]
+  ],
+  "horario_fixo": false,
+  "tem_evidencia_contratacao": true,
+  "modelo_plano": "servico_avulso"
+ },
+ {
+  "opportunity_id": "PG023",
+  "title": "Otimização de perfil do LinkedIn",
+  "delivery": "Reescrever título, resumo e experiências do LinkedIn de uma pessoa, para ela ser encontrada por recrutadores.",
+  "typical_request": "Meu LinkedIn não aparece para ninguém. Pode arrumar?",
+  "public_condition": "Essa possibilidade faz mais sentido se você escreve bem e entende como os recrutadores procuram candidatos.",
+  "scope_limit": "Sem prometer emprego; informações sempre verdadeiras.",
+  "channels": "LinkedIn, indicação, quem faz currículo.",
+  "opportunity_family": "texto_dados",
+  "anchor_skill_ids": [
+   "COM_COMUNICACAO_ESCRITA",
+   "EST_ORG_INFO"
+  ],
+  "aparelho": "computador",
+  "horas_semana": "até 5",
+  "video_audio": "não",
+  "conversar_clientes": "sim",
+  "prospectar": "sim",
+  "formato": [
+   "avulso"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   5,
+   1
+  ],
+  "remuneracao": "por trabalho",
+  "requisitos_q4": [
+   [
+    18
+   ]
+  ],
+  "horario_fixo": false,
+  "tem_evidencia_contratacao": true,
+  "modelo_plano": "servico_avulso"
+ },
+ {
+  "opportunity_id": "PG024",
+  "title": "Digitação e conversão de documentos",
+  "delivery": "Digitar ou converter documentos escaneados, PDFs e manuscritos para Word ou planilha, revisando o resultado.",
+  "typical_request": "Tenho um livro antigo em PDF escaneado e preciso dele em Word.",
+  "public_condition": "Essa possibilidade faz mais sentido se você digita rápido e revisa com atenção.",
+  "scope_limit": "Sigilo sobre documentos; prazo por página combinado.",
+  "channels": "Workana, Fiverr.",
+  "opportunity_family": "texto_dados",
+  "anchor_skill_ids": [
+   "REA_PRODUCAO"
+  ],
+  "aparelho": "computador",
+  "horas_semana": "até 5",
+  "video_audio": "não",
+  "conversar_clientes": "pouco",
+  "prospectar": "sim",
+  "formato": [
+   "avulso"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   16,
+   1
+  ],
+  "remuneracao": "por trabalho",
+  "requisitos_q4": [
+   [
+    6
+   ]
+  ],
+  "horario_fixo": false,
+  "tem_evidencia_contratacao": true,
+  "modelo_plano": "servico_avulso"
+ },
+ {
+  "opportunity_id": "PG025",
+  "title": "Redação de textos para blogs e sites",
+  "delivery": "Escrever artigos para blogs e sites de empresas, a partir de um tema e de pesquisa.",
+  "typical_request": "Preciso de 4 artigos por mês para o blog da minha clínica.",
+  "public_condition": "Essa possibilidade faz mais sentido se você escreve bem, pesquisa com cuidado e gosta de explicar assuntos.",
+  "scope_limit": "Sem copiar textos; temas de saúde e direito com revisão de profissional do cliente.",
+  "channels": "Workana, agências de conteúdo.",
+  "opportunity_family": "texto_dados",
+  "anchor_skill_ids": [
+   "COM_COMUNICACAO_ESCRITA",
+   "EST_PESQUISA_APLICADA"
+  ],
+  "aparelho": "computador",
+  "horas_semana": "5 a 10",
+  "video_audio": "não",
+  "conversar_clientes": "pouco",
+  "prospectar": "sim",
+  "formato": [
+   "avulso",
+   "clientes fixos"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   5,
+   2
+  ],
+  "remuneracao": "por trabalho",
+  "requisitos_q4": [
+   [
+    6
+   ]
+  ],
+  "horario_fixo": false,
+  "tem_evidencia_contratacao": true,
+  "modelo_plano": "servico_avulso"
+ },
+ {
+  "opportunity_id": "PG026",
+  "title": "Atividades pedagógicas para vender",
+  "delivery": "Criar kits de atividades em PDF para professores e famílias (alfabetização, datas comemorativas) e vender pela internet.",
+  "typical_request": "Procuro atividades prontas de alfabetização para imprimir.",
+  "public_condition": "Essa possibilidade faz mais sentido se você trabalha ou já trabalhou com crianças e cria atividades bonitas no Canva.",
+  "scope_limit": "Sem usar personagens ou imagens com direitos autorais; licença de uso clara.",
+  "channels": "Hotmart, Instagram, grupos de professores.",
+  "opportunity_family": "produtos_digitais",
+  "anchor_skill_ids": [
+   "CRI_COMPOSICAO",
+   "COM_EXPLICACAO"
+  ],
+  "aparelho": "computador",
+  "horas_semana": "5 a 10",
+  "video_audio": "não",
+  "conversar_clientes": "pouco",
+  "prospectar": "sim",
+  "formato": [
+   "produto"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   6,
+   9,
+   10
+  ],
+  "remuneracao": "vendas próprias",
+  "requisitos_q4": [
+   [
+    1
+   ],
+   [
+    20
+   ]
+  ],
+  "horario_fixo": false,
+  "tem_evidencia_contratacao": true,
+  "modelo_plano": "produto_digital"
+ },
+ {
+  "opportunity_id": "PG027",
+  "title": "Conversação em outro idioma por videochamada",
+  "delivery": "Aulas de conversação para quem quer praticar um idioma que você domina, em plataformas ou com alunos próprios.",
+  "typical_request": "Já estudei inglês, mas travo para falar. Quero praticar.",
+  "public_condition": "Essa possibilidade faz mais sentido se você fala outro idioma com fluência.",
+  "scope_limit": "Conversação e prática; sem emitir certificado de proficiência.",
+  "channels": "Preply, indicação, Instagram.",
+  "opportunity_family": "ensino",
+  "anchor_skill_ids": [
+   "COM_EXPLICACAO",
+   "COM_ADAPTACAO_LING"
+  ],
+  "aparelho": "computador",
+  "horas_semana": "5 a 10",
+  "video_audio": "obrigatório",
+  "conversar_clientes": "sim",
+  "prospectar": "sim",
+  "formato": [
+   "avulso",
+   "clientes fixos"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   6,
+   8
+  ],
+  "remuneracao": "por trabalho",
+  "requisitos_q4": [
+   [
+    19
+   ]
+  ],
+  "horario_fixo": false,
+  "tem_evidencia_contratacao": true,
+  "modelo_plano": "ensino_consultoria"
+ }
+]

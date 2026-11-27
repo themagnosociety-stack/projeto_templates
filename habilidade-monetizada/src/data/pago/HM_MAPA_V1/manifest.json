@@ -1,0 +1,9 @@
+{
+ "versao": "HM_MAPA_V1",
+ "files": {
+  "biblioteca.json": "4b9c9dc74df2ea33b205a4edc3e9188e3505172d6b0711221ed4fe6c6a0201f7",
+  "regra.json": "720fda80d5989b5ecd61a5ca04bfa1e98fa7417a87676e76fbc6a68c15b77522",
+  "planos.json": "00292983d12a6638436aa63938c7cfc57ffca2da5f130acbc89a9af0d31bf1cd",
+  "diagnostico.json": "7a7767c1a4d1cc6474d1349028f9fdc53a3131bf0b6b6cc207452a467e8c37ce"
+ }
+}

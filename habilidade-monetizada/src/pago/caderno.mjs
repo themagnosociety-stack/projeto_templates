@@ -1,0 +1,276 @@
+/**
+ * Caderno do produto pago: painel, diagnóstico, Mapa e planos de 30 dias.
+ * Tudo atrás de login com acesso ativo (conta.exigirAcesso).
+ *
+ * - O diagnóstico é salvo a cada página (rascunho) e pode ser retomado.
+ * - Ao concluir, o Mapa e os planos são montados e congelados no snapshot:
+ *   reabrir mostra exatamente o que foi entregue, mesmo que o conteúdo mude.
+ * - Refazer o diagnóstico cria um novo; os Mapas anteriores continuam guardados.
+ */
+
+import { Router } from 'express'
+
+import { carregarConteudoPago, VERSAO_MAPA } from './conteudo.mjs'
+import { validarRespostas } from './diagnostico.mjs'
+import { montarMapa } from './mapa.mjs'
+import { montarPlano } from './planos.mjs'
+import { novoId, origemPermitida } from './seguranca.mjs'
+
+const PERFIS = new Set(['EST', 'CRI', 'COM', 'REA', 'SOL', 'CMD', 'PIO'])
+const ID_OK = /^[0-9a-f-]{36}$/
+
+export function criarCaderno(db, conta) {
+  const q = (sql, ...args) => db.$queryRawUnsafe(sql, ...args)
+  const x = (sql, ...args) => db.$executeRawUnsafe(sql, ...args)
+
+  /** Os dois perfis do quiz gratuito mais recente com o mesmo e-mail (só desempatam). */
+  async function perfisDoQuiz(email) {
+    const linhas = await q(
+      `SELECT r.dominant_profile AS a, r.secondary_profile AS b
+         FROM quiz_results r
+         JOIN quiz_sessions s ON s.id = r.session_id
+         JOIN leads l ON l.id = s.lead_id
+        WHERE l.email = ? AND r.technical_tie = 0 AND r.dominant_profile IS NOT NULL
+        ORDER BY r.calculated_at DESC LIMIT 1`,
+      email,
+    )
+    const p = linhas[0]
+    return p && PERFIS.has(p.a) && PERFIS.has(p.b) ? [p.a, p.b] : []
+  }
+
+  async function diagnosticoDe(userId, id) {
+    if (!ID_OK.test(String(id))) return null
+    const linhas = await q('SELECT * FROM paid_diagnostics WHERE id = ? AND user_id = ? LIMIT 1', id, userId)
+    return linhas[0] || null
+  }
+
+  async function progressoDe(diagId) {
+    const linhas = await q('SELECT opportunity_id, done FROM paid_plan_progress WHERE diagnostic_id = ?', diagId)
+    return Object.fromEntries(linhas.map((l) => [l.opportunity_id, JSON.parse(l.done)]))
+  }
+
+  /** Cartão de uma renda, com os textos de exibição congelados junto. */
+  function cartao(item, resp, C, comPlano) {
+    const r = C.rendas.get(item.id)
+    const c = {
+      id: item.id,
+      titulo: r.title,
+      entrega: r.delivery,
+      pedido: r.typical_request,
+      condicao: r.public_condition,
+      motivos: item.motivos,
+      avisos: item.avisos,
+    }
+    if (comPlano) {
+      c.plano = montarPlano(
+        item.id,
+        { horas: resp.horas, a_vontade: resp.a_vontade, ja_faz: item.ja_faz, aprender: item.aprender },
+        C.versao,
+      )
+    }
+    return c
+  }
+
+  function montarSnapshot(resp, perfis, versao) {
+    const C = carregarConteudoPago(versao)
+    const m = montarMapa(resp, perfis, versao)
+    return {
+      versao,
+      aviso: m.aviso_topo,
+      prioritarias: m.prioritarias.map((i) => cartao(i, resp, C, true)),
+      fortes: m.fortes.map((i) => cartao(i, resp, C, true)),
+      adicionais: m.adicionais.map((i) => cartao(i, resp, C, false)),
+      bonus: m.bonus.map((i) => cartao(i, resp, C, false)),
+    }
+  }
+
+  const r = Router()
+  r.use((req, res, next) => {
+    if (req.method !== 'GET' && !origemPermitida(req)) {
+      return res.status(403).json({ error: 'Pedido recusado.', code: 'ORIGEM' })
+    }
+    res.set('Cache-Control', 'no-store')
+    next()
+  })
+  r.use(conta.exigirAcesso)
+
+  /** Painel: nome, Mapas feitos (mais recente primeiro) e o diagnóstico em andamento. */
+  r.get('/painel', async (req, res, next) => {
+    try {
+      const { user, acessoAte } = req.conta
+      const linhas = await q(
+        `SELECT id, status, page, completed_at, created_at, active_plan, map_snapshot
+           FROM paid_diagnostics WHERE user_id = ? ORDER BY created_at DESC LIMIT 20`,
+        user.id,
+      )
+      const rascunho = linhas.find((l) => l.status === 'draft')
+      const mapas = []
+      for (const l of linhas.filter((l) => l.status === 'done')) {
+        const snap = JSON.parse(l.map_snapshot)
+        const prog = await progressoDe(l.id)
+        const todas = [...snap.prioritarias, ...snap.fortes]
+        const ativo = l.active_plan && todas.find((c) => c.id === l.active_plan)
+        const total = ativo ? ativo.plano.etapas.reduce((n, e) => n + e.tarefas.length, 0) : 0
+        mapas.push({
+          id: l.id,
+          feito_em: l.completed_at,
+          primeira: snap.prioritarias[0]?.titulo || snap.fortes[0]?.titulo || null,
+          n_prioritarias: snap.prioritarias.length,
+          n_outras: snap.fortes.length + snap.adicionais.length,
+          plano_ativo: ativo ? { id: ativo.id, titulo: ativo.titulo, feitas: (prog[ativo.id] || []).length, total } : null,
+        })
+      }
+      res.json({
+        nome: user.name || null,
+        acesso_ate: acessoAte,
+        rascunho: rascunho ? { id: rascunho.id, pagina: rascunho.page } : null,
+        mapas,
+      })
+    } catch (err) {
+      next(err)
+    }
+  })
+
+  /** As perguntas e alternativas do diagnóstico (versão atual). */
+  r.get('/diagnostico/perguntas', (_req, res) => {
+    const C = carregarConteudoPago(VERSAO_MAPA)
+    res.json({ versao: C.versao, ...C.diagnostico })
+  })
+
+  /** Começa um diagnóstico (ou devolve o rascunho em andamento). */
+  r.post('/diagnostico', async (req, res, next) => {
+    try {
+      const { user } = req.conta
+      const aberto = await q("SELECT id FROM paid_diagnostics WHERE user_id = ? AND status = 'draft' LIMIT 1", user.id)
+      if (aberto.length) return res.json({ id: aberto[0].id, retomado: true })
+      const id = novoId()
+      const agora = new Date()
+      await x(
+        `INSERT INTO paid_diagnostics (id, user_id, status, answers, page, content_version, created_at, updated_at)
+         VALUES (?, ?, 'draft', '{}', 0, ?, ?, ?)`,
+        id,
+        user.id,
+        VERSAO_MAPA,
+        agora,
+        agora,
+      )
+      res.status(201).json({ id, retomado: false })
+    } catch (err) {
+      next(err)
+    }
+  })
+
+  r.get('/diagnostico/:id', async (req, res, next) => {
+    try {
+      const d = await diagnosticoDe(req.conta.user.id, req.params.id)
+      if (!d) return res.status(404).json({ error: 'Diagnóstico não encontrado.' })
+      res.json({ id: d.id, status: d.status, pagina: d.page, respostas: JSON.parse(d.answers || '{}') })
+    } catch (err) {
+      next(err)
+    }
+  })
+
+  /** Salva o rascunho (a cada página). */
+  r.put('/diagnostico/:id', async (req, res, next) => {
+    try {
+      const d = await diagnosticoDe(req.conta.user.id, req.params.id)
+      if (!d) return res.status(404).json({ error: 'Diagnóstico não encontrado.' })
+      if (d.status !== 'draft') return res.status(409).json({ error: 'Este diagnóstico já foi concluído.', code: 'CONCLUIDO' })
+      const v = validarRespostas(req.body?.respostas, { parcial: true, versao: d.content_version })
+      if (!v.ok) return res.status(400).json({ error: 'Resposta inválida.', code: 'RESPOSTA', campo: v.campo })
+      const pagina = Math.max(0, Math.min(20, Number.parseInt(req.body?.pagina, 10) || 0))
+      await x(
+        'UPDATE paid_diagnostics SET answers = ?, page = ?, updated_at = ? WHERE id = ?',
+        JSON.stringify(v.respostas),
+        pagina,
+        new Date(),
+        d.id,
+      )
+      res.json({ ok: true })
+    } catch (err) {
+      next(err)
+    }
+  })
+
+  /** Conclui: confere todas as respostas, monta o Mapa e os planos e congela. */
+  r.post('/diagnostico/:id/concluir', async (req, res, next) => {
+    try {
+      const { user } = req.conta
+      const d = await diagnosticoDe(user.id, req.params.id)
+      if (!d) return res.status(404).json({ error: 'Diagnóstico não encontrado.' })
+      if (d.status === 'done') return res.json({ id: d.id, ja_concluido: true })
+      const bruto = req.body?.respostas ?? JSON.parse(d.answers || '{}')
+      const v = validarRespostas(bruto, { versao: d.content_version })
+      if (!v.ok) return res.status(400).json({ error: 'Falta responder uma pergunta.', code: 'INCOMPLETO', campo: v.campo })
+      const perfis = await perfisDoQuiz(user.email)
+      const snap = montarSnapshot(v.respostas, perfis, d.content_version)
+      const agora = new Date()
+      const mudou = await x(
+        `UPDATE paid_diagnostics SET status = 'done', answers = ?, profiles = ?, map_snapshot = ?, completed_at = ?, updated_at = ?
+          WHERE id = ? AND status = 'draft'`,
+        JSON.stringify(v.respostas),
+        perfis.join('+') || null,
+        JSON.stringify(snap),
+        agora,
+        agora,
+        d.id,
+      )
+      res.json({ id: d.id, ja_concluido: !mudou })
+    } catch (err) {
+      next(err)
+    }
+  })
+
+  /** O Mapa entregue, exatamente como ficou, com o progresso dos planos. */
+  r.get('/mapa/:id', async (req, res, next) => {
+    try {
+      const d = await diagnosticoDe(req.conta.user.id, req.params.id)
+      if (!d || d.status !== 'done') return res.status(404).json({ error: 'Mapa não encontrado.' })
+      res.json({
+        id: d.id,
+        nome: req.conta.user.name || null,
+        feito_em: d.completed_at,
+        plano_ativo: d.active_plan,
+        mapa: JSON.parse(d.map_snapshot),
+        progresso: await progressoDe(d.id),
+      })
+    } catch (err) {
+      next(err)
+    }
+  })
+
+  /** Marca as tarefas feitas de um plano. Guarda a lista inteira (índices das tarefas). */
+  r.put('/mapa/:id/plano/:renda', async (req, res, next) => {
+    try {
+      const d = await diagnosticoDe(req.conta.user.id, req.params.id)
+      if (!d || d.status !== 'done') return res.status(404).json({ error: 'Mapa não encontrado.' })
+      const snap = JSON.parse(d.map_snapshot)
+      const c = [...snap.prioritarias, ...snap.fortes].find((c) => c.id === req.params.renda)
+      if (!c) return res.status(404).json({ error: 'Plano não encontrado.' })
+      const total = c.plano.etapas.reduce((n, e) => n + e.tarefas.length, 0)
+      const feitas = req.body?.feitas
+      if (!Array.isArray(feitas) || !feitas.every((i) => Number.isInteger(i) && i >= 0 && i < total)) {
+        return res.status(400).json({ error: 'Lista de tarefas inválida.', code: 'TAREFAS' })
+      }
+      const lista = JSON.stringify([...new Set(feitas)].sort((a, b) => a - b))
+      const agora = new Date()
+      await x(
+        `INSERT INTO paid_plan_progress (id, diagnostic_id, opportunity_id, done, created_at, updated_at)
+         VALUES (?, ?, ?, ?, ?, ?)
+         ON DUPLICATE KEY UPDATE done = VALUES(done), updated_at = VALUES(updated_at)`,
+        novoId(),
+        d.id,
+        c.id,
+        lista,
+        agora,
+        agora,
+      )
+      await x('UPDATE paid_diagnostics SET active_plan = ?, updated_at = ? WHERE id = ?', c.id, agora, d.id)
+      res.json({ ok: true, feitas: JSON.parse(lista), total })
+    } catch (err) {
+      next(err)
+    }
+  })
+
+  return { router: r }
+}

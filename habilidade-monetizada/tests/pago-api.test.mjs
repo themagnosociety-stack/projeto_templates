@@ -1,0 +1,382 @@
+/**
+ * Produto pago de ponta a ponta, contra um banco real e um Mercado Pago e um
+ * Resend simulados (servidores locais): compra, aviso assinado, criação de
+ * senha, login, diagnóstico, Mapa, progresso, esqueci a senha e estorno.
+ *
+ * Uso: DATABASE_URL=mysql://... node --test tests/pago-api.test.mjs
+ */
+
+import { test, before, after } from 'node:test'
+import assert from 'node:assert/strict'
+import { createServer } from 'node:http'
+import { createHmac, randomBytes } from 'node:crypto'
+
+process.env.NODE_ENV = 'test'
+const { app, db } = await import('../src/server.mjs')
+const { prepararBanco } = await import('../src/setup.mjs')
+const { setResendEndpoint } = await import('../src/email.mjs')
+const { setMercadoPagoBase, precoEmCentavos, assinaturaValida } = await import('../src/pago/mercadopago.mjs')
+const { montarMapa } = await import('../src/pago/mapa.mjs')
+
+const SEGREDO = 'segredo-de-teste'
+const sufixo = randomBytes(4).toString('hex')
+const EMAIL = `compra.${sufixo}@exemplo.test`
+
+// ------------------------------------------------------------------ simuladores
+
+const mp = { preferencias: [], pagamentos: new Map() }
+const emails = []
+let servidor, mpServidor, resendServidor, base
+
+function ouvir(handler) {
+  const s = createServer(handler)
+  return new Promise((r) => s.listen(0, '127.0.0.1', () => r(s)))
+}
+const corpoDe = (req) =>
+  new Promise((r) => {
+    let b = ''
+    req.on('data', (c) => (b += c))
+    req.on('end', () => r(b ? JSON.parse(b) : {}))
+  })
+
+before(async () => {
+  await prepararBanco(db, () => {})
+  mpServidor = await ouvir(async (req, res) => {
+    res.setHeader('Content-Type', 'application/json')
+    if (req.headers.authorization !== 'Bearer TEST-TOKEN') {
+      res.statusCode = 401
+      return res.end('{}')
+    }
+    if (req.method === 'POST' && req.url === '/checkout/preferences') {
+      const body = await corpoDe(req)
+      mp.preferencias.push({ body, idempotencia: req.headers['x-idempotency-key'] })
+      return res.end(JSON.stringify({ id: 'pref-' + mp.preferencias.length, init_point: 'https://mp.test/pagar/' + mp.preferencias.length }))
+    }
+    const m = req.url.match(/^\/v1\/payments\/(\d+)$/)
+    if (req.method === 'GET' && m && mp.pagamentos.has(m[1])) return res.end(JSON.stringify(mp.pagamentos.get(m[1])))
+    res.statusCode = 404
+    res.end('{}')
+  })
+  resendServidor = await ouvir(async (req, res) => {
+    emails.push(await corpoDe(req))
+    res.setHeader('Content-Type', 'application/json')
+    res.end(JSON.stringify({ id: 'email-' + emails.length }))
+  })
+  setMercadoPagoBase(`http://127.0.0.1:${mpServidor.address().port}`)
+  setResendEndpoint(`http://127.0.0.1:${resendServidor.address().port}`)
+  Object.assign(process.env, {
+    RESEND_API_KEY: 're_teste',
+    EMAIL_FROM_ADDRESS: 'ola@exemplo.test',
+    SITE_URL: 'https://exemplo.test',
+    MP_ACCESS_TOKEN: 'TEST-TOKEN',
+    MP_WEBHOOK_SECRET: SEGREDO,
+    MAPA_PRECO: '47,00',
+  })
+  delete process.env.VENDAS_MAPA
+  servidor = app.listen(0)
+  await new Promise((r) => servidor.once('listening', r))
+  base = `http://127.0.0.1:${servidor.address().port}`
+})
+
+after(async () => {
+  servidor.close()
+  mpServidor.close()
+  resendServidor.close()
+  setMercadoPagoBase(null)
+  setResendEndpoint(null)
+  await db.$disconnect()
+})
+
+// ------------------------------------------------------------------ ajudantes
+
+function pedir(metodo, caminho, body, cookie, extra = {}) {
+  const headers = { ...extra }
+  if (body !== undefined) headers['Content-Type'] = 'application/json'
+  if (cookie) headers.Cookie = cookie
+  return fetch(base + caminho, { method: metodo, headers, body: body === undefined ? undefined : JSON.stringify(body) })
+}
+const cookieDe = (r) => (r.headers.get('set-cookie') || '').split(';')[0]
+
+function avisoAssinado(id, { segredo = SEGREDO, requestId = 'req-' + id } = {}) {
+  const ts = String(Date.now())
+  const v1 = createHmac('sha256', segredo).update(`id:${id};request-id:${requestId};ts:${ts};`).digest('hex')
+  return pedir('POST', `/api/pagamentos/mercadopago?data.id=${id}&type=payment`, { type: 'payment', data: { id } }, null, {
+    'x-signature': `ts=${ts},v1=${v1}`,
+    'x-request-id': requestId,
+  })
+}
+
+const linkDoEmail = (e) => e.text.match(/https:\/\/exemplo\.test\/caderno\/senha\.html#([0-9a-f]{64})/)?.[1]
+
+const RESP_ANA = {
+  pedem: [9, 10, 1], facil: [9, 10, 12, 5], cansa: [18, 4], sabe_usar: [1, 11], ja_recebeu: [1],
+  horas: 'até 5', horario_fixo: false, investimento: 'nenhum', aparelho: 'celular', a_vontade: ['mensagem'], formato: 'avulso',
+}
+
+// ------------------------------------------------------------------ testes
+
+test('preço configurável e assinatura do aviso', () => {
+  assert.equal(precoEmCentavos('47'), 4700)
+  assert.equal(precoEmCentavos('47,90'), 4790)
+  assert.equal(precoEmCentavos('R$ 1.297,00'), 129700)
+  assert.equal(precoEmCentavos('abc'), null)
+  assert.equal(precoEmCentavos('0'), null)
+  assert.equal(precoEmCentavos(''), null)
+  const ts = '1700000000'
+  const v1 = createHmac('sha256', 's').update('id:123;request-id:r;ts:1700000000;').digest('hex')
+  assert.equal(assinaturaValida({ assinatura: `ts=${ts},v1=${v1}`, requestId: 'r', dataId: '123', segredo: 's' }), true)
+  assert.equal(assinaturaValida({ assinatura: `ts=${ts},v1=${v1}`, requestId: 'r', dataId: '124', segredo: 's' }), false)
+  assert.equal(assinaturaValida({ assinatura: `ts=${ts},v1=${v1}`, requestId: 'r', dataId: '123', segredo: 'x' }), false)
+  assert.equal(assinaturaValida({ assinatura: 'lixo', requestId: 'r', dataId: '123', segredo: 's' }), false)
+})
+
+test('com as vendas fechadas (padrão), a lista de espera continua e a compra é recusada', async () => {
+  const oferta = await (await pedir('GET', '/api/mapa/oferta')).json()
+  assert.deepEqual(oferta, { vendas: false })
+  const r = await pedir('POST', '/api/mapa/checkout', { email: EMAIL })
+  assert.equal(r.status, 403)
+  assert.equal((await r.json()).code, 'VENDAS_FECHADAS')
+  const health = await (await pedir('GET', '/api/health')).json()
+  assert.deepEqual(health.mapa, { vendas_abertas: false, falta_configurar: [] })
+  assert.doesNotMatch(JSON.stringify(health), /TEST-TOKEN|segredo/)
+})
+
+let ref
+test('compra: cria a preferência com o preço da variável', async () => {
+  process.env.VENDAS_MAPA = 'abertas'
+  const oferta = await (await pedir('GET', '/api/mapa/oferta')).json()
+  assert.deepEqual(oferta, { vendas: true, preco: 'R$ 47,00', meses: 12 })
+
+  const r = await pedir('POST', '/api/mapa/checkout', { email: EMAIL.toUpperCase(), firstName: 'Ana' })
+  assert.equal(r.status, 200)
+  assert.match((await r.json()).url, /^https:\/\/mp\.test\/pagar\//)
+  const p = mp.preferencias.at(-1)
+  assert.equal(p.body.items[0].unit_price, 47)
+  assert.equal(p.body.items[0].currency_id, 'BRL')
+  assert.equal(p.body.payer.email, EMAIL)
+  assert.equal(p.body.notification_url, 'https://exemplo.test/api/pagamentos/mercadopago')
+  ref = p.body.external_reference
+  assert.match(ref, /^[0-9a-f]{32}$/)
+  assert.equal(p.idempotencia, ref)
+  assert.equal((await (await pedir('GET', `/api/mapa/compra/${ref}`)).json()).status, 'created')
+
+  const outraOrigem = await pedir('POST', '/api/mapa/checkout', { email: EMAIL }, null, { Origin: 'https://golpe.test' })
+  assert.equal(outraOrigem.status, 403)
+})
+
+test('aviso sem assinatura válida não libera nada', async () => {
+  const id = '9000' + sufixo.replace(/\D/g, '1').slice(0, 4)
+  mp.pagamentos.set(id, { id: Number(id), status: 'approved', external_reference: ref, transaction_amount: 47, currency_id: 'BRL' })
+  const sem = await pedir('POST', `/api/pagamentos/mercadopago?data.id=${id}&type=payment`, { type: 'payment', data: { id } })
+  assert.equal(sem.status, 401)
+  const errada = await avisoAssinado(id, { segredo: 'outro' })
+  assert.equal(errada.status, 401)
+  assert.equal((await (await pedir('GET', `/api/mapa/compra/${ref}`)).json()).status, 'created')
+  mp.pagamentos.delete(id)
+})
+
+test('pagamento com valor diferente fica para revisão, sem liberar', async () => {
+  const r0 = await pedir('POST', '/api/mapa/checkout', { email: `outro.${sufixo}@exemplo.test` })
+  assert.equal(r0.status, 200)
+  const refOutro = mp.preferencias.at(-1).body.external_reference
+  const id = '7100' + Date.now().toString().slice(-6)
+  mp.pagamentos.set(id, { id: Number(id), status: 'approved', external_reference: refOutro, transaction_amount: 1, currency_id: 'BRL' })
+  const r = await avisoAssinado(id)
+  assert.equal(r.status, 200)
+  assert.equal((await r.json()).resultado, 'revisar')
+  assert.equal((await (await pedir('GET', `/api/mapa/compra/${refOutro}`)).json()).status, 'review')
+})
+
+let idPagamento
+let tokenSenha
+test('aviso assinado e pagamento aprovado liberam 12 meses e mandam o link de criar senha (uma vez só)', async () => {
+  idPagamento = '8100' + Date.now().toString().slice(-6)
+  mp.pagamentos.set(idPagamento, {
+    id: Number(idPagamento), status: 'approved', external_reference: ref, transaction_amount: 47, currency_id: 'BRL',
+  })
+  const antes = emails.length
+  const r = await avisoAssinado(idPagamento)
+  assert.equal(r.status, 200)
+  assert.equal((await r.json()).resultado, 'approved')
+  assert.equal(emails.length, antes + 1)
+  const e = emails.at(-1)
+  assert.deepEqual(e.to, [EMAIL])
+  assert.match(e.subject, /crie sua senha/)
+  tokenSenha = linkDoEmail(e)
+  assert.ok(tokenSenha)
+
+  const [compra] = await db.$queryRawUnsafe('SELECT * FROM paid_purchases WHERE external_reference = ?', ref)
+  assert.equal(compra.status, 'approved')
+  const meses = (new Date(compra.access_until) - new Date(compra.paid_at)) / (1000 * 60 * 60 * 24 * 30.4)
+  assert.ok(meses > 11.8 && meses < 12.2, String(meses))
+
+  const repetido = await avisoAssinado(idPagamento)
+  assert.equal((await repetido.json()).resultado, 'ja_aplicado')
+  assert.equal(emails.length, antes + 1)
+
+  const deNovo = await (await pedir('POST', '/api/mapa/checkout', { email: EMAIL })).json()
+  assert.equal(deNovo.ja_tem_acesso, true)
+})
+
+let cookie
+test('criar a senha pelo link entra na conta; o link não serve duas vezes', async () => {
+  const curta = await pedir('POST', '/api/conta/senha', { token: tokenSenha, senha: '123' })
+  assert.equal(curta.status, 400)
+  const r = await pedir('POST', '/api/conta/senha', { token: tokenSenha, senha: 'minha senha boa' })
+  assert.equal(r.status, 200)
+  cookie = cookieDe(r)
+  assert.match(r.headers.get('set-cookie'), /HttpOnly/)
+  assert.match(r.headers.get('set-cookie'), /Secure/)
+  assert.match(r.headers.get('set-cookie'), /SameSite=Lax/)
+  const conta = await (await pedir('GET', '/api/conta', undefined, cookie)).json()
+  assert.equal(conta.email, EMAIL)
+  assert.equal(conta.nome, 'Ana')
+  assert.equal(conta.tem_acesso, true)
+
+  const [u] = await db.$queryRawUnsafe('SELECT password_hash FROM users WHERE email = ?', EMAIL)
+  assert.match(u.password_hash, /^scrypt\$/)
+  assert.doesNotMatch(u.password_hash, /minha senha boa/)
+
+  const deNovo = await pedir('POST', '/api/conta/senha', { token: tokenSenha, senha: 'outra senha boa' })
+  assert.equal(deNovo.status, 400)
+  assert.equal((await deNovo.json()).code, 'LINK_VENCIDO')
+})
+
+test('sem login, o caderno não abre', async () => {
+  assert.equal((await pedir('GET', '/api/caderno/painel')).status, 401)
+  assert.equal((await pedir('GET', '/api/caderno/painel', undefined, 'hm_conta=' + 'a'.repeat(64))).status, 401)
+})
+
+let diagId
+test('diagnóstico: rascunho a cada página, conclusão confere tudo, Mapa congelado', async () => {
+  const p0 = await (await pedir('GET', '/api/caderno/painel', undefined, cookie)).json()
+  assert.equal(p0.nome, 'Ana')
+  assert.equal(p0.rascunho, null)
+  assert.deepEqual(p0.mapas, [])
+
+  const perguntas = await (await pedir('GET', '/api/caderno/diagnostico/perguntas', undefined, cookie)).json()
+  assert.equal(Object.keys(perguntas.opcoes).length, 20)
+  assert.equal(Object.keys(perguntas.q4).length, 27)
+
+  const novo = await pedir('POST', '/api/caderno/diagnostico', {}, cookie)
+  assert.equal(novo.status, 201)
+  diagId = (await novo.json()).id
+  const retomado = await (await pedir('POST', '/api/caderno/diagnostico', {}, cookie)).json()
+  assert.deepEqual(retomado, { id: diagId, retomado: true })
+
+  const parcial = await pedir('PUT', `/api/caderno/diagnostico/${diagId}`, { respostas: { pedem: [9, 10] }, pagina: 1 }, cookie)
+  assert.equal(parcial.status, 200)
+  const ruim = await pedir('PUT', `/api/caderno/diagnostico/${diagId}`, { respostas: { pedem: [99] }, pagina: 1 }, cookie)
+  assert.equal(ruim.status, 400)
+  const salvo = await (await pedir('GET', `/api/caderno/diagnostico/${diagId}`, undefined, cookie)).json()
+  assert.deepEqual(salvo.respostas, { pedem: [9, 10] })
+  assert.equal(salvo.pagina, 1)
+  assert.equal((await (await pedir('GET', '/api/caderno/painel', undefined, cookie)).json()).rascunho.id, diagId)
+
+  const incompleto = await pedir('POST', `/api/caderno/diagnostico/${diagId}/concluir`, {}, cookie)
+  assert.equal(incompleto.status, 400)
+  assert.equal((await incompleto.json()).code, 'INCOMPLETO')
+
+  await pedir('PUT', `/api/caderno/diagnostico/${diagId}`, { respostas: RESP_ANA, pagina: 7 }, cookie)
+  const fim = await pedir('POST', `/api/caderno/diagnostico/${diagId}/concluir`, {}, cookie)
+  assert.equal(fim.status, 200)
+
+  const m = await (await pedir('GET', `/api/caderno/mapa/${diagId}`, undefined, cookie)).json()
+  const esperado = montarMapa(RESP_ANA, [])
+  assert.deepEqual(m.mapa.prioritarias.map((c) => c.id), esperado.prioritarias.map((c) => c.id))
+  assert.equal(m.mapa.prioritarias.length, 5)
+  assert.ok(m.mapa.prioritarias.every((c) => c.plano && c.plano.etapas.length === 5))
+  assert.ok(m.mapa.adicionais.every((c) => !c.plano))
+  assert.ok(m.mapa.prioritarias[0].titulo && m.mapa.prioritarias[0].condicao)
+  assert.doesNotMatch(JSON.stringify(m), /demand_evidence|pontos/)
+
+  const fechado = await pedir('PUT', `/api/caderno/diagnostico/${diagId}`, { respostas: {}, pagina: 0 }, cookie)
+  assert.equal(fechado.status, 409)
+})
+
+test('progresso do plano fica salvo e aparece no painel', async () => {
+  const m = await (await pedir('GET', `/api/caderno/mapa/${diagId}`, undefined, cookie)).json()
+  const renda = m.mapa.prioritarias[0]
+  const ruim = await pedir('PUT', `/api/caderno/mapa/${diagId}/plano/${renda.id}`, { feitas: [999] }, cookie)
+  assert.equal(ruim.status, 400)
+  const ok = await (await pedir('PUT', `/api/caderno/mapa/${diagId}/plano/${renda.id}`, { feitas: [2, 0, 2] }, cookie)).json()
+  assert.deepEqual(ok.feitas, [0, 2])
+  const outra = await pedir('PUT', `/api/caderno/mapa/${diagId}/plano/RE999`, { feitas: [] }, cookie)
+  assert.equal(outra.status, 404)
+
+  const de = await (await pedir('GET', `/api/caderno/mapa/${diagId}`, undefined, cookie)).json()
+  assert.deepEqual(de.progresso[renda.id], [0, 2])
+  const painel = await (await pedir('GET', '/api/caderno/painel', undefined, cookie)).json()
+  assert.equal(painel.mapas[0].plano_ativo.id, renda.id)
+  assert.equal(painel.mapas[0].plano_ativo.feitas, 2)
+  assert.equal(painel.mapas[0].primeira, renda.titulo)
+})
+
+test('refazer o diagnóstico guarda o Mapa anterior', async () => {
+  const novo = await (await pedir('POST', '/api/caderno/diagnostico', {}, cookie)).json()
+  assert.notEqual(novo.id, diagId)
+  const resp = { ...RESP_ANA, aparelho: 'computador', horas: 'mais de 10' }
+  const fim = await pedir('POST', `/api/caderno/diagnostico/${novo.id}/concluir`, { respostas: resp }, cookie)
+  assert.equal(fim.status, 200)
+  const painel = await (await pedir('GET', '/api/caderno/painel', undefined, cookie)).json()
+  assert.equal(painel.mapas.length, 2)
+  assert.equal(painel.mapas[1].id, diagId)
+  assert.equal((await pedir('GET', `/api/caderno/mapa/${diagId}`, undefined, cookie)).status, 200)
+})
+
+test('entrar e sair; senha errada várias vezes bloqueia por um tempo', async () => {
+  const errado = await pedir('POST', '/api/conta/entrar', { email: EMAIL, senha: 'errada demais' })
+  assert.equal(errado.status, 401)
+  const certo = await pedir('POST', '/api/conta/entrar', { email: EMAIL, senha: 'minha senha boa' })
+  assert.equal(certo.status, 200)
+  const c2 = cookieDe(certo)
+  assert.equal((await pedir('GET', '/api/caderno/painel', undefined, c2)).status, 200)
+  assert.equal((await pedir('POST', '/api/conta/sair', {}, c2)).status, 200)
+  assert.equal((await pedir('GET', '/api/caderno/painel', undefined, c2)).status, 401)
+
+  const naoExiste = await pedir('POST', '/api/conta/entrar', { email: `ninguem.${sufixo}@exemplo.test`, senha: 'qualquer coisa' })
+  assert.equal(naoExiste.status, 401)
+
+  for (let i = 0; i < 4; i++) await pedir('POST', '/api/conta/entrar', { email: EMAIL, senha: 'errada ' + i })
+  const bloqueado = await pedir('POST', '/api/conta/entrar', { email: EMAIL, senha: 'minha senha boa' })
+  assert.equal(bloqueado.status, 429)
+})
+
+test('esqueci a senha: mesma resposta sempre; link de trocar só para quem tem acesso', async () => {
+  const antes = emails.length
+  const a = await (await pedir('POST', '/api/conta/esqueci', { email: EMAIL })).json()
+  const b = await (await pedir('POST', '/api/conta/esqueci', { email: `ninguem.${sufixo}@exemplo.test` })).json()
+  assert.deepEqual(a, b)
+  assert.equal(emails.length, antes + 1)
+  assert.match(emails.at(-1).subject, /Troque sua senha/)
+  const token = linkDoEmail(emails.at(-1))
+  const r = await pedir('POST', '/api/conta/senha', { token, senha: 'senha nova e boa' })
+  assert.equal(r.status, 200)
+  // Trocar a senha encerra as outras sessões.
+  assert.equal((await pedir('GET', '/api/caderno/painel', undefined, cookie)).status, 401)
+  cookie = cookieDe(r)
+  assert.equal((await pedir('GET', '/api/caderno/painel', undefined, cookie)).status, 200)
+})
+
+test('outra pessoa não abre o Mapa de ninguém', async () => {
+  const email2 = `segunda.${sufixo}@exemplo.test`
+  await pedir('POST', '/api/mapa/checkout', { email: email2 })
+  const ref2 = mp.preferencias.at(-1).body.external_reference
+  const id2 = '8200' + Date.now().toString().slice(-6)
+  mp.pagamentos.set(id2, { id: Number(id2), status: 'approved', external_reference: ref2, transaction_amount: 47, currency_id: 'BRL' })
+  await avisoAssinado(id2)
+  const r = await pedir('POST', '/api/conta/senha', { token: linkDoEmail(emails.at(-1)), senha: 'segunda pessoa' })
+  const c2 = cookieDe(r)
+  assert.equal((await pedir('GET', `/api/caderno/mapa/${diagId}`, undefined, c2)).status, 404)
+  assert.equal((await pedir('PUT', `/api/caderno/mapa/${diagId}/plano/RE024`, { feitas: [] }, c2)).status, 404)
+})
+
+test('estorno ou fim do prazo fecham o caderno', async () => {
+  mp.pagamentos.set(idPagamento, { ...mp.pagamentos.get(idPagamento), status: 'refunded' })
+  const r = await avisoAssinado(idPagamento)
+  assert.equal((await r.json()).resultado, 'refunded')
+  const sem = await pedir('GET', '/api/caderno/painel', undefined, cookie)
+  assert.equal(sem.status, 403)
+  assert.equal((await sem.json()).code, 'SEM_ACESSO')
+  assert.equal((await (await pedir('GET', '/api/conta', undefined, cookie)).json()).tem_acesso, false)
+})

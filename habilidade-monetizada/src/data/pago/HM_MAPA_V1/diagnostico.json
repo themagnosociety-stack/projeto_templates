@@ -1,0 +1,248 @@
+{
+ "opcoes": {
+  "1": "Organizar informações, arquivos ou documentos",
+  "2": "Pesquisar algo e trazer as melhores opções",
+  "3": "Planejar algo do começo ao fim (viagem, festa, rotina da casa)",
+  "4": "Controlar contas, gastos e orçamento",
+  "5": "Escrever bem: mensagens, textos, currículos",
+  "6": "Explicar coisas de um jeito fácil de entender",
+  "7": "Responder mensagens e atender pessoas com paciência",
+  "8": "Falar bem em vídeo ou áudio",
+  "9": "Deixar algo bonito: arte, convite, post",
+  "10": "Criar algo personalizado (tema de festa, presente, lembrança)",
+  "11": "Editar fotos ou vídeos, no celular ou no computador",
+  "12": "Cuidar de redes sociais: pensar no que postar e publicar",
+  "13": "Resolver problemas de celular, computador ou aplicativos",
+  "14": "Descobrir por que algo deu errado",
+  "15": "Colocar tarefas e prazos em dia, sem deixar nada esquecido",
+  "16": "Fazer trabalho repetitivo com capricho (cadastrar, digitar, conferir)",
+  "17": "Organizar pessoas: combinar quem faz o quê (família, igreja, escola)",
+  "18": "Indicar ou vender algo e a pessoa comprar",
+  "19": "Garimpar achados e perceber oportunidades",
+  "20": "Testar ideias novas e aprender coisas novas por conta própria"
+ },
+ "q4": {
+  "1": {
+   "texto": "Criar artes ou apresentações no Canva, PowerPoint ou Google Slides",
+   "facil": true
+  },
+  "2": {
+   "texto": "Editar vídeos no CapCut ou outro editor",
+   "facil": true
+  },
+  "3": {
+   "texto": "Editar fotos: remover fundo, clarear, recuperar fotos antigas",
+   "facil": true
+  },
+  "4": {
+   "texto": "Editar áudio: cortar e tirar ruído",
+   "facil": false
+  },
+  "5": {
+   "texto": "Montar uma página em ferramentas prontas (Wix, Google Sites)",
+   "facil": false
+  },
+  "6": {
+   "texto": "Escrever e formatar textos no Word ou Google Docs",
+   "facil": true
+  },
+  "7": {
+   "texto": "Gramática e normas da ABNT",
+   "facil": false
+  },
+  "8": {
+   "texto": "Fazer contas automáticas em planilha (somar, calcular porcentagem) no Excel ou no Google Planilhas",
+   "facil": false
+  },
+  "9": {
+   "texto": "Agenda, e-mail e planilhas simples do Google",
+   "facil": true
+  },
+  "10": {
+   "texto": "Montar formulários ou sistemas que organizam tudo sozinhos (Google Forms, Notion, Zapier)",
+   "facil": false
+  },
+  "11": {
+   "texto": "Criar posts, stories ou vídeos para o Instagram ou o TikTok toda semana",
+   "facil": true
+  },
+  "12": {
+   "texto": "Usar o WhatsApp Business: catálogo de produtos, mensagens automáticas, etiquetas",
+   "facil": true
+  },
+  "13": {
+   "texto": "Vender pela internet em sites como Shopee, Mercado Livre ou Enjoei",
+   "facil": false
+  },
+  "14": {
+   "texto": "Criar anúncios pagos no Instagram ou no Facebook",
+   "facil": false
+  },
+  "15": {
+   "texto": "Cadastrar um negócio no Google para aparecer no mapa e na busca",
+   "facil": true
+  },
+  "16": {
+   "texto": "Usar sites de venda de cursos, como Hotmart ou Kiwify",
+   "facil": true
+  },
+  "17": {
+   "texto": "Criar e conduzir reuniões no Zoom ou no Google Meet",
+   "facil": true
+  },
+  "18": {
+   "texto": "LinkedIn",
+   "facil": false
+  },
+  "19": {
+   "texto": "Falar outro idioma a ponto de conversar sem travar",
+   "facil": false
+  },
+  "20": {
+   "texto": "Já ensinei alguém a fazer algo que sei muito bem (matéria da escola, música, receita, artesanato)",
+   "facil": false
+  },
+  "21": {
+   "texto": "Combinar roupas e cores",
+   "facil": false
+  },
+  "22": {
+   "texto": "Artesanato: crochê, bordado, bijuteria",
+   "facil": false
+  },
+  "23": {
+   "texto": "Costura",
+   "facil": false
+  },
+  "24": {
+   "texto": "Pequenos consertos e montagem de móveis",
+   "facil": false
+  },
+  "25": {
+   "texto": "Configurar celular e computador, passar fotos e arquivos de um para outro e resolver travamentos",
+   "facil": false
+  },
+  "26": {
+   "texto": "Emitir passagens com milhas",
+   "facil": false
+  },
+  "27": {
+   "texto": "Já anunciei ou cuidei de um imóvel no Airbnb ou em site parecido",
+   "facil": false
+  }
+ },
+ "blocos_q4": [
+  [
+   "Criar e editar",
+   1,
+   5
+  ],
+  [
+   "Escrever e organizar",
+   6,
+   10
+  ],
+  [
+   "Redes e vendas online",
+   11,
+   18
+  ],
+  [
+   "Conhecimentos e habilidades manuais",
+   19,
+   27
+  ]
+ ],
+ "horas": [
+  [
+   "até 5",
+   "Até 5 horas (menos de 1 por dia)"
+  ],
+  [
+   "5 a 10",
+   "5 a 10 horas"
+  ],
+  [
+   "mais de 10",
+   "Mais de 10 horas"
+  ]
+ ],
+ "horario_fixo": [
+  [
+   true,
+   "Sim"
+  ],
+  [
+   false,
+   "Não"
+  ]
+ ],
+ "investimento": [
+  [
+   "nenhum",
+   "Nada"
+  ],
+  [
+   "até R$ 100",
+   "Até R$ 100"
+  ],
+  [
+   "até R$ 500",
+   "Até R$ 500"
+  ]
+ ],
+ "aparelho": [
+  [
+   "celular",
+   "Só tenho celular"
+  ],
+  [
+   "computador",
+   "Tenho celular e computador"
+  ]
+ ],
+ "a_vontade": [
+  [
+   "video",
+   "Aparecer em vídeo"
+  ],
+  [
+   "audio",
+   "Gravar áudios com a minha voz"
+  ],
+  [
+   "mensagem",
+   "Conversar com clientes por mensagem"
+  ],
+  [
+   "chamada",
+   "Conversar por chamada de vídeo"
+  ],
+  [
+   "oferecer",
+   "Oferecer meu trabalho para quem não conheço"
+  ],
+  [
+   "vender",
+   "Vender produtos"
+  ]
+ ],
+ "formato": [
+  [
+   "avulso",
+   "Um trabalho de cada vez"
+  ],
+  [
+   "clientes fixos",
+   "Clientes fixos todo mês"
+  ],
+  [
+   "produto",
+   "Criar algo pronto para vender várias vezes"
+  ],
+  [
+   "tanto faz",
+   "Tanto faz"
+  ]
+ ]
+}

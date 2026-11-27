@@ -1,0 +1,308 @@
+{
+ "pesos": {
+  "facil": 3,
+  "pedem": 2,
+  "cansa": -3,
+  "dinheiro": 4,
+  "aprender": -2,
+  "formato": 1,
+  "prospectar": -2,
+  "perfil": 1,
+  "sem_evidencia": -1
+ },
+ "max_familia_prioritarias": 2,
+ "horas": {
+  "até 5": 1,
+  "5 a 10": 2,
+  "mais de 10": 3
+ },
+ "investimento": {
+  "nenhum": 0,
+  "até R$ 100": 1,
+  "até R$ 500": 2
+ },
+ "opcoes_curtas": {
+  "1": "organizar informações, arquivos ou documentos",
+  "2": "pesquisar algo e trazer as melhores opções",
+  "3": "planejar algo do começo ao fim",
+  "4": "controlar contas, gastos e orçamento",
+  "5": "escrever bem",
+  "6": "explicar coisas de um jeito fácil de entender",
+  "7": "responder mensagens e atender pessoas com paciência",
+  "8": "falar bem em vídeo ou áudio",
+  "9": "deixar algo bonito",
+  "10": "criar algo personalizado",
+  "11": "editar fotos ou vídeos, no celular ou no computador",
+  "12": "cuidar de redes sociais",
+  "13": "resolver problemas de celular, computador ou aplicativos",
+  "14": "descobrir por que algo deu errado",
+  "15": "colocar tarefas e prazos em dia, sem deixar nada esquecido",
+  "16": "fazer trabalho repetitivo com capricho",
+  "17": "organizar pessoas",
+  "18": "indicar ou vender algo e a pessoa comprar",
+  "19": "garimpar achados e perceber oportunidades",
+  "20": "testar ideias novas e aprender coisas novas por conta própria"
+ },
+ "habilidades_por_perfil": {
+  "EST": [
+   "EST_PRIORIZACAO",
+   "EST_PLANEJAMENTO",
+   "EST_PESQUISA_APLICADA",
+   "EST_SINTESE",
+   "EST_ORG_INFO",
+   "EST_COMPARACAO",
+   "EST_PADROES",
+   "EST_CAUSA_EFEITO",
+   "EST_AVALIACAO_RISCO",
+   "EST_DIAGNOSTICO_PROBLEMAS",
+   "EST_MAPEAMENTO",
+   "EST_TOMADA_DECISAO",
+   "EST_ALOCACAO_RECURSOS",
+   "EST_DIRECIONAMENTO"
+  ],
+  "CRI": [
+   "CRI_CONCEITUACAO",
+   "CRI_COMBINACAO",
+   "CRI_IDENTIDADE",
+   "CRI_PERSONALIZACAO",
+   "CRI_COMPOSICAO",
+   "CRI_CURADORIA",
+   "CRI_REFINAMENTO",
+   "CRI_EXPERIENCIA",
+   "CRI_NARRATIVA",
+   "CRI_IMPROV_CRIATIVA",
+   "CRI_TRANSFORMACAO_MATERIAL",
+   "CRI_DESENV_PRODUTO",
+   "CRI_DIFERENCIACAO",
+   "CRI_VISUALIZACAO"
+  ],
+  "REA": [
+   "REA_INICIACAO",
+   "REA_ORGANIZACAO_TAREFAS",
+   "REA_SEQUENCIAMENTO",
+   "REA_PRODUCAO",
+   "REA_GESTAO_PENDENCIAS",
+   "REA_FINALIZACAO",
+   "REA_EXECUCAO_PRAZO",
+   "REA_SIMPLIFICACAO",
+   "REA_PRIORIZACAO_PRATICA",
+   "REA_ACOMPANHAMENTO",
+   "REA_EXECUCAO_RECURSOS",
+   "REA_ENTREGA_RECORRENTE"
+  ],
+  "COM": [
+   "COM_EXPLICACAO",
+   "COM_ESCUTA",
+   "COM_ADAPTACAO_LING",
+   "COM_SINTESE_RECEPTOR",
+   "COM_PERGUNTAS",
+   "COM_ALINHAMENTO",
+   "COM_MEDIAÇÃO",
+   "COM_NEGOCIACAO",
+   "COM_PERSUASAO",
+   "COM_APRESENTACAO_ORAL",
+   "COM_FEEDBACK",
+   "COM_FACILITACAO",
+   "COM_RELACIONAMENTO",
+   "COM_COMUNICACAO_ESCRITA",
+   "COM_IDENT_OBJECÕES"
+  ],
+  "CMD": [
+   "CMD_DELEGACAO",
+   "CMD_ATRIB_RESP",
+   "CMD_COORD_TAREFAS",
+   "CMD_DECISAO",
+   "CMD_MOBILIZACAO",
+   "CMD_ALOC_RECURSOS",
+   "CMD_ACOMP_RESP",
+   "CMD_ORG_EQUIPE",
+   "CMD_PRIORIDADE_COLETIVA",
+   "CMD_FECHAMENTO_ACORDOS",
+   "CMD_RESPOSTA_IMPREV",
+   "CMD_CONDUCAO_REUNIAO",
+   "CMD_SUPERVISAO",
+   "CMD_COORD_EVENTO"
+  ],
+  "PIO": [
+   "PIO_EXPLORACAO",
+   "PIO_EXPERIMENTACAO",
+   "PIO_ADAPTACAO",
+   "PIO_IMPROVISACAO",
+   "PIO_DESC_OPORT",
+   "PIO_ABERTURA_CAMINHOS",
+   "PIO_APREND_PRATICA",
+   "PIO_NAVEG_INCERTEZA",
+   "PIO_PROTOTIPAGEM",
+   "PIO_DESCOBERTA_USO",
+   "PIO_VALIDACAO_PRATICA",
+   "PIO_ENTRADA_CONTEXTO",
+   "PIO_EXPERIMENTO_COMERCIAL",
+   "PIO_ROTAS_ALTERN"
+  ],
+  "SOL": [
+   "SOL_IDENT_GARGALO",
+   "SOL_DIAGNOSTICO",
+   "SOL_CAUSA_RAIZ",
+   "SOL_TESTE_HIPOTESES",
+   "SOL_REPARO",
+   "SOL_ADAPT_FUNCIONAL",
+   "SOL_MELHORIA_PROCESSO",
+   "SOL_PREVENCAO_FALHAS",
+   "SOL_VERIFICACAO",
+   "SOL_MANUTENCAO",
+   "SOL_PRIOR_PROBLEMAS",
+   "SOL_COMPARACAO_SOL",
+   "SOL_DOCUMENTACAO_SOL",
+   "SOL_OTIMIZACAO_FUNC"
+  ]
+ },
+ "combinadas_por_par": {
+  "PAIR_EST_CRI": [
+   "CS_EST_CRI_01",
+   "CS_EST_CRI_02",
+   "CS_EST_CRI_03",
+   "CS_EST_CRI_04",
+   "CS_EST_CRI_05"
+  ],
+  "PAIR_EST_REA": [
+   "CS_EST_REA_01",
+   "CS_EST_REA_02",
+   "CS_EST_REA_03",
+   "CS_EST_REA_04",
+   "CS_EST_REA_05"
+  ],
+  "PAIR_EST_COM": [
+   "CS_EST_COM_01",
+   "CS_EST_COM_02",
+   "CS_EST_COM_03",
+   "CS_EST_COM_04",
+   "CS_EST_COM_05"
+  ],
+  "PAIR_EST_CMD": [
+   "CS_EST_CMD_01",
+   "CS_EST_CMD_02",
+   "CS_EST_CMD_03",
+   "CS_EST_CMD_04",
+   "CS_EST_CMD_05"
+  ],
+  "PAIR_EST_PIO": [
+   "CS_EST_PIO_01",
+   "CS_EST_PIO_02",
+   "CS_EST_PIO_03",
+   "CS_EST_PIO_04",
+   "CS_EST_PIO_05"
+  ],
+  "PAIR_EST_SOL": [
+   "CS_EST_SOL_01",
+   "CS_EST_SOL_02",
+   "CS_EST_SOL_03",
+   "CS_EST_SOL_04",
+   "CS_EST_SOL_05"
+  ],
+  "PAIR_CRI_REA": [
+   "CS_CRI_REA_01",
+   "CS_CRI_REA_02",
+   "CS_CRI_REA_03",
+   "CS_CRI_REA_04",
+   "CS_CRI_REA_05"
+  ],
+  "PAIR_CRI_COM": [
+   "CS_CRI_COM_01",
+   "CS_CRI_COM_02",
+   "CS_CRI_COM_03",
+   "CS_CRI_COM_04",
+   "CS_CRI_COM_05"
+  ],
+  "PAIR_CRI_CMD": [
+   "CS_CRI_CMD_01",
+   "CS_CRI_CMD_02",
+   "CS_CRI_CMD_03",
+   "CS_CRI_CMD_04",
+   "CS_CRI_CMD_05"
+  ],
+  "PAIR_CRI_PIO": [
+   "CS_CRI_PIO_01",
+   "CS_CRI_PIO_02",
+   "CS_CRI_PIO_03",
+   "CS_CRI_PIO_04",
+   "CS_CRI_PIO_05"
+  ],
+  "PAIR_CRI_SOL": [
+   "CS_CRI_SOL_01",
+   "CS_CRI_SOL_02",
+   "CS_CRI_SOL_03",
+   "CS_CRI_SOL_04",
+   "CS_CRI_SOL_05"
+  ],
+  "PAIR_REA_COM": [
+   "CS_REA_COM_01",
+   "CS_REA_COM_02",
+   "CS_REA_COM_03",
+   "CS_REA_COM_04",
+   "CS_REA_COM_05"
+  ],
+  "PAIR_REA_CMD": [
+   "CS_REA_CMD_01",
+   "CS_REA_CMD_02",
+   "CS_REA_CMD_03",
+   "CS_REA_CMD_04",
+   "CS_REA_CMD_05"
+  ],
+  "PAIR_REA_PIO": [
+   "CS_REA_PIO_01",
+   "CS_REA_PIO_02",
+   "CS_REA_PIO_03",
+   "CS_REA_PIO_04",
+   "CS_REA_PIO_05"
+  ],
+  "PAIR_REA_SOL": [
+   "CS_REA_SOL_01",
+   "CS_REA_SOL_02",
+   "CS_REA_SOL_03",
+   "CS_REA_SOL_04",
+   "CS_REA_SOL_05"
+  ],
+  "PAIR_COM_CMD": [
+   "CS_COM_CMD_01",
+   "CS_COM_CMD_02",
+   "CS_COM_CMD_03",
+   "CS_COM_CMD_04",
+   "CS_COM_CMD_05"
+  ],
+  "PAIR_COM_PIO": [
+   "CS_COM_PIO_01",
+   "CS_COM_PIO_02",
+   "CS_COM_PIO_03",
+   "CS_COM_PIO_04",
+   "CS_COM_PIO_05"
+  ],
+  "PAIR_COM_SOL": [
+   "CS_COM_SOL_01",
+   "CS_COM_SOL_02",
+   "CS_COM_SOL_06",
+   "CS_COM_SOL_04",
+   "CS_COM_SOL_05"
+  ],
+  "PAIR_CMD_PIO": [
+   "CS_CMD_PIO_01",
+   "CS_CMD_PIO_02",
+   "CS_CMD_PIO_03",
+   "CS_CMD_PIO_04",
+   "CS_CMD_PIO_05"
+  ],
+  "PAIR_CMD_SOL": [
+   "CS_CMD_SOL_01",
+   "CS_CMD_SOL_02",
+   "CS_CMD_SOL_03",
+   "CS_CMD_SOL_04",
+   "CS_CMD_SOL_05"
+  ],
+  "PAIR_PIO_SOL": [
+   "CS_PIO_SOL_01",
+   "CS_PIO_SOL_02",
+   "CS_PIO_SOL_03",
+   "CS_PIO_SOL_04",
+   "CS_PIO_SOL_05"
+  ]
+ }
+}
