@@ -199,6 +199,27 @@
         <div id="e1-mapa-texto"></div>
         <button type="button" class="btn btn--limao" id="e1-btn-mapa"></button>
 
+        <!-- Compra do Mapa: só aparece quando as vendas estão abertas (VENDAS_MAPA=abertas). -->
+        <div class="mapa-interesse oculto" id="e1-compra">
+          <p class="mapa-interesse__aviso">
+            <strong id="e1-compra-preco"></strong> em pagamento único, com acesso por 12 meses.
+            Depois do pagamento, você recebe por e-mail o link para criar sua senha e começar o diagnóstico.
+          </p>
+          <form id="e1-form-compra" novalidate>
+            <label class="campo campo--escuro">
+              <span>Seu primeiro nome</span>
+              <input type="text" id="e1-compra-nome" autocomplete="given-name">
+            </label>
+            <label class="campo campo--escuro">
+              <span>Seu e-mail (é por ele que você vai entrar)</span>
+              <input type="email" id="e1-compra-email" autocomplete="email" placeholder="voce@email.com">
+            </label>
+            <button type="submit" class="btn btn--limao" id="e1-btn-compra">Ir para o pagamento</button>
+          </form>
+          <p class="mapa-interesse__ok">Já comprou? <a href="/caderno/#entrar">Entre no seu caderno</a>.</p>
+          <p class="erro oculto" id="e1-compra-erro" role="alert"></p>
+        </div>
+
         <div class="mapa-interesse oculto" id="e1-interesse">
           <p class="mapa-interesse__aviso">
             <strong>Em breve.</strong> O Mapa ainda está em desenvolvimento.

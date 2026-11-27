@@ -353,7 +353,9 @@
     texto($('e1-btn-mapa'), r.map.botao)
 
     estado.identificada = Boolean(r.firstName)
+    estado.primeiroNome = r.firstName || ''
     $('e1-interesse').classList.add('oculto')
+    $('e1-compra').classList.add('oculto')
     $('e1-btn-mapa').classList.remove('oculto')
 
     mostrarTela('tela-resultado-e1')
@@ -363,11 +365,56 @@
 
   $('e1-btn-mapa').addEventListener('click', function () {
     $('e1-btn-mapa').classList.add('oculto')
+    // Com as vendas abertas, o botão leva à compra; senão, à lista de espera.
+    fetch('/api/mapa/oferta')
+      .then(function (r) { return r.ok ? r.json() : { vendas: false } })
+      .catch(function () { return { vendas: false } })
+      .then(function (o) {
+        if (o.vendas) return mostrarCompra(o)
+        mostrarListaDeEspera()
+      })
+  })
+
+  function mostrarCompra(oferta) {
+    $('e1-compra-preco').textContent = oferta.preco
+    $('e1-compra').classList.remove('oculto')
+    if (estado.primeiroNome) $('e1-compra-nome').value = estado.primeiroNome
+    $('e1-compra-email').focus()
+  }
+
+  $('e1-form-compra').addEventListener('submit', function (e) {
+    e.preventDefault()
+    var erro = $('e1-compra-erro')
+    erro.classList.add('oculto')
+    var corpo = { firstName: $('e1-compra-nome').value.trim(), email: $('e1-compra-email').value.trim() }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(corpo.email)) {
+      erro.textContent = 'Informe um e-mail válido.'
+      erro.classList.remove('oculto')
+      return
+    }
+    var botao = $('e1-btn-compra')
+    botao.disabled = true
+    post('/api/mapa/checkout', corpo)
+      .then(function (r) {
+        if (r.ja_tem_acesso) {
+          location.href = r.entrar
+          return
+        }
+        location.href = r.url
+      })
+      .catch(function (err) {
+        botao.disabled = false
+        erro.textContent = err.message || 'Não foi possível abrir o pagamento agora. Tente de novo.'
+        erro.classList.remove('oculto')
+      })
+  })
+
+  function mostrarListaDeEspera() {
     $('e1-interesse').classList.remove('oculto')
     // Quem fez o quiz com e-mail entra na lista com um clique.
     $('e1-interesse-campos').classList.toggle('oculto', estado.identificada)
     if (!estado.identificada) $('e1-interesse-nome').focus()
-  })
+  }
 
   $('e1-form-interesse').addEventListener('submit', function (e) {
     e.preventDefault()

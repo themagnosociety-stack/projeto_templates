@@ -135,7 +135,7 @@ export function criarConta(db) {
         new Date(Date.now() + PRAZO[proposito]),
         new Date(),
       )
-      const link = `${siteUrl()}/caderno/senha.html#${token}`
+      const link = `${siteUrl()}/caderno/#senha/${token}`
       await mandar(user.email, montarEmailConta({ tipo: proposito, firstName: firstName ?? user.name, link }))
       return true
     } catch (err) {
@@ -147,7 +147,7 @@ export function criarConta(db) {
   /** Aviso de acesso renovado, para quem já tem senha. */
   async function avisarAcessoLiberado(user, firstName) {
     try {
-      const link = `${siteUrl()}/caderno/entrar.html`
+      const link = `${siteUrl()}/caderno/#entrar`
       await mandar(user.email, montarEmailConta({ tipo: 'liberado', firstName: firstName ?? user.name, link }))
     } catch (err) {
       console.error('falha ao avisar o acesso liberado:', err.message)

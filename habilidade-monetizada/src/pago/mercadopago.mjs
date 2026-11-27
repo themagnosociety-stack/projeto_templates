@@ -226,7 +226,7 @@ export function criarCobranca(db, conta) {
         email,
         new Date(),
       )
-      if (ativa.length) return res.json({ ja_tem_acesso: true, entrar: '/caderno/entrar.html' })
+      if (ativa.length) return res.json({ ja_tem_acesso: true, entrar: '/caderno/#entrar' })
 
       const lead = await db.lead.findUnique({ where: { email } }).catch(() => null)
       const centavos = precoEmCentavos()
@@ -247,7 +247,7 @@ export function criarCobranca(db, conta) {
       )
 
       const site = siteUrl()
-      const volta = `${site}/caderno/obrigado.html?ref=${ref}`
+      const volta = `${site}/caderno/?compra=${ref}`
       const pref = await chamarMP('/checkout/preferences', {
         method: 'POST',
         idempotencia: ref,

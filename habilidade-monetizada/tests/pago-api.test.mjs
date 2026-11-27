@@ -106,7 +106,7 @@ function avisoAssinado(id, { segredo = SEGREDO, requestId = 'req-' + id } = {}) 
   })
 }
 
-const linkDoEmail = (e) => e.text.match(/https:\/\/exemplo\.test\/caderno\/senha\.html#([0-9a-f]{64})/)?.[1]
+const linkDoEmail = (e) => e.text.match(/https:\/\/exemplo\.test\/caderno\/#senha\/([0-9a-f]{64})/)?.[1]
 
 const RESP_ANA = {
   pedem: [9, 10, 1], facil: [9, 10, 12, 5], cansa: [18, 4], sabe_usar: [1, 11], ja_recebeu: [1],
