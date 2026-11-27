@@ -619,6 +619,63 @@ DESCARTADAS = [
 ]
 
 
+
+# --------------------------------------------------------------- pergunta 4 do diagnóstico (aprovada em 27/11/2026)
+# Cada alternativa: (texto, fácil de aprender?)
+Q4 = {
+    1: ('Criar artes ou apresentações no Canva, PowerPoint ou Google Slides', True),
+    2: ('Editar vídeos no CapCut ou outro editor', True),
+    3: ('Editar fotos: remover fundo, clarear, recuperar fotos antigas', True),
+    4: ('Editar áudio: cortar e tirar ruído', False),
+    5: ('Montar uma página em ferramentas prontas (Wix, Google Sites)', False),
+    6: ('Escrever e formatar textos no Word ou Google Docs', True),
+    7: ('Gramática e normas da ABNT', False),
+    8: ('Fazer contas automáticas em planilha (somar, calcular porcentagem) no Excel ou no Google Planilhas', False),
+    9: ('Agenda, e-mail e planilhas simples do Google', True),
+    10: ('Montar formulários ou sistemas que organizam tudo sozinhos (Google Forms, Notion, Zapier)', False),
+    11: ('Criar posts, stories ou vídeos para o Instagram ou o TikTok toda semana', True),
+    12: ('Usar o WhatsApp Business: catálogo de produtos, mensagens automáticas, etiquetas', True),
+    13: ('Vender pela internet em sites como Shopee, Mercado Livre ou Enjoei', False),
+    14: ('Criar anúncios pagos no Instagram ou no Facebook', False),
+    15: ('Cadastrar um negócio no Google para aparecer no mapa e na busca', True),
+    16: ('Usar sites de venda de cursos, como Hotmart ou Kiwify', True),
+    17: ('Criar e conduzir reuniões no Zoom ou no Google Meet', True),
+    18: ('LinkedIn', False),
+    19: ('Falar outro idioma a ponto de conversar sem travar', False),
+    20: ('Já ensinei alguém a fazer algo que sei muito bem (matéria da escola, música, receita, artesanato)', False),
+    21: ('Combinar roupas e cores', False),
+    22: ('Artesanato: crochê, bordado, bijuteria', False),
+    23: ('Costura', False),
+    24: ('Pequenos consertos e montagem de móveis', False),
+    25: ('Configurar celular e computador, passar fotos e arquivos de um para outro e resolver travamentos', False),
+    26: ('Emitir passagens com milhas', False),
+    27: ('Já anunciei ou cuidei de um imóvel no Airbnb ou em site parecido', False),
+}
+
+# Requisitos de cada renda na pergunta 4: lista de grupos; todos os grupos precisam ser
+# atendidos, e dentro de um grupo basta uma alternativa. Renda fora daqui não exige ferramenta.
+REQUISITOS_Q4 = {
+    **{r: [[1]] for r in ('RE010', 'RE021', 'RE024', 'RE025', 'RE029', 'RE030', 'RE031', 'RE084', 'RE087', 'RE090', 'RE092', 'RE072', 'PG001', 'PG013')},
+    **{r: [[2]] for r in ('RE032', 'RE067', 'RE088', 'PG017', 'PG019')},
+    'RE028': [[3]], 'RE089': [[3]], 'PG022': [[4]], 'RE071': [[5]],
+    **{r: [[6]] for r in ('RE009', 'PG018', 'PG024', 'PG025')},
+    'RE012': [[6], [7]], 'RE078': [[6], [7]], 'RE079': [[6], [7]],
+    **{r: [[8]] for r in ('RE004', 'RE006', 'RE068', 'PG021')},
+    **{r: [[9]] for r in ('RE096', 'RE108', 'RE109', 'PG002')},
+    'RE011': [[10]], 'RE057': [[10]],
+    'PG003': [[11]], 'PG008': [[11]], 'RE086': [[11]],
+    'RE056': [[12]], 'RE101': [[12]], 'PG015': [[12]],
+    'RE069': [[13]], 'RE098': [[13]], 'RE097': [[13, 11]], 'PG011': [[22], [11, 13]],
+    'PG020': [[14]], 'RE077': [[15]], 'PG006': [[16]], 'RE107': [[17]], 'PG023': [[18]],
+    'RE083': [[19], [6]], 'PG027': [[19]],
+    'RE062': [[20]], 'RE064': [[20], [2]], 'RE065': [[20], [1, 6]], 'PG026': [[1], [20]],
+    'PG010': [[21]], 'RE104': [[23]], 'RE099': [[24]], 'RE100': [[24]],
+    'RE039': [[25]], 'RE091': [[25]], 'RE075': [[25]], 'PG014': [[26]], 'PG009': [[27]],
+}
+
+# Rendas que só funcionam com o mesmo horário reservado todos os dias (pergunta 7).
+HORARIO_FIXO = {'RE101', 'PG002', 'PG006', 'PG012', 'PG015'}
+
 # --------------------------------------------------------------- montagem
 def main():
     gratuito = {r['opportunity_id']: r for r in ler('revisao', 'e1v3', 'dados_v3', 'rendas_extras_acessiveis.json')}
@@ -649,8 +706,17 @@ def main():
                         anchor_skill_ids=r['anchors'], support_skill_ids=r['supports'], demand_evidence=r['evidence'],
                         **r['filtros']))
 
+    for r in lib:
+        r['requisitos_q4'] = REQUISITOS_Q4.get(r['opportunity_id'], [])
+        r['horario_fixo'] = r['opportunity_id'] in HORARIO_FIXO
+
     # ---------------- validação
     erros, avisos = [], []
+    for rid, grupos in REQUISITOS_Q4.items():
+        if rid not in {r['opportunity_id'] for r in lib}: erros.append(f'requisito para renda inexistente: {rid}')
+        if any(o not in Q4 for g in grupos for o in g): erros.append(f'{rid}: alternativa da pergunta 4 inexistente')
+    for o in Q4:
+        if not any(o in g for gs in REQUISITOS_Q4.values() for g in gs): erros.append(f'alternativa {o} da pergunta 4 não libera nenhuma renda')
     ids = [r['opportunity_id'] for r in lib]
     if len(ids) != len(set(ids)):
         erros.append('IDs repetidos')
