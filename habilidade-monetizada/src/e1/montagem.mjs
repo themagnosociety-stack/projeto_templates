@@ -25,8 +25,8 @@ export const TEXTOS_E1 = {
       'Seu resultado mostrou possibilidades a partir dos seus dois perfis.',
       'No Mapa, um diagnóstico mais aprofundado identifica quais habilidades você realmente possui, ' +
         'quais oportunidades fazem mais sentido para a sua realidade e quais valem a pena testar primeiro.',
-      'Você também recebe evidências de que essas oportunidades já existem no mercado e, depois de ' +
-        'escolher uma delas, um plano de 30 dias para começar a colocá-la em prática.',
+      // Texto revisado em 27/11/2026: o Mapa não traz evidências de mercado.
+      'Depois de escolher uma delas, você recebe um plano de 30 dias para começar a colocá-la em prática.',
     ],
     botao: 'Quero conhecer o Mapa',
   },

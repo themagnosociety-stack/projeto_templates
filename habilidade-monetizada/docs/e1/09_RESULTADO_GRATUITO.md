@@ -56,7 +56,9 @@ Seu resultado mostrou possibilidades a partir dos seus dois perfis.
 
 No Mapa, a análise vai mais fundo para identificar quais habilidades você realmente possui, quais oportunidades fazem mais sentido para a sua realidade e quais valem a pena testar primeiro.
 
-Você também recebe evidências de que essas oportunidades já existem no mercado e, depois de escolher uma delas, um plano de 30 dias para começar a colocá-la em prática.
+Depois de escolher uma delas, você recebe um plano de 30 dias para começar a colocá-la em prática.
+
+*(Texto revisado em 27/11/2026: o Mapa não traz evidências de mercado.)*
 
 **[Quero conhecer o Mapa]**
 
