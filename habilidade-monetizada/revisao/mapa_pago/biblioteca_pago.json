@@ -1,0 +1,4982 @@
+[
+ {
+  "opportunity_id": "RE004",
+  "origem": "gratuito",
+  "title": "Planilhas simples sob encomenda",
+  "delivery": "Planilha pronta para organizar uma necessidade específica, como gastos, estoque, pedidos ou entregas.",
+  "buyer": "Pessoas, autônomos e pequenos negócios.",
+  "typical_request": "Preciso controlar encomendas, pagamentos e entregas.",
+  "purchase_reason": "A pessoa sabe o que controlar, mas não quer montar a estrutura.",
+  "channels": "Indicação, pequenos negócios, plataformas de serviços.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já sabe usar Excel ou Google Sheets, inclusive fórmulas.",
+  "scope_limit": null,
+  "opportunity_family": "planilhas",
+  "anchor_skill_ids": [
+   "EST_ORG_INFO"
+  ],
+  "support_skill_ids": [
+   "EST_PLANEJAMENTO",
+   "EST_MAPEAMENTO",
+   "SOL_MELHORIA_PROCESSO",
+   "CS_CRI_SOL_02"
+  ],
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-17",
+   "demanda": [],
+   "contratacao": [
+    {
+     "fonte": "Workana — planilha sob encomenda",
+     "url": "https://www.workana.com/job/planilha-apresentacao-consorcio-imobiliario",
+     "achado": "Empresas contratam planilhas com cálculos automáticos."
+    }
+   ],
+   "riscos": [],
+   "lacuna": null
+  },
+  "aparelho": "computador",
+  "ferramentas": [
+   "Excel ou Google Sheets com fórmulas"
+  ],
+  "horas_semana": "até 5",
+  "video_audio": "não",
+  "conversar_clientes": "pouco",
+  "prospectar": "pouco",
+  "formato": [
+   "avulso"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   1,
+   4,
+   16
+  ],
+  "remuneracao": "por trabalho"
+ },
+ {
+  "opportunity_id": "RE006",
+  "origem": "gratuito",
+  "title": "Planilha financeira pronta e nichada",
+  "delivery": "Planilha padronizada para uma necessidade financeira organizacional específica, vendida a vários compradores.",
+  "buyer": "Pessoas que querem organizar um aspecto das finanças.",
+  "typical_request": "Quero uma planilha para acompanhar os gastos da reforma.",
+  "purchase_reason": "Uma estrutura pronta poupa tempo de organização.",
+  "channels": "Redes sociais, plataformas de produtos digitais.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já sabe montar planilhas com fórmulas e tem disposição para divulgar um produto digital.",
+  "scope_limit": null,
+  "opportunity_family": "planilhas",
+  "anchor_skill_ids": [
+   "EST_ORG_INFO"
+  ],
+  "support_skill_ids": [
+   "EST_PLANEJAMENTO",
+   "CRI_DESENV_PRODUTO",
+   "CS_CRI_REA_05",
+   "PIO_EXPERIMENTO_COMERCIAL"
+  ],
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-17",
+   "demanda": [],
+   "contratacao": [],
+   "riscos": [],
+   "lacuna": "Não localizei ranking ou dados de venda de planilhas prontas; a prioridade baixa (fricção alta) é mantida."
+  },
+  "aparelho": "computador",
+  "ferramentas": [
+   "Excel ou Google Sheets com fórmulas"
+  ],
+  "horas_semana": "até 5",
+  "video_audio": "não",
+  "conversar_clientes": "pouco",
+  "prospectar": "sim",
+  "formato": [
+   "produto"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   4,
+   1
+  ],
+  "remuneracao": "vendas próprias"
+ },
+ {
+  "opportunity_id": "RE009",
+  "origem": "gratuito",
+  "title": "Roteiro de viagem personalizado",
+  "delivery": "Roteiro por dia, com passeios, regiões, deslocamentos e ordem das atividades ajustados ao estilo e orçamento da viagem.",
+  "buyer": "Pessoas e famílias que já decidiram viajar.",
+  "typical_request": "Vou passar 7 dias em Buenos Aires; quero um roteiro organizado para aproveitar bem cada região.",
+  "purchase_reason": "Economiza pesquisa, comparação e planejamento.",
+  "channels": "Grupos de viagem, indicação, redes sociais, plataformas de serviços.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já gosta de pesquisar destinos e consegue checar informações em fontes atualizadas.",
+  "scope_limit": null,
+  "opportunity_family": "pesquisa_organização",
+  "anchor_skill_ids": [
+   "EST_PESQUISA_APLICADA",
+   "EST_PLANEJAMENTO",
+   "EST_ORG_INFO"
+  ],
+  "support_skill_ids": [
+   "REA_SEQUENCIAMENTO",
+   "EST_COMPARACAO",
+   "CRI_CURADORIA",
+   "CS_EST_CRI_02",
+   "CS_EST_COM_04",
+   "CS_EST_PIO_02"
+  ],
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-17",
+   "demanda": [],
+   "contratacao": [
+    {
+     "fonte": "Hotmart — Roteiro de viagem personalizado",
+     "url": "https://hotmart.com/pt-br/marketplace/produtos/roteiro-de-viagem-personalizado/E63497644E",
+     "achado": "Roteiros sob medida vendidos com preço por duração da viagem."
+    },
+    {
+     "fonte": "Nós no Chile — assessoria personalizada",
+     "url": "https://nosnochile.com.br/assessoria-personalizada/",
+     "achado": "Consultoras independentes vendem roteiro e assessoria sob medida."
+    }
+   ],
+   "riscos": [],
+   "lacuna": "Sem preço médio de mercado atual."
+  },
+  "aparelho": "computador",
+  "ferramentas": [
+   "editor de documentos"
+  ],
+  "horas_semana": "até 5",
+  "video_audio": "não",
+  "conversar_clientes": "sim",
+  "prospectar": "sim",
+  "formato": [
+   "avulso"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   2,
+   3
+  ],
+  "remuneracao": "por trabalho"
+ },
+ {
+  "opportunity_id": "RE010",
+  "origem": "gratuito",
+  "title": "Planner digital para uma necessidade específica",
+  "delivery": "Planner digital ou PDF para organização de uma rotina ou processo delimitado.",
+  "buyer": "Pessoas que buscam organizar estudo, mudança, casamento ou rotina.",
+  "typical_request": "Quero um planner de estudos para o ENEM.",
+  "purchase_reason": "Um material específico dá estrutura pronta para acompanhamento.",
+  "channels": "Redes sociais, Pinterest, plataformas de produtos digitais.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já sabe usar uma ferramenta de design e tem disposição para divulgar um produto digital.",
+  "scope_limit": null,
+  "opportunity_family": "produtos_digitais",
+  "anchor_skill_ids": [
+   "CRI_COMPOSICAO",
+   "EST_PLANEJAMENTO"
+  ],
+  "support_skill_ids": [
+   "REA_ORGANIZACAO_TAREFAS",
+   "CRI_DESENV_PRODUTO",
+   "CS_CRI_REA_05"
+  ],
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-17",
+   "demanda": [],
+   "contratacao": [],
+   "riscos": [],
+   "lacuna": "Não localizei ranking ou dados de venda de planners digitais; a prioridade baixa (fricção alta) é mantida."
+  },
+  "aparelho": "computador",
+  "ferramentas": [
+   "Canva"
+  ],
+  "horas_semana": "até 5",
+  "video_audio": "não",
+  "conversar_clientes": "pouco",
+  "prospectar": "sim",
+  "formato": [
+   "produto"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   3,
+   9
+  ],
+  "remuneracao": "vendas próprias"
+ },
+ {
+  "opportunity_id": "RE012",
+  "origem": "gratuito",
+  "title": "Revisão de textos",
+  "delivery": "Texto revisado, com correções de português e ajustes de clareza, preservando o conteúdo do autor.",
+  "buyer": "Estudantes, autores e profissionais.",
+  "typical_request": "Terminei meu artigo e quero revisar o português antes da entrega.",
+  "purchase_reason": "Uma segunda leitura cuidadosa encontra erros e melhora a compreensão.",
+  "channels": "Universidades, grupos de estudantes, indicação, plataformas de serviços.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já domina bem a língua portuguesa e a gramática.",
+  "scope_limit": null,
+  "opportunity_family": "documentos",
+  "anchor_skill_ids": [
+   "COM_COMUNICACAO_ESCRITA"
+  ],
+  "support_skill_ids": [
+   "CRI_REFINAMENTO",
+   "CS_CRI_REA_04",
+   "COM_ADAPTACAO_LING"
+  ],
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-17",
+   "demanda": [],
+   "contratacao": [
+    {
+     "fonte": "GetNinjas — quanto custa revisão de TCC",
+     "url": "https://www.getninjas.com.br/consultoria/producao-padronizacao-e-revisao-de-conteudo/preco/revisao-de-tcc",
+     "achado": "Custo médio estimado R$ 300; de R$ 0,13 a R$ 0,35 por palavra, conforme o prazo."
+    },
+    {
+     "fonte": "GetNinjas — anúncio de revisão por lauda",
+     "url": "https://www.getninjas.com.br/anuncios/consultoria/producao-padronizacao-e-revisao-de-conteudo/servicos-profissionais-de-revisao-correcao-traducao-textual-formatacao-abnt-e-transcricao-de-audio",
+     "achado": "Revisão básica a partir de R$ 4 por lauda."
+    }
+   ],
+   "riscos": [],
+   "lacuna": null
+  },
+  "aparelho": "computador",
+  "ferramentas": [
+   "editor de documentos"
+  ],
+  "horas_semana": "até 5",
+  "video_audio": "não",
+  "conversar_clientes": "pouco",
+  "prospectar": "sim",
+  "formato": [
+   "avulso"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   5,
+   16
+  ],
+  "remuneracao": "por trabalho"
+ },
+ {
+  "opportunity_id": "RE021",
+  "origem": "gratuito",
+  "title": "Criação e reformatação de apresentações",
+  "delivery": "Slides organizados a partir de conteúdo já fornecido ou apresentação existente revisada.",
+  "buyer": "Estudantes, professores, profissionais e pequenos negócios.",
+  "typical_request": "Já tenho o conteúdo do TCC, quero slides organizados e bonitos.",
+  "purchase_reason": "Transforma conteúdo pronto em material claro e utilizável.",
+  "channels": "Faculdades, indicação, profissionais e plataformas de serviços.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já sabe usar Canva, PowerPoint ou Google Slides.",
+  "scope_limit": null,
+  "opportunity_family": "design_documentos",
+  "anchor_skill_ids": [
+   "CRI_COMPOSICAO",
+   "EST_ORG_INFO"
+  ],
+  "support_skill_ids": [
+   "CRI_NARRATIVA",
+   "COM_SINTESE_RECEPTOR",
+   "CS_EST_CRI_05",
+   "CS_EST_COM_02",
+   "CS_CRI_SOL_02"
+  ],
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-17",
+   "demanda": [],
+   "contratacao": [
+    {
+     "fonte": "Workana — template profissional de PowerPoint",
+     "url": "https://www.workana.com/pt/job/criacao-de-template-profissional-de-powerpoint-com-identidade-visual-da-marca",
+     "achado": "Empresas contratam apresentações e modelos editáveis."
+    },
+    {
+     "fonte": "Workana — design para apresentação",
+     "url": "https://www.workana.com/pt/job/design-para-apresentacao-indesign-powerpoint",
+     "achado": "Pedidos de apresentações com identidade visual."
+    }
+   ],
+   "riscos": [],
+   "lacuna": null
+  },
+  "aparelho": "computador",
+  "ferramentas": [
+   "PowerPoint, Google Slides ou Canva"
+  ],
+  "horas_semana": "até 5",
+  "video_audio": "não",
+  "conversar_clientes": "sim",
+  "prospectar": "sim",
+  "formato": [
+   "avulso"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   9,
+   1
+  ],
+  "remuneracao": "por trabalho"
+ },
+ {
+  "opportunity_id": "RE024",
+  "origem": "gratuito",
+  "title": "Convites digitais personalizados",
+  "delivery": "Convite digital com nome, data, horário, local e tema, pronto para enviar.",
+  "buyer": "Pessoas organizando comemorações.",
+  "typical_request": "Quero um convite digital para a festa de 5 anos da minha filha.",
+  "purchase_reason": "Compra concreta para ocasião específica; arquivo pronto economiza trabalho.",
+  "channels": "Grupos de festas, redes sociais, marketplaces digitais, indicação.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já sabe usar uma ferramenta de design, como o Canva.",
+  "scope_limit": null,
+  "opportunity_family": "festas_design",
+  "anchor_skill_ids": [
+   "CRI_PERSONALIZACAO",
+   "CRI_COMPOSICAO"
+  ],
+  "support_skill_ids": [
+   "CRI_IDENTIDADE",
+   "CS_CRI_REA_01"
+  ],
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-17",
+   "demanda": [],
+   "contratacao": [
+    {
+     "fonte": "Mercado Livre — convites e kits por tema",
+     "url": "https://lista.mercadolivre.com.br/tema-champions-league-para-aniversario",
+     "achado": "Convites digitais personalizados vendidos por cerca de R$ 16 a R$ 19."
+    },
+    {
+     "fonte": "OLX — convites e papelaria",
+     "url": "https://www.olx.com.br/festas-e-casamentos/convites-e-papelaria/novo/all",
+     "achado": "Oferta ampla de convites personalizados."
+    }
+   ],
+   "riscos": [],
+   "lacuna": "Concorrência com modelos gratuitos (ex.: Canva) reduz o preço."
+  },
+  "aparelho": "celular",
+  "ferramentas": [
+   "Canva"
+  ],
+  "horas_semana": "até 5",
+  "video_audio": "não",
+  "conversar_clientes": "sim",
+  "prospectar": "sim",
+  "formato": [
+   "avulso"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   10,
+   9
+  ],
+  "remuneracao": "por trabalho"
+ },
+ {
+  "opportunity_id": "RE025",
+  "origem": "gratuito",
+  "title": "Logo básico para negócio iniciante",
+  "delivery": "Logo simples e pacote visual inicial de escopo fechado, sem projeto de branding completo.",
+  "buyer": "Pessoas iniciando um pequeno negócio.",
+  "typical_request": "Estou vendendo bolos e quero um logo simples para divulgação.",
+  "purchase_reason": "Uma apresentação visual inicial pode resolver uma necessidade imediata.",
+  "channels": "Microempreendedores, indicação, plataformas de serviços.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já tem prática com design e uma ferramenta como Canva ou Illustrator.",
+  "scope_limit": null,
+  "opportunity_family": "design_identidade",
+  "anchor_skill_ids": [
+   "CRI_CONCEITUACAO",
+   "CRI_IDENTIDADE",
+   "CRI_COMPOSICAO"
+  ],
+  "support_skill_ids": [
+   "CRI_PERSONALIZACAO",
+   "CRI_DIFERENCIACAO",
+   "CS_EST_CRI_04",
+   "CS_CRI_CMD_01",
+   "CS_CRI_CMD_04"
+  ],
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-17",
+   "demanda": [],
+   "contratacao": [
+    {
+     "fonte": "Workana — logo para negócio",
+     "url": "https://www.workana.com/job/criacao-de-logo-criativa-e-profissional-para-marca-negocio",
+     "achado": "Pequenos negócios contratam logo em vários formatos."
+    },
+    {
+     "fonte": "Workana — logotipo e identidade visual",
+     "url": "https://www.workana.com/pt/job/criacao-de-logotipo-e-identidade-visual-da-empresa",
+     "achado": "Pedidos de logo com cartão e assinatura de e-mail."
+    }
+   ],
+   "riscos": [],
+   "lacuna": null
+  },
+  "aparelho": "celular",
+  "ferramentas": [
+   "Canva"
+  ],
+  "horas_semana": "até 5",
+  "video_audio": "não",
+  "conversar_clientes": "sim",
+  "prospectar": "sim",
+  "formato": [
+   "avulso"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   9,
+   10
+  ],
+  "remuneracao": "por trabalho"
+ },
+ {
+  "opportunity_id": "RE028",
+  "origem": "gratuito",
+  "title": "Tratamento de fotos de produtos",
+  "delivery": "Pacote de imagens com ajustes de luz, cor, enquadramento, recorte ou fundo.",
+  "buyer": "Pequenos vendedores e artesãos.",
+  "typical_request": "Tenho fotos de 20 produtos; quero padronizá-las para a loja.",
+  "purchase_reason": "Vendedores podem fotografar sem ter tempo de tratar as imagens.",
+  "channels": "Vendedores, lojas, artesãos, indicação.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já tem prática com edição de imagens ou aplicativos de remoção de fundo.",
+  "scope_limit": null,
+  "opportunity_family": "video_imagem",
+  "anchor_skill_ids": [
+   "CRI_COMPOSICAO",
+   "REA_PRODUCAO"
+  ],
+  "support_skill_ids": [
+   "CRI_REFINAMENTO",
+   "CS_CRI_CMD_04",
+   "CS_CRI_SOL_02"
+  ],
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-17",
+   "demanda": [],
+   "contratacao": [
+    {
+     "fonte": "Workana — cadastro com tratamento de fotos",
+     "url": "https://www.workana.com/pt/job/cadastro-de-produto-vtex",
+     "achado": "Remoção de fundo e redimensionamento de fotos de produtos."
+    },
+    {
+     "fonte": "Workana — remoção de fundo",
+     "url": "https://www.workana.com/job/remove-background-quitar-fondo",
+     "achado": "Pedidos avulsos de recorte."
+    }
+   ],
+   "riscos": [],
+   "lacuna": null
+  },
+  "aparelho": "celular",
+  "ferramentas": [
+   "app de remover fundo"
+  ],
+  "horas_semana": "até 5",
+  "video_audio": "não",
+  "conversar_clientes": "sim",
+  "prospectar": "sim",
+  "formato": [
+   "avulso"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   11,
+   16
+  ],
+  "remuneracao": "por trabalho"
+ },
+ {
+  "opportunity_id": "RE029",
+  "origem": "gratuito",
+  "title": "Capas para vídeos do YouTube",
+  "delivery": "Miniaturas prontas a partir do tema, título, fotos e identidade do canal.",
+  "buyer": "Criadores que publicam vídeos.",
+  "typical_request": "Gravei um vídeo; preciso de uma capa clara e atraente.",
+  "purchase_reason": "O criador terceiriza uma entrega específica e limitada.",
+  "channels": "Criadores, redes sociais, plataformas de serviços.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já sabe usar uma ferramenta de design, como o Canva.",
+  "scope_limit": null,
+  "opportunity_family": "video_imagem",
+  "anchor_skill_ids": [
+   "CRI_COMPOSICAO",
+   "CRI_CONCEITUACAO"
+  ],
+  "support_skill_ids": [
+   "CRI_DIFERENCIACAO",
+   "PIO_EXPERIMENTACAO",
+   "CS_CRI_PIO_01",
+   "CS_CRI_PIO_03"
+  ],
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-17",
+   "demanda": [],
+   "contratacao": [
+    {
+     "fonte": "Workana — capa de vídeo para o YouTube",
+     "url": "https://www.workana.com/job/criacao-de-capa-de-video-para-o-youtube",
+     "achado": "Canais contratam capas avulsas ou mensais."
+    },
+    {
+     "fonte": "Workana — thumbnails recorrentes",
+     "url": "https://www.workana.com/job/desenvolver-thumbnails-dos-videos-do-meu-canal-no-youtube",
+     "achado": "Pedidos recorrentes, como 12 capas por mês."
+    }
+   ],
+   "riscos": [],
+   "lacuna": null
+  },
+  "aparelho": "celular",
+  "ferramentas": [
+   "Canva"
+  ],
+  "horas_semana": "até 5",
+  "video_audio": "não",
+  "conversar_clientes": "sim",
+  "prospectar": "sim",
+  "formato": [
+   "avulso",
+   "clientes fixos"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   9,
+   11
+  ],
+  "remuneracao": "por trabalho"
+ },
+ {
+  "opportunity_id": "RE030",
+  "origem": "gratuito",
+  "title": "Refazer currículo",
+  "delivery": "Currículo reorganizado, escrito com clareza, em um formato limpo e fácil de ler.",
+  "buyer": "Candidatos a emprego, estágio ou mudança de área.",
+  "typical_request": "Meu currículo está desatualizado; quero começar a mandar para vagas.",
+  "purchase_reason": "A pessoa conhece sua experiência, mas precisa apresentá-la adequadamente.",
+  "channels": "Grupos de vagas, LinkedIn, indicação.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já escreve com clareza e sabe usar um editor de documentos.",
+  "scope_limit": null,
+  "opportunity_family": "documentos",
+  "anchor_skill_ids": [
+   "COM_COMUNICACAO_ESCRITA",
+   "EST_ORG_INFO"
+  ],
+  "support_skill_ids": [
+   "EST_SINTESE",
+   "COM_SINTESE_RECEPTOR",
+   "CS_EST_COM_02",
+   "CS_CRI_COM_04"
+  ],
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-17",
+   "demanda": [],
+   "contratacao": [
+    {
+     "fonte": "GetNinjas — consultoria de currículo (preço)",
+     "url": "https://www.getninjas.com.br/consultoria/consultor-pessoal/preco/contratar-consultoria-de-curriculo",
+     "achado": "Custo médio estimado R$ 100; faixa de R$ 30 a R$ 340."
+    },
+    {
+     "fonte": "GetNinjas — categoria currículo e carta de apresentação",
+     "url": "https://www.getninjas.com.br/consultoria/escrita-e-conteudo/curriculo-e-carta-de-apresentacao",
+     "achado": "Categoria ativa com profissionais e pedidos."
+    }
+   ],
+   "riscos": [],
+   "lacuna": null
+  },
+  "aparelho": "celular",
+  "ferramentas": [
+   "Canva"
+  ],
+  "horas_semana": "até 5",
+  "video_audio": "não",
+  "conversar_clientes": "sim",
+  "prospectar": "sim",
+  "formato": [
+   "avulso"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   5,
+   1
+  ],
+  "remuneracao": "por trabalho"
+ },
+ {
+  "opportunity_id": "RE031",
+  "origem": "gratuito",
+  "title": "Cardápios digitais",
+  "delivery": "Cardápio visualmente claro a partir de produtos e preços fornecidos, pronto para compartilhar.",
+  "buyer": "Restaurantes pequenos, confeitarias, deliveries.",
+  "typical_request": "Tenho produtos e preços; preciso de um cardápio fácil de mandar aos clientes.",
+  "purchase_reason": "Transforma informações já disponíveis em material utilizável.",
+  "channels": "Negócios locais, indicação, redes sociais.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já sabe usar uma ferramenta de design, como o Canva.",
+  "scope_limit": null,
+  "opportunity_family": "design_documentos",
+  "anchor_skill_ids": [
+   "CRI_COMPOSICAO",
+   "EST_ORG_INFO"
+  ],
+  "support_skill_ids": [
+   "CRI_IDENTIDADE",
+   "CS_CRI_SOL_02"
+  ],
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-17",
+   "demanda": [],
+   "contratacao": [
+    {
+     "fonte": "Workana — cardápio para pizzaria",
+     "url": "https://www.workana.com/pt/job/preciso-de-alguem-que-faca-cardapio-para-pizzaria",
+     "achado": "Pedido de cardápio editável para impressão e redes."
+    },
+    {
+     "fonte": "Workana — artes e cardápios para alimentação",
+     "url": "https://www.workana.com/job/designer-grafico-urgente-para-criacao-de-artes-e-cardapios-para-negocio-de-alimentacao",
+     "achado": "Orçamento de R$ 150 para 12 artes e 1 cardápio: preço baixo."
+    }
+   ],
+   "riscos": [],
+   "lacuna": null
+  },
+  "aparelho": "celular",
+  "ferramentas": [
+   "Canva"
+  ],
+  "horas_semana": "até 5",
+  "video_audio": "não",
+  "conversar_clientes": "sim",
+  "prospectar": "sim",
+  "formato": [
+   "avulso"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   9,
+   1
+  ],
+  "remuneracao": "por trabalho"
+ },
+ {
+  "opportunity_id": "RE032",
+  "origem": "gratuito",
+  "title": "Edição de vídeos curtos",
+  "delivery": "Vídeo curto já gravado, editado com cortes, ritmo, textos e ajustes básicos.",
+  "buyer": "Criadores pequenos, profissionais e microempreendedores.",
+  "typical_request": "Gravei três vídeos no celular; quero que fiquem prontos para postar.",
+  "purchase_reason": "Economiza o tempo de edição em um serviço pontual.",
+  "channels": "Indicação, criadores, plataformas de serviços.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já tem prática com algum aplicativo de edição de vídeo.",
+  "scope_limit": null,
+  "opportunity_family": "video_imagem",
+  "anchor_skill_ids": [
+   "CRI_COMPOSICAO",
+   "CRI_NARRATIVA"
+  ],
+  "support_skill_ids": [
+   "REA_PRODUCAO",
+   "REA_EXECUCAO_PRAZO",
+   "CS_CRI_COM_04",
+   "CS_CRI_PIO_03"
+  ],
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-17",
+   "demanda": [],
+   "contratacao": [
+    {
+     "fonte": "GetNinjas — pedido de edição de vídeo",
+     "url": "https://www.getninjas.com.br/design-e-tecnologia/audio-e-video/edicao-de-video/df/brasilia/orcamentos/10014273-ola-gostaria-de-alguem-que-faca",
+     "achado": "Pedidos de filmagem e edição para cursos e redes."
+    },
+    {
+     "fonte": "Workana — edição de vídeo para YouTube",
+     "url": "https://www.workana.com/job/edicao-video-youtube-25",
+     "achado": "Canais contratam edição recorrente."
+    }
+   ],
+   "riscos": [],
+   "lacuna": null
+  },
+  "aparelho": "celular",
+  "ferramentas": [
+   "CapCut"
+  ],
+  "horas_semana": "5 a 10",
+  "video_audio": "não",
+  "conversar_clientes": "sim",
+  "prospectar": "sim",
+  "formato": [
+   "avulso",
+   "clientes fixos"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   11,
+   12
+  ],
+  "remuneracao": "por trabalho"
+ },
+ {
+  "opportunity_id": "RE039",
+  "origem": "gratuito",
+  "title": "Suporte de tecnologia por videochamada",
+  "delivery": "Ajuda pontual para resolver problemas simples de aparelhos, aplicativos ou contas, por videochamada.",
+  "buyer": "Pessoas com pouca familiaridade com tecnologia.",
+  "typical_request": "Não consigo configurar um aplicativo; dá para me orientar por chamada?",
+  "purchase_reason": "Ajuda paciente poupa tempo e reduz confusão.",
+  "channels": "Famílias, grupos de bairro, indicação.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já resolve com facilidade problemas de celular, computador e aplicativos.",
+  "scope_limit": null,
+  "opportunity_family": "tecnologia_suporte",
+  "anchor_skill_ids": [
+   "SOL_DIAGNOSTICO",
+   "COM_EXPLICACAO"
+  ],
+  "support_skill_ids": [
+   "SOL_TESTE_HIPOTESES",
+   "COM_PERGUNTAS",
+   "COM_ADAPTACAO_LING",
+   "CS_COM_SOL_06",
+   "CS_COM_SOL_04",
+   "CS_COM_SOL_02",
+   "CS_PIO_SOL_02"
+  ],
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-17",
+   "demanda": [],
+   "contratacao": [
+    {
+     "fonte": "GetNinjas — categorias de serviços",
+     "url": "https://blog.getninjas.com.br/quais-servicos-o-getninjas-oferece/",
+     "achado": "Assistência técnica de informática e aulas de informática são categorias ativas."
+    }
+   ],
+   "riscos": [],
+   "lacuna": "Não localizei pedidos específicos de suporte por videochamada."
+  },
+  "aparelho": "celular",
+  "ferramentas": [
+   "chamada de vídeo"
+  ],
+  "horas_semana": "até 5",
+  "video_audio": "não",
+  "conversar_clientes": "sim",
+  "prospectar": "sim",
+  "formato": [
+   "avulso"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   13,
+   6
+  ],
+  "remuneracao": "por trabalho"
+ },
+ {
+  "opportunity_id": "RE056",
+  "origem": "gratuito",
+  "title": "Configuração do WhatsApp Business",
+  "delivery": "Configuração pontual de perfil, catálogo, etiquetas e mensagens de um pequeno negócio.",
+  "buyer": "Autônomos e pequenos empreendedores.",
+  "typical_request": "Quero deixar o WhatsApp Business do negócio organizado.",
+  "purchase_reason": "O cliente não conhece todos os recursos ou não tem tempo para configurá-los.",
+  "channels": "Negócios locais, autônomos, indicação.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já conhece bem os recursos do WhatsApp Business.",
+  "scope_limit": null,
+  "opportunity_family": "presenca_digital",
+  "anchor_skill_ids": [
+   "EST_ORG_INFO",
+   "SOL_MELHORIA_PROCESSO"
+  ],
+  "support_skill_ids": [
+   "COM_COMUNICACAO_ESCRITA",
+   "CS_REA_SOL_02"
+  ],
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-17",
+   "demanda": [],
+   "contratacao": [],
+   "riscos": [],
+   "lacuna": "Não localizei evidência de contratação específica; plausível, mas sem prova nesta pesquisa."
+  },
+  "aparelho": "celular",
+  "ferramentas": [
+   "WhatsApp Business"
+  ],
+  "horas_semana": "até 5",
+  "video_audio": "não",
+  "conversar_clientes": "sim",
+  "prospectar": "sim",
+  "formato": [
+   "avulso"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   13,
+   1
+  ],
+  "remuneracao": "por trabalho"
+ },
+ {
+  "opportunity_id": "RE062",
+  "origem": "gratuito",
+  "title": "Aulas particulares",
+  "delivery": "Aula individual ou em pequeno grupo sobre um conteúdo que a pessoa domina; exemplos: matérias escolares, Excel, IA e outras habilidades.",
+  "buyer": "Estudantes e adultos que querem aprender.",
+  "typical_request": "Preciso de uma aula para aprender fórmulas básicas no Excel.",
+  "purchase_reason": "O aluno paga por explicação adaptada à necessidade e apoio em dúvidas específicas.",
+  "channels": "Pais, estudantes, plataformas de aulas, indicação.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já domina o conteúdo que vai ensinar.",
+  "scope_limit": null,
+  "opportunity_family": "ensino",
+  "anchor_skill_ids": [
+   "COM_EXPLICACAO",
+   "COM_ESCUTA",
+   "COM_ADAPTACAO_LING"
+  ],
+  "support_skill_ids": [
+   "COM_FEEDBACK",
+   "EST_PLANEJAMENTO",
+   "CS_COM_SOL_04",
+   "CS_EST_COM_01"
+  ],
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-17",
+   "demanda": [],
+   "contratacao": [
+    {
+     "fonte": "GetNinjas — reforço escolar",
+     "url": "https://www.getninjas.com.br/aulas/escolares-e-reforco",
+     "achado": "Custo médio estimado R$ 45 por aula."
+    },
+    {
+     "fonte": "GetNinjas — professor de português particular (preço)",
+     "url": "https://www.getninjas.com.br/aulas/escolares-e-reforco/preco/professor-de-portugues-particular",
+     "achado": "Custo médio R$ 85; de R$ 45 a R$ 130."
+    },
+    {
+     "fonte": "GetNinjas — aula de inglês particular (preço)",
+     "url": "https://www.getninjas.com.br/aulas/idiomas/preco/aula-de-ingles-particular",
+     "achado": "Custo médio R$ 65; de R$ 25 a R$ 130 por hora."
+    }
+   ],
+   "riscos": [],
+   "lacuna": null
+  },
+  "aparelho": "celular",
+  "ferramentas": [
+   "chamada de vídeo"
+  ],
+  "horas_semana": "5 a 10",
+  "video_audio": "obrigatório",
+  "conversar_clientes": "sim",
+  "prospectar": "sim",
+  "formato": [
+   "avulso",
+   "clientes fixos"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   6,
+   8
+  ],
+  "remuneracao": "por trabalho"
+ },
+ {
+  "opportunity_id": "RE067",
+  "origem": "gratuito",
+  "title": "Vídeos UGC para marcas",
+  "delivery": "Vídeos curtos de demonstração realista de produto, entregues à marca para divulgação.",
+  "buyer": "Marcas que compram conteúdo de criadores.",
+  "typical_request": "Precisamos de três vídeos mostrando como usar o produto.",
+  "purchase_reason": "Marcas compram formatos variados; audiência do criador não é sempre requisito.",
+  "channels": "Plataformas de UGC, marcas, agências, prospecção.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já se sente à vontade gravando vídeos e falando para a câmera.",
+  "scope_limit": null,
+  "opportunity_family": "video_imagem",
+  "anchor_skill_ids": [
+   "COM_EXPLICACAO",
+   "COM_APRESENTACAO_ORAL"
+  ],
+  "support_skill_ids": [
+   "CRI_NARRATIVA",
+   "CS_COM_PIO_02",
+   "CS_CRI_COM_01",
+   "CS_CRI_COM_05"
+  ],
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-17",
+   "demanda": [],
+   "contratacao": [
+    {
+     "fonte": "mLabs — UGC creator",
+     "url": "https://www.mlabs.com.br/blog/ugc-creator/",
+     "achado": "No Brasil, de R$ 100 a R$ 1.500 por conteúdo."
+    },
+    {
+     "fonte": "Influee — preços de UGC 2026",
+     "url": "https://influee.co/br/blog/ugc-price",
+     "achado": "Marcas pagam por vídeo; o preço varia com os direitos de uso."
+    }
+   ],
+   "riscos": [],
+   "lacuna": "As fontes são plataformas que vendem UGC: podem superestimar preços."
+  },
+  "aparelho": "celular",
+  "ferramentas": [
+   "câmera do celular",
+   "CapCut"
+  ],
+  "horas_semana": "até 5",
+  "video_audio": "obrigatório",
+  "conversar_clientes": "sim",
+  "prospectar": "sim",
+  "formato": [
+   "avulso"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   8,
+   18
+  ],
+  "remuneracao": "por trabalho"
+ },
+ {
+  "opportunity_id": "RE068",
+  "origem": "gratuito",
+  "title": "Correção de planilhas com erro",
+  "delivery": "Planilha existente revisada e corrigida quando fórmulas, referências e totais falham.",
+  "buyer": "Pessoas e pequenos negócios que já usam planilhas.",
+  "typical_request": "Minha planilha está calculando o total errado.",
+  "purchase_reason": "Um erro impede o uso cotidiano de uma ferramenta importante.",
+  "channels": "Indicação, grupos de Excel, plataformas de serviços.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já conhece bem fórmulas de Excel ou Google Sheets.",
+  "scope_limit": null,
+  "opportunity_family": "planilhas",
+  "anchor_skill_ids": [
+   "SOL_DIAGNOSTICO",
+   "SOL_REPARO"
+  ],
+  "support_skill_ids": [
+   "SOL_CAUSA_RAIZ",
+   "SOL_TESTE_HIPOTESES",
+   "SOL_OTIMIZACAO_FUNC",
+   "CS_EST_SOL_03",
+   "CS_PIO_SOL_01",
+   "CS_PIO_SOL_02"
+  ],
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-17",
+   "demanda": [],
+   "contratacao": [],
+   "riscos": [],
+   "lacuna": "Não localizei pedidos específicos de correção de planilhas; o serviço aparece misturado a planilhas sob encomenda."
+  },
+  "aparelho": "computador",
+  "ferramentas": [
+   "Excel ou Google Sheets com fórmulas"
+  ],
+  "horas_semana": "até 5",
+  "video_audio": "não",
+  "conversar_clientes": "sim",
+  "prospectar": "sim",
+  "formato": [
+   "avulso"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   14,
+   13
+  ],
+  "remuneracao": "por trabalho"
+ },
+ {
+  "opportunity_id": "RE069",
+  "origem": "gratuito",
+  "title": "Cadastro de produtos em marketplaces",
+  "delivery": "Pacote fechado de cadastros com fotos, títulos, descrições, preços e variações fornecidos pelo vendedor.",
+  "buyer": "Pequenos lojistas e vendedores online.",
+  "typical_request": "Tenho 60 produtos para cadastrar na plataforma.",
+  "purchase_reason": "O trabalho repetitivo consome várias horas e atrasa ofertas.",
+  "channels": "Vendedores, lojas pequenas, plataformas de serviços.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já tem familiaridade com o painel de vendedor do Mercado Livre, da Shopee ou de outro marketplace.",
+  "scope_limit": null,
+  "opportunity_family": "operacao_digital",
+  "anchor_skill_ids": [
+   "REA_PRODUCAO",
+   "EST_ORG_INFO"
+  ],
+  "support_skill_ids": [
+   "REA_EXECUCAO_PRAZO",
+   "REA_GESTAO_PENDENCIAS",
+   "COM_COMUNICACAO_ESCRITA"
+  ],
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-17",
+   "demanda": [],
+   "contratacao": [
+    {
+     "fonte": "Workana — cadastro de produtos no Mercado Livre",
+     "url": "https://www.workana.com/pt/job/cadastro-produtos-mercado-livre-1",
+     "achado": "Pacotes de 80 a 100 cadastros com material fornecido pelo vendedor."
+    },
+    {
+     "fonte": "Workana — cadastramento de produtos",
+     "url": "https://www.workana.com/pt/job/cadastramento-produtos-mercadolivre",
+     "achado": "Pedidos recorrentes desse tipo."
+    }
+   ],
+   "riscos": [],
+   "lacuna": null
+  },
+  "aparelho": "computador",
+  "ferramentas": [
+   "painel de vendedor de marketplace"
+  ],
+  "horas_semana": "5 a 10",
+  "video_audio": "não",
+  "conversar_clientes": "pouco",
+  "prospectar": "sim",
+  "formato": [
+   "avulso",
+   "clientes fixos"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   16,
+   1
+  ],
+  "remuneracao": "por trabalho"
+ },
+ {
+  "opportunity_id": "RE075",
+  "origem": "gratuito",
+  "title": "Suporte de informática no bairro",
+  "delivery": "Ajuda presencial com problemas simples de computador, internet e impressora, restrita ao conhecimento disponível.",
+  "buyer": "Pessoas da vizinhança.",
+  "typical_request": "Minha impressora parou de conectar ao computador.",
+  "purchase_reason": "Pequenos problemas domésticos podem exigir ajuda prática.",
+  "channels": "Grupos de bairro e condomínio, indicação.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já resolve com facilidade problemas de computador, internet e impressora e pode atender presencialmente.",
+  "scope_limit": null,
+  "opportunity_family": "tecnologia_suporte",
+  "anchor_skill_ids": [
+   "SOL_DIAGNOSTICO",
+   "SOL_REPARO"
+  ],
+  "support_skill_ids": [
+   "SOL_TESTE_HIPOTESES",
+   "SOL_MANUTENCAO",
+   "CS_PIO_SOL_02",
+   "CS_PIO_SOL_03",
+   "CS_PIO_SOL_04"
+  ],
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-17",
+   "demanda": [],
+   "contratacao": [
+    {
+     "fonte": "GetNinjas — assistência técnica para computador (Guarulhos)",
+     "url": "https://www.getninjas.com.br/local/sp/guarulhos",
+     "achado": "Profissionais de assistência técnica para computador ativos por cidade."
+    }
+   ],
+   "riscos": [],
+   "lacuna": null
+  },
+  "aparelho": "celular",
+  "ferramentas": [
+   "ferramentas básicas de informática"
+  ],
+  "horas_semana": "até 5",
+  "video_audio": "não",
+  "conversar_clientes": "sim",
+  "prospectar": "sim",
+  "formato": [
+   "avulso"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "presencial",
+  "opcoes_diagnostico": [
+   13,
+   14
+  ],
+  "remuneracao": "por trabalho"
+ },
+ {
+  "opportunity_id": "RE077",
+  "origem": "gratuito",
+  "title": "Configuração do Perfil da Empresa no Google",
+  "delivery": "Criação ou organização de categoria, horário, contato, fotos e dados básicos de um negócio elegível.",
+  "buyer": "Pequenos negócios locais.",
+  "typical_request": "Meu negócio não aparece direito no Google.",
+  "purchase_reason": "Busca local é útil, e a ferramenta nem sempre é simples para o dono.",
+  "channels": "Negócios de bairro, indicação.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já conhece o Perfil da Empresa no Google e suas regras.",
+  "scope_limit": null,
+  "opportunity_family": "presenca_digital",
+  "anchor_skill_ids": [
+   "EST_ORG_INFO"
+  ],
+  "support_skill_ids": [
+   "COM_COMUNICACAO_ESCRITA",
+   "SOL_VERIFICACAO"
+  ],
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-17",
+   "demanda": [],
+   "contratacao": [],
+   "riscos": [],
+   "lacuna": "Não localizei evidência de contratação específica; plausível, mas sem prova nesta pesquisa."
+  },
+  "aparelho": "computador",
+  "ferramentas": [
+   "Perfil da Empresa no Google"
+  ],
+  "horas_semana": "até 5",
+  "video_audio": "não",
+  "conversar_clientes": "sim",
+  "prospectar": "sim",
+  "formato": [
+   "avulso"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   1,
+   13
+  ],
+  "remuneracao": "por trabalho"
+ },
+ {
+  "opportunity_id": "RE078",
+  "origem": "gratuito",
+  "title": "Formatação de trabalhos nas normas ABNT",
+  "delivery": "Trabalho já escrito, formatado conforme as normas aplicáveis e orientações da instituição.",
+  "buyer": "Universitários finalizando TCCs, artigos e outros trabalhos.",
+  "typical_request": "O TCC está pronto; preciso formatá-lo antes da entrega.",
+  "purchase_reason": "Regras e prazos exigem tempo e atenção.",
+  "channels": "Faculdades, grupos de estudantes, indicação.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já conhece as normas da ABNT e usa bem o Word ou o Google Docs.",
+  "scope_limit": null,
+  "opportunity_family": "documentos",
+  "anchor_skill_ids": [
+   "EST_ORG_INFO",
+   "REA_PRODUCAO"
+  ],
+  "support_skill_ids": [
+   "REA_EXECUCAO_PRAZO",
+   "REA_FINALIZACAO",
+   "SOL_VERIFICACAO",
+   "CS_CRI_REA_04"
+  ],
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-17",
+   "demanda": [],
+   "contratacao": [
+    {
+     "fonte": "GetNinjas — pedido: formatar TCC pronto na ABNT",
+     "url": "https://www.getninjas.com.br/consultoria/producao-padronizacao-e-revisao-de-conteudo/ms/campo-grande/orcamentos/1861636-desejo-orcamento-para-formatar-tcc",
+     "achado": "Pedidos de formatação apenas, com o trabalho já escrito."
+    },
+    {
+     "fonte": "GetNinjas — pedido: trabalho nas normas ABNT",
+     "url": "https://www.getninjas.com.br/consultoria/producao-padronizacao-e-revisao-de-conteudo/online/pr/assai/orcamentos/29958741-preciso-de-um-trabalho-nas-normas",
+     "achado": "Pedidos recorrentes de margens, paginação e citações."
+    }
+   ],
+   "riscos": [],
+   "lacuna": null
+  },
+  "aparelho": "computador",
+  "ferramentas": [
+   "Word ou Google Docs"
+  ],
+  "horas_semana": "até 5",
+  "video_audio": "não",
+  "conversar_clientes": "pouco",
+  "prospectar": "sim",
+  "formato": [
+   "avulso"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   16,
+   1
+  ],
+  "remuneracao": "por trabalho"
+ },
+ {
+  "opportunity_id": "RE079",
+  "origem": "gratuito",
+  "title": "Correção de redações para ENEM e vestibular",
+  "delivery": "Redação avaliada conforme os critérios da prova, com comentários concretos de melhoria.",
+  "buyer": "Estudantes e famílias.",
+  "typical_request": "Quero receber a correção da minha redação com os pontos que preciso melhorar.",
+  "purchase_reason": "Feedback externo ajuda a identificar dificuldades e orientar estudo.",
+  "channels": "Grupos de estudo, indicação, estudantes e pais.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já domina os critérios de correção do ENEM e escreve muito bem.",
+  "scope_limit": null,
+  "opportunity_family": "ensino",
+  "anchor_skill_ids": [
+   "COM_EXPLICACAO",
+   "COM_COMUNICACAO_ESCRITA",
+   "COM_FEEDBACK"
+  ],
+  "support_skill_ids": [
+   "SOL_DIAGNOSTICO",
+   "CS_COM_SOL_04"
+  ],
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-17",
+   "demanda": [],
+   "contratacao": [
+    {
+     "fonte": "Projeto Agatha Edu — correção de redações",
+     "url": "https://projetoagathaedu.com.br/correcao-de-redacoes",
+     "achado": "Estudantes pagam por correção individual de redação."
+    },
+    {
+     "fonte": "Vestibulando Web — corretor de redação do ENEM 2026",
+     "url": "https://www.vestibulandoweb.com.br/enem/corretor-de-redacao-do-enem-2026-inscricoes-estao-abertas/amp/",
+     "achado": "Correção institucional paga por redação (R$ 3,00), mas exige formação em Letras: confirma que a atividade é paga, não que é acessível nesse canal."
+    }
+   ],
+   "riscos": [],
+   "lacuna": "Não encontrei preço médio de corretores autônomos que atendem estudantes diretamente."
+  },
+  "aparelho": "computador",
+  "ferramentas": [
+   "editor de documentos"
+  ],
+  "horas_semana": "5 a 10",
+  "video_audio": "não",
+  "conversar_clientes": "sim",
+  "prospectar": "sim",
+  "formato": [
+   "avulso",
+   "clientes fixos"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   5,
+   6
+  ],
+  "remuneracao": "por trabalho"
+ },
+ {
+  "opportunity_id": "RE082",
+  "origem": "gratuito",
+  "title": "Digitalização e organização de documentos e recordações",
+  "delivery": "Digitalização, digitação, nomeação e organização de materiais físicos em arquivos digitais.",
+  "buyer": "Famílias e pessoas que querem preservar papéis, cadernos e recordações.",
+  "typical_request": "Tenho o caderno de receitas da minha avó; queria um arquivo organizado.",
+  "purchase_reason": "É uma tarefa demorada, repetitiva e cuidadosa que costuma ser adiada.",
+  "channels": "Famílias, grupos locais, indicação.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já tem um scanner ou um bom aplicativo de digitalização e cuidado com documentos.",
+  "scope_limit": null,
+  "opportunity_family": "memoria",
+  "anchor_skill_ids": [
+   "EST_ORG_INFO",
+   "REA_PRODUCAO"
+  ],
+  "support_skill_ids": [
+   "REA_SEQUENCIAMENTO"
+  ],
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-17",
+   "demanda": [],
+   "contratacao": [
+    {
+     "fonte": "GetNinjas — digitação e digitalização de documentos",
+     "url": "https://www.getninjas.com.br/consultoria/digitacao-e-digitalizacao-de-documentos/mg/belo-horizonte/orcamentos/2791733-formatacao-de-trabalho-tcc-ja",
+     "achado": "A categoria \"Digitação e digitalização de documentos\" recebe pedidos."
+    }
+   ],
+   "riscos": [],
+   "lacuna": "Não localizei pedidos de digitalização de recordações (fotos e cartas) especificamente."
+  },
+  "aparelho": "celular",
+  "ferramentas": [
+   "scanner ou app de digitalização"
+  ],
+  "horas_semana": "5 a 10",
+  "video_audio": "não",
+  "conversar_clientes": "sim",
+  "prospectar": "sim",
+  "formato": [
+   "avulso"
+  ],
+  "investimento": "até R$ 100",
+  "modalidade": "presencial",
+  "opcoes_diagnostico": [
+   1,
+   16
+  ],
+  "remuneracao": "por trabalho"
+ },
+ {
+  "opportunity_id": "RE083",
+  "origem": "gratuito",
+  "title": "Tradução de textos",
+  "delivery": "Tradução de materiais simples, como currículos, descrições ou textos não juramentados.",
+  "buyer": "Pessoas, estudantes, profissionais e pequenos negócios.",
+  "typical_request": "Preciso traduzir meu currículo para inglês.",
+  "purchase_reason": "Materiais importantes podem exigir revisão humana e compreensão de contexto.",
+  "channels": "Plataformas de serviços, indicação.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já domina bem outro idioma, além do português.",
+  "scope_limit": null,
+  "opportunity_family": "documentos",
+  "anchor_skill_ids": [
+   "COM_COMUNICACAO_ESCRITA",
+   "COM_ADAPTACAO_LING"
+  ],
+  "support_skill_ids": [
+   "CS_CRI_COM_04"
+  ],
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-17",
+   "demanda": [],
+   "contratacao": [
+    {
+     "fonte": "GetNinjas — anúncio de revisão e tradução",
+     "url": "https://www.getninjas.com.br/anuncios/consultoria/producao-padronizacao-e-revisao-de-conteudo/servicos-profissionais-de-revisao-correcao-traducao-textual-formatacao-abnt-e-transcricao-de-audio",
+     "achado": "Tradução cobrada por palavra."
+    }
+   ],
+   "riscos": [],
+   "lacuna": "Sem preço médio de mercado nesta pesquisa."
+  },
+  "aparelho": "computador",
+  "ferramentas": [
+   "outro idioma",
+   "editor de documentos"
+  ],
+  "horas_semana": "5 a 10",
+  "video_audio": "não",
+  "conversar_clientes": "pouco",
+  "prospectar": "sim",
+  "formato": [
+   "avulso"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   5,
+   6
+  ],
+  "remuneracao": "por trabalho"
+ },
+ {
+  "opportunity_id": "RE084",
+  "origem": "gratuito",
+  "title": "Diagramação de e-books e apostilas",
+  "delivery": "Conteúdo já escrito, diagramado em arquivo visualmente organizado com páginas, títulos e imagens.",
+  "buyer": "Professores, autores independentes e profissionais.",
+  "typical_request": "Meu e-book está no Word; quero um PDF organizado e bonito.",
+  "purchase_reason": "O autor já tem conteúdo e precisa converter em material final.",
+  "channels": "Professores, criadores, autores, plataformas de serviços.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já sabe usar uma ferramenta de diagramação ou design.",
+  "scope_limit": null,
+  "opportunity_family": "design_documentos",
+  "anchor_skill_ids": [
+   "CRI_COMPOSICAO",
+   "EST_ORG_INFO"
+  ],
+  "support_skill_ids": [
+   "REA_PRODUCAO",
+   "CRI_REFINAMENTO",
+   "CS_CRI_SOL_02",
+   "CS_CRI_CMD_04"
+  ],
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-17",
+   "demanda": [],
+   "contratacao": [
+    {
+     "fonte": "Workana — diagramação profissional de ebook",
+     "url": "https://www.workana.com/pt/job/diagramacao-profissional-de-ebook-1",
+     "achado": "Pedidos de diagramação com texto pronto."
+    },
+    {
+     "fonte": "Workana — projeto gráfico de ebook",
+     "url": "https://www.workana.com/pt/job/projeto-grafico-e-diagramacao-de-ebook",
+     "achado": "Diagramação de 50 a 80 páginas com identidade de marca."
+    }
+   ],
+   "riscos": [],
+   "lacuna": null
+  },
+  "aparelho": "computador",
+  "ferramentas": [
+   "Canva ou programa de diagramação"
+  ],
+  "horas_semana": "5 a 10",
+  "video_audio": "não",
+  "conversar_clientes": "pouco",
+  "prospectar": "sim",
+  "formato": [
+   "avulso"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   9,
+   1
+  ],
+  "remuneracao": "por trabalho"
+ },
+ {
+  "opportunity_id": "RE085",
+  "origem": "gratuito",
+  "title": "Assessoria no dia de festas e casamentos",
+  "delivery": "Coordenação de fornecedores, horários e imprevistos no dia do evento, a partir de um cronograma combinado.",
+  "buyer": "Noivos e famílias com festas maiores; assessorias que precisam de reforço.",
+  "typical_request": "Quero alguém que cuide de tudo no dia do casamento, para eu não me preocupar.",
+  "purchase_reason": "Os donos da festa querem aproveitar o dia sem resolver problemas.",
+  "channels": "Assessorias e cerimoniais que precisam de reforço, buffets, indicação, grupos de noivas.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já tem disponibilidade em fins de semana e alguma experiência com eventos.",
+  "scope_limit": "Não assumir planejamento completo nem contratação de fornecedores sem experiência e acordo escrito.",
+  "opportunity_family": "eventos",
+  "anchor_skill_ids": [
+   "CMD_COORD_TAREFAS",
+   "CMD_ACOMP_RESP",
+   "CMD_COORD_EVENTO",
+   "CMD_RESPOSTA_IMPREV"
+  ],
+  "support_skill_ids": [
+   "CMD_CONDUCAO_REUNIAO",
+   "EST_PLANEJAMENTO",
+   "REA_EXECUCAO_PRAZO",
+   "COM_ALINHAMENTO",
+   "CS_CMD_SOL_02",
+   "CS_CMD_PIO_05",
+   "CS_REA_CMD_02",
+   "CS_REA_SOL_01"
+  ],
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-17",
+   "demanda": [],
+   "contratacao": [
+    {
+     "fonte": "Cronoshare — quanto custa um cerimonialista",
+     "url": "https://www.cronoshare.com.br/quanto-custa/cerimonialista-casamento",
+     "achado": "Cerimonial do dia: R$ 2.000 a R$ 5.000 em média."
+    },
+    {
+     "fonte": "Casamentos.com.br — assessorias",
+     "url": "https://www.casamentos.com.br/cerimonialista/l&a-assessoria--e174275",
+     "achado": "Muitos fornecedores; faixas a partir de R$ 650."
+    }
+   ],
+   "riscos": [],
+   "lacuna": "Não há dado de volume de demanda; só de oferta e preço."
+  },
+  "aparelho": "celular",
+  "ferramentas": [],
+  "horas_semana": "5 a 10",
+  "video_audio": "não",
+  "conversar_clientes": "sim",
+  "prospectar": "sim",
+  "formato": [
+   "avulso"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "presencial",
+  "opcoes_diagnostico": [
+   17,
+   3
+  ],
+  "remuneracao": "por trabalho"
+ },
+ {
+  "opportunity_id": "RE087",
+  "origem": "gratuito",
+  "title": "Kit digital personalizado para festas",
+  "delivery": "Conjunto coordenado de convite, tags, etiquetas, toppers e peças digitais para imprimir.",
+  "buyer": "Famílias organizando festas.",
+  "typical_request": "Quero um kit completo com o mesmo tema do convite.",
+  "purchase_reason": "Entrega coordenada substitui a montagem de cada peça separadamente.",
+  "channels": "Redes sociais, grupos de festas, marketplaces digitais.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já sabe usar uma ferramenta de design e preparar arquivos para impressão.",
+  "scope_limit": null,
+  "opportunity_family": "festas_design",
+  "anchor_skill_ids": [
+   "CRI_PERSONALIZACAO",
+   "CRI_COMPOSICAO",
+   "CRI_CONCEITUACAO"
+  ],
+  "support_skill_ids": [
+   "CRI_IDENTIDADE",
+   "CS_CRI_CMD_04",
+   "CS_CRI_REA_01",
+   "CS_CRI_REA_05"
+  ],
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-17",
+   "demanda": [],
+   "contratacao": [
+    {
+     "fonte": "Mercado Livre — kits imprimíveis para festas (mais vendidos)",
+     "url": "https://www.mercadolivre.com.br/blog/mais-vendidos/kits-imprimiveis-festas",
+     "achado": "Categoria com ranking próprio de mais vendidos."
+    },
+    {
+     "fonte": "Mercado Livre — kit festa personalizado",
+     "url": "https://lista.mercadolivre.com.br/kit-festa-personalizado",
+     "achado": "Kits personalizados de cerca de R$ 40 a R$ 80."
+    }
+   ],
+   "riscos": [],
+   "lacuna": null
+  },
+  "aparelho": "celular",
+  "ferramentas": [
+   "Canva"
+  ],
+  "horas_semana": "até 5",
+  "video_audio": "não",
+  "conversar_clientes": "sim",
+  "prospectar": "sim",
+  "formato": [
+   "avulso"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   10,
+   9
+  ],
+  "remuneracao": "por trabalho"
+ },
+ {
+  "opportunity_id": "RE088",
+  "origem": "gratuito",
+  "title": "Montagem de vídeo de aniversário, casamento ou viagem",
+  "delivery": "Vídeo curto a partir de fotografias e gravações pessoais, pronto para compartilhar ou guardar.",
+  "buyer": "Famílias, casais e pessoas com registros pessoais.",
+  "typical_request": "Tenho fotos e vídeos da viagem e queria montar uma lembrança de alguns minutos.",
+  "purchase_reason": "As pessoas acumulam registros e não dispõem de tempo para selecioná-los e montar o vídeo.",
+  "channels": "Indicação, grupos locais, redes sociais.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já tem prática com algum aplicativo de edição de vídeo.",
+  "scope_limit": null,
+  "opportunity_family": "memoria",
+  "anchor_skill_ids": [
+   "CRI_PERSONALIZACAO",
+   "CRI_COMPOSICAO",
+   "CRI_NARRATIVA"
+  ],
+  "support_skill_ids": [
+   "CRI_CURADORIA",
+   "EST_ORG_INFO",
+   "CS_CRI_COM_02"
+  ],
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-17",
+   "demanda": [],
+   "contratacao": [
+    {
+     "fonte": "Casamentos.com.br — serviço de retrospectiva",
+     "url": "https://www.casamentos.com.br/animacao-festa/retroyou--e166825",
+     "achado": "Existem fornecedores de vídeos de retrospectiva para festas."
+    }
+   ],
+   "riscos": [],
+   "lacuna": "Muitas ferramentas gratuitas ou de IA fazem esse vídeo sozinhas (ex.: modelos do CapCut); o risco de substituição é alto e não encontrei volume de pedidos."
+  },
+  "aparelho": "celular",
+  "ferramentas": [
+   "CapCut"
+  ],
+  "horas_semana": "até 5",
+  "video_audio": "não",
+  "conversar_clientes": "sim",
+  "prospectar": "sim",
+  "formato": [
+   "avulso"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   11,
+   10
+  ],
+  "remuneracao": "por trabalho"
+ },
+ {
+  "opportunity_id": "RE089",
+  "origem": "gratuito",
+  "title": "Restauração e melhoria de fotos antigas",
+  "delivery": "Fotos digitalizadas com correções de manchas, riscos, contraste, cor e pequenos defeitos.",
+  "buyer": "Pessoas com fotografias antigas de família.",
+  "typical_request": "Esta foto dos meus avós está manchada; dá para recuperá-la?",
+  "purchase_reason": "Valor afetivo torna pertinente contratar um tratamento especializado.",
+  "channels": "Famílias, grupos locais, indicação.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já tem prática com edição de imagens.",
+  "scope_limit": null,
+  "opportunity_family": "memoria",
+  "anchor_skill_ids": [
+   "SOL_REPARO",
+   "CRI_REFINAMENTO"
+  ],
+  "support_skill_ids": [
+   "CS_CRI_SOL_01"
+  ],
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-17",
+   "demanda": [],
+   "contratacao": [
+    {
+     "fonte": "GetNinjas — categoria restauração de fotos",
+     "url": "https://tanya-assets.getninjas.com.br/local/pe/petrolina",
+     "achado": "A categoria \"Restauração de Fotos\" existe na plataforma."
+    }
+   ],
+   "riscos": [],
+   "lacuna": "Sem preço médio nem volume de pedidos."
+  },
+  "aparelho": "celular",
+  "ferramentas": [
+   "app de restauração de fotos"
+  ],
+  "horas_semana": "até 5",
+  "video_audio": "não",
+  "conversar_clientes": "pouco",
+  "prospectar": "sim",
+  "formato": [
+   "avulso"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   11,
+   14
+  ],
+  "remuneracao": "por trabalho"
+ },
+ {
+  "opportunity_id": "RE090",
+  "origem": "gratuito",
+  "title": "Montagem de álbum digital",
+  "delivery": "Álbum organizado e diagramado com fotos do cliente, pronto para visualizar ou mandar imprimir.",
+  "buyer": "Famílias e casais.",
+  "typical_request": "Tenho fotos do primeiro ano do meu filho; queria transformá-las em um álbum.",
+  "purchase_reason": "Selecionar e diagramar muitas fotos consome tempo.",
+  "channels": "Famílias, fotógrafos, indicação.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já sabe usar uma ferramenta de design ou de diagramação.",
+  "scope_limit": null,
+  "opportunity_family": "memoria",
+  "anchor_skill_ids": [
+   "CRI_COMPOSICAO",
+   "CRI_PERSONALIZACAO",
+   "EST_ORG_INFO"
+  ],
+  "support_skill_ids": [
+   "CRI_CURADORIA",
+   "CRI_NARRATIVA",
+   "CS_CRI_COM_02"
+  ],
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-17",
+   "demanda": [],
+   "contratacao": [],
+   "riscos": [],
+   "lacuna": "Não localizei evidência de contratação desse serviço avulso nesta pesquisa; a classificação é só uma estimativa editorial."
+  },
+  "aparelho": "celular",
+  "ferramentas": [
+   "Canva"
+  ],
+  "horas_semana": "até 5",
+  "video_audio": "não",
+  "conversar_clientes": "sim",
+  "prospectar": "sim",
+  "formato": [
+   "avulso"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   10,
+   9,
+   1
+  ],
+  "remuneracao": "por trabalho"
+ },
+ {
+  "opportunity_id": "RE091",
+  "origem": "gratuito",
+  "title": "Configuração de celular novo e transferência de arquivos",
+  "delivery": "Configuração assistida do celular, contas, contatos, fotos e aplicativos após backup adequado.",
+  "buyer": "Pessoas que trocaram de aparelho.",
+  "typical_request": "Comprei um celular novo; preciso transferir WhatsApp, fotos e contatos.",
+  "purchase_reason": "A migração pode ser difícil e envolve receio de perda de dados.",
+  "channels": "Indicação, grupos locais, famílias.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já conhece bem Android ou iPhone e sabe fazer backup e transferência de dados.",
+  "scope_limit": null,
+  "opportunity_family": "tecnologia_suporte",
+  "anchor_skill_ids": [
+   "REA_SEQUENCIAMENTO",
+   "COM_EXPLICACAO"
+  ],
+  "support_skill_ids": [
+   "EST_ORG_INFO",
+   "SOL_DIAGNOSTICO",
+   "SOL_VERIFICACAO",
+   "CS_COM_SOL_04"
+  ],
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-17",
+   "demanda": [],
+   "contratacao": [],
+   "riscos": [],
+   "lacuna": "Não localizei evidência específica; o serviço costuma vir dentro de assistência técnica ou de aulas de informática."
+  },
+  "aparelho": "celular",
+  "ferramentas": [
+   "Android ou iPhone"
+  ],
+  "horas_semana": "até 5",
+  "video_audio": "não",
+  "conversar_clientes": "sim",
+  "prospectar": "sim",
+  "formato": [
+   "avulso"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "presencial",
+  "opcoes_diagnostico": [
+   13,
+   6
+  ],
+  "remuneracao": "por trabalho"
+ },
+ {
+  "opportunity_id": "RE092",
+  "origem": "gratuito",
+  "title": "Kit de festa imprimível para vender",
+  "delivery": "Kit digital padronizado para uma ocasião, com peças coordenadas para editar ou imprimir.",
+  "buyer": "Famílias organizando festas.",
+  "typical_request": "Quero um kit pronto de dinossauros para imprimir.",
+  "purchase_reason": "Um conjunto pronto reduz custo e trabalho em uma data concreta.",
+  "channels": "Plataformas de produtos digitais, Pinterest, redes sociais.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já sabe usar uma ferramenta de design e tem disposição para divulgar um produto digital.",
+  "scope_limit": null,
+  "opportunity_family": "festas_design",
+  "anchor_skill_ids": [
+   "CRI_COMPOSICAO",
+   "CRI_CONCEITUACAO"
+  ],
+  "support_skill_ids": [
+   "CRI_DESENV_PRODUTO",
+   "CS_CRI_REA_05",
+   "CS_CRI_CMD_04",
+   "PIO_EXPERIMENTO_COMERCIAL"
+  ],
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-17",
+   "demanda": [],
+   "contratacao": [
+    {
+     "fonte": "Mercado Livre — kits imprimíveis para festas (mais vendidos)",
+     "url": "https://www.mercadolivre.com.br/blog/mais-vendidos/kits-imprimiveis-festas",
+     "achado": "Kits padronizados vendidos em volume."
+    },
+    {
+     "fonte": "Payhip — loja de modelos para imprimir",
+     "url": "https://payhip.com/AtelieEncanto",
+     "achado": "Downloads digitais editáveis vendidos por cerca de 3 a 10 euros."
+    }
+   ],
+   "riscos": [],
+   "lacuna": "Venda depende de divulgação própria; sem dado de conversão."
+  },
+  "aparelho": "celular",
+  "ferramentas": [
+   "Canva"
+  ],
+  "horas_semana": "até 5",
+  "video_audio": "não",
+  "conversar_clientes": "pouco",
+  "prospectar": "sim",
+  "formato": [
+   "produto"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   10,
+   9,
+   19
+  ],
+  "remuneracao": "vendas próprias"
+ },
+ {
+  "opportunity_id": "RE093",
+  "origem": "gratuito",
+  "title": "Personal organizer residencial",
+  "delivery": "Organização de espaço da casa com escopo definido, como guarda-roupa, cozinha ou despensa.",
+  "buyer": "Pessoas que precisam colocar um ambiente em ordem.",
+  "typical_request": "Meu guarda-roupa está desorganizado; preciso de ajuda para separar e arrumar.",
+  "purchase_reason": "Economiza tempo e entrega um espaço funcional.",
+  "channels": "Indicação, condomínios, grupos de bairro.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já pode atender presencialmente e tem jeito para organizar espaços.",
+  "scope_limit": null,
+  "opportunity_family": "organizacao_presencial",
+  "anchor_skill_ids": [
+   "EST_PLANEJAMENTO"
+  ],
+  "support_skill_ids": [
+   "SOL_OTIMIZACAO_FUNC",
+   "SOL_ADAPT_FUNCIONAL",
+   "CRI_PERSONALIZACAO",
+   "PIO_DESCOBERTA_USO"
+  ],
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-17",
+   "demanda": [],
+   "contratacao": [
+    {
+     "fonte": "GetNinjas — quanto custa personal organizer",
+     "url": "https://www.getninjas.com.br/familia/personal-organizer/preco/personal-organizer",
+     "achado": "Custo médio estimado R$ 400; hora de R$ 80 a R$ 200."
+    },
+    {
+     "fonte": "GetNinjas — quanto custa organizar armários",
+     "url": "https://www.getninjas.com.br/familia/personal-organizer/preco/organizar-armarios",
+     "achado": "Organizar uma cozinha: R$ 300 a R$ 400."
+    }
+   ],
+   "riscos": [],
+   "lacuna": null
+  },
+  "aparelho": "celular",
+  "ferramentas": [],
+  "horas_semana": "5 a 10",
+  "video_audio": "não",
+  "conversar_clientes": "sim",
+  "prospectar": "sim",
+  "formato": [
+   "avulso"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "presencial",
+  "opcoes_diagnostico": [
+   1,
+   3
+  ],
+  "remuneracao": "por trabalho"
+ },
+ {
+  "opportunity_id": "RE094",
+  "origem": "gratuito",
+  "title": "Organização de mudança",
+  "delivery": "Apoio na separação e identificação de itens, etapas, caixas e desempacotamento, com escopo limitado.",
+  "buyer": "Pessoas e famílias mudando de casa.",
+  "typical_request": "Vou me mudar; preciso de ajuda para separar e organizar caixas.",
+  "purchase_reason": "Muitas tarefas concentradas em pouco tempo geram retrabalho e estresse.",
+  "channels": "Indicação, condomínios, empresas de mudança.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já pode atender presencialmente e tem disposição física para o trabalho.",
+  "scope_limit": null,
+  "opportunity_family": "organizacao_presencial",
+  "anchor_skill_ids": [
+   "EST_PLANEJAMENTO",
+   "REA_SEQUENCIAMENTO",
+   "CMD_COORD_TAREFAS"
+  ],
+  "support_skill_ids": [
+   "CMD_ACOMP_RESP",
+   "CMD_COORD_EVENTO",
+   "REA_EXECUCAO_PRAZO",
+   "CS_EST_CMD_03",
+   "CS_REA_CMD_02",
+   "CS_REA_SOL_01"
+  ],
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-17",
+   "demanda": [],
+   "contratacao": [
+    {
+     "fonte": "GetNinjas — personal organizer",
+     "url": "https://www.getninjas.com.br/familia/personal-organizer",
+     "achado": "Organização residencial é contratada; a organização de mudança é uma variação."
+    }
+   ],
+   "riscos": [],
+   "lacuna": "Não localizei pedidos específicos de \"organização de mudança\"."
+  },
+  "aparelho": "celular",
+  "ferramentas": [],
+  "horas_semana": "5 a 10",
+  "video_audio": "não",
+  "conversar_clientes": "sim",
+  "prospectar": "sim",
+  "formato": [
+   "avulso"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "presencial",
+  "opcoes_diagnostico": [
+   3,
+   17
+  ],
+  "remuneracao": "por trabalho"
+ },
+ {
+  "opportunity_id": "RE095",
+  "origem": "gratuito",
+  "title": "Recepção ou apoio de evento por diária",
+  "delivery": "Apoio presencial por período definido: receber convidados, conferir lista, orientar e auxiliar a equipe.",
+  "buyer": "Organizadores, assessorias e famílias.",
+  "typical_request": "Preciso de duas pessoas por seis horas para receber os convidados.",
+  "purchase_reason": "Eventos precisam de reforço de equipe por poucas horas.",
+  "channels": "Assessorias, buffets, indicação, empresas de eventos.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já tem disponibilidade em fins de semana e gosta de lidar com o público.",
+  "scope_limit": null,
+  "opportunity_family": "eventos",
+  "anchor_skill_ids": [
+   "COM_RELACIONAMENTO"
+  ],
+  "support_skill_ids": [
+   "COM_ESCUTA",
+   "COM_EXPLICACAO",
+   "REA_EXECUCAO_PRAZO",
+   "CS_REA_COM_01",
+   "CS_REA_SOL_01"
+  ],
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-17",
+   "demanda": [],
+   "contratacao": [
+    {
+     "fonte": "GetNinjas — recepcionistas para eventos",
+     "url": "https://www.getninjas.com.br/eventos/recepcionistas-e-cerimonialistas",
+     "achado": "Pedidos de recepcionistas por evento."
+    },
+    {
+     "fonte": "Indeed — freelancer para eventos",
+     "url": "https://br.indeed.com/freelancer-para-eventos-vagas-jobs?fromage=3",
+     "achado": "Diárias de R$ 180 a R$ 220."
+    }
+   ],
+   "riscos": [],
+   "lacuna": null
+  },
+  "aparelho": "celular",
+  "ferramentas": [],
+  "horas_semana": "5 a 10",
+  "video_audio": "não",
+  "conversar_clientes": "sim",
+  "prospectar": "pouco",
+  "formato": [
+   "avulso"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "presencial",
+  "opcoes_diagnostico": [
+   7,
+   17
+  ],
+  "remuneracao": "por trabalho"
+ },
+ {
+  "opportunity_id": "RE096",
+  "origem": "gratuito",
+  "title": "Assistente virtual para pequenos negócios",
+  "delivery": "Pacote pontual e de escopo definido: organizar agenda, responder e-mails, acompanhar retornos de clientes e fornecedores ou montar planilhas de controle.",
+  "buyer": "Pequenos empresários e profissionais liberais sobrecarregados com tarefas administrativas.",
+  "typical_request": "Preciso de alguém por 10 horas este mês para organizar minha agenda e cobrar os retornos dos fornecedores.",
+  "purchase_reason": "Libera o tempo do dono para o trabalho principal.",
+  "channels": "Workana, 99Freelas, LinkedIn, indicação, grupos de empreendedores.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já tem facilidade para se organizar e usa bem e-mail, agenda e planilhas online.",
+  "scope_limit": "Escopo e horas definidos por escrito; não assumir funções contábeis, jurídicas ou financeiras sensíveis.",
+  "opportunity_family": "assistencia_administrativa",
+  "anchor_skill_ids": [
+   "REA_ORGANIZACAO_TAREFAS",
+   "REA_GESTAO_PENDENCIAS",
+   "CMD_ACOMP_RESP"
+  ],
+  "support_skill_ids": [
+   "CMD_COORD_TAREFAS",
+   "COM_COMUNICACAO_ESCRITA",
+   "EST_ORG_INFO",
+   "REA_EXECUCAO_PRAZO",
+   "CS_REA_COM_05",
+   "CS_REA_COM_02",
+   "CS_COM_CMD_05"
+  ],
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-17",
+   "demanda": [
+    {
+     "fonte": "Sebrae — assistente virtual",
+     "url": "https://sebraen2.tel.inf.br/octagora_473680_558282_20241112140125_e6e7ca16db654e01923c245f1614d9ff.pdf",
+     "achado": "+126,92% de demanda digital entre 02/2020 e 08/2021 (dado antigo)."
+    }
+   ],
+   "contratacao": [
+    {
+     "fonte": "Workana — assistente virtual",
+     "url": "https://www.workana.com/job/assistente-virtual-para-digitacao-e-mail-e-pesquisa-de-mercado",
+     "achado": "Pequenos negócios publicam projetos com escopo definido."
+    }
+   ],
+   "riscos": [],
+   "lacuna": null
+  },
+  "aparelho": "computador",
+  "ferramentas": [
+   "e-mail, agenda e planilhas online"
+  ],
+  "horas_semana": "5 a 10",
+  "video_audio": "não",
+  "conversar_clientes": "sim",
+  "prospectar": "sim",
+  "formato": [
+   "clientes fixos"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   15,
+   7,
+   1
+  ],
+  "remuneracao": "por trabalho"
+ },
+ {
+  "opportunity_id": "RE097",
+  "origem": "gratuito",
+  "title": "Revenda de desapegos e brechó online",
+  "delivery": "Compra, seleção, fotos e venda online de roupas e objetos usados em bom estado.",
+  "buyer": "Quem compra usados por preço e por consumo consciente.",
+  "typical_request": "Tem essa jaqueta no tamanho M? Faz por quanto?",
+  "purchase_reason": "Peças boas por preço menor; o mercado de segunda mão cresce no Brasil.",
+  "channels": "Enjoei, OLX, Instagram, grupos de WhatsApp e bazares.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já pode investir um pouco em peças e tem onde guardá-las.",
+  "scope_limit": "Não comprar itens sem procedência; começar com poucas peças.",
+  "opportunity_family": "revenda",
+  "anchor_skill_ids": [
+   "PIO_DESC_OPORT",
+   "PIO_EXPERIMENTACAO",
+   "PIO_EXPERIMENTO_COMERCIAL"
+  ],
+  "support_skill_ids": [
+   "PIO_ADAPTACAO",
+   "EST_PESQUISA_APLICADA",
+   "CRI_CURADORIA",
+   "CRI_COMPOSICAO",
+   "COM_COMUNICACAO_ESCRITA",
+   "CS_REA_PIO_01",
+   "CS_REA_PIO_05",
+   "CS_COM_PIO_05",
+   "CS_EST_PIO_04"
+  ],
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-17",
+   "demanda": [
+    {
+     "fonte": "Enjoei — resultados do 2T26",
+     "url": "https://acionista.com.br/enjoei-enju3-apresenta-resultados-do-2t26-e-projecoes-para-o-mercado-de-moda-secondhand/",
+     "achado": "Moda de segunda mão estimada em R$ 26 bilhões em 2025."
+    },
+    {
+     "fonte": "Band — brechós crescem 32%",
+     "url": "https://www.band.com.br/nacional/brasil/mercado-de-brechos-cresce-32-em-um-ano-no-brasil",
+     "achado": "Alta de 32% em estabelecimentos entre 2024 e 2025."
+    }
+   ],
+   "contratacao": [],
+   "riscos": [],
+   "lacuna": "Fontes de mercado são de empresas interessadas no setor."
+  },
+  "aparelho": "celular",
+  "ferramentas": [
+   "Enjoei, Instagram"
+  ],
+  "horas_semana": "5 a 10",
+  "video_audio": "opcional",
+  "conversar_clientes": "pouco",
+  "prospectar": "sim",
+  "formato": [
+   "produto"
+  ],
+  "investimento": "até R$ 500",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   19,
+   18
+  ],
+  "remuneracao": "vendas próprias"
+ },
+ {
+  "opportunity_id": "RE098",
+  "origem": "gratuito",
+  "title": "Otimização de anúncios em marketplaces",
+  "delivery": "Revisão de anúncios que já estão no ar: títulos, fotos, descrições e preço, com ajustes testados para aumentar as vendas.",
+  "buyer": "Vendedores pequenos do Mercado Livre, Shopee e Amazon.",
+  "typical_request": "Meus anúncios têm visita, mas quase não vendem. Você revisa os 20 principais?",
+  "purchase_reason": "Anúncio melhor aparece mais na busca e converte mais.",
+  "channels": "Workana, grupos de vendedores de marketplace, indicação.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já conhece como funcionam os anúncios e a busca do Mercado Livre, da Shopee ou da Amazon.",
+  "scope_limit": "Não prometer aumento de vendas; trabalhar com pacote fechado de anúncios.",
+  "opportunity_family": "marketplace",
+  "anchor_skill_ids": [
+   "SOL_DIAGNOSTICO",
+   "SOL_OTIMIZACAO_FUNC",
+   "PIO_EXPERIMENTACAO"
+  ],
+  "support_skill_ids": [
+   "SOL_TESTE_HIPOTESES",
+   "EST_PESQUISA_APLICADA",
+   "COM_COMUNICACAO_ESCRITA",
+   "CS_EST_PIO_03",
+   "CS_EST_PIO_01",
+   "CS_EST_SOL_02",
+   "CS_PIO_SOL_02",
+   "CS_PIO_SOL_05",
+   "CS_COM_PIO_03",
+   "CS_REA_PIO_01"
+  ],
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-17",
+   "demanda": [],
+   "contratacao": [
+    {
+     "fonte": "Workana — revisão e otimização de anúncios",
+     "url": "https://www.workana.com/pt/job/revisao-e-otimizacao-anuncios-mercado-livre",
+     "achado": "Títulos, descrições, imagens e palavras-chave."
+    },
+    {
+     "fonte": "Workana — gestão de conta Mercado Livre (05/2026)",
+     "url": "https://www.workana.com/job/gestao-completa-de-conta-mercado-livre-para-aumento-de-vendas-e-otimizacao",
+     "achado": "Demanda recente."
+    }
+   ],
+   "riscos": [],
+   "lacuna": "Algumas vagas pedem experiência com lojistas grandes."
+  },
+  "aparelho": "computador",
+  "ferramentas": [
+   "painel de vendedor de marketplace"
+  ],
+  "horas_semana": "até 5",
+  "video_audio": "não",
+  "conversar_clientes": "sim",
+  "prospectar": "sim",
+  "formato": [
+   "avulso"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   14,
+   19,
+   20
+  ],
+  "remuneracao": "por trabalho"
+ },
+ {
+  "opportunity_id": "RE099",
+  "origem": "gratuito",
+  "title": "Pequenos reparos domésticos",
+  "delivery": "Consertos simples em casa: fixar prateleiras e quadros, regular portas e gavetas, trocar torneiras, sifões e vedações.",
+  "buyer": "Moradores que precisam de pequenos consertos e não encontram profissional para serviços pequenos.",
+  "typical_request": "Preciso fixar duas prateleiras e trocar a torneira da cozinha.",
+  "purchase_reason": "Serviço pequeno demais para chamar empresa, mas que a pessoa não sabe fazer.",
+  "channels": "GetNinjas, indicação, grupos de bairro e de condomínio.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já sabe fazer pequenos reparos com segurança e tem ferramentas básicas.",
+  "scope_limit": "Não fazer instalação elétrica, de gás ou estrutural que exija habilitação ou responsável técnico.",
+  "opportunity_family": "casa_reparos",
+  "anchor_skill_ids": [
+   "SOL_DIAGNOSTICO",
+   "SOL_REPARO"
+  ],
+  "support_skill_ids": [
+   "SOL_TESTE_HIPOTESES",
+   "SOL_VERIFICACAO",
+   "SOL_PREVENCAO_FALHAS",
+   "REA_EXECUCAO_RECURSOS",
+   "CS_PIO_SOL_03",
+   "CS_PIO_SOL_04",
+   "CS_REA_SOL_05"
+  ],
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-17",
+   "demanda": [
+    {
+     "fonte": "Mercado & Consumo — reparos puxam alta de 51% (02/2026)",
+     "url": "https://mercadoeconsumo.com.br/26/02/2026/servicos/servicos-domesticos-e-reparos-puxam-salto-de-51-na-demanda-em-janeiro/amp/",
+     "achado": "Serviços domésticos e reparos lideram a alta de pedidos."
+    }
+   ],
+   "contratacao": [
+    {
+     "fonte": "GetNinjas — marido de aluguel (preço)",
+     "url": "https://www.getninjas.com.br/reformas-e-reparos/marido-de-aluguel/preco/marido-de-aluguel",
+     "achado": "Categoria entre as mais pedidas em várias capitais, com preços de referência."
+    }
+   ],
+   "riscos": [],
+   "lacuna": null
+  },
+  "aparelho": "celular",
+  "ferramentas": [
+   "ferramentas básicas"
+  ],
+  "horas_semana": "5 a 10",
+  "video_audio": "não",
+  "conversar_clientes": "sim",
+  "prospectar": "sim",
+  "formato": [
+   "avulso"
+  ],
+  "investimento": "até R$ 500",
+  "modalidade": "presencial",
+  "opcoes_diagnostico": [
+   13,
+   14
+  ],
+  "remuneracao": "por trabalho"
+ },
+ {
+  "opportunity_id": "RE100",
+  "origem": "gratuito",
+  "title": "Montagem de móveis",
+  "delivery": "Montagem de móveis comprados prontos para montar, seguindo o manual, com fixação e conferência final.",
+  "buyer": "Quem comprou móveis pela internet ou em lojas sem montagem inclusa.",
+  "typical_request": "Comprei um guarda-roupa de 6 portas e preciso montar no sábado.",
+  "purchase_reason": "Montar exige tempo, ferramenta e jeito; muita gente prefere pagar.",
+  "channels": "GetNinjas, lojas de móveis, indicação, grupos de bairro.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já sabe montar móveis seguindo o manual e tem ferramentas básicas.",
+  "scope_limit": "Fixação em parede só com material adequado; não fazer marcenaria sob medida.",
+  "opportunity_family": "casa_reparos",
+  "anchor_skill_ids": [
+   "REA_SEQUENCIAMENTO",
+   "SOL_ADAPT_FUNCIONAL"
+  ],
+  "support_skill_ids": [
+   "REA_PRODUCAO",
+   "REA_EXECUCAO_PRAZO",
+   "REA_FINALIZACAO",
+   "SOL_DIAGNOSTICO",
+   "SOL_VERIFICACAO",
+   "CS_REA_SOL_04",
+   "CS_REA_SOL_01"
+  ],
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-17",
+   "demanda": [
+    {
+     "fonte": "GetNinjas — montador de móveis",
+     "url": "https://www.getninjas.com.br/reformas-e-reparos/montador-de-moveis",
+     "achado": "Entre os 10 serviços mais pedidos em capitais; a plataforma declara 440 mil pedidos por mês no total."
+    }
+   ],
+   "contratacao": [
+    {
+     "fonte": "Cronoshare — quanto custa a montagem de móveis",
+     "url": "https://www.cronoshare.com.br/quanto-custa/montagens-moveis",
+     "achado": "Preços por peça."
+    }
+   ],
+   "riscos": [],
+   "lacuna": null
+  },
+  "aparelho": "celular",
+  "ferramentas": [
+   "ferramentas básicas"
+  ],
+  "horas_semana": "5 a 10",
+  "video_audio": "não",
+  "conversar_clientes": "sim",
+  "prospectar": "sim",
+  "formato": [
+   "avulso"
+  ],
+  "investimento": "até R$ 500",
+  "modalidade": "presencial",
+  "opcoes_diagnostico": [
+   13,
+   16
+  ],
+  "remuneracao": "por trabalho"
+ },
+ {
+  "opportunity_id": "RE103",
+  "origem": "gratuito",
+  "title": "Cestas e kits de presente por encomenda",
+  "delivery": "Montagem de cestas e kits de presente personalizados para datas comemorativas, com itens comprados prontos.",
+  "buyer": "Quem quer presentear em aniversários, Dia das Mães, Natal e outras datas.",
+  "typical_request": "Quero uma cesta de café da manhã para minha mãe no domingo, até R$ 150.",
+  "purchase_reason": "Presente pronto, personalizado e entregue na data.",
+  "channels": "Instagram, WhatsApp, indicação; picos em datas comemorativas.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já pode investir um pouco em itens e embalagens a cada pedido.",
+  "scope_limit": "Usar itens industrializados ou de fornecedores regularizados; produzir alimentos próprios exige cumprir regras sanitárias.",
+  "opportunity_family": "presentes_encomenda",
+  "anchor_skill_ids": [
+   "CRI_PERSONALIZACAO",
+   "CRI_COMPOSICAO"
+  ],
+  "support_skill_ids": [
+   "CRI_CURADORIA",
+   "PIO_DESC_OPORT",
+   "REA_EXECUCAO_PRAZO",
+   "EST_PESQUISA_APLICADA",
+   "CS_CRI_REA_05",
+   "CS_CRI_REA_01",
+   "PIO_EXPERIMENTO_COMERCIAL"
+  ],
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-17",
+   "demanda": [
+    {
+     "fonte": "Diário do Pará — Dia das Mães",
+     "url": "https://diariodopara.com.br/para/dia-das-maes-procura-por-cestas-de-cafe-da-manha-aumenta/",
+     "achado": "Picos de pedidos em datas comemorativas."
+    }
+   ],
+   "contratacao": [
+    {
+     "fonte": "Sebrae MG — produção caseira",
+     "url": "https://www.sebrae.com.br/Sebrae/Portal Sebrae/UFs/MG/Imagens/Produção de Biscoitos, Pães e Bolos Caseiros.pdf",
+     "achado": "Empresas de cestas citadas como canal de compra estabelecido."
+    }
+   ],
+   "riscos": [],
+   "lacuna": null
+  },
+  "aparelho": "celular",
+  "ferramentas": [],
+  "horas_semana": "até 5",
+  "video_audio": "não",
+  "conversar_clientes": "sim",
+  "prospectar": "sim",
+  "formato": [
+   "produto"
+  ],
+  "investimento": "até R$ 500",
+  "modalidade": "presencial",
+  "opcoes_diagnostico": [
+   10,
+   9
+  ],
+  "remuneracao": "vendas próprias"
+ },
+ {
+  "opportunity_id": "RE104",
+  "origem": "gratuito",
+  "title": "Ajustes e pequenos consertos de roupas",
+  "delivery": "Bainhas, ajustes de cintura, troca de zíper e pequenos consertos em roupas.",
+  "buyer": "Quem compra roupa que não serve perfeitamente ou quer recuperar peças.",
+  "typical_request": "Comprei uma calça pela internet e preciso fazer a barra e ajustar a cintura.",
+  "purchase_reason": "Ajuste é barato perto de comprar outra peça, e falta quem faça.",
+  "channels": "Indicação, grupos de bairro e condomínio, GetNinjas.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já sabe costurar e tem acesso a uma máquina de costura.",
+  "scope_limit": "Começar por ajustes simples; não aceitar peças delicadas sem prática.",
+  "opportunity_family": "reparos_roupas",
+  "anchor_skill_ids": [
+   "SOL_REPARO",
+   "CRI_PERSONALIZACAO"
+  ],
+  "support_skill_ids": [
+   "CRI_REFINAMENTO",
+   "SOL_DIAGNOSTICO",
+   "SOL_ADAPT_FUNCIONAL",
+   "CRI_TRANSFORMACAO_MATERIAL",
+   "REA_EXECUCAO_PRAZO"
+  ],
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-17",
+   "demanda": [
+    {
+     "fonte": "Correio Braziliense (11/2025)",
+     "url": "https://edicao.correiobraziliense.com.br/correiobraziliense/2025/11/02/1133c7/pdf/R09-REV-0211-DIG.pdf",
+     "achado": "Há mais roupas para ajustar e falta quem faça."
+    }
+   ],
+   "contratacao": [
+    {
+     "fonte": "Cronoshare — quanto custa costureira",
+     "url": "https://cronoshare.com.br/quanto-custa/costureira",
+     "achado": "Pequenos ajustes de R$ 15 a R$ 50."
+    }
+   ],
+   "riscos": [],
+   "lacuna": null
+  },
+  "aparelho": "celular",
+  "ferramentas": [
+   "máquina de costura"
+  ],
+  "horas_semana": "5 a 10",
+  "video_audio": "não",
+  "conversar_clientes": "sim",
+  "prospectar": "sim",
+  "formato": [
+   "avulso"
+  ],
+  "investimento": "até R$ 500",
+  "modalidade": "presencial",
+  "opcoes_diagnostico": [
+   10,
+   16
+  ],
+  "remuneracao": "por trabalho"
+ },
+ {
+  "opportunity_id": "RE105",
+  "origem": "gratuito",
+  "title": "Organização de feiras e bazares em condomínios",
+  "delivery": "Organização de feiras ou bazares de moradores e expositores em condomínios: autorização, espaço, expositores, divulgação e o dia do evento.",
+  "buyer": "Condomínios, expositores locais e moradores que querem vender desapegos ou produtos.",
+  "typical_request": "Queremos fazer um bazar no salão de festas no próximo mês. Você organiza?",
+  "purchase_reason": "Moradores querem vender e comprar perto de casa, e alguém precisa organizar.",
+  "channels": "Síndicos e administradoras, grupos de moradores, expositores de feiras da região.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já tem facilidade para negociar com síndicos e reunir expositores.",
+  "scope_limit": "Seguir as regras da convenção do condomínio e combinar por escrito taxas e destinação do dinheiro.",
+  "opportunity_family": "eventos_comunitarios",
+  "anchor_skill_ids": [
+   "CMD_COORD_TAREFAS",
+   "CMD_COORD_EVENTO",
+   "PIO_DESC_OPORT"
+  ],
+  "support_skill_ids": [
+   "CMD_FECHAMENTO_ACORDOS",
+   "CMD_MOBILIZACAO",
+   "CMD_ACOMP_RESP",
+   "PIO_ABERTURA_CAMINHOS",
+   "PIO_EXPERIMENTACAO",
+   "CS_CMD_PIO_04",
+   "CS_CMD_PIO_03"
+  ],
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-17",
+   "demanda": [],
+   "contratacao": [
+    {
+     "fonte": "SíndicoNet — feirinha em condomínio",
+     "url": "https://www.sindiconet.com.br/informese/feirinha-em-condominio-se-torna-fonte-de-renda-noticias-convivencia",
+     "achado": "Taxa por barraca paga por expositores."
+    },
+    {
+     "fonte": "Condomínio SC — organizador de feiras",
+     "url": "https://condominiosc.com.br/radar/3022-empreendedor-fatura-organizando-feira-livre-dentro-de-condominios",
+     "achado": "Há quem organize feiras em condomínios cobrando participação."
+    }
+   ],
+   "riscos": [],
+   "lacuna": "Poucas fontes; depende de autorização do condomínio."
+  },
+  "aparelho": "celular",
+  "ferramentas": [],
+  "horas_semana": "5 a 10",
+  "video_audio": "não",
+  "conversar_clientes": "sim",
+  "prospectar": "sim",
+  "formato": [
+   "avulso"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "presencial",
+  "opcoes_diagnostico": [
+   17,
+   19
+  ],
+  "remuneracao": "por trabalho"
+ },
+ {
+  "opportunity_id": "RE106",
+  "origem": "gratuito",
+  "title": "Coordenação de equipe de apoio para eventos",
+  "delivery": "Liderar, por diária, a equipe de apoio de um evento (garçons, recepção e auxiliares) contratada e paga pelo buffet ou pela assessoria: distribuir funções, acompanhar e resolver faltas no dia.",
+  "buyer": "Buffets e assessorias de eventos que precisam de um líder de equipe no dia.",
+  "typical_request": "Temos um casamento de 200 convidados no sábado e precisamos de alguém para coordenar a equipe de salão.",
+  "purchase_reason": "O buffet ou a assessoria precisa de uma pessoa responsável pela equipe enquanto cuida do resto do evento.",
+  "channels": "Buffets, assessorias e casas de festa; indicação depois de trabalhar em eventos.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já trabalhou em eventos e tem contato com buffets ou assessorias que contratam líderes de equipe.",
+  "scope_limit": "Não contratar nem pagar a equipe em nome próprio: isso cria custo antecipado e responsabilidade trabalhista e civil sobre terceiros. Se o cliente pedir que você monte a equipe, cada pessoa precisa ser contratada e paga diretamente por ele, com acordo escrito. Trabalho recorrente para o mesmo contratante pode gerar vínculo de emprego.",
+  "opportunity_family": "eventos",
+  "anchor_skill_ids": [
+   "CMD_ORG_EQUIPE",
+   "CMD_DELEGACAO",
+   "CMD_SUPERVISAO",
+   "CMD_COORD_TAREFAS",
+   "CMD_ACOMP_RESP"
+  ],
+  "support_skill_ids": [
+   "CMD_RESPOSTA_IMPREV",
+   "REA_EXECUCAO_PRAZO",
+   "CS_REA_CMD_04",
+   "CS_REA_CMD_03",
+   "CS_CMD_PIO_05"
+  ],
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-17",
+   "demanda": [],
+   "contratacao": [
+    {
+     "fonte": "GetNinjas — recepcionistas para eventos",
+     "url": "https://www.getninjas.com.br/eventos/recepcionistas-e-cerimonialistas",
+     "achado": "Pedidos de equipes pontuais."
+    },
+    {
+     "fonte": "Indeed — freelancer para eventos",
+     "url": "https://br.indeed.com/freelancer-para-eventos-vagas-jobs?fromage=3",
+     "achado": "Vagas de coordenação pedem liderança de equipe."
+    }
+   ],
+   "riscos": [
+    {
+     "fonte": "SEDEP — vínculo reconhecido para diarista de eventos (TST)",
+     "url": "https://www.sedep.com.br/?p=65771",
+     "achado": "Trabalho recorrente para o mesmo contratante pode gerar vínculo de emprego."
+    },
+    {
+     "fonte": "Âmbito Jurídico — diarista e vínculo",
+     "url": "https://ambitojuridico.com.br/servico-domestico-diarista/",
+     "achado": "O vínculo é decidido pelos fatos da relação, não só pelo número de dias."
+    }
+   ],
+   "lacuna": null
+  },
+  "aparelho": "celular",
+  "ferramentas": [],
+  "horas_semana": "5 a 10",
+  "video_audio": "não",
+  "conversar_clientes": "sim",
+  "prospectar": "sim",
+  "formato": [
+   "avulso"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "presencial",
+  "opcoes_diagnostico": [
+   17,
+   15
+  ],
+  "remuneracao": "por trabalho"
+ },
+ {
+  "opportunity_id": "RE107",
+  "origem": "gratuito",
+  "title": "Apoio operacional a workshops, aulas e eventos online",
+  "delivery": "Cuidar da operação de uma aula, workshop ou evento online, por sessão: preparar a sala, receber participantes, organizar o chat e as salas de grupo e resolver problemas de acesso enquanto o palestrante conduz.",
+  "buyer": "Professores, mentores, empresas e quem vende cursos ao vivo.",
+  "typical_request": "Vou dar um workshop de 3 horas no Zoom para 80 pessoas e preciso de alguém cuidando da sala.",
+  "purchase_reason": "Quem apresenta não consegue cuidar da tecnologia e das pessoas ao mesmo tempo.",
+  "channels": "Workana, Fiverr, comunidades de professores e mentores, indicação.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já usa com segurança Zoom, Google Meet ou Teams.",
+  "scope_limit": "Combinar por sessão o que está incluído; não assumir conteúdo, vendas nem gravação profissional.",
+  "opportunity_family": "eventos_online",
+  "anchor_skill_ids": [
+   "CMD_CONDUCAO_REUNIAO",
+   "CMD_COORD_TAREFAS",
+   "CMD_COORD_EVENTO",
+   "PIO_ADAPTACAO"
+  ],
+  "support_skill_ids": [
+   "PIO_ENTRADA_CONTEXTO",
+   "CMD_ACOMP_RESP",
+   "CMD_RESPOSTA_IMPREV",
+   "SOL_DIAGNOSTICO",
+   "COM_EXPLICACAO",
+   "REA_EXECUCAO_PRAZO",
+   "CS_CMD_PIO_05",
+   "CS_CMD_PIO_02",
+   "CS_CMD_SOL_02"
+  ],
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-17",
+   "demanda": [],
+   "contratacao": [
+    {
+     "fonte": "Workana — suporte técnico e operacional de aulas online",
+     "url": "https://www.workana.com/job/suporte-tecnico-e-operacional-de-aulas-online",
+     "achado": "Criar salas, configurar grupos, monitorar o chat e resolver conexão durante aulas ao vivo (08/2025)."
+    },
+    {
+     "fonte": "Workana — suporte para Zoom e Google Workspace",
+     "url": "https://www.workana.com/pt/job/freelancer-para-suporte-tecnico-google-workspace-zoom-calendly-e-integracoes",
+     "achado": "Projeto avulso de suporte a equipe não técnica (04/2025)."
+    },
+    {
+     "fonte": "Fiverr — gestão de webinars",
+     "url": "https://br.fiverr.com/competentcorine/be-your-virtual-event-manager-and-help-you-host-exceptional-online-events",
+     "achado": "Serviço vendido por evento."
+    }
+   ],
+   "riscos": [],
+   "lacuna": "Parte das vagas pede experiência prévia em cursos ao vivo."
+  },
+  "aparelho": "computador",
+  "ferramentas": [
+   "Zoom ou Google Meet"
+  ],
+  "horas_semana": "até 5",
+  "video_audio": "opcional",
+  "conversar_clientes": "sim",
+  "prospectar": "sim",
+  "formato": [
+   "avulso"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   17,
+   13,
+   15
+  ],
+  "remuneracao": "por trabalho"
+ },
+ {
+  "opportunity_id": "RE108",
+  "origem": "gratuito",
+  "title": "Assistente de lançamento de cursos online",
+  "delivery": "Cuidar das tarefas operacionais de um lançamento, do cronograma até a abertura das vendas: datas, materiais, plataformas e cobrança de entregas das pessoas envolvidas. Contratado por lançamento.",
+  "buyer": "Professores, especialistas e pequenos produtores de cursos online.",
+  "typical_request": "Vou lançar meu curso em 30 dias e preciso de alguém que organize tudo e cobre os prazos.",
+  "purchase_reason": "O lançamento tem muitas frentes e prazo fixo; o especialista não dá conta de coordenar sozinho.",
+  "channels": "Workana, comunidades de produtores de cursos, indicação.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já tem facilidade para organizar prazos e conhece ferramentas como Hotmart, Kiwify ou Canva.",
+  "scope_limit": "Escopo por lançamento, definido por escrito; não assumir anúncios pagos, textos de venda ou estratégia.",
+  "opportunity_family": "eventos_online",
+  "anchor_skill_ids": [
+   "CMD_COORD_TAREFAS",
+   "CMD_ACOMP_RESP",
+   "REA_EXECUCAO_PRAZO"
+  ],
+  "support_skill_ids": [
+   "CMD_COORD_EVENTO",
+   "REA_ORGANIZACAO_TAREFAS",
+   "REA_GESTAO_PENDENCIAS",
+   "EST_PLANEJAMENTO",
+   "PIO_ENTRADA_CONTEXTO",
+   "PIO_ADAPTACAO",
+   "CS_CMD_PIO_02",
+   "CS_CMD_PIO_04",
+   "CS_REA_CMD_02",
+   "CS_EST_CMD_03"
+  ],
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-17",
+   "demanda": [],
+   "contratacao": [
+    {
+     "fonte": "Workana — assistente de lançamentos",
+     "url": "https://www.workana.com/job/assistente-lancamentos",
+     "achado": "Auxiliar de lançamento com prazo até a data do lançamento."
+    },
+    {
+     "fonte": "Workana — gestor de projetos de lançamento (2025)",
+     "url": "https://www.workana.com/job/gestor-de-projetos-lancamento-de-infoproduto-e-perpetuo",
+     "achado": "Responsável operacional pelo cronograma."
+    }
+   ],
+   "riscos": [],
+   "lacuna": "Muitas vagas são de 2021 a 2025; conferir as atuais."
+  },
+  "aparelho": "computador",
+  "ferramentas": [
+   "plataforma de cursos, planilhas online"
+  ],
+  "horas_semana": "5 a 10",
+  "video_audio": "não",
+  "conversar_clientes": "sim",
+  "prospectar": "sim",
+  "formato": [
+   "avulso"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   15,
+   17
+  ],
+  "remuneracao": "por trabalho"
+ },
+ {
+  "opportunity_id": "RE109",
+  "origem": "gratuito",
+  "title": "Pesquisa e montagem de listas de potenciais clientes",
+  "delivery": "Pesquisar e entregar, por lote, uma lista organizada de empresas que se encaixam no perfil pedido, com dados públicos de contato verificados.",
+  "buyer": "Agências, prestadores de serviço e pequenas empresas que vendem para outras empresas.",
+  "typical_request": "Preciso de uma lista de 100 clínicas odontológicas de Curitiba com site e telefone comercial.",
+  "purchase_reason": "A empresa quer prospectar, mas não tem tempo de pesquisar quem abordar.",
+  "channels": "Workana, 99Freelas, agências de marketing.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já sabe pesquisar na internet e organizar dados em planilhas.",
+  "scope_limit": "Não comprar nem vender bases de dados pessoais; seguir a LGPD; preço e volume combinados por lote.",
+  "opportunity_family": "pesquisa_organização",
+  "anchor_skill_ids": [
+   "EST_PESQUISA_APLICADA",
+   "EST_ORG_INFO",
+   "PIO_DESC_OPORT"
+  ],
+  "support_skill_ids": [
+   "SOL_VERIFICACAO",
+   "REA_PRODUCAO",
+   "EST_COMPARACAO",
+   "CS_EST_PIO_04",
+   "CS_COM_PIO_05",
+   "PIO_EXPLORACAO"
+  ],
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-17",
+   "demanda": [],
+   "contratacao": [
+    {
+     "fonte": "Workana — criação de lista de 30 contatos",
+     "url": "https://www.workana.com/job/criacao-de-lista-de-30-contatos-para-prospeccao-ativa",
+     "achado": "Lote fechado de contatos para prospecção."
+    },
+    {
+     "fonte": "Workana — mineração e validação de leads B2B (2026)",
+     "url": "https://www.workana.com/job/mineracao-e-validacao-de-leads-b2b-qualificados-whatsapp-pmes-brasil",
+     "achado": "Piloto de 20 contatos e lote de 500 contatos válidos."
+    },
+    {
+     "fonte": "Workana — prospecção de 50 leads",
+     "url": "https://www.workana.com/job/prospeccao-de-50-leads-enviados-como-sdr",
+     "achado": "Pagamento por lote entregue."
+    }
+   ],
+   "riscos": [],
+   "lacuna": "Preços não informados nas vagas; é preciso cuidar da LGPD (usar só dados públicos de empresas)."
+  },
+  "aparelho": "computador",
+  "ferramentas": [
+   "Google Sheets"
+  ],
+  "horas_semana": "até 5",
+  "video_audio": "não",
+  "conversar_clientes": "pouco",
+  "prospectar": "sim",
+  "formato": [
+   "avulso"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   2,
+   19,
+   1
+  ],
+  "remuneracao": "por trabalho"
+ },
+ {
+  "opportunity_id": "RE101",
+  "origem": "reservada_pago",
+  "title": "Atendimento ao cliente por WhatsApp e chat para lojas online",
+  "delivery": "Responder clientes de lojas online em horários combinados: dúvidas, acompanhamento de pedidos, trocas e atrasos.",
+  "buyer": "Lojas online e vendedores de marketplace.",
+  "typical_request": "Preciso de alguém para responder o WhatsApp da loja das 9h às 13h.",
+  "purchase_reason": "Quem demora a responder perde venda; o dono não consegue atender e cuidar do resto.",
+  "channels": "Workana, grupos de lojistas, indicação.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já tem disponibilidade em horários fixos e escreve com clareza.",
+  "scope_limit": "Seguir as políticas da loja; não prometer prazos ou reembolsos sem autorização.",
+  "opportunity_family": "atendimento_vendas",
+  "anchor_skill_ids": [
+   "COM_COMUNICACAO_ESCRITA",
+   "COM_ESCUTA",
+   "CS_REA_COM_04",
+   "CS_COM_SOL_05",
+   "REA_GESTAO_PENDENCIAS"
+  ],
+  "support_skill_ids": [
+   "CMD_ACOMP_RESP",
+   "COM_ALINHAMENTO",
+   "CS_REA_COM_05",
+   "CS_COM_SOL_04",
+   "CS_CMD_SOL_04"
+  ],
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-17",
+   "demanda": [],
+   "contratacao": [
+    {
+     "fonte": "Workana — atendimento ao cliente via WhatsApp",
+     "url": "https://www.workana.com/job/atendimento-ao-cliente-e-vendas-pelo-whatsapp",
+     "achado": "Projetos de atendimento com horário fixo."
+    }
+   ],
+   "riscos": [],
+   "lacuna": "A versão pontual (reforço em datas de pico) só tem evidência indireta (guias de varejo); por isso fica no pago."
+  },
+  "aparelho": "celular",
+  "ferramentas": [
+   "WhatsApp Business"
+  ],
+  "horas_semana": "mais de 10",
+  "video_audio": "não",
+  "conversar_clientes": "sim",
+  "prospectar": "pouco",
+  "formato": [
+   "clientes fixos"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   7,
+   15
+  ],
+  "remuneracao": "por trabalho"
+ },
+ {
+  "opportunity_id": "RE102",
+  "origem": "reservada_pago",
+  "title": "Prospecção e agendamento de reuniões para pequenas empresas",
+  "delivery": "Contato com empresas indicadas pelo contratante por WhatsApp, e-mail ou telefone, para qualificar interessados e agendar reuniões de venda.",
+  "buyer": "Agências, prestadores de serviço e pequenas empresas que vendem para outras empresas.",
+  "typical_request": "Preciso de alguém para fazer 30 contatos por dia e agendar reuniões para a minha agência.",
+  "purchase_reason": "O dono não tem tempo de prospectar, e reunião agendada vira venda.",
+  "channels": "Workana, LinkedIn, agências de marketing.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já se sente à vontade abordando desconhecidos e aceita ganhar parte por comissão.",
+  "scope_limit": "Combinar por escrito como é a remuneração; evitar contratos só de comissão sem lista de contatos fornecida.",
+  "opportunity_family": "atendimento_vendas",
+  "anchor_skill_ids": [
+   "COM_PERGUNTAS",
+   "COM_PERSUASAO",
+   "PIO_DESC_OPORT"
+  ],
+  "support_skill_ids": [
+   "COM_ESCUTA",
+   "COM_COMUNICACAO_ESCRITA",
+   "COM_IDENT_OBJECÕES",
+   "PIO_EXPERIMENTACAO",
+   "REA_PRODUCAO",
+   "CS_COM_PIO_01",
+   "CS_COM_PIO_03",
+   "CS_COM_PIO_05",
+   "CS_EST_PIO_04"
+  ],
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-17",
+   "demanda": [],
+   "contratacao": [
+    {
+     "fonte": "Workana — SDR freelancer",
+     "url": "https://www.workana.com/job/sdr-freelancer-para-prospeccao-ativa-de-clientes-por-telefone-e-qualificacao-de-leads",
+     "achado": "Prospecção contínua, muitas vezes só por comissão."
+    }
+   ],
+   "riscos": [],
+   "lacuna": "Não encontrei formato pontual viável de \"agendamento\"; fica no pago. A parte pontual virou RE109."
+  },
+  "aparelho": "celular",
+  "ferramentas": [
+   "WhatsApp"
+  ],
+  "horas_semana": "5 a 10",
+  "video_audio": "não",
+  "conversar_clientes": "sim",
+  "prospectar": "sim",
+  "formato": [
+   "clientes fixos"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   18,
+   19
+  ],
+  "remuneracao": "comissão"
+ },
+ {
+  "opportunity_id": "RE071",
+  "origem": "doc_11A",
+  "title": "Site de uma página para profissionais",
+  "delivery": "Uma página simples com serviços, fotos e contato, feita em ferramentas prontas como Wix, Canva Sites ou Google Sites.",
+  "buyer": "Profissionais autônomos.",
+  "typical_request": "Quero um site simples para mandar para os meus clientes.",
+  "purchase_reason": "Muitos autônomos querem um endereço próprio e não sabem montar.",
+  "channels": "Profissionais autônomos, indicação, Workana.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já montou alguma página em ferramentas prontas, como Wix, Canva ou Google Sites.",
+  "scope_limit": "Sem programação sob medida; sem prometer posição no Google; domínio e hospedagem pagos pelo cliente.",
+  "opportunity_family": "presenca_digital",
+  "anchor_skill_ids": [
+   "CRI_COMPOSICAO"
+  ],
+  "support_skill_ids": [
+   "EST_ORG_INFO",
+   "COM_COMUNICACAO_ESCRITA",
+   "PIO_APREND_PRATICA"
+  ],
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-27",
+   "demanda": [],
+   "contratacao": [
+    {
+     "fonte": "Workana — landing page no Wix",
+     "url": "https://www.workana.com/pt/job/preciso-de-um-web-design-para-trabalhos-recorrentes",
+     "achado": "Pedido de página no Wix."
+    },
+    {
+     "fonte": "Workana — páginas no Wix",
+     "url": "https://www.workana.com/job/paginas-no-wix",
+     "achado": "Pedido de página para apresentar serviços."
+    }
+   ],
+   "riscos": [],
+   "lacuna": null
+  },
+  "aparelho": "computador",
+  "ferramentas": [
+   "Wix, Canva Sites ou Google Sites"
+  ],
+  "horas_semana": "até 5",
+  "video_audio": "não",
+  "conversar_clientes": "sim",
+  "prospectar": "sim",
+  "formato": [
+   "avulso"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   9,
+   13,
+   20
+  ],
+  "remuneracao": "por trabalho"
+ },
+ {
+  "opportunity_id": "RE057",
+  "origem": "doc_11A",
+  "title": "Automações simples sem programar",
+  "delivery": "Fazer tarefas repetidas acontecerem sozinhas, como um formulário que preenche a planilha e manda e-mail.",
+  "buyer": "Pequenos negócios e autônomos.",
+  "typical_request": "Toda inscrição eu copio à mão para a planilha. Tem como automatizar?",
+  "purchase_reason": "Tira horas de trabalho repetido do dono do negócio.",
+  "channels": "Pequenos negócios, profissionais autônomos, Workana.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já usa Google Forms, planilhas e alguma ferramenta de automação, como Zapier ou Make.",
+  "scope_limit": "Sem acesso a dados sensíveis sem autorização por escrito; documentar o que foi automatizado.",
+  "opportunity_family": "tecnologia_suporte",
+  "anchor_skill_ids": [
+   "SOL_MELHORIA_PROCESSO"
+  ],
+  "support_skill_ids": [
+   "PIO_APREND_PRATICA",
+   "EST_ORG_INFO",
+   "SOL_TESTE_HIPOTESES",
+   "SOL_IDENT_GARGALO"
+  ],
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-27",
+   "demanda": [],
+   "contratacao": [
+    {
+     "fonte": "Workana — automação de e-mails com planilha e Make ou Zapier",
+     "url": "https://www.workana.com/job/automacao-de-e-mails-via-google-planilhas-make-zapier-ou-similar",
+     "achado": "Pedido de 2025 para fluxo simples de planilha."
+    },
+    {
+     "fonte": "Workana — certificados com Google Forms e Autocrat",
+     "url": "https://www.workana.com/job/automacao-de-emissao-de-certificados-com-google-forms-autocrat-mvp-white-label",
+     "achado": "Pedido de baixo custo, com chance de continuidade."
+    }
+   ],
+   "riscos": [],
+   "lacuna": null
+  },
+  "aparelho": "computador",
+  "ferramentas": [
+   "Google Forms, planilhas, Zapier ou Make"
+  ],
+  "horas_semana": "até 5",
+  "video_audio": "não",
+  "conversar_clientes": "sim",
+  "prospectar": "sim",
+  "formato": [
+   "avulso"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   14,
+   20,
+   13
+  ],
+  "remuneracao": "por trabalho"
+ },
+ {
+  "opportunity_id": "RE011",
+  "origem": "doc_11A",
+  "title": "Modelo pronto no Notion para vender",
+  "delivery": "Um sistema pronto no Notion para organizar clientes, tarefas e prazos, vendido para muitas pessoas.",
+  "buyer": "Freelancers e pequenos empreendedores.",
+  "typical_request": "Quero um sistema pronto no Notion para controlar meus clientes e entregas.",
+  "purchase_reason": "Economiza o tempo de montar um sistema do zero.",
+  "channels": "Comunidades de freelancers, Instagram, lojas de templates.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já usa o Notion para se organizar.",
+  "scope_limit": "Venda de produto pronto; suporte limitado ao uso do modelo.",
+  "opportunity_family": "produtos_digitais",
+  "anchor_skill_ids": [
+   "REA_ORGANIZACAO_TAREFAS",
+   "EST_ORG_INFO"
+  ],
+  "support_skill_ids": [
+   "REA_GESTAO_PENDENCIAS",
+   "CRI_DESENV_PRODUTO"
+  ],
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-27",
+   "demanda": [
+    {
+     "fonte": "Hotmart — como vender produtos digitais",
+     "url": "https://hotmart.com/pt-br/blog/como-vender-produtos-digitais",
+     "achado": "Templates, planilhas e materiais que poupam tempo estão entre os produtos digitais vendidos na plataforma."
+    }
+   ],
+   "contratacao": [],
+   "riscos": [],
+   "lacuna": "Produto próprio: não há contratação; falta dado de volume de vendas de modelos de Notion no Brasil."
+  },
+  "aparelho": "computador",
+  "ferramentas": [
+   "Notion"
+  ],
+  "horas_semana": "até 5",
+  "video_audio": "não",
+  "conversar_clientes": "pouco",
+  "prospectar": "sim",
+  "formato": [
+   "produto"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   1,
+   3,
+   19
+  ],
+  "remuneracao": "vendas próprias"
+ },
+ {
+  "opportunity_id": "RE072",
+  "origem": "doc_11A",
+  "title": "Modelos de posts no Canva para vender",
+  "delivery": "Pacotes de modelos de posts ou stories no Canva, para outras pessoas editarem.",
+  "buyer": "Pequenos negócios e criadores de conteúdo.",
+  "typical_request": "Procuro modelos de posts prontos para a minha loja de roupas.",
+  "purchase_reason": "Quem não sabe criar artes ganha posts bonitos só trocando o texto.",
+  "channels": "Instagram, Pinterest, Hotmart, lojas de templates.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já cria artes bonitas no Canva.",
+  "scope_limit": "Respeitar as regras de licença do Canva para modelos vendidos.",
+  "opportunity_family": "produtos_digitais",
+  "anchor_skill_ids": [
+   "CRI_COMPOSICAO"
+  ],
+  "support_skill_ids": [
+   "CRI_DESENV_PRODUTO",
+   "CRI_IDENTIDADE"
+  ],
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-27",
+   "demanda": [
+    {
+     "fonte": "Hotmart — como vender produtos digitais",
+     "url": "https://hotmart.com/pt-br/blog/como-vender-produtos-digitais",
+     "achado": "Templates, planilhas e materiais que poupam tempo estão entre os produtos digitais vendidos na plataforma."
+    },
+    {
+     "fonte": "Shopify — como ganhar dinheiro com Canva",
+     "url": "https://www.shopify.com/pt/blog/como-ganhar-dinheiro-com-canva",
+     "achado": "Modelos de Canva são vendidos como produto digital."
+    }
+   ],
+   "contratacao": [],
+   "riscos": [],
+   "lacuna": "Produto próprio: não há contratação; sem ranking de vendas por modelo."
+  },
+  "aparelho": "celular",
+  "ferramentas": [
+   "Canva"
+  ],
+  "horas_semana": "até 5",
+  "video_audio": "não",
+  "conversar_clientes": "pouco",
+  "prospectar": "sim",
+  "formato": [
+   "produto"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   9,
+   12,
+   19
+  ],
+  "remuneracao": "vendas próprias"
+ },
+ {
+  "opportunity_id": "RE065",
+  "origem": "doc_11A",
+  "title": "E-book prático",
+  "delivery": "Um e-book curto que ensina algo útil, como receitas, o roteiro de uma cidade ou um passo a passo.",
+  "buyer": "Quem procura aquele conhecimento.",
+  "typical_request": "Procuro um guia de Gramado com os lugares que valem a pena.",
+  "purchase_reason": "Conteúdo organizado e barato economiza horas de pesquisa.",
+  "channels": "Instagram, Pinterest, Hotmart, Kiwify.",
+  "public_condition": "Essa possibilidade faz mais sentido se você domina um assunto prático e escreve com clareza.",
+  "scope_limit": "Sem conteúdo de saúde, finanças ou direito que exija profissional habilitado.",
+  "opportunity_family": "produtos_digitais",
+  "anchor_skill_ids": [
+   "COM_COMUNICACAO_ESCRITA"
+  ],
+  "support_skill_ids": [
+   "CRI_DESENV_PRODUTO",
+   "EST_ORG_INFO",
+   "EST_PESQUISA_APLICADA"
+  ],
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-27",
+   "demanda": [
+    {
+     "fonte": "Hotmart — como vender produtos digitais",
+     "url": "https://hotmart.com/pt-br/blog/como-vender-produtos-digitais",
+     "achado": "Templates, planilhas e materiais que poupam tempo estão entre os produtos digitais vendidos na plataforma."
+    }
+   ],
+   "contratacao": [],
+   "riscos": [],
+   "lacuna": "Produto próprio: venda depende de divulgação; sem dado de volume por vendedor."
+  },
+  "aparelho": "computador",
+  "ferramentas": [
+   "editor de documentos ou Canva"
+  ],
+  "horas_semana": "até 5",
+  "video_audio": "não",
+  "conversar_clientes": "pouco",
+  "prospectar": "sim",
+  "formato": [
+   "produto"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   5,
+   6,
+   2
+  ],
+  "remuneracao": "vendas próprias"
+ },
+ {
+  "opportunity_id": "RE064",
+  "origem": "doc_11A",
+  "title": "Minicurso gravado",
+  "delivery": "Um curso curto gravado sobre algo prático que você sabe fazer, vendido pela internet.",
+  "buyer": "Quem quer aprender aquela habilidade.",
+  "typical_request": "Procuro um curso rápido de bolo no pote para começar a vender.",
+  "purchase_reason": "Aprender com quem já faz, no próprio ritmo.",
+  "channels": "Hotmart, Kiwify, Instagram, YouTube.",
+  "public_condition": "Essa possibilidade faz mais sentido se você domina algo prático e se sente à vontade para gravar explicando.",
+  "scope_limit": "Sem prometer resultado financeiro ao aluno.",
+  "opportunity_family": "produtos_digitais",
+  "anchor_skill_ids": [
+   "COM_EXPLICACAO"
+  ],
+  "support_skill_ids": [
+   "CRI_DESENV_PRODUTO",
+   "CRI_NARRATIVA",
+   "REA_PRODUCAO"
+  ],
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-27",
+   "demanda": [
+    {
+     "fonte": "Hotmart — como vender produtos digitais",
+     "url": "https://hotmart.com/pt-br/blog/como-vender-produtos-digitais",
+     "achado": "Templates, planilhas e materiais que poupam tempo estão entre os produtos digitais vendidos na plataforma."
+    }
+   ],
+   "contratacao": [],
+   "riscos": [],
+   "lacuna": "Produto próprio: venda depende de divulgação; sem dado de volume por vendedor."
+  },
+  "aparelho": "computador",
+  "ferramentas": [
+   "gravação e edição de vídeo",
+   "plataforma de cursos"
+  ],
+  "horas_semana": "5 a 10",
+  "video_audio": "obrigatório",
+  "conversar_clientes": "pouco",
+  "prospectar": "sim",
+  "formato": [
+   "produto"
+  ],
+  "investimento": "até R$ 100",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   6,
+   8
+  ],
+  "remuneracao": "vendas próprias"
+ },
+ {
+  "opportunity_id": "RE086",
+  "origem": "doc_11A",
+  "title": "Achadinhos como afiliado",
+  "delivery": "Divulgar produtos de lojas como Shopee e Amazon nas redes e ganhar comissão por cada venda feita pelo seu link.",
+  "buyer": "Quem compra pelas redes sociais (quem paga a comissão é a loja).",
+  "typical_request": "Achei um organizador de gaveta por R$ 19 que resolveu minha cozinha — link na bio.",
+  "purchase_reason": "As lojas pagam comissão por venda indicada.",
+  "channels": "Instagram, TikTok, grupos de ofertas.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já tem o hábito de garimpar ofertas e postar nas redes com frequência.",
+  "scope_limit": "Ganho depende de construir público: leva meses. Indicar sempre que o link é de afiliado.",
+  "opportunity_family": "vendas_online",
+  "anchor_skill_ids": [
+   "PIO_DESC_OPORT"
+  ],
+  "support_skill_ids": [
+   "COM_COMUNICACAO_ESCRITA",
+   "PIO_EXPERIMENTACAO",
+   "COM_PERSUASAO"
+  ],
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-27",
+   "demanda": [
+    {
+     "fonte": "Shopee — programa de afiliados",
+     "url": "https://shopee.com.br/blog/programa-de-afiliados-shopee/",
+     "achado": "Programa oficial paga comissão por venda indicada."
+    }
+   ],
+   "contratacao": [],
+   "riscos": [
+    {
+     "fonte": "DivulgaNinja — quanto ganha um afiliado Shopee",
+     "url": "https://www.divulganinja.com.br/blog/quanto-ganha-um-afiliado-shopee-por-mes-2026/",
+     "achado": "Iniciante que divulga em redes pessoais ganha de R$ 50 a R$ 500 por mês (estimativa de blog)."
+    }
+   ],
+   "lacuna": "Ganho depende de construir público; números altos divulgados são casos excepcionais."
+  },
+  "aparelho": "celular",
+  "ferramentas": [
+   "Instagram ou TikTok"
+  ],
+  "horas_semana": "5 a 10",
+  "video_audio": "opcional",
+  "conversar_clientes": "pouco",
+  "prospectar": "não",
+  "formato": [
+   "produto"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   19,
+   12,
+   18
+  ],
+  "remuneracao": "comissão"
+ },
+ {
+  "opportunity_id": "PG001",
+  "origem": "nova_pago",
+  "title": "Redes sociais para pequenos negócios",
+  "delivery": "Posts e stories prontos e publicados no Instagram de um negócio pequeno, num pacote fechado por mês (por exemplo, 12 posts e 8 stories).",
+  "buyer": "Lojas, salões, confeitarias e prestadores de serviço.",
+  "typical_request": "Não tenho tempo de postar. Preciso de alguém que cuide do meu Instagram.",
+  "purchase_reason": "O dono sabe que precisa estar nas redes e não tem tempo nem jeito para isso.",
+  "channels": "Negócios do bairro, indicação, Workana, Instagram.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já usa o Instagram com frequência e sabe criar posts no Canva ou em outro aplicativo.",
+  "scope_limit": "Não prometer vendas nem seguidores; anúncios pagos só se combinados à parte; escopo do pacote por escrito.",
+  "opportunity_family": "redes_sociais",
+  "anchor_skill_ids": [
+   "CRI_COMPOSICAO",
+   "CRI_NARRATIVA"
+  ],
+  "support_skill_ids": [
+   "REA_PRODUCAO",
+   "REA_ENTREGA_RECORRENTE",
+   "COM_COMUNICACAO_ESCRITA",
+   "PIO_EXPERIMENTACAO"
+  ],
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-27",
+   "demanda": [
+    {
+     "fonte": "Sebrae — Pulso dos Pequenos Negócios",
+     "url": "https://agenciasebrae.com.br/dados/whatsapp-se-consolida-nas-vendas-on-line-enquanto-facebook-e-lojas-proprias-perdem-folego/",
+     "achado": "WhatsApp é usado por 81% dos pequenos negócios e Instagram por 60%."
+    }
+   ],
+   "contratacao": [
+    {
+     "fonte": "mLabs — preço de pacote de social media",
+     "url": "https://www.mlabs.com.br/blog/gestao-de-redes-sociais-preco",
+     "achado": "Em pesquisa citada, iniciantes cobram de R$ 500 a R$ 1.000 por mês no pacote básico."
+    },
+    {
+     "fonte": "Sebrae PR — gestão de redes sociais",
+     "url": "https://sebraepr.com.br/comunidade/artigo/gestao-de-redes-sociais-como-funciona-e-quanto-custa-investir-5986",
+     "achado": "Exemplo de planos de R$ 650 e R$ 850 por mês."
+    },
+    {
+     "fonte": "Workana — redes sociais para negócios locais",
+     "url": "https://www.workana.com/job/gestao-de-redes-sociais-para-pequenos-negocios-locais",
+     "achado": "Pedido de gestão de redes para pequenos negócios locais."
+    }
+   ],
+   "riscos": [
+    {
+     "fonte": "Kontentino — pacotes para pequenas empresas",
+     "url": "https://www.kontentino.com/pt/blog/social-media-packages-pequenas-empresas-guia-precos/",
+     "achado": "Sem lista de entregáveis por escrito, o escopo cresce."
+    }
+   ],
+   "lacuna": null
+  },
+  "aparelho": "celular",
+  "ferramentas": [
+   "Instagram",
+   "Canva"
+  ],
+  "horas_semana": "5 a 10",
+  "video_audio": "opcional",
+  "conversar_clientes": "sim",
+  "prospectar": "sim",
+  "formato": [
+   "clientes fixos"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   12,
+   9,
+   5
+  ],
+  "remuneracao": "por trabalho"
+ },
+ {
+  "opportunity_id": "PG002",
+  "origem": "nova_pago",
+  "title": "Secretária de agenda por WhatsApp para autônomos",
+  "delivery": "Responder pedidos de horário, marcar, confirmar e remarcar atendimentos de um profissional autônomo pelo WhatsApp dele.",
+  "buyer": "Manicures, esteticistas, fisioterapeutas, professores particulares e outros autônomos com agenda cheia.",
+  "typical_request": "Perco cliente porque não consigo responder o WhatsApp enquanto atendo.",
+  "purchase_reason": "Quem atende o dia todo não consegue responder mensagens a tempo.",
+  "channels": "Indicação, grupos de profissionais, Workana.",
+  "public_condition": "Essa possibilidade faz mais sentido se você responde mensagens com rapidez e é organizada com horários.",
+  "scope_limit": "Para profissionais de saúde, não fazer triagem nem orientação: só agenda. Horário de resposta combinado por escrito.",
+  "opportunity_family": "atendimento_vendas",
+  "anchor_skill_ids": [
+   "REA_GESTAO_PENDENCIAS",
+   "REA_ORGANIZACAO_TAREFAS"
+  ],
+  "support_skill_ids": [
+   "COM_ALINHAMENTO",
+   "COM_ESCUTA"
+  ],
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-27",
+   "demanda": [],
+   "contratacao": [
+    {
+     "fonte": "Workana — secretária virtual para agendamento",
+     "url": "https://www.workana.com/job/secretaria-virtual-para-agendamento-online",
+     "achado": "Pedido de secretária virtual para agendamento."
+    },
+    {
+     "fonte": "Workana — assistente para agendamento e WhatsApp",
+     "url": "https://www.workana.com/job/assistente-virtual-para-agendamento-e-gestao-de-whatsapp-1",
+     "achado": "Pedido de assistente para agenda e gestão do WhatsApp."
+    }
+   ],
+   "riscos": [
+    {
+     "fonte": "Hotmart — secretária com IA por R$ 89/mês",
+     "url": "https://hotmart.com/pt-br/marketplace/produtos/lua-ia-pro-sua-nova-secretaria-inteligente-por-r-89-mes/H101237678T",
+     "achado": "Robôs de agendamento baratos concorrem com o serviço humano."
+    },
+    {
+     "fonte": "Agilize — WhatsApp para agendamento de consultas",
+     "url": "https://agilize.com.br/artigos/?p=3867",
+     "achado": "Em saúde, triagem exige profissional; a secretária só cuida da agenda."
+    }
+   ],
+   "lacuna": null
+  },
+  "aparelho": "celular",
+  "ferramentas": [
+   "WhatsApp Business",
+   "agenda online"
+  ],
+  "horas_semana": "5 a 10",
+  "video_audio": "não",
+  "conversar_clientes": "sim",
+  "prospectar": "sim",
+  "formato": [
+   "clientes fixos"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   15,
+   7
+  ],
+  "remuneracao": "por trabalho"
+ },
+ {
+  "opportunity_id": "PG003",
+  "origem": "nova_pago",
+  "title": "Legendas e textos para posts",
+  "delivery": "Escrever as legendas dos posts de um negócio ou profissional, no tom da marca, em pacote mensal ou por lote.",
+  "buyer": "Pequenos negócios, profissionais liberais e criadores de conteúdo.",
+  "typical_request": "Eu faço as artes, mas não sei o que escrever na legenda.",
+  "purchase_reason": "Escrever todo dia toma tempo e trava muita gente.",
+  "channels": "Workana, Instagram, indicação de quem faz social media.",
+  "public_condition": "Essa possibilidade faz mais sentido se você escreve bem e gosta de adaptar o texto ao jeito de falar de cada marca.",
+  "scope_limit": "Não prometer engajamento; o cliente aprova antes de publicar.",
+  "opportunity_family": "redes_sociais",
+  "anchor_skill_ids": [
+   "COM_COMUNICACAO_ESCRITA"
+  ],
+  "support_skill_ids": [
+   "CRI_NARRATIVA",
+   "COM_ADAPTACAO_LING",
+   "COM_PERSUASAO"
+  ],
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-27",
+   "demanda": [],
+   "contratacao": [
+    {
+     "fonte": "Workana — legendas e textos para Instagram",
+     "url": "https://www.workana.com/job/escrever-legendas-e-textos-para-postagens-no-instagram",
+     "achado": "Pedido de legendas e pequenos textos no estilo do cliente."
+    },
+    {
+     "fonte": "Workana — conteúdo escrito para redes sociais",
+     "url": "https://www.workana.com/job/criacao-de-conteudo-escrito-para-redes-sociais",
+     "achado": "Pedido recorrente de conteúdo escrito."
+    }
+   ],
+   "riscos": [
+    {
+     "fonte": "Freelas em Crise — preço de conteúdo para Instagram",
+     "url": "https://www.freelasemcrise.com.br/quanto-cobrar/criacao-conteudo-instagram",
+     "achado": "Preço por legenda não é padronizado; ferramentas de IA pressionam o valor."
+    }
+   ],
+   "lacuna": null
+  },
+  "aparelho": "celular",
+  "ferramentas": [
+   "bloco de notas, Instagram"
+  ],
+  "horas_semana": "até 5",
+  "video_audio": "não",
+  "conversar_clientes": "sim",
+  "prospectar": "sim",
+  "formato": [
+   "avulso",
+   "clientes fixos"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   5,
+   12
+  ],
+  "remuneracao": "por trabalho"
+ },
+ {
+  "opportunity_id": "PG004",
+  "origem": "nova_pago",
+  "title": "Gestão de grupos e comunidades online",
+  "delivery": "Cuidar de grupos de WhatsApp ou Telegram de um curso, marca ou comunidade: boas-vindas, avisos, respostas e regras.",
+  "buyer": "Infoprodutores, escolas livres, marcas e comunidades pagas.",
+  "typical_request": "Meu grupo de alunas tem 300 pessoas e eu não dou conta de responder.",
+  "purchase_reason": "Grupo abandonado gera reclamação e cancelamento.",
+  "channels": "Infoprodutores, Workana, indicação.",
+  "public_condition": "Essa possibilidade faz mais sentido se você participa de grupos com frequência e tem paciência para responder pessoas.",
+  "scope_limit": "Seguir as regras definidas pelo dono do grupo; não divulgar dados dos membros.",
+  "opportunity_family": "atendimento_vendas",
+  "anchor_skill_ids": [
+   "COM_RELACIONAMENTO",
+   "COM_FACILITACAO"
+  ],
+  "support_skill_ids": [
+   "CMD_COORD_TAREFAS",
+   "REA_ENTREGA_RECORRENTE"
+  ],
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-27",
+   "demanda": [],
+   "contratacao": [
+    {
+     "fonte": "Jooble — assistente de creators e comunidade (100% home office)",
+     "url": "https://br.jooble.org/jdp/2589649292335598917",
+     "achado": "Vaga remota para cuidar de comunidade."
+    },
+    {
+     "fonte": "Infojobs — assistente de comunidades (home office)",
+     "url": "https://www.infojobs.com.br/vaga-de-assistente-comunidades-em-sao-paulo__11797795.aspx",
+     "achado": "Vaga home office, R$ 3.000 a R$ 3.500."
+    }
+   ],
+   "riscos": [],
+   "lacuna": "A maior parte da demanda encontrada é de vaga fixa; contratação avulsa por freelancer apareceu pouco."
+  },
+  "aparelho": "celular",
+  "ferramentas": [
+   "WhatsApp",
+   "Telegram"
+  ],
+  "horas_semana": "5 a 10",
+  "video_audio": "não",
+  "conversar_clientes": "sim",
+  "prospectar": "sim",
+  "formato": [
+   "clientes fixos"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   7,
+   17,
+   12
+  ],
+  "remuneracao": "por trabalho"
+ },
+ {
+  "opportunity_id": "PG005",
+  "origem": "nova_pago",
+  "title": "Locução e narração de áudios",
+  "delivery": "Gravar narrações curtas, depoimentos, mensagens de espera e áudios de vídeos, com boa voz e sem ruído.",
+  "buyer": "Produtores de vídeo, infoprodutores, lojas e pequenas empresas.",
+  "typical_request": "Preciso de uma voz feminina para narrar um vídeo de 2 minutos.",
+  "purchase_reason": "Narração bem feita deixa o vídeo profissional.",
+  "channels": "Workana, 99Freelas, Fiverr.",
+  "public_condition": "Essa possibilidade faz mais sentido se você tem uma voz agradável, lê com naturalidade e consegue gravar num lugar silencioso.",
+  "scope_limit": "Projetos com exigência de estúdio ficam fora até haver equipamento.",
+  "opportunity_family": "video_imagem",
+  "anchor_skill_ids": [
+   "COM_APRESENTACAO_ORAL"
+  ],
+  "support_skill_ids": [
+   "COM_EXPLICACAO",
+   "COM_ADAPTACAO_LING",
+   "CRI_REFINAMENTO"
+  ],
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-27",
+   "demanda": [],
+   "contratacao": [
+    {
+     "fonte": "Workana — depoimento de VSL gravado por celular",
+     "url": "https://www.workana.com/job/gravacao-de-audio-para-depoimento-de-vsl",
+     "achado": "Pedido aceita gravação feita pelo celular."
+    },
+    {
+     "fonte": "Workana — locução feminina para VSL",
+     "url": "https://www.workana.com/pt/job/locucao-para-vsl-com-voz-feminina",
+     "achado": "Pedidos frequentes de locução."
+    }
+   ],
+   "riscos": [
+    {
+     "fonte": "Workana — locutora profissional para VSL",
+     "url": "https://www.workana.com/pt/job/locutora-profissional-para-vsl-de-produto-digital-tom-empatico-e-visceral-3min30s",
+     "achado": "Os projetos mais bem pagos pedem portfólio e estúdio."
+    }
+   ],
+   "lacuna": null
+  },
+  "aparelho": "celular",
+  "ferramentas": [
+   "gravador do celular"
+  ],
+  "horas_semana": "até 5",
+  "video_audio": "obrigatório",
+  "conversar_clientes": "pouco",
+  "prospectar": "sim",
+  "formato": [
+   "avulso"
+  ],
+  "investimento": "até R$ 100",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   8,
+   6
+  ],
+  "remuneracao": "por trabalho"
+ },
+ {
+  "opportunity_id": "PG006",
+  "origem": "nova_pago",
+  "title": "Suporte a alunos de cursos online",
+  "delivery": "Responder dúvidas de acesso e uso da plataforma, acompanhar pedidos e encaminhar o que for de conteúdo, para um curso online.",
+  "buyer": "Infoprodutores e escolas online.",
+  "typical_request": "Meus alunos mandam mensagem o dia todo e eu preciso de alguém no suporte.",
+  "purchase_reason": "Aluno sem resposta pede reembolso.",
+  "channels": "Workana, comunidades de infoprodutores.",
+  "public_condition": "Essa possibilidade faz mais sentido se você explica as coisas com paciência e se vira bem com aplicativos e plataformas.",
+  "scope_limit": "Não responder sobre conteúdo técnico do curso sem orientação do professor; seguir política de reembolso do cliente.",
+  "opportunity_family": "atendimento_vendas",
+  "anchor_skill_ids": [
+   "COM_EXPLICACAO",
+   "COM_ESCUTA"
+  ],
+  "support_skill_ids": [
+   "SOL_DIAGNOSTICO",
+   "REA_GESTAO_PENDENCIAS"
+  ],
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-27",
+   "demanda": [],
+   "contratacao": [
+    {
+     "fonte": "Workana — suporte ao aluno (freelancer, home office)",
+     "url": "https://www.workana.com/job/suporte-ao-aluno-curso-triade-prime-vendas-na-amazon",
+     "achado": "Atendimento de dúvidas por WhatsApp, e-mail e comunidade."
+    },
+    {
+     "fonte": "Workana — atendente de suporte para curso online",
+     "url": "https://www.workana.com/pt/job/atendente-de-suporte-digital-para-curso-online-excelencia-no-atendimento-e-gestao-de-leads",
+     "achado": "Experiência com Hotmart, Eduzz ou Kiwify é diferencial."
+    }
+   ],
+   "riscos": [
+    {
+     "fonte": "Hotmart — suporte ao comprador",
+     "url": "https://hotmart.com/pt-br/suporte-para-alunos",
+     "achado": "A plataforma já oferece parte do suporte e um assistente com IA."
+    }
+   ],
+   "lacuna": null
+  },
+  "aparelho": "celular",
+  "ferramentas": [
+   "WhatsApp",
+   "plataformas como Hotmart ou Kiwify"
+  ],
+  "horas_semana": "5 a 10",
+  "video_audio": "não",
+  "conversar_clientes": "sim",
+  "prospectar": "pouco",
+  "formato": [
+   "clientes fixos"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   7,
+   6,
+   13
+  ],
+  "remuneracao": "por trabalho"
+ },
+ {
+  "opportunity_id": "PG007",
+  "origem": "nova_pago",
+  "title": "Pesquisa e compra de presentes por encomenda (personal shopper online)",
+  "delivery": "Pesquisar, sugerir e comprar presentes ou produtos online para quem não tem tempo, dentro do orçamento combinado.",
+  "buyer": "Pessoas ocupadas, empresas que dão brindes, brasileiros no exterior.",
+  "typical_request": "Preciso de um presente de até R$ 150 para minha sogra, entregue até sexta.",
+  "purchase_reason": "Economiza tempo e evita errar no presente.",
+  "channels": "Instagram, indicação, GetNinjas.",
+  "public_condition": "Essa possibilidade faz mais sentido se você gosta de pesquisar produtos e tem bom olho para escolher presentes.",
+  "scope_limit": "Compra feita com o dinheiro do cliente, com comprovante; sem adiantar dinheiro próprio.",
+  "opportunity_family": "pesquisa_organização",
+  "anchor_skill_ids": [
+   "EST_PESQUISA_APLICADA",
+   "CRI_CURADORIA"
+  ],
+  "support_skill_ids": [
+   "EST_COMPARACAO",
+   "CRI_PERSONALIZACAO"
+  ],
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-27",
+   "demanda": [
+    {
+     "fonte": "GetNinjas — personal shopper",
+     "url": "https://www.getninjas.com.br/familia/personal-shopper",
+     "achado": "Categoria ativa de pedidos em vários estados."
+    }
+   ],
+   "contratacao": [
+    {
+     "fonte": "Cronoshare — personal shopper online",
+     "url": "https://www.cronoshare.com.br/servicos/personal-shopper-online",
+     "achado": "Plataforma conecta clientes a profissionais que atendem online."
+    },
+    {
+     "fonte": "Fiverr — personal shopper no Brasil",
+     "url": "https://fiverr.com/talitapitta/be-your-personal-shopper-in-brazil",
+     "achado": "Serviço de compras para quem está fora do país."
+    }
+   ],
+   "riscos": [],
+   "lacuna": "Pouca informação de preço para o serviço só online."
+  },
+  "aparelho": "celular",
+  "ferramentas": [
+   "lojas online"
+  ],
+  "horas_semana": "até 5",
+  "video_audio": "não",
+  "conversar_clientes": "sim",
+  "prospectar": "sim",
+  "formato": [
+   "avulso"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   2,
+   10,
+   19
+  ],
+  "remuneracao": "por trabalho"
+ },
+ {
+  "opportunity_id": "PG008",
+  "origem": "nova_pago",
+  "title": "Roteiros para vídeos curtos",
+  "delivery": "Escrever roteiros de Reels e TikTok com gancho, fala e chamada final, para quem grava os vídeos.",
+  "buyer": "Criadores de conteúdo, especialistas e pequenos negócios.",
+  "typical_request": "Preciso de 8 roteiros de Reels por mês para o meu perfil.",
+  "purchase_reason": "Ter ideia e escrever roteiro toda semana é o que mais trava quem grava.",
+  "channels": "Workana, Instagram, agências pequenas.",
+  "public_condition": "Essa possibilidade faz mais sentido se você consome muitos vídeos curtos e escreve do jeito que as pessoas falam.",
+  "scope_limit": "Não prometer viralização; cliente aprova os roteiros.",
+  "opportunity_family": "redes_sociais",
+  "anchor_skill_ids": [
+   "CRI_NARRATIVA",
+   "COM_COMUNICACAO_ESCRITA"
+  ],
+  "support_skill_ids": [
+   "CRI_CONCEITUACAO",
+   "COM_PERSUASAO"
+  ],
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-27",
+   "demanda": [],
+   "contratacao": [
+    {
+     "fonte": "Workana — roteiros curtos (8 por mês)",
+     "url": "https://www.workana.com/job/copywriter-freelancer-pra-roteiros-curtos-de-videos-sobre-inteligencia-artificial-demanda-pra-hoje",
+     "achado": "Pedido de 8 roteiros curtos por mês."
+    },
+    {
+     "fonte": "Workana — roteiros para Reels",
+     "url": "https://www.workana.com/job/roteiros-para-reels-videos-verticais",
+     "achado": "Pedido de roteiros para vídeos verticais."
+    }
+   ],
+   "riscos": [],
+   "lacuna": null
+  },
+  "aparelho": "celular",
+  "ferramentas": [
+   "bloco de notas"
+  ],
+  "horas_semana": "até 5",
+  "video_audio": "não",
+  "conversar_clientes": "pouco",
+  "prospectar": "sim",
+  "formato": [
+   "avulso",
+   "clientes fixos"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   12,
+   5
+  ],
+  "remuneracao": "por trabalho"
+ },
+ {
+  "opportunity_id": "PG009",
+  "origem": "nova_pago",
+  "title": "Coanfitrião de imóveis de temporada (Airbnb)",
+  "delivery": "Cuidar do anúncio, das mensagens com hóspedes, das reservas e da agenda de limpeza de um imóvel de temporada, pelo aplicativo.",
+  "buyer": "Donos de imóveis de temporada sem tempo para gerir.",
+  "typical_request": "Tenho um apartamento no Airbnb e não consigo responder os hóspedes.",
+  "purchase_reason": "Resposta rápida e anúncio bem cuidado aumentam as reservas.",
+  "channels": "Rede de Coanfitriões do Airbnb, indicação, grupos de anfitriões.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já usou o Airbnb, responde mensagens com rapidez e é organizada com agenda.",
+  "scope_limit": "Limpeza e entrega de chaves ficam com equipe local contratada pelo dono; remuneração e responsabilidades em contrato.",
+  "opportunity_family": "atendimento_vendas",
+  "anchor_skill_ids": [
+   "CMD_COORD_TAREFAS",
+   "COM_ALINHAMENTO"
+  ],
+  "support_skill_ids": [
+   "REA_GESTAO_PENDENCIAS",
+   "CMD_RESPOSTA_IMPREV",
+   "EST_ORG_INFO"
+  ],
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-27",
+   "demanda": [
+    {
+     "fonte": "Airbnb — Rede de Coanfitriões no Brasil",
+     "url": "https://news.airbnb.com/br/rede-de-coanfitrioes-anfitrioes-experientes-para-ajudar-na-gestao-do-seu-espaco/",
+     "achado": "O Airbnb conecta donos de imóveis a coanfitriões, disponível no Brasil."
+    }
+   ],
+   "contratacao": [
+    {
+     "fonte": "Facilite — coanfitrião Airbnb",
+     "url": "https://www.facilite.co/co-anfitriao-airbnb",
+     "achado": "Remuneração costuma ser percentual da receita, de 20% a 30% (estimativa de blog do setor)."
+    }
+   ],
+   "riscos": [
+    {
+     "fonte": "PriceLabs — coanfitrião x gestão completa",
+     "url": "https://hello.pricelabs.co/pt-br/blog/co-hospedagem-vs-gestao-propriedades/",
+     "achado": "Escopo flexível pode virar risco sem contrato."
+    }
+   ],
+   "lacuna": "A Rede oficial exige histórico de boas avaliações; quem começa depende de indicação."
+  },
+  "aparelho": "celular",
+  "ferramentas": [
+   "aplicativo do Airbnb"
+  ],
+  "horas_semana": "5 a 10",
+  "video_audio": "não",
+  "conversar_clientes": "sim",
+  "prospectar": "sim",
+  "formato": [
+   "clientes fixos"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   17,
+   7,
+   15
+  ],
+  "remuneracao": "por trabalho"
+ },
+ {
+  "opportunity_id": "PG010",
+  "origem": "nova_pago",
+  "title": "Consultoria de estilo online",
+  "delivery": "Montar looks com as roupas que a pessoa já tem, por fotos e videochamada, e sugerir poucas compras que façam falta.",
+  "buyer": "Pessoas que querem se vestir melhor sem gastar muito.",
+  "typical_request": "Tenho o armário cheio e sempre acho que não tenho roupa.",
+  "purchase_reason": "Economiza dinheiro em compras erradas e tempo para se arrumar.",
+  "channels": "Instagram, indicação, Hotmart, GetNinjas.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já entende de combinação de roupas e cores e as pessoas pedem sua opinião sobre looks.",
+  "scope_limit": "Sem promessa de mudança de vida; respeitar o orçamento da cliente.",
+  "opportunity_family": "personalizacao",
+  "anchor_skill_ids": [
+   "CRI_COMBINACAO",
+   "CRI_PERSONALIZACAO"
+  ],
+  "support_skill_ids": [
+   "CRI_CURADORIA",
+   "COM_ESCUTA"
+  ],
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-27",
+   "demanda": [
+    {
+     "fonte": "GetNinjas — personal stylist online",
+     "url": "https://www.getninjas.com.br/moda-e-beleza/personal-stylist/online",
+     "achado": "Categoria de pedidos de personal stylist online."
+    }
+   ],
+   "contratacao": [
+    {
+     "fonte": "Cronoshare — personal stylist",
+     "url": "https://www.cronoshare.com.br/croner-3896075-luana-victoria-personal-stylist",
+     "achado": "Análise do armário a partir de R$ 600; acompanhamento por WhatsApp R$ 250."
+    },
+    {
+     "fonte": "Catraca Livre — valor da consultoria de imagem",
+     "url": "https://catracalivre.com.br/noticias/o-valor-real-da-consultoria-de-imagem-entre-o-pacote-basico-e-o-premio/",
+     "achado": "Serviços iniciais entre R$ 300 e R$ 800 em cidades médias."
+    }
+   ],
+   "riscos": [
+    {
+     "fonte": "Mercado e Consumo — bot de moda do Mercado Livre",
+     "url": "https://mercadoeconsumo.com.br/19/01/2024/destaque-do-dia/mercado-livre-anuncia-bot-no-whatsapp-para-consultoria-de-moda-e-sugestao-de-compra/?noamp=mobile",
+     "achado": "Ferramentas automáticas de sugestão de looks concorrem com o básico."
+    }
+   ],
+   "lacuna": null
+  },
+  "aparelho": "celular",
+  "ferramentas": [
+   "WhatsApp",
+   "chamada de vídeo"
+  ],
+  "horas_semana": "até 5",
+  "video_audio": "opcional",
+  "conversar_clientes": "sim",
+  "prospectar": "sim",
+  "formato": [
+   "avulso"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   10,
+   9,
+   2
+  ],
+  "remuneracao": "por trabalho"
+ },
+ {
+  "opportunity_id": "PG011",
+  "origem": "nova_pago",
+  "title": "Peças artesanais vendidas pela internet",
+  "delivery": "Fazer em casa peças de crochê, bordado, bijuteria ou outro artesanato e vender por Instagram, WhatsApp ou marketplaces, com envio pelo correio.",
+  "buyer": "Quem compra presentes, decoração e acessórios feitos à mão.",
+  "typical_request": "Vi seu bolsa de crochê no Instagram. Faz em outra cor?",
+  "purchase_reason": "Peça única e feita à mão, com personalização.",
+  "channels": "Instagram, WhatsApp, Shopee, Mercado Livre.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já faz algum artesanato com capricho, como crochê, bordado ou bijuteria.",
+  "scope_limit": "Calcular material e tempo no preço; fotos reais das peças.",
+  "opportunity_family": "produto_fisico_online",
+  "anchor_skill_ids": [
+   "CRI_TRANSFORMACAO_MATERIAL",
+   "REA_PRODUCAO"
+  ],
+  "support_skill_ids": [
+   "CRI_PERSONALIZACAO",
+   "PIO_EXPERIMENTO_COMERCIAL"
+  ],
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-27",
+   "demanda": [
+    {
+     "fonte": "Nuvemshop — vender artesanato pela internet",
+     "url": "https://www.nuvemshop.com.br/blog/por-que-vender-artesanatos-online-e-uma-otima-ideia",
+     "achado": "Segmento de artesanato movimentou R$ 133 milhões em 2025 na plataforma (+18%)."
+    }
+   ],
+   "contratacao": [
+    {
+     "fonte": "Superfrete — ateliê de crochê que vende pela internet",
+     "url": "https://superfrete.com/blog/atelie-maiana-rodrigues",
+     "achado": "Exemplo de ateliê que começou vendendo pelo Instagram."
+    }
+   ],
+   "riscos": [
+    {
+     "fonte": "E-commerce na Prática — como vender crochê",
+     "url": "https://ecommercenapratica.com/blog/como-vender-croche/",
+     "achado": "Preço precisa cobrir material e horas; concorrência grande."
+    }
+   ],
+   "lacuna": null
+  },
+  "aparelho": "celular",
+  "ferramentas": [
+   "Instagram, WhatsApp, marketplaces"
+  ],
+  "horas_semana": "5 a 10",
+  "video_audio": "opcional",
+  "conversar_clientes": "pouco",
+  "prospectar": "sim",
+  "formato": [
+   "produto"
+  ],
+  "investimento": "até R$ 500",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   10,
+   16,
+   19
+  ],
+  "remuneracao": "vendas próprias"
+ },
+ {
+  "opportunity_id": "PG012",
+  "origem": "nova_pago",
+  "title": "Fechamento de vendas por WhatsApp (closer)",
+  "delivery": "Conversar com interessados que já chegaram até um negócio e conduzir a venda pelo WhatsApp ou por chamada, ganhando por venda fechada.",
+  "buyer": "Infoprodutores, escolas e empresas de serviço.",
+  "typical_request": "Tenho muitos interessados e ninguém para responder e fechar a venda.",
+  "purchase_reason": "Interessado sem atendimento esfria e não compra.",
+  "channels": "Infojobs, Indeed, Workana, comunidades de infoprodutores.",
+  "public_condition": "Essa possibilidade faz mais sentido se você gosta de conversar, convence com facilidade e não se incomoda com metas.",
+  "scope_limit": "Evitar acordo só de comissão sem lista de interessados fornecida; nunca pagar para trabalhar.",
+  "opportunity_family": "atendimento_vendas",
+  "anchor_skill_ids": [
+   "COM_PERSUASAO",
+   "COM_IDENT_OBJECÕES"
+  ],
+  "support_skill_ids": [
+   "COM_ESCUTA",
+   "CMD_FECHAMENTO_ACORDOS"
+  ],
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-27",
+   "demanda": [],
+   "contratacao": [
+    {
+     "fonte": "Infojobs — closer 100% home office",
+     "url": "https://www.infojobs.com.br/vaga-de-closer-100-home-office-em-sao-paulo__11659982.aspx",
+     "achado": "Vaga remota de closer com fixo mais comissão."
+    },
+    {
+     "fonte": "Infojobs — vendedora closer/SDR com horário flexível",
+     "url": "https://www.infojobs.com.br/vaga-de-vendedora-closersdr-home-office-horarios-flexiveis-em-__11617841.aspx",
+     "achado": "Vaga home office com horários flexíveis."
+    }
+   ],
+   "riscos": [
+    {
+     "fonte": "Indeed — vagas de closer",
+     "url": "https://br.indeed.com/q-closer-vagas.html",
+     "achado": "Muitas vagas são só por comissão; algumas pedem pagamento ou entrada em comunidade (golpe)."
+    }
+   ],
+   "lacuna": null
+  },
+  "aparelho": "celular",
+  "ferramentas": [
+   "WhatsApp",
+   "chamada de vídeo"
+  ],
+  "horas_semana": "mais de 10",
+  "video_audio": "opcional",
+  "conversar_clientes": "sim",
+  "prospectar": "pouco",
+  "formato": [
+   "clientes fixos"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   18,
+   7
+  ],
+  "remuneracao": "comissão"
+ },
+ {
+  "opportunity_id": "PG013",
+  "origem": "nova_pago",
+  "title": "Arrumação de perfil do Instagram para negócios",
+  "delivery": "Reorganizar o perfil de um negócio: bio, foto, destaques com capas, link de contato e posts fixados, num serviço único.",
+  "buyer": "Negócios e profissionais com perfil bagunçado.",
+  "typical_request": "Meu Instagram está feio e ninguém entende o que eu vendo.",
+  "purchase_reason": "O perfil é a vitrine: bagunçado, perde cliente.",
+  "channels": "Instagram, Workana, negócios do bairro.",
+  "public_condition": "Essa possibilidade faz mais sentido se você entende como um perfil bonito e claro funciona e sabe criar capas no Canva.",
+  "scope_limit": "Serviço único com entregáveis listados; acompanhamento mensal é outro serviço.",
+  "opportunity_family": "redes_sociais",
+  "anchor_skill_ids": [
+   "CRI_IDENTIDADE",
+   "EST_ORG_INFO"
+  ],
+  "support_skill_ids": [
+   "CRI_COMPOSICAO",
+   "COM_COMUNICACAO_ESCRITA"
+  ],
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-27",
+   "demanda": [],
+   "contratacao": [
+    {
+     "fonte": "Workana — melhoria visual do Instagram de pizzaria",
+     "url": "https://www.workana.com/pt/job/melhoria-visual-e-estrategica-de-instagram-para-pizzaria",
+     "achado": "Pedido de reorganização de perfil de negócio local."
+    },
+    {
+     "fonte": "Workana — criação de perfil no Instagram",
+     "url": "https://www.workana.com/pt/job/ler-com-atencao-criacao-de-perfil-no-instagram-para-arquitetura-bioclimatica",
+     "achado": "Pedido de bio, foto e destaques."
+    }
+   ],
+   "riscos": [],
+   "lacuna": "Não há referência de preço confiável em reais para o serviço avulso."
+  },
+  "aparelho": "celular",
+  "ferramentas": [
+   "Instagram",
+   "Canva"
+  ],
+  "horas_semana": "até 5",
+  "video_audio": "não",
+  "conversar_clientes": "sim",
+  "prospectar": "sim",
+  "formato": [
+   "avulso"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   9,
+   1,
+   12
+  ],
+  "remuneracao": "por trabalho"
+ },
+ {
+  "opportunity_id": "PG014",
+  "origem": "nova_pago",
+  "title": "Consultoria de milhas e passagens",
+  "delivery": "Orientar como juntar pontos e emitir passagens com milhas ou mais baratas, em sessão por videochamada e mensagens.",
+  "buyer": "Famílias e pessoas que viajam e não sabem usar pontos do cartão.",
+  "typical_request": "Tenho 80 mil pontos no cartão e não sei como transformar em passagem.",
+  "purchase_reason": "Usar bem os pontos economiza muito numa viagem.",
+  "channels": "Instagram, Hotmart, indicação.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já emite passagens com milhas para você e para a família.",
+  "scope_limit": "Consultoria apenas: sem comprar nem vender milhas, o que fere regras das companhias. Sem garantia de emissão.",
+  "opportunity_family": "pesquisa_organização",
+  "anchor_skill_ids": [
+   "EST_PESQUISA_APLICADA",
+   "EST_COMPARACAO"
+  ],
+  "support_skill_ids": [
+   "EST_PLANEJAMENTO",
+   "PIO_DESC_OPORT"
+  ],
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-27",
+   "demanda": [],
+   "contratacao": [
+    {
+     "fonte": "Hotmart — consultoria Todo Dia Milhas",
+     "url": "https://hotmart.com/pt-br/marketplace/produtos/consultoria-todo-dia-milhas/L78737027S",
+     "achado": "Sessão de 1 hora por videochamada vendida online."
+    },
+    {
+     "fonte": "Passageiro de Primeira — Concierge dos Pontos",
+     "url": "https://passageirodeprimeira.com/?p=60854",
+     "achado": "Consultoria personalizada de pontos e milhas."
+    }
+   ],
+   "riscos": [
+    {
+     "fonte": "O Popular — venda de milhas é arriscada",
+     "url": "https://opopular.com.br/economia/negociar-venda-de-milhas-aereas-e-ilegal-e-arriscado-1.877692",
+     "achado": "Vender milhas é arriscado; por isso a renda é só a consultoria."
+    }
+   ],
+   "lacuna": null
+  },
+  "aparelho": "celular",
+  "ferramentas": [
+   "aplicativos das companhias e programas de pontos"
+  ],
+  "horas_semana": "até 5",
+  "video_audio": "opcional",
+  "conversar_clientes": "sim",
+  "prospectar": "sim",
+  "formato": [
+   "avulso"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   2,
+   3,
+   4
+  ],
+  "remuneracao": "por trabalho"
+ },
+ {
+  "opportunity_id": "PG015",
+  "origem": "nova_pago",
+  "title": "Recuperação de vendas e pós-venda por WhatsApp",
+  "delivery": "Falar com quem abandonou a compra ou já comprou, para tirar dúvidas, recuperar a venda e pedir avaliação, para uma loja ou curso online.",
+  "buyer": "Lojas online e infoprodutores.",
+  "typical_request": "Muita gente coloca no carrinho e não finaliza. Preciso de alguém para chamar essas pessoas.",
+  "purchase_reason": "Recuperar uma parte das vendas perdidas paga o serviço.",
+  "channels": "Workana, lojistas, infoprodutores.",
+  "public_condition": "Essa possibilidade faz mais sentido se você escreve mensagens simpáticas e sabe insistir sem ser chata.",
+  "scope_limit": "Seguir a LGPD: só contatar quem deixou contato com a loja; sem mensagens em massa não autorizadas.",
+  "opportunity_family": "atendimento_vendas",
+  "anchor_skill_ids": [
+   "COM_PERSUASAO",
+   "COM_RELACIONAMENTO"
+  ],
+  "support_skill_ids": [
+   "REA_ENTREGA_RECORRENTE",
+   "REA_GESTAO_PENDENCIAS"
+  ],
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-27",
+   "demanda": [],
+   "contratacao": [
+    {
+     "fonte": "Workana — suporte e recuperação de vendas de infoproduto",
+     "url": "https://www.workana.com/pt/job/especialista-em-suporte-e-recuperacao-de-vendas",
+     "achado": "Pedido de atendimento e recuperação de vendas por WhatsApp e e-mail."
+    }
+   ],
+   "riscos": [],
+   "lacuna": "Só um pedido direto encontrado; o serviço muitas vezes aparece junto com suporte ao aluno."
+  },
+  "aparelho": "celular",
+  "ferramentas": [
+   "WhatsApp Business"
+  ],
+  "horas_semana": "5 a 10",
+  "video_audio": "não",
+  "conversar_clientes": "sim",
+  "prospectar": "pouco",
+  "formato": [
+   "clientes fixos"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   7,
+   18
+  ],
+  "remuneracao": "por trabalho"
+ },
+ {
+  "opportunity_id": "PG016",
+  "origem": "nova_pago",
+  "title": "Revenda por catálogo (venda direta)",
+  "delivery": "Revender produtos de marcas de venda direta (cosméticos, utilidades) para conhecidos e pelo WhatsApp, ganhando a margem.",
+  "buyer": "Conhecidos, vizinhos e clientes pelo WhatsApp.",
+  "typical_request": "Você ainda vende aquele perfume? Me manda o catálogo.",
+  "purchase_reason": "Comprar de alguém de confiança, com entrega e às vezes a prazo.",
+  "channels": "WhatsApp, Instagram, círculo de conhecidos.",
+  "public_condition": "Essa possibilidade faz mais sentido se você tem muitos contatos, gosta de vender e consegue cobrar quem compra a prazo.",
+  "scope_limit": "Comprar pouco no começo; evitar vender a prazo para quem não conhece; ganho depende de prospecção constante.",
+  "opportunity_family": "vendas_online",
+  "anchor_skill_ids": [
+   "COM_PERSUASAO",
+   "COM_RELACIONAMENTO"
+  ],
+  "support_skill_ids": [
+   "PIO_DESC_OPORT",
+   "COM_IDENT_OBJECÕES"
+  ],
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-27",
+   "demanda": [
+    {
+     "fonte": "Times Brasil — ABEVD",
+     "url": "https://timesbrasil.com.br/brasil/adriana-colloca-da-abevd-venda-direta-esta-mais-digital-mais-jovem-e-cada-vez-mais-feminina/",
+     "achado": "Cerca de 3,1 milhões de revendedores ativos e R$ 50 bilhões em 2024."
+    }
+   ],
+   "contratacao": [
+    {
+     "fonte": "Neon — como revender Boticário",
+     "url": "https://neon.com.br/aprenda/mei/como-revender-boticario/",
+     "achado": "Pedido mínimo por ciclo e kit inicial de cerca de R$ 170 a R$ 200."
+    }
+   ],
+   "riscos": [
+    {
+     "fonte": "Serasa — quanto ganha uma revendedora",
+     "url": "https://www.serasa.com.br/limpa-nome-online/blog/quanto-ganha-uma-revendedora/",
+     "achado": "Comissão de 15% a 35%; risco de calote em venda a prazo."
+    }
+   ],
+   "lacuna": null
+  },
+  "aparelho": "celular",
+  "ferramentas": [
+   "WhatsApp"
+  ],
+  "horas_semana": "5 a 10",
+  "video_audio": "não",
+  "conversar_clientes": "sim",
+  "prospectar": "sim",
+  "formato": [
+   "produto"
+  ],
+  "investimento": "até R$ 500",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   18,
+   19
+  ],
+  "remuneracao": "vendas próprias"
+ },
+ {
+  "opportunity_id": "PG017",
+  "origem": "nova_pago",
+  "title": "Edição de vídeos para YouTube",
+  "delivery": "Editar vídeos longos de canais do YouTube: cortes, legendas, trilha e capa, num ritmo combinado por semana.",
+  "buyer": "Canais do YouTube, professores e podcasts.",
+  "typical_request": "Gravo dois vídeos por semana e preciso de alguém para editar.",
+  "purchase_reason": "Editar toma mais tempo do que gravar.",
+  "channels": "Workana, comunidades de criadores.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já edita vídeos e tem paciência para trabalhos longos.",
+  "scope_limit": "Número de revisões combinado; música e imagens com licença.",
+  "opportunity_family": "video_imagem",
+  "anchor_skill_ids": [
+   "CRI_COMPOSICAO",
+   "CRI_NARRATIVA"
+  ],
+  "support_skill_ids": [
+   "REA_EXECUCAO_PRAZO",
+   "REA_ENTREGA_RECORRENTE"
+  ],
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-27",
+   "demanda": [],
+   "contratacao": [
+    {
+     "fonte": "Workana — editor para YouTube a R$ 60 por vídeo",
+     "url": "https://www.workana.com/job/editor-de-video-pra-youtube-r-60-video",
+     "achado": "R$ 60 por vídeo de cerca de 20 minutos, 2 por semana."
+    },
+    {
+     "fonte": "Workana — edição simples e dinâmica para canal",
+     "url": "https://www.workana.com/job/editor-de-videos-oara-canal-de-youtube-edicao-simples-e-dinamica",
+     "achado": "R$ 30 a R$ 50 por vídeo para iniciantes."
+    }
+   ],
+   "riscos": [],
+   "lacuna": null
+  },
+  "aparelho": "computador",
+  "ferramentas": [
+   "CapCut, DaVinci Resolve ou outro editor"
+  ],
+  "horas_semana": "5 a 10",
+  "video_audio": "não",
+  "conversar_clientes": "sim",
+  "prospectar": "sim",
+  "formato": [
+   "clientes fixos"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   11,
+   15
+  ],
+  "remuneracao": "por trabalho"
+ },
+ {
+  "opportunity_id": "PG018",
+  "origem": "nova_pago",
+  "title": "Transcrição de áudios e vídeos",
+  "delivery": "Passar para texto entrevistas, aulas e reuniões gravadas, revisando o que a ferramenta automática errou.",
+  "buyer": "Pesquisadores, jornalistas, estudantes e empresas.",
+  "typical_request": "Preciso transcrever 3 entrevistas de 40 minutos para o meu TCC.",
+  "purchase_reason": "Transcrever é demorado e precisa de atenção.",
+  "channels": "Workana, plataformas de transcrição, universidades.",
+  "public_condition": "Essa possibilidade faz mais sentido se você digita rápido, escreve sem erros e tem atenção a detalhes.",
+  "scope_limit": "Sigilo sobre o conteúdo; prazo por minuto de áudio combinado antes.",
+  "opportunity_family": "texto_dados",
+  "anchor_skill_ids": [
+   "REA_PRODUCAO",
+   "COM_COMUNICACAO_ESCRITA"
+  ],
+  "support_skill_ids": [
+   "SOL_VERIFICACAO"
+  ],
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-27",
+   "demanda": [],
+   "contratacao": [
+    {
+     "fonte": "Workana — transcrição de áudio",
+     "url": "https://www.workana.com/job/transcricao-de-audio-de-20-48-minutos-para-hoje",
+     "achado": "Pedido de transcrição de áudio de cerca de 20 minutos."
+    },
+    {
+     "fonte": "GoTranscript — vagas de transcritor",
+     "url": "https://gotranscript.com/pt/trabalhos-de-transcricao",
+     "achado": "Plataforma recruta transcritores de português."
+    }
+   ],
+   "riscos": [
+    {
+     "fonte": "Vexa Scribe — quanto custa transcrição",
+     "url": "https://vexascribe.com/pt/quanto-custa-transcricao",
+     "achado": "Transcrição automática barata pressiona o preço; o valor está na revisão."
+    }
+   ],
+   "lacuna": null
+  },
+  "aparelho": "computador",
+  "ferramentas": [
+   "editor de texto",
+   "ferramenta de transcrição automática"
+  ],
+  "horas_semana": "até 5",
+  "video_audio": "não",
+  "conversar_clientes": "pouco",
+  "prospectar": "sim",
+  "formato": [
+   "avulso"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   16,
+   5
+  ],
+  "remuneracao": "por trabalho"
+ },
+ {
+  "opportunity_id": "PG019",
+  "origem": "nova_pago",
+  "title": "Legendagem de vídeos",
+  "delivery": "Criar legendas sincronizadas para vídeos de aulas, cursos e canais, em arquivo ou embutidas no vídeo.",
+  "buyer": "Produtores de cursos, canais do YouTube e empresas.",
+  "typical_request": "Preciso legendar 10 aulas de 15 minutos em português.",
+  "purchase_reason": "Legenda aumenta alcance e acessibilidade.",
+  "channels": "Workana, Fiverr.",
+  "public_condition": "Essa possibilidade faz mais sentido se você escreve sem erros e tem paciência para ajustar o tempo das falas.",
+  "scope_limit": "Legenda em outro idioma só para quem domina o idioma.",
+  "opportunity_family": "texto_dados",
+  "anchor_skill_ids": [
+   "REA_PRODUCAO"
+  ],
+  "support_skill_ids": [
+   "SOL_VERIFICACAO",
+   "COM_COMUNICACAO_ESCRITA",
+   "CRI_REFINAMENTO"
+  ],
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-27",
+   "demanda": [],
+   "contratacao": [
+    {
+     "fonte": "Workana — legendagem de vídeos educacionais",
+     "url": "https://www.workana.com/job/projeto-de-legendagem-para-videos-educacionais",
+     "achado": "Pedido de legendas em SRT para aulas."
+    },
+    {
+     "fonte": "Workana — legendar 9 minutos",
+     "url": "https://www.workana.com/pt/job/legendar-9-minutos",
+     "achado": "Oferta de R$ 2 por minuto (data não informada)."
+    }
+   ],
+   "riscos": [],
+   "lacuna": "Ferramentas automáticas de legenda reduzem a demanda pelo serviço simples."
+  },
+  "aparelho": "computador",
+  "ferramentas": [
+   "editor de legendas ou CapCut"
+  ],
+  "horas_semana": "até 5",
+  "video_audio": "não",
+  "conversar_clientes": "pouco",
+  "prospectar": "sim",
+  "formato": [
+   "avulso"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   16,
+   11
+  ],
+  "remuneracao": "por trabalho"
+ },
+ {
+  "opportunity_id": "PG020",
+  "origem": "nova_pago",
+  "title": "Anúncios pagos para negócios locais (tráfego pago)",
+  "delivery": "Criar e acompanhar anúncios no Instagram e no Facebook de um negócio pequeno, com verba baixa paga pelo cliente.",
+  "buyer": "Negócios locais e prestadores de serviço.",
+  "typical_request": "Quero anunciar para o meu bairro e não sei mexer no gerenciador de anúncios.",
+  "purchase_reason": "Anúncio mal feito queima dinheiro.",
+  "channels": "Negócios do bairro, Workana, indicação.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já estudou como funcionam os anúncios do Instagram e do Facebook e gosta de testar e medir.",
+  "scope_limit": "Não prometer vendas; a verba de anúncio é do cliente, paga direto à plataforma.",
+  "opportunity_family": "marketing_digital",
+  "anchor_skill_ids": [
+   "PIO_EXPERIMENTACAO",
+   "SOL_OTIMIZACAO_FUNC"
+  ],
+  "support_skill_ids": [
+   "EST_PADROES",
+   "PIO_VALIDACAO_PRATICA"
+  ],
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-27",
+   "demanda": [
+    {
+     "fonte": "Sebrae — propaganda paga na internet",
+     "url": "https://agenciasebrae.com.br/dados/quase-metade-dos-pequenos-negocios-investe-em-propaganda-paga-na-internet",
+     "achado": "Quase metade dos pequenos negócios já pagou por anúncios na internet."
+    }
+   ],
+   "contratacao": [
+    {
+     "fonte": "Trafius — preço de gestor de tráfego em 2026",
+     "url": "https://trafius.com.br/blog/preco-de-gestor-de-trafego-em-2026-tabela-por-porte",
+     "achado": "A partir de cerca de R$ 500 por mês para iniciante com conta pequena."
+    },
+    {
+     "fonte": "Workana — gestor de tráfego iniciante",
+     "url": "https://www.workana.com/job/gestor-de-trafego-iniciante-para-google-ads-e-facebook-ads-com-oportunidade-de-crescimento",
+     "achado": "Vaga aberta a iniciantes."
+    }
+   ],
+   "riscos": [],
+   "lacuna": null
+  },
+  "aparelho": "computador",
+  "ferramentas": [
+   "Gerenciador de Anúncios da Meta"
+  ],
+  "horas_semana": "5 a 10",
+  "video_audio": "não",
+  "conversar_clientes": "sim",
+  "prospectar": "sim",
+  "formato": [
+   "clientes fixos"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   19,
+   14,
+   20
+  ],
+  "remuneracao": "por trabalho"
+ },
+ {
+  "opportunity_id": "PG021",
+  "origem": "nova_pago",
+  "title": "Controle financeiro para pequenos negócios",
+  "delivery": "Lançar contas a pagar e a receber, conferir extratos e montar um resumo mensal do caixa de um negócio pequeno.",
+  "buyer": "MEIs e pequenos negócios sem ninguém cuidando das finanças.",
+  "typical_request": "Não sei quanto entra e quanto sai. Preciso de alguém para organizar.",
+  "purchase_reason": "Sem controle, o dono não sabe se tem lucro.",
+  "channels": "Indicação, contadores, Workana.",
+  "public_condition": "Essa possibilidade faz mais sentido se você é organizada com contas e usa bem planilhas ou aplicativos de controle financeiro.",
+  "scope_limit": "Sem contabilidade, impostos ou declarações: isso é do contador. Acesso só de leitura ao banco.",
+  "opportunity_family": "pesquisa_organização",
+  "anchor_skill_ids": [
+   "EST_ORG_INFO",
+   "EST_ALOCACAO_RECURSOS"
+  ],
+  "support_skill_ids": [
+   "REA_ENTREGA_RECORRENTE",
+   "SOL_VERIFICACAO"
+  ],
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-27",
+   "demanda": [],
+   "contratacao": [
+    {
+     "fonte": "Workana — operador(a) de BPO financeiro",
+     "url": "https://www.workana.com/pt/job/operador-a-de-bpo-financeiro",
+     "achado": "Contas a pagar e a receber e conciliação, remoto."
+    },
+    {
+     "fonte": "Santander — o que é BPO financeiro",
+     "url": "https://www.santander.com.br/blog/seus-negocios/entenda-bpo-financeiro/",
+     "achado": "Serviço pode começar em R$ 500 por mês."
+    }
+   ],
+   "riscos": [],
+   "lacuna": null
+  },
+  "aparelho": "computador",
+  "ferramentas": [
+   "planilhas ou sistema financeiro"
+  ],
+  "horas_semana": "5 a 10",
+  "video_audio": "não",
+  "conversar_clientes": "sim",
+  "prospectar": "sim",
+  "formato": [
+   "clientes fixos"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   4,
+   1,
+   16
+  ],
+  "remuneracao": "por trabalho"
+ },
+ {
+  "opportunity_id": "PG022",
+  "origem": "nova_pago",
+  "title": "Edição de podcasts e áudios",
+  "delivery": "Limpar ruídos, cortar erros e montar episódios de podcast com abertura e encerramento.",
+  "buyer": "Podcasters, professores e empresas.",
+  "typical_request": "Gravo um episódio por semana e preciso de alguém para editar.",
+  "purchase_reason": "Áudio limpo segura o ouvinte.",
+  "channels": "Workana, Fiverr, comunidades de podcast.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já mexeu com edição de áudio e tem ouvido para detalhes.",
+  "scope_limit": "Trilhas com licença; número de revisões combinado.",
+  "opportunity_family": "video_imagem",
+  "anchor_skill_ids": [
+   "CRI_REFINAMENTO",
+   "CRI_COMPOSICAO"
+  ],
+  "support_skill_ids": [
+   "REA_PRODUCAO",
+   "REA_EXECUCAO_PRAZO"
+  ],
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-27",
+   "demanda": [],
+   "contratacao": [
+    {
+     "fonte": "Workana — editor de podcast semanal",
+     "url": "https://www.workana.com/job/editor-e-produtor-de-conteudo-para-podcast-semanal-de-empreendedorismo-e-inovacao",
+     "achado": "Pedido de edição de episódios semanais."
+    },
+    {
+     "fonte": "Fiverr — edição de podcast",
+     "url": "https://br.fiverr.com/zsh_editor/edit-your-podcast-audio-in-24h",
+     "achado": "Serviço de edição em 24 horas anunciado a cerca de US$ 50."
+    }
+   ],
+   "riscos": [],
+   "lacuna": "Sem referência de preço em reais."
+  },
+  "aparelho": "computador",
+  "ferramentas": [
+   "Audacity ou outro editor de áudio"
+  ],
+  "horas_semana": "até 5",
+  "video_audio": "não",
+  "conversar_clientes": "pouco",
+  "prospectar": "sim",
+  "formato": [
+   "avulso",
+   "clientes fixos"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   11,
+   16
+  ],
+  "remuneracao": "por trabalho"
+ },
+ {
+  "opportunity_id": "PG023",
+  "origem": "nova_pago",
+  "title": "Otimização de perfil do LinkedIn",
+  "delivery": "Reescrever título, resumo e experiências do LinkedIn de uma pessoa, para ela ser encontrada por recrutadores.",
+  "buyer": "Pessoas procurando emprego ou recolocação.",
+  "typical_request": "Meu LinkedIn não aparece para ninguém. Pode arrumar?",
+  "purchase_reason": "Perfil bem escrito aumenta as chances de entrevista.",
+  "channels": "LinkedIn, indicação, quem faz currículo.",
+  "public_condition": "Essa possibilidade faz mais sentido se você escreve bem e entende como os recrutadores procuram candidatos.",
+  "scope_limit": "Sem prometer emprego; informações sempre verdadeiras.",
+  "opportunity_family": "texto_dados",
+  "anchor_skill_ids": [
+   "COM_COMUNICACAO_ESCRITA",
+   "EST_ORG_INFO"
+  ],
+  "support_skill_ids": [
+   "CRI_DIFERENCIACAO"
+  ],
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-27",
+   "demanda": [],
+   "contratacao": [
+    {
+     "fonte": "oHub — otimização profissional de LinkedIn",
+     "url": "https://www.ohub.com.br/anuncio/otimizaaao-profissional-de-linkedin-81516",
+     "achado": "Serviço anunciado em plataforma brasileira."
+    },
+    {
+     "fonte": "Fiverr — otimização de perfil do LinkedIn",
+     "url": "https://www.fiverr.com/renelsonj/create-your-professional-linkedin-profile-for-you",
+     "achado": "Serviço vendido em marketplace."
+    }
+   ],
+   "riscos": [],
+   "lacuna": "Pouca referência de preço em reais; combina bem com a renda de currículo."
+  },
+  "aparelho": "computador",
+  "ferramentas": [
+   "LinkedIn"
+  ],
+  "horas_semana": "até 5",
+  "video_audio": "não",
+  "conversar_clientes": "sim",
+  "prospectar": "sim",
+  "formato": [
+   "avulso"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   5,
+   1
+  ],
+  "remuneracao": "por trabalho"
+ },
+ {
+  "opportunity_id": "PG024",
+  "origem": "nova_pago",
+  "title": "Digitação e conversão de documentos",
+  "delivery": "Digitar ou converter documentos escaneados, PDFs e manuscritos para Word ou planilha, revisando o resultado.",
+  "buyer": "Escritórios, autores, estudantes e pequenas empresas.",
+  "typical_request": "Tenho um livro antigo em PDF escaneado e preciso dele em Word.",
+  "purchase_reason": "Documento editável economiza retrabalho.",
+  "channels": "Workana, Fiverr.",
+  "public_condition": "Essa possibilidade faz mais sentido se você digita rápido e revisa com atenção.",
+  "scope_limit": "Sigilo sobre documentos; prazo por página combinado.",
+  "opportunity_family": "texto_dados",
+  "anchor_skill_ids": [
+   "REA_PRODUCAO"
+  ],
+  "support_skill_ids": [
+   "SOL_VERIFICACAO",
+   "EST_ORG_INFO"
+  ],
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-27",
+   "demanda": [],
+   "contratacao": [
+    {
+     "fonte": "Workana — livro em PDF a ser digitado em Word",
+     "url": "https://www.workana.com/job/livro-pdf-devera-ser-digitado-em-word",
+     "achado": "Pedido de digitação de livro."
+    },
+    {
+     "fonte": "Workana — converter PDF e revisar texto",
+     "url": "https://www.workana.com/job/converter-pdf-e-revisar-texto-convertido",
+     "achado": "Pedido de conversão com revisão."
+    }
+   ],
+   "riscos": [
+    {
+     "fonte": "Fiverr — conversão de documentos",
+     "url": "https://br.fiverr.com/arindamgh/convert-pdf-to-word-or-excel",
+     "achado": "Preços baixos (cerca de US$ 5 por 5 páginas) e conversão automática reduzem o valor."
+    }
+   ],
+   "lacuna": null
+  },
+  "aparelho": "computador",
+  "ferramentas": [
+   "Word ou Google Docs",
+   "conversor de PDF"
+  ],
+  "horas_semana": "até 5",
+  "video_audio": "não",
+  "conversar_clientes": "pouco",
+  "prospectar": "sim",
+  "formato": [
+   "avulso"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   16,
+   1
+  ],
+  "remuneracao": "por trabalho"
+ },
+ {
+  "opportunity_id": "PG025",
+  "origem": "nova_pago",
+  "title": "Redação de textos para blogs e sites",
+  "delivery": "Escrever artigos para blogs e sites de empresas, a partir de um tema e de pesquisa.",
+  "buyer": "Empresas, agências e donos de sites.",
+  "typical_request": "Preciso de 4 artigos por mês para o blog da minha clínica.",
+  "purchase_reason": "Conteúdo atrai visitantes do Google.",
+  "channels": "Workana, agências de conteúdo.",
+  "public_condition": "Essa possibilidade faz mais sentido se você escreve bem, pesquisa com cuidado e gosta de explicar assuntos.",
+  "scope_limit": "Sem copiar textos; temas de saúde e direito com revisão de profissional do cliente.",
+  "opportunity_family": "texto_dados",
+  "anchor_skill_ids": [
+   "COM_COMUNICACAO_ESCRITA",
+   "EST_PESQUISA_APLICADA"
+  ],
+  "support_skill_ids": [
+   "EST_SINTESE"
+  ],
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-27",
+   "demanda": [],
+   "contratacao": [
+    {
+     "fonte": "Cronoshare — quanto custa redação",
+     "url": "https://www.cronoshare.com.br/quanto-custa/redacao-conteudo",
+     "achado": "R$ 35 a R$ 50 por artigo de 700 a 1.500 palavras."
+    },
+    {
+     "fonte": "Workana — redação de artigos para blog e SEO",
+     "url": "https://www.workana.com/job/redacao-de-artigos-para-blog-e-seo",
+     "achado": "Pedidos frequentes de artigos."
+    }
+   ],
+   "riscos": [
+    {
+     "fonte": "eesel — preços de redação de blog",
+     "url": "https://www.eesel.ai/pt/blog/blog-writing-rates",
+     "achado": "Textos gerados por IA pressionam o preço de artigos simples."
+    }
+   ],
+   "lacuna": null
+  },
+  "aparelho": "computador",
+  "ferramentas": [
+   "editor de texto"
+  ],
+  "horas_semana": "5 a 10",
+  "video_audio": "não",
+  "conversar_clientes": "pouco",
+  "prospectar": "sim",
+  "formato": [
+   "avulso",
+   "clientes fixos"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   5,
+   2
+  ],
+  "remuneracao": "por trabalho"
+ },
+ {
+  "opportunity_id": "PG026",
+  "origem": "nova_pago",
+  "title": "Atividades pedagógicas para vender",
+  "delivery": "Criar kits de atividades em PDF para professores e famílias (alfabetização, datas comemorativas) e vender pela internet.",
+  "buyer": "Professores, escolas e pais.",
+  "typical_request": "Procuro atividades prontas de alfabetização para imprimir.",
+  "purchase_reason": "Economiza horas de preparação de aula.",
+  "channels": "Hotmart, Instagram, grupos de professores.",
+  "public_condition": "Essa possibilidade faz mais sentido se você trabalha ou já trabalhou com crianças e cria atividades bonitas no Canva.",
+  "scope_limit": "Sem usar personagens ou imagens com direitos autorais; licença de uso clara.",
+  "opportunity_family": "produtos_digitais",
+  "anchor_skill_ids": [
+   "CRI_COMPOSICAO",
+   "COM_EXPLICACAO"
+  ],
+  "support_skill_ids": [
+   "CRI_DESENV_PRODUTO",
+   "EST_ORG_INFO"
+  ],
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-27",
+   "demanda": [
+    {
+     "fonte": "Hotmart — kits de atividades de educação infantil",
+     "url": "https://hotmart.com/pt-br/marketplace/produtos/kit-100-atividades-educacao-infantil-cores-numeros-letras-e-mais-pdf/W108464403L",
+     "achado": "Muitos kits em PDF à venda."
+    }
+   ],
+   "contratacao": [
+    {
+     "fonte": "Hotmart — material pedagógico completo",
+     "url": "https://hotmart.com/pt-br/marketplace/produtos/material-pedagogico-completo-para-educacao-infantil-e-fundamental/J105993785M",
+     "achado": "Produtos ativos no marketplace."
+    }
+   ],
+   "riscos": [],
+   "lacuna": "Mercado cheio de kits; sem dado de volume de vendas por vendedor."
+  },
+  "aparelho": "computador",
+  "ferramentas": [
+   "Canva"
+  ],
+  "horas_semana": "5 a 10",
+  "video_audio": "não",
+  "conversar_clientes": "pouco",
+  "prospectar": "sim",
+  "formato": [
+   "produto"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   6,
+   9,
+   10
+  ],
+  "remuneracao": "vendas próprias"
+ },
+ {
+  "opportunity_id": "PG027",
+  "origem": "nova_pago",
+  "title": "Conversação em outro idioma por videochamada",
+  "delivery": "Aulas de conversação para quem quer praticar um idioma que você domina, em plataformas ou com alunos próprios.",
+  "buyer": "Adultos que estudam idioma e querem praticar a fala.",
+  "typical_request": "Já estudei inglês, mas travo para falar. Quero praticar.",
+  "purchase_reason": "Praticar com alguém é o que destrava a fala.",
+  "channels": "Preply, indicação, Instagram.",
+  "public_condition": "Essa possibilidade faz mais sentido se você fala outro idioma com fluência.",
+  "scope_limit": "Conversação e prática; sem emitir certificado de proficiência.",
+  "opportunity_family": "ensino",
+  "anchor_skill_ids": [
+   "COM_EXPLICACAO",
+   "COM_ADAPTACAO_LING"
+  ],
+  "support_skill_ids": [
+   "COM_ESCUTA"
+  ],
+  "demand_evidence": {
+   "data_pesquisa": "2026-11-27",
+   "demanda": [],
+   "contratacao": [
+    {
+     "fonte": "Preply — como se tornar professor",
+     "url": "https://help.preply.com/pt-BR/articles/9645596-como-se-tornar-um-professor-profissional",
+     "achado": "Não exige qualificação oficial; o professor define o preço."
+    }
+   ],
+   "riscos": [],
+   "lacuna": "Sem dado de ganho médio; depende de reputação na plataforma."
+  },
+  "aparelho": "computador",
+  "ferramentas": [
+   "outro idioma",
+   "chamada de vídeo"
+  ],
+  "horas_semana": "5 a 10",
+  "video_audio": "obrigatório",
+  "conversar_clientes": "sim",
+  "prospectar": "sim",
+  "formato": [
+   "avulso",
+   "clientes fixos"
+  ],
+  "investimento": "nenhum",
+  "modalidade": "online",
+  "opcoes_diagnostico": [
+   6,
+   8
+  ],
+  "remuneracao": "por trabalho"
+ }
+]

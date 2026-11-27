@@ -1,0 +1,42 @@
+Total: 84 rendas
+Online: 71 (só celular: 37; computador: 34)
+Presencial (bônus): 13
+Por origem: {'gratuito': 48, 'reservada_pago': 2, 'doc_11A': 7, 'nova_pago': 27}
+Por remuneração: {'por trabalho': 69, 'vendas próprias': 12, 'comissão': 3}
+Famílias online: {'planilhas': 3, 'pesquisa_organização': 5, 'produtos_digitais': 6, 'documentos': 4, 'design_documentos': 3, 'festas_design': 3, 'design_identidade': 1, 'video_imagem': 7, 'tecnologia_suporte': 2, 'presenca_digital': 3, 'ensino': 3, 'operacao_digital': 1, 'memoria': 3, 'assistencia_administrativa': 1, 'revenda': 1, 'marketplace': 1, 'eventos_online': 2, 'atendimento_vendas': 8, 'vendas_online': 2, 'redes_sociais': 4, 'personalizacao': 1, 'produto_fisico_online': 1, 'texto_dados': 5, 'marketing_digital': 1}
+Rendas online por opção do diagnóstico:
+   1 Organizar informações, arquivos ou documentos                18
+   2 Pesquisar algo e trazer as melhores opções                   7
+   3 Planejar algo do começo ao fim (viagem, festa, rotina da cas 4
+   4 Controlar contas, gastos e orçamento                         4
+   5 Escrever bem: mensagens, textos, currículos                  11
+   6 Explicar coisas de um jeito fácil de entender                10
+   7 Responder mensagens e atender pessoas com paciência          8
+   8 Falar bem em vídeo ou áudio                                  5
+   9 Deixar algo bonito: arte, convite, post                      16
+  10 Criar algo personalizado (tema de festa, presente, lembrança 10
+  11 Editar fotos ou vídeos, no celular ou no computador          8
+  12 Cuidar de redes sociais: pensar no que postar e publicar     8
+  13 Resolver problemas de celular, computador ou aplicativos     8
+  14 Descobrir por que algo deu errado                            5
+  15 Colocar tarefas e prazos em dia, sem deixar nada esquecido   7
+  16 Fazer trabalho repetitivo com capricho (cadastrar, digitar,  11
+  17 Organizar pessoas: combinar quem faz o quê (família, igreja, 4
+  18 Indicar ou vender algo e a pessoa comprar                    7
+  19 Garimpar achados e perceber oportunidades                    12
+  20 Testar ideias novas e aprender coisas novas sozinho          4
+Sem evidência de contratação: 13
+  - RE006 Planilha financeira pronta e nichada: sem evidência de contratação
+  - RE010 Planner digital para uma necessidade específica: sem evidência de contratação
+  - RE056 Configuração do WhatsApp Business: sem evidência de contratação
+  - RE068 Correção de planilhas com erro: sem evidência de contratação
+  - RE077 Configuração do Perfil da Empresa no Google: sem evidência de contratação
+  - RE090 Montagem de álbum digital: sem evidência de contratação
+  - RE091 Configuração de celular novo e transferência de arquivos: sem evidência de contratação
+  - RE097 Revenda de desapegos e brechó online: sem evidência de contratação
+  - RE011 Modelo pronto no Notion para vender: sem evidência de contratação
+  - RE072 Modelos de posts no Canva para vender: sem evidência de contratação
+  - RE065 E-book prático: sem evidência de contratação
+  - RE064 Minicurso gravado: sem evidência de contratação
+  - RE086 Achadinhos como afiliado: sem evidência de contratação
+ERROS: nenhum
