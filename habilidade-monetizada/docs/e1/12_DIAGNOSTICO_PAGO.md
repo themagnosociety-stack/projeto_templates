@@ -43,7 +43,7 @@ As perguntas 1, 2 e 3 usam a mesma lista de 20 opções. Em todas, a pessoa pode
 | 17 | Organizar pessoas: combinar quem faz o quê (família, igreja, escola) | Coordenação, Responsáveis |
 | 18 | Indicar ou vender algo e a pessoa comprar | Persuasão, Negociação, Relacionamento |
 | 19 | Garimpar achados e perceber oportunidades | Identificação de oportunidades |
-| 20 | Testar ideias novas e aprender coisas novas sozinho | Experimentação, Aprendizagem pela prática |
+| 20 | Testar ideias novas e aprender coisas novas por conta própria | Experimentação, Aprendizagem pela prática |
 
 ### Parte 2 — O que você já sabe fazer
 

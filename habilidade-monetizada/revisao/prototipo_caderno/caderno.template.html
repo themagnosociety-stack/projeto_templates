@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meu caderno — Mapa de Habilidades Monetizáveis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Outfit:wght@400;500;600&family=Caveat:wght@500;700&display=swap">
+<style>
+/* Protótipo visual do produto pago em formato de caderno.
+   Identidade do Habilidade Monetizada: azul profundo, limão, osso e sálvia. */
+:root {
+  --azul: #171c63; --limao: #cff033; --osso: #f2f1ea; --salvia: #dee3c4;
+  --papel: #fbfaf5; --pauta: #d9dcec; --margem: #f1a7a1; --texto: #171c63; --suave: #5c6489; --caneta: #3a49c4;
+  --aba1: #cff033; --aba2: #b9d7f2; --aba3: #f6c8a8; --aba4: #d9c6f0; --aba5: #dee3c4;
+  --display: 'Archivo', 'Arial Black', sans-serif; --corpo: 'Outfit', system-ui, sans-serif; --mao: 'Caveat', cursive;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--azul); color: var(--texto); font: 17px/1.55 var(--corpo); min-height: 100vh; }
+.topo { max-width: 760px; margin: 0 auto; padding: 18px 16px 0; display: flex; justify-content: space-between; align-items: center; color: var(--osso); }
+.logo { font: 800 15px/1.05 var(--display); letter-spacing: -.02em; }
+.logo span { background: var(--limao); color: var(--azul); padding: 0 3px; }
+.menu a { color: var(--osso); font: 600 12px var(--corpo); letter-spacing: .12em; text-transform: uppercase; margin-left: 18px; text-decoration: none; }
+.menu a.ativo { color: var(--limao); }
+.mesa { max-width: 760px; margin: 0 auto; padding: 20px 16px 60px; }
+
+.caderno { position: relative; display: flex; }
+.abas { position: absolute; right: -14px; top: 40px; display: flex; flex-direction: column; gap: 6px; }
+.aba { width: 46px; padding: 10px 0 10px 18px; border-radius: 0 8px 8px 0; font: 700 11px/1 var(--corpo); writing-mode: vertical-rl;
+       letter-spacing: .08em; text-transform: uppercase; color: var(--azul); opacity: .55; }
+.aba.ativa { opacity: 1; transform: translateX(6px); }
+.espiral { width: 34px; flex: 0 0 34px; background: var(--osso); border-radius: 10px 0 0 10px; position: relative; z-index: 2;
+           background-image: radial-gradient(circle at 17px 14px, var(--azul) 0 5px, transparent 6px); background-size: 34px 30px; }
+.pagina { position: relative; z-index: 1; flex: 1; min-height: 620px; background-color: var(--papel); border-radius: 0 10px 10px 0;
+          padding: 34px 30px 96px 54px; box-shadow: 0 18px 40px rgba(0,0,0,.35);
+          background-image: linear-gradient(90deg, transparent 38px, var(--margem) 38px, var(--margem) 40px, transparent 40px),
+                            repeating-linear-gradient(transparent 0 31px, var(--pauta) 31px 32px);
+          background-position: 0 0, 0 14px; }
+.rodape { position: absolute; bottom: 22px; left: 54px; right: 30px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.numero { font: 600 22px var(--mao); color: var(--suave); }
+
+.capitulo { font: 700 12px var(--corpo); letter-spacing: .12em; text-transform: uppercase; color: var(--suave); margin: 0 0 8px; }
+h1, h2 { font-family: var(--display); letter-spacing: -.02em; line-height: 1.08; margin: 0 0 14px; }
+h1 { font-size: clamp(2rem, 7vw, 3rem); }
+h2 { font-size: clamp(1.45rem, 5vw, 2rem); }
+h3 { font: 800 1.08rem/1.25 var(--display); margin: 2px 0 6px; }
+.dica { font: 600 24px/1.2 var(--mao); color: var(--caneta); margin: 4px 0 18px; }
+.marca { background: linear-gradient(transparent 55%, var(--limao) 55%); }
+p { margin: 0 0 14px; }
+
+.opcoes { display: grid; gap: 8px; margin-top: 8px; }
+.opcao { display: flex; gap: 12px; align-items: flex-start; padding: 8px 10px; border-radius: 8px; cursor: pointer; background: rgba(255,255,255,.6); }
+.caixa { flex: 0 0 22px; height: 22px; border: 2px solid var(--azul); border-radius: 4px; margin-top: 2px; display: grid; place-items: center;
+         transform: rotate(-2deg); font: 700 22px/1 var(--mao); }
+.opcao.radio .caixa { border-radius: 50%; }
+.opcao.marcada { background: rgba(207,240,51,.45); }
+.opcao.marcada .caixa::after, .tarefa.feita .caixa::after { content: '✓'; color: var(--azul); }
+.bloco-titulo { font: 700 23px var(--mao); margin: 18px 0 4px; color: var(--suave); }
+
+.btn { font: 600 16px var(--corpo); border: 2px solid var(--azul); border-radius: 8px; padding: 11px 18px; cursor: pointer; background: var(--azul); color: var(--limao); text-align: center; }
+.btn.vazado { background: rgba(255,255,255,.7); color: var(--azul); }
+.btn.cheio { display: block; width: 100%; margin-top: 10px; }
+.btn:disabled { opacity: .35; cursor: default; }
+.botoes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+
+/* notas do Mapa */
+.nota { position: relative; background: #fff; border: 2px solid var(--azul); border-radius: 6px; padding: 18px 16px 14px; margin: 22px 0;
+        box-shadow: 4px 4px 0 var(--limao); }
+.nota:nth-of-type(odd) { transform: rotate(-.35deg); }
+.nota:nth-of-type(even) { transform: rotate(.4deg); }
+.fita { position: absolute; top: -12px; left: 50%; width: 86px; height: 22px; margin-left: -43px; background: rgba(207,240,51,.75); transform: rotate(-3deg); }
+.num { font: 700 28px/1 var(--mao); color: var(--caneta); float: right; margin-left: 8px; }
+.porque { font: 600 20px/1.25 var(--mao); color: var(--caneta); margin: 8px 0; }
+.porque li { margin-bottom: 2px; }
+.cond { font-size: 14px; background: var(--salvia); border-radius: 6px; padding: 6px 10px; margin-top: 8px; }
+.aviso { font: 600 19px/1.25 var(--mao); color: #b0471c; margin-top: 6px; }
+.lista-simples { padding-left: 0; list-style: none; margin: 0; }
+.lista-simples li { padding: 6px 0 6px 26px; position: relative; border-bottom: 1px dashed var(--pauta); }
+.lista-simples li::before { content: '→'; position: absolute; left: 0; font: 700 20px var(--mao); }
+.recado { border-left: 5px solid var(--limao); padding: 8px 12px; background: rgba(255,255,255,.75); font-size: 15px; }
+.linha-forte { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px dashed var(--pauta); }
+.linha-forte button { flex: 0 0 auto; }
+
+/* carimbo e etiquetas do painel */
+.etiqueta { display: inline-block; font: 700 11px var(--corpo); letter-spacing: .12em; text-transform: uppercase; background: var(--azul); color: var(--limao); padding: 7px 12px; border-radius: 6px 6px 0 0; }
+.ficha { background: #fff; border: 2px solid var(--azul); border-radius: 0 8px 8px 8px; padding: 18px; position: relative; margin-bottom: 26px; }
+.carimbo { position: absolute; top: -26px; right: -10px; width: 92px; height: 92px; border: 3px solid var(--caneta); border-radius: 50%;
+           display: grid; place-items: center; text-align: center; font: 700 15px/1.05 var(--mao); color: var(--caneta); transform: rotate(-12deg); background: rgba(251,250,245,.85); }
+.pilulas span { display: inline-block; font-size: 14px; background: var(--salvia); border-radius: 99px; padding: 5px 12px; margin: 0 6px 6px 0; }
+.barra { height: 12px; border: 2px solid var(--azul); border-radius: 99px; overflow: hidden; margin: 8px 0 4px; background: #fff; }
+.barra div { height: 100%; background: var(--limao); }
+
+/* plano */
+.etapa { margin: 22px 0 6px; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.etapa h3 { margin: 0; }
+.etapa .dias { font: 700 22px var(--mao); color: var(--caneta); }
+.tarefa { display: flex; gap: 10px; padding: 6px 0; cursor: pointer; }
+.tarefa .caixa { margin-top: 3px; }
+.tarefa.feita span:last-child { text-decoration: line-through; text-decoration-color: rgba(23,28,99,.4); color: var(--suave); }
+
+@media (max-width: 560px) {
+  .mesa { padding: 14px 10px 40px; }
+  .espiral { width: 22px; flex-basis: 22px; background-size: 22px 26px; background-image: radial-gradient(circle at 11px 12px, var(--azul) 0 4px, transparent 5px); }
+  .pagina { padding: 26px 16px 96px 30px; background-image: linear-gradient(90deg, transparent 20px, var(--margem) 20px, var(--margem) 22px, transparent 22px),
+            repeating-linear-gradient(transparent 0 31px, var(--pauta) 31px 32px); }
+  .rodape { left: 30px; right: 16px; }
+  .abas { display: none; }
+  .botoes { grid-template-columns: 1fr; }
+  .carimbo { width: 74px; height: 74px; font-size: 13px; right: -6px; }
+  .linha-forte { flex-direction: column; align-items: flex-start; }
+}
+
+/* PDF: imprime só o conteúdo, em papel branco */
+@media print {
+  body { background: #fff; }
+  .topo, .espiral, .abas, .rodape, .btn, .so-tela { display: none !important; }
+  .mesa { padding: 0; max-width: none; }
+  .pagina { box-shadow: none; background: #fff; padding: 0; min-height: 0; }
+  .nota { transform: none !important; box-shadow: none; break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<header class="topo">
+  <div class="logo"><span>habilidade</span><br><span>monetizada</span></div>
+  <nav class="menu"><a href="#painel" id="m-painel">Painel</a><a href="#mapa" id="m-mapa">Meu Mapa</a></nav>
+</header>
+<div class="mesa">
+  <div class="caderno">
+    <div class="espiral" aria-hidden="true"></div>
+    <article class="pagina" id="pagina" aria-live="polite"></article>
+    <nav class="abas" id="abas" aria-hidden="true"></nav>
+  </div>
+</div>
+
+<script>
+var D = __DADOS__;
+
+/* ---------------------------------------------------------- estado salvo no navegador (no produto real: no servidor) */
+var CHAVE = 'hm_caderno_prototipo';
+var S = (function () { try { return JSON.parse(localStorage.getItem(CHAVE)) || {}; } catch (e) { return {}; } })();
+S.respostas = S.respostas || {}; S.planos = S.planos || {}; S.pagina = S.pagina || 0;
+function salvar() { try { localStorage.setItem(CHAVE, JSON.stringify(S)); } catch (e) {} }
+
+function el(tag, attrs, filhos) {
+  var e = document.createElement(tag);
+  for (var k in (attrs || {})) {
+    if (attrs[k] === null || attrs[k] === undefined) continue;
+    if (k === 'text') e.textContent = attrs[k];
+    else if (k === 'html') e.innerHTML = attrs[k];
+    else if (k === 'onclick') e.onclick = attrs[k];
+    else e.setAttribute(k, attrs[k]);
+  }
+  (filhos || []).forEach(function (f) { if (f) e.appendChild(f); });
+  return e;
+}
+function ir(rota) { location.hash = rota; }
+var TODAS = D.mapa.prioritarias.concat(D.mapa.fortes);
+function renda(id) { return TODAS.filter(function (c) { return c.id === id; })[0]; }
+function progresso(c) {
+  var total = 0; c.plano.etapas.forEach(function (e) { total += e.tarefas.length; });
+  var feitas = (S.planos[c.id] || []).length; return [feitas, total];
+}
+
+/* ---------------------------------------------------------- diagnóstico */
+var VINTE = Object.keys(D.opcoes).map(function (k) { return D.opcoes[k]; });
+var Q4 = Object.keys(D.q4).map(function (k) { return D.q4[k][0]; });
+
+function opcoes(id, lista, multipla) {
+  var caixa = el('div', { class: 'opcoes' });
+  var sel = S.respostas[id] = S.respostas[id] || [];
+  lista.forEach(function (t, n) {
+    caixa.appendChild(el('div', { class: 'opcao' + (multipla ? '' : ' radio') + (sel.indexOf(n) >= 0 ? ' marcada' : ''), role: multipla ? 'checkbox' : 'radio',
+      'aria-checked': String(sel.indexOf(n) >= 0), tabindex: '0', onclick: function () {
+        var p = sel.indexOf(n);
+        if (multipla) { if (p >= 0) sel.splice(p, 1); else sel.push(n); } else { sel.length = 0; sel.push(n); }
+        salvar(); desenhar();
+      } }, [el('span', { class: 'caixa', 'aria-hidden': 'true' }), el('span', { text: t })]));
+  });
+  return caixa;
+}
+
+var DIAG = [
+  { aba: -1, corpo: function () { return [
+    el('p', { class: 'capitulo', text: 'Mapa de Habilidades Monetizáveis' }),
+    el('h1', { html: 'Meu caderno de <span class="marca">renda extra</span>' }),
+    el('p', { class: 'dica', text: 'leva uns 10 minutos — dá para parar e voltar depois' }),
+    el('p', { text: 'Aqui você responde, com calma, sobre o que já faz bem, o que te cansa e como está a sua vida hoje. No fim, recebe as rendas que mais combinam com você e um plano de 30 dias para testar uma delas.' }),
+    el('p', { text: 'Não existe resposta certa. Marque o que é verdade hoje. Suas respostas ficam salvas a cada página.' }),
+  ]; } },
+  { aba: 0, corpo: function () { return [el('p', { class: 'capitulo', text: 'Parte 1 · Seu jeito' }), el('h2', { text: 'O que as pessoas costumam te pedir ajuda?' }), el('p', { class: 'dica', text: 'pode marcar várias' }), opcoes('pedem', VINTE, true)]; } },
+  { aba: 0, corpo: function () { return [el('p', { class: 'capitulo', text: 'Parte 1 · Seu jeito' }), el('h2', { text: 'O que você faz com facilidade?' }), el('p', { class: 'dica', text: 'aquilo que sai sem esforço' }), opcoes('facil', VINTE, true)]; } },
+  { aba: 0, corpo: function () { return [el('p', { class: 'capitulo', text: 'Parte 1 · Seu jeito' }), el('h2', { text: 'O que te cansa, mesmo quando você faz bem?' }), el('p', { class: 'dica', text: 'pode marcar várias' }), opcoes('cansa', VINTE, true)]; } },
+  { aba: 1, corpo: function () {
+    var L = [el('p', { class: 'capitulo', text: 'Parte 2 · O que você já sabe fazer' }), el('h2', { text: 'O que você já sabe usar ou fazer?' }), el('p', { class: 'dica', text: 'pode marcar várias' })];
+    [['Criar e editar', 0, 5], ['Escrever e organizar', 5, 10], ['Redes e vendas online', 10, 18], ['Conhecimentos e habilidades manuais', 18, 27]].forEach(function (b) {
+      L.push(el('p', { class: 'bloco-titulo', text: b[0] })); L.push(opcoes('q4_' + b[1], Q4.slice(b[1], b[2]), true));
+    });
+    return L; } },
+  { aba: 2, corpo: function () { return [
+    el('p', { class: 'capitulo', text: 'Parte 3 · Sua vida hoje' }),
+    el('h2', { text: 'Quantas horas por semana você teria para isso?' }), opcoes('horas', ['Até 5 horas (menos de 1 por dia)', '5 a 10 horas', 'Mais de 10 horas'], false),
+    el('h2', { text: 'Você tem computador ou notebook?', style: 'margin-top:26px' }), opcoes('aparelho', ['Só tenho celular', 'Tenho celular e computador'], false),
+  ]; } },
+  { aba: 3, corpo: function () { return [
+    el('p', { class: 'capitulo', text: 'Parte 4 · O que você quer' }), el('h2', { text: 'Com o que você se sente à vontade?' }), el('p', { class: 'dica', text: 'pode marcar várias' }),
+    opcoes('vontade', ['Aparecer em vídeo', 'Gravar áudios com a minha voz', 'Conversar com clientes por mensagem', 'Conversar por chamada de vídeo', 'Oferecer meu trabalho para quem não conheço', 'Vender produtos'], true),
+  ]; } },
+];
+
+/* ---------------------------------------------------------- telas */
+function telaDiagnostico() {
+  var p = DIAG[S.pagina];
+  var L = p.corpo();
+  var ultima = S.pagina === DIAG.length - 1;
+  L.push(el('div', { class: 'rodape' }, [
+    el('button', { class: 'btn vazado', text: 'Voltar', onclick: function () { S.pagina--; salvar(); desenhar(); scrollTo(0, 0); } }),
+    el('span', { class: 'numero', text: 'página ' + (S.pagina + 1) + ' de ' + DIAG.length }),
+    el('button', { class: 'btn', text: ultima ? 'Ver meu Mapa' : 'Continuar', onclick: function () {
+      if (ultima) { S.concluido = true; salvar(); ir('mapa'); } else { S.pagina++; salvar(); desenhar(); scrollTo(0, 0); }
+    } }),
+  ]));
+  if (S.pagina === 0) L[L.length - 1].firstChild.disabled = true;
+  return { aba: p.aba, nos: L };
+}
+
+function notaPrioritaria(c, n) {
+  var pr = progresso(c);
+  return el('section', { class: 'nota' }, [
+    el('div', { class: 'fita', 'aria-hidden': 'true' }),
+    el('span', { class: 'num', text: n }),
+    el('h3', { text: c.titulo }),
+    el('p', { text: c.entrega }),
+    c.motivos.length ? el('div', { class: 'porque' }, [el('span', { text: 'Por que está aqui:' }),
+      el('ul', {}, c.motivos.map(function (m) { return el('li', { text: m }); }))]) : null,
+    el('p', { html: '<strong>Pedido típico:</strong> “' + c.pedido + '”' }),
+    el('div', { class: 'cond', text: c.condicao }),
+    c.avisos.length ? el('div', { class: 'aviso', text: c.avisos.join(' · ') }) : null,
+    el('button', { class: 'btn cheio', text: pr[0] ? 'Continuar meu plano de 30 dias (' + pr[0] + ' de ' + pr[1] + ')' : 'Ver o plano de 30 dias', onclick: function () { ir('plano/' + c.id); } }),
+  ]);
+}
+
+function telaMapa() {
+  var m = D.mapa;
+  var L = [
+    el('p', { class: 'capitulo', text: 'Seu Mapa · feito em ' + D.feito_em }),
+    el('h1', { html: D.nome + ',<br>seu <span class="marca">Mapa</span> ficou pronto.' }),
+    el('button', { class: 'btn vazado cheio so-tela', text: 'Salvar em PDF', onclick: function () { print(); } }),
+    el('p', { class: 'dica', style: 'margin-top:22px', text: 'estas 5 são as que mais combinam com você agora' }),
+  ];
+  if (m.aviso) L.push(el('p', { class: 'recado', text: m.aviso }));
+  m.prioritarias.forEach(function (c, n) { L.push(notaPrioritaria(c, n + 1)); });
+  L.push(el('h2', { text: 'Também combinam com você', style: 'margin-top:30px' }));
+  m.fortes.forEach(function (c) {
+    L.push(el('div', { class: 'linha-forte' }, [el('div', {}, [el('h3', { text: c.titulo }), el('div', { text: c.entrega, style: 'font-size:15px' })]),
+      el('button', { class: 'btn vazado so-tela', text: 'Ver plano', onclick: function () { ir('plano/' + c.id); } })]));
+  });
+  L.push(el('p', { class: 'bloco-titulo', text: 'Para guardar para depois' }));
+  L.push(el('ul', { class: 'lista-simples' }, m.adicionais.map(function (c) { return el('li', { text: c.titulo + (c.avisos.length ? ' — ' + c.avisos.join('; ') : '') }); })));
+  if (m.bonus.length) {
+    L.push(el('p', { class: 'bloco-titulo', text: 'Se você também puder atender presencialmente' }));
+    L.push(el('ul', { class: 'lista-simples' }, m.bonus.map(function (c) { return el('li', { text: c.titulo }); })));
+  }
+  L.push(el('div', { class: 'rodape' }, [el('button', { class: 'btn vazado', text: 'Ir para o painel', onclick: function () { ir('painel'); } })]));
+  return { aba: 4, nos: L };
+}
+
+function telaPlano(id) {
+  var c = renda(id); if (!c) return telaMapa();
+  var feitas = S.planos[id] = S.planos[id] || [];
+  var pr = progresso(c);
+  var L = [el('p', { class: 'capitulo', text: 'Seu plano de 30 dias' }), el('h2', { text: c.titulo }),
+           el('p', { class: 'dica', text: 'faça cada tarefa quando der, dentro dos dias da etapa' }),
+           el('div', { class: 'barra' }, [el('div', { style: 'width:' + Math.round(100 * pr[0] / pr[1]) + '%' })]),
+           el('p', { text: pr[0] + ' de ' + pr[1] + ' tarefas feitas', style: 'font-size:14px;color:var(--suave)' }),
+           el('button', { class: 'btn vazado cheio so-tela', text: 'Salvar em PDF', onclick: function () { print(); } })];
+  var k = 0;
+  c.plano.etapas.forEach(function (e) {
+    L.push(el('div', { class: 'etapa' }, [el('h3', { text: e.nome }), el('span', { class: 'dias', text: 'dias ' + e.dias })]));
+    e.tarefas.forEach(function (t) {
+      var n = k++, feita = feitas.indexOf(n) >= 0;
+      L.push(el('div', { class: 'tarefa' + (feita ? ' feita' : ''), role: 'checkbox', 'aria-checked': String(feita), tabindex: '0', onclick: function () {
+        var p = feitas.indexOf(n); if (p >= 0) feitas.splice(p, 1); else feitas.push(n);
+        S.plano_ativo = id; salvar(); desenhar();
+      } }, [el('span', { class: 'caixa', 'aria-hidden': 'true' }), el('span', { text: t })]));
+    });
+  });
+  L.push(el('p', { class: 'bloco-titulo', text: 'No fim dos 30 dias, responda' }));
+  L.push(el('ul', { class: 'lista-simples' }, c.plano.avaliacao.map(function (q) { return el('li', { text: q }); })));
+  L.push(el('p', { class: 'recado', style: 'margin-top:14px', text: c.plano.medida_de_sucesso }));
+  L.push(el('div', { class: 'rodape' }, [el('button', { class: 'btn vazado', text: 'Voltar ao Mapa', onclick: function () { ir('mapa'); } }),
+    el('button', { class: 'btn', text: 'Painel', onclick: function () { ir('painel'); } })]));
+  return { aba: 4, nos: L };
+}
+
+function telaPainel() {
+  var L = [el('p', { class: 'capitulo', text: 'Seu painel' }), el('h1', { text: 'Olá, ' + D.nome + '.' }),
+           el('p', { class: 'dica', text: 'seu Mapa e seus planos ficam guardados aqui' })];
+  if (!S.concluido) {
+    var feitas = Object.keys(S.respostas).length;
+    L.push(el('span', { class: 'etiqueta', text: 'Diagnóstico' }));
+    L.push(el('div', { class: 'ficha' }, [el('h3', { text: feitas ? 'Seu diagnóstico está pela metade' : 'Seu diagnóstico está esperando por você' }),
+      el('p', { text: 'Leva uns 10 minutos. Suas respostas ficam salvas a cada página.' }),
+      el('button', { class: 'btn cheio', text: feitas ? 'Continuar de onde parei' : 'Começar o diagnóstico', onclick: function () { ir('diagnostico'); } })]));
+    return { aba: -1, nos: L };
+  }
+  L.push(el('span', { class: 'etiqueta', text: 'Meu Mapa' }));
+  L.push(el('div', { class: 'ficha' }, [
+    el('div', { class: 'carimbo', html: 'mapa<br>pronto' }),
+    el('p', { class: 'capitulo', text: 'A renda que mais combina com você agora' }),
+    el('h2', { text: D.mapa.prioritarias[0].titulo, style: 'max-width:80%' }),
+    el('div', { class: 'pilulas' }, [el('span', { text: '5 prioritárias' }), el('span', { text: (D.mapa.fortes.length + D.mapa.adicionais.length) + ' outras' }), el('span', { text: 'Feito em ' + D.feito_em })]),
+    el('button', { class: 'btn cheio', text: 'Consultar meu Mapa', onclick: function () { ir('mapa'); } }),
+    el('div', { class: 'botoes' }, [
+      el('button', { class: 'btn vazado', text: 'Refazer o diagnóstico', onclick: function () { if (confirm('No protótipo, isso apaga as respostas. No produto, o Mapa de hoje fica guardado.')) { S = { respostas: {}, planos: {}, pagina: 0 }; salvar(); ir('diagnostico'); } } }),
+      el('button', { class: 'btn vazado', text: 'Ver o Mapa de ' + D.anterior_em, onclick: function () { alert('No produto, abre o Mapa anterior, guardado do jeito que estava.'); } }),
+    ]),
+  ]));
+  var ativo = S.plano_ativo && renda(S.plano_ativo);
+  L.push(el('span', { class: 'etiqueta', text: 'Meu plano de 30 dias' }));
+  if (ativo) {
+    var pr = progresso(ativo);
+    L.push(el('div', { class: 'ficha' }, [el('h3', { text: ativo.titulo }), el('div', { class: 'barra' }, [el('div', { style: 'width:' + Math.round(100 * pr[0] / pr[1]) + '%' })]),
+      el('p', { text: pr[0] + ' de ' + pr[1] + ' tarefas feitas', style: 'font-size:14px;color:var(--suave)' }),
+      el('button', { class: 'btn cheio', text: 'Continuar meu plano', onclick: function () { ir('plano/' + ativo.id); } })]));
+  } else {
+    L.push(el('div', { class: 'ficha' }, [el('p', { text: 'Você ainda não começou um plano. Abra o seu Mapa e escolha uma renda para testar por 30 dias.' }),
+      el('button', { class: 'btn cheio', text: 'Escolher uma renda', onclick: function () { ir('mapa'); } })]));
+  }
+  return { aba: -1, nos: L };
+}
+
+/* ---------------------------------------------------------- rotas */
+var ABAS = [['Seu jeito', 'var(--aba1)'], ['O que sabe', 'var(--aba2)'], ['Sua vida', 'var(--aba3)'], ['O que quer', 'var(--aba4)'], ['Seu Mapa', 'var(--aba5)']];
+function desenhar() {
+  var rota = (location.hash || '#painel').slice(1);
+  var t = rota === 'diagnostico' ? telaDiagnostico() : rota === 'mapa' ? telaMapa() : rota.indexOf('plano/') === 0 ? telaPlano(rota.slice(6)) : telaPainel();
+  var pag = document.getElementById('pagina');
+  pag.innerHTML = '';
+  t.nos.forEach(function (n) { pag.appendChild(n); });
+  var abas = document.getElementById('abas'); abas.innerHTML = '';
+  ABAS.forEach(function (a, n) { abas.appendChild(el('div', { class: 'aba' + (n === t.aba ? ' ativa' : ''), style: 'background:' + a[1], text: a[0] })); });
+  document.getElementById('m-painel').className = rota === 'painel' ? 'ativo' : '';
+  document.getElementById('m-mapa').className = rota === 'mapa' ? 'ativo' : '';
+}
+window.addEventListener('hashchange', function () { desenhar(); scrollTo(0, 0); });
+desenhar();
+</script>
+</body>
+</html>

@@ -45,7 +45,7 @@ OPCOES = {
     17: 'Organizar pessoas: combinar quem faz o quê (família, igreja, escola)',
     18: 'Indicar ou vender algo e a pessoa comprar',
     19: 'Garimpar achados e perceber oportunidades',
-    20: 'Testar ideias novas e aprender coisas novas sozinho',
+    20: 'Testar ideias novas e aprender coisas novas por conta própria',
 }
 
 APARELHO = ('celular', 'computador')

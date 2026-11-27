@@ -35,6 +35,9 @@ P_SEM_EVID = -1      # serviço sem evidência de contratação
 
 MAX_FAMILIA_PRIORITARIAS = 2
 
+# As 20 opções em forma curta, para explicar o porquê de cada renda com as palavras da pessoa.
+OPCOES_CURTAS = {o: (lambda s: s[0].lower() + s[1:])(t.split(' (')[0].split(':')[0]) for o, t in B.OPCOES.items()}
+
 
 def _carregar():
     lib = json.load(open(os.path.join(AQUI, 'biblioteca_pago.json'), encoding='utf-8'))
@@ -110,7 +113,15 @@ def montar_mapa(resp, perfis):
         if r['remuneracao'] == 'por trabalho' and not r['demand_evidence']['contratacao']:
             s += P_SEM_EVID
         sinais = len(facil) + len(pedem) + dinheiro   # sinais vindos das respostas, não do perfil
-        item = dict(id=rid, titulo=r['title'], pontos=s, sinais=sinais, facil=bool(facil), dinheiro=dinheiro,
+        motivos = []
+        if dinheiro:
+            motivos.append('você já ganhou dinheiro com ' + ', '.join(B.Q4[o][0][0].lower() + B.Q4[o][0][1:] for o in sorted(exigidas & q5)))
+        if facil:
+            motivos.append('você faz com facilidade: ' + '; '.join(OPCOES_CURTAS[o] for o in sorted(facil)))
+        if pedem:
+            motivos.append('as pessoas te pedem ajuda para ' + '; '.join(OPCOES_CURTAS[o] for o in sorted(pedem)))
+        motivos = motivos[:2]   # na tela, no máximo dois motivos, para a nota não ficar longa
+        item = dict(id=rid, titulo=r['title'], pontos=s, motivos=motivos, sinais=sinais, facil=bool(facil), dinheiro=dinheiro,
                     familia=r['opportunity_family'], comissao=r['remuneracao'] == 'comissão',
                     aprender=bool(aprender), cansa=bool(cansa), mais_horas=mais_horas, avisos=avisos)
         (bonus if r['modalidade'] == 'presencial' else online).append(item)

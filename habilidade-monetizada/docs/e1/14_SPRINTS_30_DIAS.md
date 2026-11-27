@@ -64,4 +64,3 @@ Outros dois vêm da biblioteca:
 
 - Metas do mês seguinte para quem escolhe "continuar".
 - Critérios de conclusão do plano e acompanhamento (Doc 11 §19).
-- Atualização periódica das referências de preço.

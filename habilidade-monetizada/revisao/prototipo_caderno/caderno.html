@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meu caderno — Mapa de Habilidades Monetizáveis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Outfit:wght@400;500;600&family=Caveat:wght@500;700&display=swap">
+<style>
+/* Protótipo visual do produto pago em formato de caderno.
+   Identidade do Habilidade Monetizada: azul profundo, limão, osso e sálvia. */
+:root {
+  --azul: #171c63; --limao: #cff033; --osso: #f2f1ea; --salvia: #dee3c4;
+  --papel: #fbfaf5; --pauta: #d9dcec; --margem: #f1a7a1; --texto: #171c63; --suave: #5c6489; --caneta: #3a49c4;
+  --aba1: #cff033; --aba2: #b9d7f2; --aba3: #f6c8a8; --aba4: #d9c6f0; --aba5: #dee3c4;
+  --display: 'Archivo', 'Arial Black', sans-serif; --corpo: 'Outfit', system-ui, sans-serif; --mao: 'Caveat', cursive;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--azul); color: var(--texto); font: 17px/1.55 var(--corpo); min-height: 100vh; }
+.topo { max-width: 760px; margin: 0 auto; padding: 18px 16px 0; display: flex; justify-content: space-between; align-items: center; color: var(--osso); }
+.logo { font: 800 15px/1.05 var(--display); letter-spacing: -.02em; }
+.logo span { background: var(--limao); color: var(--azul); padding: 0 3px; }
+.menu a { color: var(--osso); font: 600 12px var(--corpo); letter-spacing: .12em; text-transform: uppercase; margin-left: 18px; text-decoration: none; }
+.menu a.ativo { color: var(--limao); }
+.mesa { max-width: 760px; margin: 0 auto; padding: 20px 16px 60px; }
+
+.caderno { position: relative; display: flex; }
+.abas { position: absolute; right: -14px; top: 40px; display: flex; flex-direction: column; gap: 6px; }
+.aba { width: 46px; padding: 10px 0 10px 18px; border-radius: 0 8px 8px 0; font: 700 11px/1 var(--corpo); writing-mode: vertical-rl;
+       letter-spacing: .08em; text-transform: uppercase; color: var(--azul); opacity: .55; }
+.aba.ativa { opacity: 1; transform: translateX(6px); }
+.espiral { width: 34px; flex: 0 0 34px; background: var(--osso); border-radius: 10px 0 0 10px; position: relative; z-index: 2;
+           background-image: radial-gradient(circle at 17px 14px, var(--azul) 0 5px, transparent 6px); background-size: 34px 30px; }
+.pagina { position: relative; z-index: 1; flex: 1; min-height: 620px; background-color: var(--papel); border-radius: 0 10px 10px 0;
+          padding: 34px 30px 96px 54px; box-shadow: 0 18px 40px rgba(0,0,0,.35);
+          background-image: linear-gradient(90deg, transparent 38px, var(--margem) 38px, var(--margem) 40px, transparent 40px),
+                            repeating-linear-gradient(transparent 0 31px, var(--pauta) 31px 32px);
+          background-position: 0 0, 0 14px; }
+.rodape { position: absolute; bottom: 22px; left: 54px; right: 30px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.numero { font: 600 22px var(--mao); color: var(--suave); }
+
+.capitulo { font: 700 12px var(--corpo); letter-spacing: .12em; text-transform: uppercase; color: var(--suave); margin: 0 0 8px; }
+h1, h2 { font-family: var(--display); letter-spacing: -.02em; line-height: 1.08; margin: 0 0 14px; }
+h1 { font-size: clamp(2rem, 7vw, 3rem); }
+h2 { font-size: clamp(1.45rem, 5vw, 2rem); }
+h3 { font: 800 1.08rem/1.25 var(--display); margin: 2px 0 6px; }
+.dica { font: 600 24px/1.2 var(--mao); color: var(--caneta); margin: 4px 0 18px; }
+.marca { background: linear-gradient(transparent 55%, var(--limao) 55%); }
+p { margin: 0 0 14px; }
+
+.opcoes { display: grid; gap: 8px; margin-top: 8px; }
+.opcao { display: flex; gap: 12px; align-items: flex-start; padding: 8px 10px; border-radius: 8px; cursor: pointer; background: rgba(255,255,255,.6); }
+.caixa { flex: 0 0 22px; height: 22px; border: 2px solid var(--azul); border-radius: 4px; margin-top: 2px; display: grid; place-items: center;
+         transform: rotate(-2deg); font: 700 22px/1 var(--mao); }
+.opcao.radio .caixa { border-radius: 50%; }
+.opcao.marcada { background: rgba(207,240,51,.45); }
+.opcao.marcada .caixa::after, .tarefa.feita .caixa::after { content: '✓'; color: var(--azul); }
+.bloco-titulo { font: 700 23px var(--mao); margin: 18px 0 4px; color: var(--suave); }
+
+.btn { font: 600 16px var(--corpo); border: 2px solid var(--azul); border-radius: 8px; padding: 11px 18px; cursor: pointer; background: var(--azul); color: var(--limao); text-align: center; }
+.btn.vazado { background: rgba(255,255,255,.7); color: var(--azul); }
+.btn.cheio { display: block; width: 100%; margin-top: 10px; }
+.btn:disabled { opacity: .35; cursor: default; }
+.botoes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+
+/* notas do Mapa */
+.nota { position: relative; background: #fff; border: 2px solid var(--azul); border-radius: 6px; padding: 18px 16px 14px; margin: 22px 0;
+        box-shadow: 4px 4px 0 var(--limao); }
+.nota:nth-of-type(odd) { transform: rotate(-.35deg); }
+.nota:nth-of-type(even) { transform: rotate(.4deg); }
+.fita { position: absolute; top: -12px; left: 50%; width: 86px; height: 22px; margin-left: -43px; background: rgba(207,240,51,.75); transform: rotate(-3deg); }
+.num { font: 700 28px/1 var(--mao); color: var(--caneta); float: right; margin-left: 8px; }
+.porque { font: 600 20px/1.25 var(--mao); color: var(--caneta); margin: 8px 0; }
+.porque li { margin-bottom: 2px; }
+.cond { font-size: 14px; background: var(--salvia); border-radius: 6px; padding: 6px 10px; margin-top: 8px; }
+.aviso { font: 600 19px/1.25 var(--mao); color: #b0471c; margin-top: 6px; }
+.lista-simples { padding-left: 0; list-style: none; margin: 0; }
+.lista-simples li { padding: 6px 0 6px 26px; position: relative; border-bottom: 1px dashed var(--pauta); }
+.lista-simples li::before { content: '→'; position: absolute; left: 0; font: 700 20px var(--mao); }
+.recado { border-left: 5px solid var(--limao); padding: 8px 12px; background: rgba(255,255,255,.75); font-size: 15px; }
+.linha-forte { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px dashed var(--pauta); }
+.linha-forte button { flex: 0 0 auto; }
+
+/* carimbo e etiquetas do painel */
+.etiqueta { display: inline-block; font: 700 11px var(--corpo); letter-spacing: .12em; text-transform: uppercase; background: var(--azul); color: var(--limao); padding: 7px 12px; border-radius: 6px 6px 0 0; }
+.ficha { background: #fff; border: 2px solid var(--azul); border-radius: 0 8px 8px 8px; padding: 18px; position: relative; margin-bottom: 26px; }
+.carimbo { position: absolute; top: -26px; right: -10px; width: 92px; height: 92px; border: 3px solid var(--caneta); border-radius: 50%;
+           display: grid; place-items: center; text-align: center; font: 700 15px/1.05 var(--mao); color: var(--caneta); transform: rotate(-12deg); background: rgba(251,250,245,.85); }
+.pilulas span { display: inline-block; font-size: 14px; background: var(--salvia); border-radius: 99px; padding: 5px 12px; margin: 0 6px 6px 0; }
+.barra { height: 12px; border: 2px solid var(--azul); border-radius: 99px; overflow: hidden; margin: 8px 0 4px; background: #fff; }
+.barra div { height: 100%; background: var(--limao); }
+
+/* plano */
+.etapa { margin: 22px 0 6px; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.etapa h3 { margin: 0; }
+.etapa .dias { font: 700 22px var(--mao); color: var(--caneta); }
+.tarefa { display: flex; gap: 10px; padding: 6px 0; cursor: pointer; }
+.tarefa .caixa { margin-top: 3px; }
+.tarefa.feita span:last-child { text-decoration: line-through; text-decoration-color: rgba(23,28,99,.4); color: var(--suave); }
+
+@media (max-width: 560px) {
+  .mesa { padding: 14px 10px 40px; }
+  .espiral { width: 22px; flex-basis: 22px; background-size: 22px 26px; background-image: radial-gradient(circle at 11px 12px, var(--azul) 0 4px, transparent 5px); }
+  .pagina { padding: 26px 16px 96px 30px; background-image: linear-gradient(90deg, transparent 20px, var(--margem) 20px, var(--margem) 22px, transparent 22px),
+            repeating-linear-gradient(transparent 0 31px, var(--pauta) 31px 32px); }
+  .rodape { left: 30px; right: 16px; }
+  .abas { display: none; }
+  .botoes { grid-template-columns: 1fr; }
+  .carimbo { width: 74px; height: 74px; font-size: 13px; right: -6px; }
+  .linha-forte { flex-direction: column; align-items: flex-start; }
+}
+
+/* PDF: imprime só o conteúdo, em papel branco */
+@media print {
+  body { background: #fff; }
+  .topo, .espiral, .abas, .rodape, .btn, .so-tela { display: none !important; }
+  .mesa { padding: 0; max-width: none; }
+  .pagina { box-shadow: none; background: #fff; padding: 0; min-height: 0; }
+  .nota { transform: none !important; box-shadow: none; break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<header class="topo">
+  <div class="logo"><span>habilidade</span><br><span>monetizada</span></div>
+  <nav class="menu"><a href="#painel" id="m-painel">Painel</a><a href="#mapa" id="m-mapa">Meu Mapa</a></nav>
+</header>
+<div class="mesa">
+  <div class="caderno">
+    <div class="espiral" aria-hidden="true"></div>
+    <article class="pagina" id="pagina" aria-live="polite"></article>
+    <nav class="abas" id="abas" aria-hidden="true"></nav>
+  </div>
+</div>
+
+<script>
+var D = {"nome": "Ana", "feito_em": "27/11/2026", "anterior_em": "12/11/2026", "opcoes": {"1": "Organizar informações, arquivos ou documentos", "2": "Pesquisar algo e trazer as melhores opções", "3": "Planejar algo do começo ao fim (viagem, festa, rotina da casa)", "4": "Controlar contas, gastos e orçamento", "5": "Escrever bem: mensagens, textos, currículos", "6": "Explicar coisas de um jeito fácil de entender", "7": "Responder mensagens e atender pessoas com paciência", "8": "Falar bem em vídeo ou áudio", "9": "Deixar algo bonito: arte, convite, post", "10": "Criar algo personalizado (tema de festa, presente, lembrança)", "11": "Editar fotos ou vídeos, no celular ou no computador", "12": "Cuidar de redes sociais: pensar no que postar e publicar", "13": "Resolver problemas de celular, computador ou aplicativos", "14": "Descobrir por que algo deu errado", "15": "Colocar tarefas e prazos em dia, sem deixar nada esquecido", "16": "Fazer trabalho repetitivo com capricho (cadastrar, digitar, conferir)", "17": "Organizar pessoas: combinar quem faz o quê (família, igreja, escola)", "18": "Indicar ou vender algo e a pessoa comprar", "19": "Garimpar achados e perceber oportunidades", "20": "Testar ideias novas e aprender coisas novas por conta própria"}, "q4": {"1": ["Criar artes ou apresentações no Canva, PowerPoint ou Google Slides", true], "2": ["Editar vídeos no CapCut ou outro editor", true], "3": ["Editar fotos: remover fundo, clarear, recuperar fotos antigas", true], "4": ["Editar áudio: cortar e tirar ruído", false], "5": ["Montar uma página em ferramentas prontas (Wix, Google Sites)", false], "6": ["Escrever e formatar textos no Word ou Google Docs", true], "7": ["Gramática e normas da ABNT", false], "8": ["Fazer contas automáticas em planilha (somar, calcular porcentagem) no Excel ou no Google Planilhas", false], "9": ["Agenda, e-mail e planilhas simples do Google", true], "10": ["Montar formulários ou sistemas que organizam tudo sozinhos (Google Forms, Notion, Zapier)", false], "11": ["Criar posts, stories ou vídeos para o Instagram ou o TikTok toda semana", true], "12": ["Usar o WhatsApp Business: catálogo de produtos, mensagens automáticas, etiquetas", true], "13": ["Vender pela internet em sites como Shopee, Mercado Livre ou Enjoei", false], "14": ["Criar anúncios pagos no Instagram ou no Facebook", false], "15": ["Cadastrar um negócio no Google para aparecer no mapa e na busca", true], "16": ["Usar sites de venda de cursos, como Hotmart ou Kiwify", true], "17": ["Criar e conduzir reuniões no Zoom ou no Google Meet", true], "18": ["LinkedIn", false], "19": ["Falar outro idioma a ponto de conversar sem travar", false], "20": ["Já ensinei alguém a fazer algo que sei muito bem (matéria da escola, música, receita, artesanato)", false], "21": ["Combinar roupas e cores", false], "22": ["Artesanato: crochê, bordado, bijuteria", false], "23": ["Costura", false], "24": ["Pequenos consertos e montagem de móveis", false], "25": ["Configurar celular e computador, passar fotos e arquivos de um para outro e resolver travamentos", false], "26": ["Emitir passagens com milhas", false], "27": ["Já anunciei ou cuidei de um imóvel no Airbnb ou em site parecido", false]}, "mapa": {"aviso": "Quase todas estas rendas pedem que você ofereça seu trabalho para quem ainda não conhece. O plano de 30 dias mostra como fazer isso passo a passo.", "prioritarias": [{"id": "RE090", "titulo": "Montagem de álbum digital", "entrega": "Álbum organizado e diagramado com fotos do cliente, pronto para visualizar ou mandar imprimir.", "condicao": "Essa possibilidade faz mais sentido se você já sabe usar uma ferramenta de design ou de diagramação.", "pedido": "Tenho fotos do primeiro ano do meu filho; queria transformá-las em um álbum.", "avisos": [], "motivos": ["você já ganhou dinheiro com criar artes ou apresentações no Canva, PowerPoint ou Google Slides", "você faz com facilidade: deixar algo bonito; criar algo personalizado"], "plano": {"opportunity_id": "RE090", "titulo": "Montagem de álbum digital", "modelo": "Serviço avulso", "etapas": [{"nome": "Preparar", "dias": "1–5", "tarefas": ["Veja 10 pessoas que já oferecem este serviço e anote o que você gostou e quanto cobram.", "Escolha por onde começar: um tipo de álbum, como primeiro ano do bebê ou viagem.", "Defina o que você não faz neste teste: Fotos fornecidas pelo cliente; álbum digital, sem impressão."]}, {"nome": "Montar a oferta", "dias": "6–10", "tarefas": ["Defina o pacote: álbum digital de até 30 páginas com fotos organizadas e textos curtos.", "Defina o seu preço. Faça sua própria pesquisa: veja quanto 10 pessoas que oferecem isso cobram e anote o menor e o maior valor. Anote também quantas horas leva cada entrega, para conferir se o valor paga o seu tempo. Como você já fez isso por dinheiro, use o que você já cobra como base e compare com a sua pesquisa: se estiver bem abaixo, este é um bom momento para ajustar.", "Escreva a lista do que o cliente precisa te mandar para você começar."]}, {"nome": "Provar que sabe", "dias": "11–15", "tarefas": ["Crie 1 álbum de exemplo com 10 páginas, com fotos suas ou com autorização.", "Junte as amostras num lugar fácil de mostrar: destaque do Instagram, álbum do WhatsApp ou uma pasta com link."]}, {"nome": "Mostrar para o mundo", "dias": "16–23", "tarefas": ["Comece pelas pessoas que você já conhece: é mais fácil, e conhecidos indicam para outros.", "Mande a mensagem pronta para 5 pessoas (mães, casais e famílias conhecidas): \"Estou montando álbuns digitais com as fotos que estão perdidas no celular. Quer transformar as suas em um álbum de verdade?\"", "Publique as amostras em famílias, fotógrafos, indicação.", "Responda todo mundo que perguntar, mesmo quem não fechar."]}, {"nome": "Primeira validação", "dias": "24–30", "tarefas": ["Faça a primeira entrega. Se ainda não houver venda, faça uma pelo preço de amigo, em troca de um depoimento.", "Anote quanto tempo levou e o que o cliente achou."]}], "avaliacao": ["Alguém se interessou?", "Quanto tempo levou cada entrega (ou cada peça)?", "Você gostou de fazer?", "Pediram de novo ou indicaram você?"], "saidas": ["Continuar, com metas para o próximo mês", "Ajustar (público, pacote ou preço) e repetir", "Trocar por outra renda do seu Mapa"], "medida_de_sucesso": "Amostras feitas, ofertas enviadas e respostas recebidas. A primeira venda é o objetivo, não a condição: sem venda, você sai com informação para ajustar."}}, {"id": "PG013", "titulo": "Arrumação de perfil do Instagram para negócios", "entrega": "Reorganizar o perfil de um negócio: bio, foto, destaques com capas, link de contato e posts fixados, num serviço único.", "condicao": "Essa possibilidade faz mais sentido se você entende como um perfil bonito e claro funciona e sabe criar capas no Canva.", "pedido": "Meu Instagram está feio e ninguém entende o que eu vendo.", "avisos": [], "motivos": ["você já ganhou dinheiro com criar artes ou apresentações no Canva, PowerPoint ou Google Slides", "você faz com facilidade: deixar algo bonito; cuidar de redes sociais"], "plano": {"opportunity_id": "PG013", "titulo": "Arrumação de perfil do Instagram para negócios", "modelo": "Serviço avulso", "etapas": [{"nome": "Preparar", "dias": "1–5", "tarefas": ["Veja 10 pessoas que já oferecem este serviço e anote o que você gostou e quanto cobram.", "Escolha por onde começar: um tipo de negócio, como salão ou loja de bairro.", "Defina o que você não faz neste teste: Serviço único com entregáveis listados; acompanhamento mensal é outro serviço."]}, {"nome": "Montar a oferta", "dias": "6–10", "tarefas": ["Defina o pacote: revisão de bio, foto, capas de destaques e posts fixados, em até 3 dias.", "Defina o seu preço. Faça sua própria pesquisa: veja quanto 10 pessoas que oferecem isso cobram e anote o menor e o maior valor. Anote também quantas horas leva cada entrega, para conferir se o valor paga o seu tempo. Como você já fez isso por dinheiro, use o que você já cobra como base e compare com a sua pesquisa: se estiver bem abaixo, este é um bom momento para ajustar.", "Escreva a lista do que o cliente precisa te mandar para você começar."]}, {"nome": "Provar que sabe", "dias": "11–15", "tarefas": ["Crie 1 perfil de exemplo reorganizado, com antes e depois.", "Junte as amostras num lugar fácil de mostrar: destaque do Instagram, álbum do WhatsApp ou uma pasta com link."]}, {"nome": "Mostrar para o mundo", "dias": "16–23", "tarefas": ["Comece pelas pessoas que você já conhece: é mais fácil, e conhecidos indicam para outros.", "Mande a mensagem pronta para 5 pessoas (negócios do bairro com perfil bagunçado): \"Estou reorganizando perfis do Instagram de negócios: bio, destaques e posts fixados. Quer ver como o seu ficaria?\"", "Publique as amostras em instagram, Workana, negócios do bairro.", "Responda todo mundo que perguntar, mesmo quem não fechar."]}, {"nome": "Primeira validação", "dias": "24–30", "tarefas": ["Faça a primeira entrega. Se ainda não houver venda, faça uma pelo preço de amigo, em troca de um depoimento.", "Anote quanto tempo levou e o que o cliente achou."]}], "avaliacao": ["Alguém se interessou?", "Quanto tempo levou cada entrega (ou cada peça)?", "Você gostou de fazer?", "Pediram de novo ou indicaram você?"], "saidas": ["Continuar, com metas para o próximo mês", "Ajustar (público, pacote ou preço) e repetir", "Trocar por outra renda do seu Mapa"], "medida_de_sucesso": "Amostras feitas, ofertas enviadas e respostas recebidas. A primeira venda é o objetivo, não a condição: sem venda, você sai com informação para ajustar."}}, {"id": "RE024", "titulo": "Convites digitais personalizados", "entrega": "Convite digital com nome, data, horário, local e tema, pronto para enviar.", "condicao": "Essa possibilidade faz mais sentido se você já sabe usar uma ferramenta de design, como o Canva.", "pedido": "Quero um convite digital para a festa de 5 anos da minha filha.", "avisos": [], "motivos": ["você já ganhou dinheiro com criar artes ou apresentações no Canva, PowerPoint ou Google Slides", "você faz com facilidade: deixar algo bonito; criar algo personalizado"], "plano": {"opportunity_id": "RE024", "titulo": "Convites digitais personalizados", "modelo": "Serviço avulso", "etapas": [{"nome": "Preparar", "dias": "1–5", "tarefas": ["Veja 10 pessoas que já oferecem este serviço e anote o que você gostou e quanto cobram.", "Escolha por onde começar: um tipo de evento, como aniversário infantil, chá de bebê ou casamento.", "Defina o que você não faz neste teste: Só imagens e fontes com permissão de uso; sem personagens com direitos autorais."]}, {"nome": "Montar a oferta", "dias": "6–10", "tarefas": ["Defina o pacote: 1 convite com até 2 rodadas de ajuste, entregue em até 3 dias.", "Defina o seu preço. Faça sua própria pesquisa: veja quanto 10 pessoas que oferecem isso cobram e anote o menor e o maior valor. Anote também quantas horas leva cada entrega, para conferir se o valor paga o seu tempo. Como você já fez isso por dinheiro, use o que você já cobra como base e compare com a sua pesquisa: se estiver bem abaixo, este é um bom momento para ajustar.", "Escreva a lista do que o cliente precisa te mandar para você começar."]}, {"nome": "Provar que sabe", "dias": "11–15", "tarefas": ["Crie 2 convites de exemplo com nomes inventados, no tema que você escolheu.", "Junte as amostras num lugar fácil de mostrar: destaque do Instagram, álbum do WhatsApp ou uma pasta com link."]}, {"nome": "Mostrar para o mundo", "dias": "16–23", "tarefas": ["Comece pelas pessoas que você já conhece: é mais fácil, e conhecidos indicam para outros.", "Mande a mensagem pronta para 5 pessoas (conhecidos que têm filhos pequenos ou festas marcadas): \"Estou fazendo convites digitais personalizados. Se você tem festa chegando, me chama que te mostro os modelos.\"", "Publique as amostras em grupos de festas, redes sociais, marketplaces digitais, indicação.", "Responda todo mundo que perguntar, mesmo quem não fechar."]}, {"nome": "Primeira validação", "dias": "24–30", "tarefas": ["Faça a primeira entrega. Se ainda não houver venda, faça uma pelo preço de amigo, em troca de um depoimento.", "Anote quanto tempo levou e o que o cliente achou."]}], "avaliacao": ["Alguém se interessou?", "Quanto tempo levou cada entrega (ou cada peça)?", "Você gostou de fazer?", "Pediram de novo ou indicaram você?"], "saidas": ["Continuar, com metas para o próximo mês", "Ajustar (público, pacote ou preço) e repetir", "Trocar por outra renda do seu Mapa"], "medida_de_sucesso": "Amostras feitas, ofertas enviadas e respostas recebidas. A primeira venda é o objetivo, não a condição: sem venda, você sai com informação para ajustar."}}, {"id": "RE025", "titulo": "Logo básico para negócio iniciante", "entrega": "Logo simples e pacote visual inicial de escopo fechado, sem projeto de branding completo.", "condicao": "Essa possibilidade faz mais sentido se você já tem prática com design e uma ferramenta como Canva ou Illustrator.", "pedido": "Estou vendendo bolos e quero um logo simples para divulgação.", "avisos": [], "motivos": ["você já ganhou dinheiro com criar artes ou apresentações no Canva, PowerPoint ou Google Slides", "você faz com facilidade: deixar algo bonito; criar algo personalizado"], "plano": {"opportunity_id": "RE025", "titulo": "Logo básico para negócio iniciante", "modelo": "Serviço avulso", "etapas": [{"nome": "Preparar", "dias": "1–5", "tarefas": ["Veja 10 pessoas que já oferecem este serviço e anote o que você gostou e quanto cobram.", "Escolha por onde começar: um tipo de negócio, como confeitaria, salão ou loja de roupas.", "Defina o que você não faz neste teste: Logo simples, sem registro de marca nem manual de identidade completo."]}, {"nome": "Montar a oferta", "dias": "6–10", "tarefas": ["Defina o pacote: 2 opções de logo, 1 rodada de ajuste e os arquivos para usar no Instagram e no WhatsApp.", "Defina o seu preço. Faça sua própria pesquisa: veja quanto 10 pessoas que oferecem isso cobram e anote o menor e o maior valor. Anote também quantas horas leva cada entrega, para conferir se o valor paga o seu tempo. Como você já fez isso por dinheiro, use o que você já cobra como base e compare com a sua pesquisa: se estiver bem abaixo, este é um bom momento para ajustar.", "Escreva a lista do que o cliente precisa te mandar para você começar."]}, {"nome": "Provar que sabe", "dias": "11–15", "tarefas": ["Crie 2 logos de exemplo para negócios inventados, com cores e fontes.", "Junte as amostras num lugar fácil de mostrar: destaque do Instagram, álbum do WhatsApp ou uma pasta com link."]}, {"nome": "Mostrar para o mundo", "dias": "16–23", "tarefas": ["Comece pelas pessoas que você já conhece: é mais fácil, e conhecidos indicam para outros.", "Mande a mensagem pronta para 5 pessoas (conhecidos que estão começando um negócio): \"Estou criando logos simples para quem está começando um negócio. Se o seu ainda não tem marca, posso fazer a sua.\"", "Publique as amostras em microempreendedores, indicação, plataformas de serviços.", "Responda todo mundo que perguntar, mesmo quem não fechar."]}, {"nome": "Primeira validação", "dias": "24–30", "tarefas": ["Faça a primeira entrega. Se ainda não houver venda, faça uma pelo preço de amigo, em troca de um depoimento.", "Anote quanto tempo levou e o que o cliente achou."]}], "avaliacao": ["Alguém se interessou?", "Quanto tempo levou cada entrega (ou cada peça)?", "Você gostou de fazer?", "Pediram de novo ou indicaram você?"], "saidas": ["Continuar, com metas para o próximo mês", "Ajustar (público, pacote ou preço) e repetir", "Trocar por outra renda do seu Mapa"], "medida_de_sucesso": "Amostras feitas, ofertas enviadas e respostas recebidas. A primeira venda é o objetivo, não a condição: sem venda, você sai com informação para ajustar."}}, {"id": "RE087", "titulo": "Kit digital personalizado para festas", "entrega": "Conjunto coordenado de convite, tags, etiquetas, toppers e peças digitais para imprimir.", "condicao": "Essa possibilidade faz mais sentido se você já sabe usar uma ferramenta de design e preparar arquivos para impressão.", "pedido": "Quero um kit completo com o mesmo tema do convite.", "avisos": [], "motivos": ["você já ganhou dinheiro com criar artes ou apresentações no Canva, PowerPoint ou Google Slides", "você faz com facilidade: deixar algo bonito; criar algo personalizado"], "plano": {"opportunity_id": "RE087", "titulo": "Kit digital personalizado para festas", "modelo": "Serviço avulso", "etapas": [{"nome": "Preparar", "dias": "1–5", "tarefas": ["Veja 10 pessoas que já oferecem este serviço e anote o que você gostou e quanto cobram.", "Escolha por onde começar: um tema de festa infantil que está em alta.", "Defina o que você não faz neste teste: Só imagens e fontes com permissão de uso; sem personagens com direitos autorais."]}, {"nome": "Montar a oferta", "dias": "6–10", "tarefas": ["Defina o pacote: kit com 4 peças personalizadas, com 1 rodada de ajuste, em arquivo para imprimir.", "Defina o seu preço. Faça sua própria pesquisa: veja quanto 10 pessoas que oferecem isso cobram e anote o menor e o maior valor. Anote também quantas horas leva cada entrega, para conferir se o valor paga o seu tempo. Como você já fez isso por dinheiro, use o que você já cobra como base e compare com a sua pesquisa: se estiver bem abaixo, este é um bom momento para ajustar.", "Escreva a lista do que o cliente precisa te mandar para você começar."]}, {"nome": "Provar que sabe", "dias": "11–15", "tarefas": ["Crie 1 kit de exemplo com convite, tag e topo de bolo, com nome inventado.", "Junte as amostras num lugar fácil de mostrar: destaque do Instagram, álbum do WhatsApp ou uma pasta com link."]}, {"nome": "Mostrar para o mundo", "dias": "16–23", "tarefas": ["Comece pelas pessoas que você já conhece: é mais fácil, e conhecidos indicam para outros.", "Mande a mensagem pronta para 5 pessoas (conhecidos com festas infantis marcadas): \"Estou fazendo kits de festa personalizados: convite, tags e topo de bolo com o nome da criança. Quer ver os temas?\"", "Publique as amostras em redes sociais, grupos de festas, marketplaces digitais.", "Responda todo mundo que perguntar, mesmo quem não fechar."]}, {"nome": "Primeira validação", "dias": "24–30", "tarefas": ["Faça a primeira entrega. Se ainda não houver venda, faça uma pelo preço de amigo, em troca de um depoimento.", "Anote quanto tempo levou e o que o cliente achou."]}], "avaliacao": ["Alguém se interessou?", "Quanto tempo levou cada entrega (ou cada peça)?", "Você gostou de fazer?", "Pediram de novo ou indicaram você?"], "saidas": ["Continuar, com metas para o próximo mês", "Ajustar (público, pacote ou preço) e repetir", "Trocar por outra renda do seu Mapa"], "medida_de_sucesso": "Amostras feitas, ofertas enviadas e respostas recebidas. A primeira venda é o objetivo, não a condição: sem venda, você sai com informação para ajustar."}}], "fortes": [{"id": "RE092", "titulo": "Kit de festa imprimível para vender", "entrega": "Kit digital padronizado para uma ocasião, com peças coordenadas para editar ou imprimir.", "condicao": "Essa possibilidade faz mais sentido se você já sabe usar uma ferramenta de design e tem disposição para divulgar um produto digital.", "pedido": "Quero um kit pronto de dinossauros para imprimir.", "avisos": [], "motivos": ["você já ganhou dinheiro com criar artes ou apresentações no Canva, PowerPoint ou Google Slides", "você faz com facilidade: deixar algo bonito; criar algo personalizado"], "plano": {"opportunity_id": "RE092", "titulo": "Kit de festa imprimível para vender", "modelo": "Produto digital para vender", "etapas": [{"nome": "Preparar", "dias": "1–5", "tarefas": ["Veja 10 produtos parecidos à venda e anote o formato, o preço e o que os compradores comentam.", "Escolha o tema do primeiro produto: um tema de festa infantil que está em alta.", "Defina o que você não faz: Só imagens e fontes com permissão de uso; sem personagens com direitos autorais."]}, {"nome": "Montar a oferta", "dias": "6–10", "tarefas": ["Defina o produto mínimo: kit imprimível com 8 a 10 peças, vendido como arquivo para baixar.", "Defina o seu preço. Faça sua própria pesquisa: veja quanto 10 pessoas que oferecem isso cobram e anote o menor e o maior valor. Anote também quantas horas leva cada entrega, para conferir se o valor paga o seu tempo. Como você já fez isso por dinheiro, use o que você já cobra como base e compare com a sua pesquisa: se estiver bem abaixo, este é um bom momento para ajustar.", "Escolha onde vender: plataformas de produtos digitais, Pinterest, redes sociais."]}, {"nome": "Provar que sabe", "dias": "11–15", "tarefas": ["Crie 1 kit completo de exemplo para imprimir e 2 fotos dele montado.", "Peça para 3 conhecidos usarem e dizerem o que não ficou claro."]}, {"nome": "Mostrar para o mundo", "dias": "16–23", "tarefas": ["Comece pelas pessoas que você já conhece: é mais fácil, e conhecidos indicam para outros.", "Publique o produto e uma amostra gratuita em plataformas de produtos digitais, Pinterest, redes sociais.", "Mande a mensagem pronta para 5 pessoas (mães e grupos de festa): \"Criei um kit de festa [tema] pronto para imprimir em casa. Quer ver as peças?\"", "Poste três vezes, de jeitos diferentes, mostrando o produto sendo usado."]}, {"nome": "Primeira validação", "dias": "24–30", "tarefas": ["Registre quantas pessoas viram, perguntaram e compraram.", "Ajuste a descrição ou o preço com o que você ouviu."]}], "avaliacao": ["Alguém se interessou?", "Quanto tempo levou cada entrega (ou cada peça)?", "Você gostou de fazer?", "Pediram de novo ou indicaram você?"], "saidas": ["Continuar, com metas para o próximo mês", "Ajustar (público, pacote ou preço) e repetir", "Trocar por outra renda do seu Mapa"], "medida_de_sucesso": "Amostras feitas, ofertas enviadas e respostas recebidas. A primeira venda é o objetivo, não a condição: sem venda, você sai com informação para ajustar."}}, {"id": "RE031", "titulo": "Cardápios digitais", "entrega": "Cardápio visualmente claro a partir de produtos e preços fornecidos, pronto para compartilhar.", "condicao": "Essa possibilidade faz mais sentido se você já sabe usar uma ferramenta de design, como o Canva.", "pedido": "Tenho produtos e preços; preciso de um cardápio fácil de mandar aos clientes.", "avisos": [], "motivos": ["você já ganhou dinheiro com criar artes ou apresentações no Canva, PowerPoint ou Google Slides", "você faz com facilidade: deixar algo bonito"], "plano": {"opportunity_id": "RE031", "titulo": "Cardápios digitais", "modelo": "Serviço avulso", "etapas": [{"nome": "Preparar", "dias": "1–5", "tarefas": ["Veja 10 pessoas que já oferecem este serviço e anote o que você gostou e quanto cobram.", "Escolha por onde começar: um tipo de negócio, como lanchonete, confeitaria ou marmitaria.", "Defina o que você não faz neste teste: Preços e itens fornecidos pelo cliente; o cliente confere antes de publicar."]}, {"nome": "Montar a oferta", "dias": "6–10", "tarefas": ["Defina o pacote: cardápio de 1 a 2 páginas para WhatsApp e Instagram, com 1 rodada de ajuste.", "Defina o seu preço. Faça sua própria pesquisa: veja quanto 10 pessoas que oferecem isso cobram e anote o menor e o maior valor. Anote também quantas horas leva cada entrega, para conferir se o valor paga o seu tempo. Como você já fez isso por dinheiro, use o que você já cobra como base e compare com a sua pesquisa: se estiver bem abaixo, este é um bom momento para ajustar.", "Escreva a lista do que o cliente precisa te mandar para você começar."]}, {"nome": "Provar que sabe", "dias": "11–15", "tarefas": ["Crie 2 cardápios de exemplo para negócios inventados.", "Junte as amostras num lugar fácil de mostrar: destaque do Instagram, álbum do WhatsApp ou uma pasta com link."]}, {"nome": "Mostrar para o mundo", "dias": "16–23", "tarefas": ["Comece pelas pessoas que você já conhece: é mais fácil, e conhecidos indicam para outros.", "Mande a mensagem pronta para 5 pessoas (negócios de comida do seu bairro): \"Estou fazendo cardápios digitais bonitos para mandar no WhatsApp. Se o seu cardápio ainda é foto de papel, posso montar um novo.\"", "Publique as amostras em negócios locais, indicação, redes sociais.", "Responda todo mundo que perguntar, mesmo quem não fechar."]}, {"nome": "Primeira validação", "dias": "24–30", "tarefas": ["Faça a primeira entrega. Se ainda não houver venda, faça uma pelo preço de amigo, em troca de um depoimento.", "Anote quanto tempo levou e o que o cliente achou."]}], "avaliacao": ["Alguém se interessou?", "Quanto tempo levou cada entrega (ou cada peça)?", "Você gostou de fazer?", "Pediram de novo ou indicaram você?"], "saidas": ["Continuar, com metas para o próximo mês", "Ajustar (público, pacote ou preço) e repetir", "Trocar por outra renda do seu Mapa"], "medida_de_sucesso": "Amostras feitas, ofertas enviadas e respostas recebidas. A primeira venda é o objetivo, não a condição: sem venda, você sai com informação para ajustar."}}, {"id": "RE072", "titulo": "Modelos de posts no Canva para vender", "entrega": "Pacotes de modelos de posts ou stories no Canva, para outras pessoas editarem.", "condicao": "Essa possibilidade faz mais sentido se você já cria artes bonitas no Canva.", "pedido": "Procuro modelos de posts prontos para a minha loja de roupas.", "avisos": [], "motivos": ["você já ganhou dinheiro com criar artes ou apresentações no Canva, PowerPoint ou Google Slides", "você faz com facilidade: deixar algo bonito; cuidar de redes sociais"], "plano": {"opportunity_id": "RE072", "titulo": "Modelos de posts no Canva para vender", "modelo": "Produto digital para vender", "etapas": [{"nome": "Preparar", "dias": "1–5", "tarefas": ["Veja 10 produtos parecidos à venda e anote o formato, o preço e o que os compradores comentam.", "Escolha o tema do primeiro produto: um nicho, como lojas de roupa ou confeitarias.", "Defina o que você não faz: Respeitar as regras de licença do Canva para modelos vendidos."]}, {"nome": "Montar a oferta", "dias": "6–10", "tarefas": ["Defina o produto mínimo: pacote de 10 a 20 modelos editáveis no Canva, vendido como link.", "Defina o seu preço. Faça sua própria pesquisa: veja quanto 10 pessoas que oferecem isso cobram e anote o menor e o maior valor. Anote também quantas horas leva cada entrega, para conferir se o valor paga o seu tempo. Como você já fez isso por dinheiro, use o que você já cobra como base e compare com a sua pesquisa: se estiver bem abaixo, este é um bom momento para ajustar.", "Escolha onde vender: instagram, Pinterest, Hotmart, lojas de templates."]}, {"nome": "Provar que sabe", "dias": "11–15", "tarefas": ["Crie um pacote de 10 modelos de posts editáveis e 2 prints.", "Peça para 3 conhecidos usarem e dizerem o que não ficou claro."]}, {"nome": "Mostrar para o mundo", "dias": "16–23", "tarefas": ["Comece pelas pessoas que você já conhece: é mais fácil, e conhecidos indicam para outros.", "Publique o produto e uma amostra gratuita em instagram, Pinterest, Hotmart, lojas de templates.", "Mande a mensagem pronta para 5 pessoas (pequenos negócios do nicho escolhido): \"Criei modelos de posts no Canva para [nicho]: é só trocar o texto e postar. Quer ver?\"", "Poste três vezes, de jeitos diferentes, mostrando o produto sendo usado."]}, {"nome": "Primeira validação", "dias": "24–30", "tarefas": ["Registre quantas pessoas viram, perguntaram e compraram.", "Ajuste a descrição ou o preço com o que você ouviu."]}], "avaliacao": ["Alguém se interessou?", "Quanto tempo levou cada entrega (ou cada peça)?", "Você gostou de fazer?", "Pediram de novo ou indicaram você?"], "saidas": ["Continuar, com metas para o próximo mês", "Ajustar (público, pacote ou preço) e repetir", "Trocar por outra renda do seu Mapa"], "medida_de_sucesso": "Amostras feitas, ofertas enviadas e respostas recebidas. A primeira venda é o objetivo, não a condição: sem venda, você sai com informação para ajustar."}}, {"id": "RE029", "titulo": "Capas para vídeos do YouTube", "entrega": "Miniaturas prontas a partir do tema, título, fotos e identidade do canal.", "condicao": "Essa possibilidade faz mais sentido se você já sabe usar uma ferramenta de design, como o Canva.", "pedido": "Gravei um vídeo; preciso de uma capa clara e atraente.", "avisos": [], "motivos": ["você já ganhou dinheiro com criar artes ou apresentações no Canva, PowerPoint ou Google Slides", "você faz com facilidade: deixar algo bonito"], "plano": {"opportunity_id": "RE029", "titulo": "Capas para vídeos do YouTube", "modelo": "Serviço avulso", "etapas": [{"nome": "Preparar", "dias": "1–5", "tarefas": ["Veja 10 pessoas que já oferecem este serviço e anote o que você gostou e quanto cobram.", "Escolha por onde começar: um tipo de canal, como receitas, games ou educação.", "Defina o que você não faz neste teste: Imagens com permissão de uso; sem prometer visualizações."]}, {"nome": "Montar a oferta", "dias": "6–10", "tarefas": ["Defina o pacote: pacote de 4 capas por mês ou capa avulsa, com 1 rodada de ajuste.", "Defina o seu preço. Faça sua própria pesquisa: veja quanto 10 pessoas que oferecem isso cobram e anote o menor e o maior valor. Anote também quantas horas leva cada entrega, para conferir se o valor paga o seu tempo. Como você já fez isso por dinheiro, use o que você já cobra como base e compare com a sua pesquisa: se estiver bem abaixo, este é um bom momento para ajustar.", "Escreva a lista do que o cliente precisa te mandar para você começar."]}, {"nome": "Provar que sabe", "dias": "11–15", "tarefas": ["Crie 2 capas de exemplo para vídeos inventados.", "Junte as amostras num lugar fácil de mostrar: destaque do Instagram, álbum do WhatsApp ou uma pasta com link."]}, {"nome": "Mostrar para o mundo", "dias": "16–23", "tarefas": ["Comece pelas pessoas que você já conhece: é mais fácil, e conhecidos indicam para outros.", "Mande a mensagem pronta para 5 pessoas (criadores pequenos que você acompanha): \"Faço capas para vídeos do YouTube que chamam atenção na busca. Posso te mostrar como ficaria a capa do seu próximo vídeo?\"", "Publique as amostras em criadores, redes sociais, plataformas de serviços.", "Responda todo mundo que perguntar, mesmo quem não fechar."]}, {"nome": "Primeira validação", "dias": "24–30", "tarefas": ["Faça a primeira entrega. Se ainda não houver venda, faça uma pelo preço de amigo, em troca de um depoimento.", "Anote quanto tempo levou e o que o cliente achou."]}], "avaliacao": ["Alguém se interessou?", "Quanto tempo levou cada entrega (ou cada peça)?", "Você gostou de fazer?", "Pediram de novo ou indicaram você?"], "saidas": ["Continuar, com metas para o próximo mês", "Ajustar (público, pacote ou preço) e repetir", "Trocar por outra renda do seu Mapa"], "medida_de_sucesso": "Amostras feitas, ofertas enviadas e respostas recebidas. A primeira venda é o objetivo, não a condição: sem venda, você sai com informação para ajustar."}}, {"id": "RE030", "titulo": "Refazer currículo", "entrega": "Currículo reorganizado, escrito com clareza, em um formato limpo e fácil de ler.", "condicao": "Essa possibilidade faz mais sentido se você já escreve com clareza e sabe usar um editor de documentos.", "pedido": "Meu currículo está desatualizado; quero começar a mandar para vagas.", "avisos": [], "motivos": ["você já ganhou dinheiro com criar artes ou apresentações no Canva, PowerPoint ou Google Slides", "você faz com facilidade: escrever bem"], "plano": {"opportunity_id": "RE030", "titulo": "Refazer currículo", "modelo": "Serviço avulso", "etapas": [{"nome": "Preparar", "dias": "1–5", "tarefas": ["Veja 10 pessoas que já oferecem este serviço e anote o que você gostou e quanto cobram.", "Escolha por onde começar: um público, como primeiro emprego ou quem quer mudar de área.", "Defina o que você não faz neste teste: Informações sempre verdadeiras; sem prometer emprego."]}, {"nome": "Montar a oferta", "dias": "6–10", "tarefas": ["Defina o pacote: currículo de 1 página reorganizado, com 1 rodada de ajuste, em PDF e Word.", "Defina o seu preço. Faça sua própria pesquisa: veja quanto 10 pessoas que oferecem isso cobram e anote o menor e o maior valor. Anote também quantas horas leva cada entrega, para conferir se o valor paga o seu tempo. Como você já fez isso por dinheiro, use o que você já cobra como base e compare com a sua pesquisa: se estiver bem abaixo, este é um bom momento para ajustar.", "Escreva a lista do que o cliente precisa te mandar para você começar."]}, {"nome": "Provar que sabe", "dias": "11–15", "tarefas": ["Crie 2 currículos de exemplo com dados inventados.", "Junte as amostras num lugar fácil de mostrar: destaque do Instagram, álbum do WhatsApp ou uma pasta com link."]}, {"nome": "Mostrar para o mundo", "dias": "16–23", "tarefas": ["Comece pelas pessoas que você já conhece: é mais fácil, e conhecidos indicam para outros.", "Mande a mensagem pronta para 5 pessoas (conhecidos procurando emprego): \"Estou refazendo currículos para deixar claros e com cara profissional. Se você está procurando emprego, posso arrumar o seu.\"", "Publique as amostras em grupos de vagas, LinkedIn, indicação.", "Responda todo mundo que perguntar, mesmo quem não fechar."]}, {"nome": "Primeira validação", "dias": "24–30", "tarefas": ["Faça a primeira entrega. Se ainda não houver venda, faça uma pelo preço de amigo, em troca de um depoimento.", "Anote quanto tempo levou e o que o cliente achou."]}], "avaliacao": ["Alguém se interessou?", "Quanto tempo levou cada entrega (ou cada peça)?", "Você gostou de fazer?", "Pediram de novo ou indicaram você?"], "saidas": ["Continuar, com metas para o próximo mês", "Ajustar (público, pacote ou preço) e repetir", "Trocar por outra renda do seu Mapa"], "medida_de_sucesso": "Amostras feitas, ofertas enviadas e respostas recebidas. A primeira venda é o objetivo, não a condição: sem venda, você sai com informação para ajustar."}}], "adicionais": [{"id": "PG001", "titulo": "Redes sociais para pequenos negócios", "entrega": "Posts e stories prontos e publicados no Instagram de um negócio pequeno, num pacote fechado por mês (por exemplo, 12 posts e 8 stories).", "condicao": "Essa possibilidade faz mais sentido se você já usa o Instagram com frequência e sabe criar posts no Canva ou em outro aplicativo.", "pedido": "Não tenho tempo de postar. Preciso de alguém que cuide do meu Instagram.", "avisos": ["pede 5 a 10 horas por semana para começar"], "motivos": ["você já ganhou dinheiro com criar artes ou apresentações no Canva, PowerPoint ou Google Slides", "você faz com facilidade: escrever bem; deixar algo bonito; cuidar de redes sociais"]}, {"id": "PG003", "titulo": "Legendas e textos para posts", "entrega": "Escrever as legendas dos posts de um negócio ou profissional, no tom da marca, em pacote mensal ou por lote.", "condicao": "Essa possibilidade faz mais sentido se você escreve bem e gosta de adaptar o texto ao jeito de falar de cada marca.", "pedido": "Eu faço as artes, mas não sei o que escrever na legenda.", "avisos": [], "motivos": ["você faz com facilidade: escrever bem; cuidar de redes sociais"]}, {"id": "PG008", "titulo": "Roteiros para vídeos curtos", "entrega": "Escrever roteiros de Reels e TikTok com gancho, fala e chamada final, para quem grava os vídeos.", "condicao": "Essa possibilidade faz mais sentido se você consome muitos vídeos curtos e escreve do jeito que as pessoas falam.", "pedido": "Preciso de 8 roteiros de Reels por mês para o meu perfil.", "avisos": [], "motivos": ["você faz com facilidade: escrever bem; cuidar de redes sociais"]}, {"id": "PG007", "titulo": "Pesquisa e compra de presentes por encomenda (personal shopper online)", "entrega": "Pesquisar, sugerir e comprar presentes ou produtos online para quem não tem tempo, dentro do orçamento combinado.", "condicao": "Essa possibilidade faz mais sentido se você gosta de pesquisar produtos e tem bom olho para escolher presentes.", "pedido": "Preciso de um presente de até R$ 150 para minha sogra, entregue até sexta.", "avisos": [], "motivos": ["você faz com facilidade: criar algo personalizado", "as pessoas te pedem ajuda para criar algo personalizado"]}, {"id": "RE088", "titulo": "Montagem de vídeo de aniversário, casamento ou viagem", "entrega": "Vídeo curto a partir de fotografias e gravações pessoais, pronto para compartilhar ou guardar.", "condicao": "Essa possibilidade faz mais sentido se você já tem prática com algum aplicativo de edição de vídeo.", "pedido": "Tenho fotos e vídeos da viagem e queria montar uma lembrança de alguns minutos.", "avisos": ["precisa aprender antes: Editar vídeos no CapCut ou outro editor"], "motivos": ["você faz com facilidade: criar algo personalizado", "as pessoas te pedem ajuda para criar algo personalizado"]}, {"id": "PG004", "titulo": "Gestão de grupos e comunidades online", "entrega": "Cuidar de grupos de WhatsApp ou Telegram de um curso, marca ou comunidade: boas-vindas, avisos, respostas e regras.", "condicao": "Essa possibilidade faz mais sentido se você participa de grupos com frequência e tem paciência para responder pessoas.", "pedido": "Meu grupo de alunas tem 300 pessoas e eu não dou conta de responder.", "avisos": ["pede 5 a 10 horas por semana para começar"], "motivos": ["você faz com facilidade: cuidar de redes sociais"]}, {"id": "RE032", "titulo": "Edição de vídeos curtos", "entrega": "Vídeo curto já gravado, editado com cortes, ritmo, textos e ajustes básicos.", "condicao": "Essa possibilidade faz mais sentido se você já tem prática com algum aplicativo de edição de vídeo.", "pedido": "Gravei três vídeos no celular; quero que fiquem prontos para postar.", "avisos": ["precisa aprender antes: Editar vídeos no CapCut ou outro editor", "pede 5 a 10 horas por semana para começar"], "motivos": ["você faz com facilidade: cuidar de redes sociais"]}], "bonus": [{"id": "RE093", "titulo": "Personal organizer residencial", "entrega": "Organização de espaço da casa com escopo definido, como guarda-roupa, cozinha ou despensa.", "condicao": "Essa possibilidade faz mais sentido se você já pode atender presencialmente e tem jeito para organizar espaços.", "pedido": "Meu guarda-roupa está desorganizado; preciso de ajuda para separar e arrumar.", "avisos": ["pede 5 a 10 horas por semana para começar"], "motivos": ["as pessoas te pedem ajuda para organizar informações, arquivos ou documentos"]}]}};
+
+/* ---------------------------------------------------------- estado salvo no navegador (no produto real: no servidor) */
+var CHAVE = 'hm_caderno_prototipo';
+var S = (function () { try { return JSON.parse(localStorage.getItem(CHAVE)) || {}; } catch (e) { return {}; } })();
+S.respostas = S.respostas || {}; S.planos = S.planos || {}; S.pagina = S.pagina || 0;
+function salvar() { try { localStorage.setItem(CHAVE, JSON.stringify(S)); } catch (e) {} }
+
+function el(tag, attrs, filhos) {
+  var e = document.createElement(tag);
+  for (var k in (attrs || {})) {
+    if (attrs[k] === null || attrs[k] === undefined) continue;
+    if (k === 'text') e.textContent = attrs[k];
+    else if (k === 'html') e.innerHTML = attrs[k];
+    else if (k === 'onclick') e.onclick = attrs[k];
+    else e.setAttribute(k, attrs[k]);
+  }
+  (filhos || []).forEach(function (f) { if (f) e.appendChild(f); });
+  return e;
+}
+function ir(rota) { location.hash = rota; }
+var TODAS = D.mapa.prioritarias.concat(D.mapa.fortes);
+function renda(id) { return TODAS.filter(function (c) { return c.id === id; })[0]; }
+function progresso(c) {
+  var total = 0; c.plano.etapas.forEach(function (e) { total += e.tarefas.length; });
+  var feitas = (S.planos[c.id] || []).length; return [feitas, total];
+}
+
+/* ---------------------------------------------------------- diagnóstico */
+var VINTE = Object.keys(D.opcoes).map(function (k) { return D.opcoes[k]; });
+var Q4 = Object.keys(D.q4).map(function (k) { return D.q4[k][0]; });
+
+function opcoes(id, lista, multipla) {
+  var caixa = el('div', { class: 'opcoes' });
+  var sel = S.respostas[id] = S.respostas[id] || [];
+  lista.forEach(function (t, n) {
+    caixa.appendChild(el('div', { class: 'opcao' + (multipla ? '' : ' radio') + (sel.indexOf(n) >= 0 ? ' marcada' : ''), role: multipla ? 'checkbox' : 'radio',
+      'aria-checked': String(sel.indexOf(n) >= 0), tabindex: '0', onclick: function () {
+        var p = sel.indexOf(n);
+        if (multipla) { if (p >= 0) sel.splice(p, 1); else sel.push(n); } else { sel.length = 0; sel.push(n); }
+        salvar(); desenhar();
+      } }, [el('span', { class: 'caixa', 'aria-hidden': 'true' }), el('span', { text: t })]));
+  });
+  return caixa;
+}
+
+var DIAG = [
+  { aba: -1, corpo: function () { return [
+    el('p', { class: 'capitulo', text: 'Mapa de Habilidades Monetizáveis' }),
+    el('h1', { html: 'Meu caderno de <span class="marca">renda extra</span>' }),
+    el('p', { class: 'dica', text: 'leva uns 10 minutos — dá para parar e voltar depois' }),
+    el('p', { text: 'Aqui você responde, com calma, sobre o que já faz bem, o que te cansa e como está a sua vida hoje. No fim, recebe as rendas que mais combinam com você e um plano de 30 dias para testar uma delas.' }),
+    el('p', { text: 'Não existe resposta certa. Marque o que é verdade hoje. Suas respostas ficam salvas a cada página.' }),
+  ]; } },
+  { aba: 0, corpo: function () { return [el('p', { class: 'capitulo', text: 'Parte 1 · Seu jeito' }), el('h2', { text: 'O que as pessoas costumam te pedir ajuda?' }), el('p', { class: 'dica', text: 'pode marcar várias' }), opcoes('pedem', VINTE, true)]; } },
+  { aba: 0, corpo: function () { return [el('p', { class: 'capitulo', text: 'Parte 1 · Seu jeito' }), el('h2', { text: 'O que você faz com facilidade?' }), el('p', { class: 'dica', text: 'aquilo que sai sem esforço' }), opcoes('facil', VINTE, true)]; } },
+  { aba: 0, corpo: function () { return [el('p', { class: 'capitulo', text: 'Parte 1 · Seu jeito' }), el('h2', { text: 'O que te cansa, mesmo quando você faz bem?' }), el('p', { class: 'dica', text: 'pode marcar várias' }), opcoes('cansa', VINTE, true)]; } },
+  { aba: 1, corpo: function () {
+    var L = [el('p', { class: 'capitulo', text: 'Parte 2 · O que você já sabe fazer' }), el('h2', { text: 'O que você já sabe usar ou fazer?' }), el('p', { class: 'dica', text: 'pode marcar várias' })];
+    [['Criar e editar', 0, 5], ['Escrever e organizar', 5, 10], ['Redes e vendas online', 10, 18], ['Conhecimentos e habilidades manuais', 18, 27]].forEach(function (b) {
+      L.push(el('p', { class: 'bloco-titulo', text: b[0] })); L.push(opcoes('q4_' + b[1], Q4.slice(b[1], b[2]), true));
+    });
+    return L; } },
+  { aba: 2, corpo: function () { return [
+    el('p', { class: 'capitulo', text: 'Parte 3 · Sua vida hoje' }),
+    el('h2', { text: 'Quantas horas por semana você teria para isso?' }), opcoes('horas', ['Até 5 horas (menos de 1 por dia)', '5 a 10 horas', 'Mais de 10 horas'], false),
+    el('h2', { text: 'Você tem computador ou notebook?', style: 'margin-top:26px' }), opcoes('aparelho', ['Só tenho celular', 'Tenho celular e computador'], false),
+  ]; } },
+  { aba: 3, corpo: function () { return [
+    el('p', { class: 'capitulo', text: 'Parte 4 · O que você quer' }), el('h2', { text: 'Com o que você se sente à vontade?' }), el('p', { class: 'dica', text: 'pode marcar várias' }),
+    opcoes('vontade', ['Aparecer em vídeo', 'Gravar áudios com a minha voz', 'Conversar com clientes por mensagem', 'Conversar por chamada de vídeo', 'Oferecer meu trabalho para quem não conheço', 'Vender produtos'], true),
+  ]; } },
+];
+
+/* ---------------------------------------------------------- telas */
+function telaDiagnostico() {
+  var p = DIAG[S.pagina];
+  var L = p.corpo();
+  var ultima = S.pagina === DIAG.length - 1;
+  L.push(el('div', { class: 'rodape' }, [
+    el('button', { class: 'btn vazado', text: 'Voltar', onclick: function () { S.pagina--; salvar(); desenhar(); scrollTo(0, 0); } }),
+    el('span', { class: 'numero', text: 'página ' + (S.pagina + 1) + ' de ' + DIAG.length }),
+    el('button', { class: 'btn', text: ultima ? 'Ver meu Mapa' : 'Continuar', onclick: function () {
+      if (ultima) { S.concluido = true; salvar(); ir('mapa'); } else { S.pagina++; salvar(); desenhar(); scrollTo(0, 0); }
+    } }),
+  ]));
+  if (S.pagina === 0) L[L.length - 1].firstChild.disabled = true;
+  return { aba: p.aba, nos: L };
+}
+
+function notaPrioritaria(c, n) {
+  var pr = progresso(c);
+  return el('section', { class: 'nota' }, [
+    el('div', { class: 'fita', 'aria-hidden': 'true' }),
+    el('span', { class: 'num', text: n }),
+    el('h3', { text: c.titulo }),
+    el('p', { text: c.entrega }),
+    c.motivos.length ? el('div', { class: 'porque' }, [el('span', { text: 'Por que está aqui:' }),
+      el('ul', {}, c.motivos.map(function (m) { return el('li', { text: m }); }))]) : null,
+    el('p', { html: '<strong>Pedido típico:</strong> “' + c.pedido + '”' }),
+    el('div', { class: 'cond', text: c.condicao }),
+    c.avisos.length ? el('div', { class: 'aviso', text: c.avisos.join(' · ') }) : null,
+    el('button', { class: 'btn cheio', text: pr[0] ? 'Continuar meu plano de 30 dias (' + pr[0] + ' de ' + pr[1] + ')' : 'Ver o plano de 30 dias', onclick: function () { ir('plano/' + c.id); } }),
+  ]);
+}
+
+function telaMapa() {
+  var m = D.mapa;
+  var L = [
+    el('p', { class: 'capitulo', text: 'Seu Mapa · feito em ' + D.feito_em }),
+    el('h1', { html: D.nome + ',<br>seu <span class="marca">Mapa</span> ficou pronto.' }),
+    el('button', { class: 'btn vazado cheio so-tela', text: 'Salvar em PDF', onclick: function () { print(); } }),
+    el('p', { class: 'dica', style: 'margin-top:22px', text: 'estas 5 são as que mais combinam com você agora' }),
+  ];
+  if (m.aviso) L.push(el('p', { class: 'recado', text: m.aviso }));
+  m.prioritarias.forEach(function (c, n) { L.push(notaPrioritaria(c, n + 1)); });
+  L.push(el('h2', { text: 'Também combinam com você', style: 'margin-top:30px' }));
+  m.fortes.forEach(function (c) {
+    L.push(el('div', { class: 'linha-forte' }, [el('div', {}, [el('h3', { text: c.titulo }), el('div', { text: c.entrega, style: 'font-size:15px' })]),
+      el('button', { class: 'btn vazado so-tela', text: 'Ver plano', onclick: function () { ir('plano/' + c.id); } })]));
+  });
+  L.push(el('p', { class: 'bloco-titulo', text: 'Para guardar para depois' }));
+  L.push(el('ul', { class: 'lista-simples' }, m.adicionais.map(function (c) { return el('li', { text: c.titulo + (c.avisos.length ? ' — ' + c.avisos.join('; ') : '') }); })));
+  if (m.bonus.length) {
+    L.push(el('p', { class: 'bloco-titulo', text: 'Se você também puder atender presencialmente' }));
+    L.push(el('ul', { class: 'lista-simples' }, m.bonus.map(function (c) { return el('li', { text: c.titulo }); })));
+  }
+  L.push(el('div', { class: 'rodape' }, [el('button', { class: 'btn vazado', text: 'Ir para o painel', onclick: function () { ir('painel'); } })]));
+  return { aba: 4, nos: L };
+}
+
+function telaPlano(id) {
+  var c = renda(id); if (!c) return telaMapa();
+  var feitas = S.planos[id] = S.planos[id] || [];
+  var pr = progresso(c);
+  var L = [el('p', { class: 'capitulo', text: 'Seu plano de 30 dias' }), el('h2', { text: c.titulo }),
+           el('p', { class: 'dica', text: 'faça cada tarefa quando der, dentro dos dias da etapa' }),
+           el('div', { class: 'barra' }, [el('div', { style: 'width:' + Math.round(100 * pr[0] / pr[1]) + '%' })]),
+           el('p', { text: pr[0] + ' de ' + pr[1] + ' tarefas feitas', style: 'font-size:14px;color:var(--suave)' }),
+           el('button', { class: 'btn vazado cheio so-tela', text: 'Salvar em PDF', onclick: function () { print(); } })];
+  var k = 0;
+  c.plano.etapas.forEach(function (e) {
+    L.push(el('div', { class: 'etapa' }, [el('h3', { text: e.nome }), el('span', { class: 'dias', text: 'dias ' + e.dias })]));
+    e.tarefas.forEach(function (t) {
+      var n = k++, feita = feitas.indexOf(n) >= 0;
+      L.push(el('div', { class: 'tarefa' + (feita ? ' feita' : ''), role: 'checkbox', 'aria-checked': String(feita), tabindex: '0', onclick: function () {
+        var p = feitas.indexOf(n); if (p >= 0) feitas.splice(p, 1); else feitas.push(n);
+        S.plano_ativo = id; salvar(); desenhar();
+      } }, [el('span', { class: 'caixa', 'aria-hidden': 'true' }), el('span', { text: t })]));
+    });
+  });
+  L.push(el('p', { class: 'bloco-titulo', text: 'No fim dos 30 dias, responda' }));
+  L.push(el('ul', { class: 'lista-simples' }, c.plano.avaliacao.map(function (q) { return el('li', { text: q }); })));
+  L.push(el('p', { class: 'recado', style: 'margin-top:14px', text: c.plano.medida_de_sucesso }));
+  L.push(el('div', { class: 'rodape' }, [el('button', { class: 'btn vazado', text: 'Voltar ao Mapa', onclick: function () { ir('mapa'); } }),
+    el('button', { class: 'btn', text: 'Painel', onclick: function () { ir('painel'); } })]));
+  return { aba: 4, nos: L };
+}
+
+function telaPainel() {
+  var L = [el('p', { class: 'capitulo', text: 'Seu painel' }), el('h1', { text: 'Olá, ' + D.nome + '.' }),
+           el('p', { class: 'dica', text: 'seu Mapa e seus planos ficam guardados aqui' })];
+  if (!S.concluido) {
+    var feitas = Object.keys(S.respostas).length;
+    L.push(el('span', { class: 'etiqueta', text: 'Diagnóstico' }));
+    L.push(el('div', { class: 'ficha' }, [el('h3', { text: feitas ? 'Seu diagnóstico está pela metade' : 'Seu diagnóstico está esperando por você' }),
+      el('p', { text: 'Leva uns 10 minutos. Suas respostas ficam salvas a cada página.' }),
+      el('button', { class: 'btn cheio', text: feitas ? 'Continuar de onde parei' : 'Começar o diagnóstico', onclick: function () { ir('diagnostico'); } })]));
+    return { aba: -1, nos: L };
+  }
+  L.push(el('span', { class: 'etiqueta', text: 'Meu Mapa' }));
+  L.push(el('div', { class: 'ficha' }, [
+    el('div', { class: 'carimbo', html: 'mapa<br>pronto' }),
+    el('p', { class: 'capitulo', text: 'A renda que mais combina com você agora' }),
+    el('h2', { text: D.mapa.prioritarias[0].titulo, style: 'max-width:80%' }),
+    el('div', { class: 'pilulas' }, [el('span', { text: '5 prioritárias' }), el('span', { text: (D.mapa.fortes.length + D.mapa.adicionais.length) + ' outras' }), el('span', { text: 'Feito em ' + D.feito_em })]),
+    el('button', { class: 'btn cheio', text: 'Consultar meu Mapa', onclick: function () { ir('mapa'); } }),
+    el('div', { class: 'botoes' }, [
+      el('button', { class: 'btn vazado', text: 'Refazer o diagnóstico', onclick: function () { if (confirm('No protótipo, isso apaga as respostas. No produto, o Mapa de hoje fica guardado.')) { S = { respostas: {}, planos: {}, pagina: 0 }; salvar(); ir('diagnostico'); } } }),
+      el('button', { class: 'btn vazado', text: 'Ver o Mapa de ' + D.anterior_em, onclick: function () { alert('No produto, abre o Mapa anterior, guardado do jeito que estava.'); } }),
+    ]),
+  ]));
+  var ativo = S.plano_ativo && renda(S.plano_ativo);
+  L.push(el('span', { class: 'etiqueta', text: 'Meu plano de 30 dias' }));
+  if (ativo) {
+    var pr = progresso(ativo);
+    L.push(el('div', { class: 'ficha' }, [el('h3', { text: ativo.titulo }), el('div', { class: 'barra' }, [el('div', { style: 'width:' + Math.round(100 * pr[0] / pr[1]) + '%' })]),
+      el('p', { text: pr[0] + ' de ' + pr[1] + ' tarefas feitas', style: 'font-size:14px;color:var(--suave)' }),
+      el('button', { class: 'btn cheio', text: 'Continuar meu plano', onclick: function () { ir('plano/' + ativo.id); } })]));
+  } else {
+    L.push(el('div', { class: 'ficha' }, [el('p', { text: 'Você ainda não começou um plano. Abra o seu Mapa e escolha uma renda para testar por 30 dias.' }),
+      el('button', { class: 'btn cheio', text: 'Escolher uma renda', onclick: function () { ir('mapa'); } })]));
+  }
+  return { aba: -1, nos: L };
+}
+
+/* ---------------------------------------------------------- rotas */
+var ABAS = [['Seu jeito', 'var(--aba1)'], ['O que sabe', 'var(--aba2)'], ['Sua vida', 'var(--aba3)'], ['O que quer', 'var(--aba4)'], ['Seu Mapa', 'var(--aba5)']];
+function desenhar() {
+  var rota = (location.hash || '#painel').slice(1);
+  var t = rota === 'diagnostico' ? telaDiagnostico() : rota === 'mapa' ? telaMapa() : rota.indexOf('plano/') === 0 ? telaPlano(rota.slice(6)) : telaPainel();
+  var pag = document.getElementById('pagina');
+  pag.innerHTML = '';
+  t.nos.forEach(function (n) { pag.appendChild(n); });
+  var abas = document.getElementById('abas'); abas.innerHTML = '';
+  ABAS.forEach(function (a, n) { abas.appendChild(el('div', { class: 'aba' + (n === t.aba ? ' ativa' : ''), style: 'background:' + a[1], text: a[0] })); });
+  document.getElementById('m-painel').className = rota === 'painel' ? 'ativo' : '';
+  document.getElementById('m-mapa').className = rota === 'mapa' ? 'ativo' : '';
+}
+window.addEventListener('hashchange', function () { desenhar(); scrollTo(0, 0); });
+desenhar();
+</script>
+</body>
+</html>
