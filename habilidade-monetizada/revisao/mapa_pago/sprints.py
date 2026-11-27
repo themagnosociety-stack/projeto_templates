@@ -5,7 +5,7 @@ Estrutura aprovada em 27/11/2026:
 - 7 modelos, um por tipo de renda;
 - uma ficha curta por renda, que deixa o modelo específico;
 - ajuste pelo diagnóstico da pessoa (horas, ferramenta a aprender, conforto para oferecer o trabalho);
-- preço: faixa da pesquisa, quando existir, mais o método "veja 10 concorrentes";
+- preço: a pessoa pesquisa e decide; o plano dá só a base (começando ou já faz por dinheiro), sem valores da internet;
 - sucesso medido pelo que a pessoa controla; a primeira venda é objetivo, não condição.
 
 Uso:
@@ -43,7 +43,7 @@ MODELOS = {
          'Escolha por onde começar: {comecar}.',
          'Defina o que você não faz neste teste: {limite}'],
         ['Defina o pacote: {pacote}.',
-         'Defina o preço de partida. {preco}',
+         'Defina o seu preço. {preco}',
          'Escreva a lista do que o cliente precisa te mandar para você começar.'],
         ['Crie {amostras}.',
          'Junte as amostras num lugar fácil de mostrar: destaque do Instagram, álbum do WhatsApp ou uma pasta com link.'],
@@ -58,7 +58,7 @@ MODELOS = {
          'Escolha por onde começar: {comecar}.',
          'Defina o que você não faz: {limite}'],
         ['Defina o pacote mensal: {pacote}.',
-         'Defina o preço de partida. {preco}',
+         'Defina o seu preço. {preco}',
          'Escreva um combinado simples: o que está incluído, horário de resposta, como e quando você recebe.'],
         ['Crie {amostras}.',
          'Prepare um resumo de uma página explicando o pacote, para mandar a quem se interessar.'],
@@ -74,7 +74,7 @@ MODELOS = {
          'Escolha o tema do primeiro produto: {comecar}.',
          'Defina o que você não faz: {limite}'],
         ['Defina o produto mínimo: {pacote}.',
-         'Defina o preço de partida. {preco}',
+         'Defina o seu preço. {preco}',
          'Escolha onde vender: {onde}.'],
         ['Crie {amostras}.',
          'Peça para 3 conhecidos usarem e dizerem o que não ficou claro.'],
@@ -89,7 +89,7 @@ MODELOS = {
          'Escolha por onde começar: {comecar}.',
          'Defina seu limite de gasto neste teste e o que você não faz: {limite}'],
         ['Defina o que vai vender primeiro: {pacote}.',
-         'Defina o preço de partida, somando material ou custo, frete e seu tempo. {preco}',
+         'Defina o seu preço somando material ou custo, frete e seu tempo. {preco}',
          'Combine as formas de pagamento e de envio ou entrega.'],
         ['Prepare {amostras}.',
          'Tire boas fotos com luz natural e fundo limpo.'],
@@ -104,7 +104,7 @@ MODELOS = {
          'Escolha por onde começar: {comecar}.',
          'Defina o que você não faz: {limite}'],
         ['Defina como vai trabalhar: {pacote}.',
-         'Veja quanto se ganha por venda. {preco}',
+         'Veja quanto se ganha por venda nas regras do programa ou da empresa, e calcule quantas vendas você precisa por mês.',
          'Combine por escrito as regras de comissão.'],
         ['Prepare {amostras}.'],
         ['Comece por {publico}: mande a mensagem pronta para {qtd_ofertas} pessoas: "{mensagem}"',
@@ -117,7 +117,7 @@ MODELOS = {
          'Escolha por onde começar: {comecar}.',
          'Defina o que você não faz: {limite}'],
         ['Defina o formato: {pacote}.',
-         'Defina o preço de partida. {preco}',
+         'Defina o seu preço. {preco}',
          'Monte um roteiro simples do primeiro encontro.'],
         ['Faça {amostras}.',
          'Peça um depoimento curto para quem participou.'],
@@ -131,7 +131,7 @@ MODELOS = {
          'Escolha por onde começar: {comecar}.',
          'Defina o que você não faz: {limite}'],
         ['Defina o serviço: {pacote}.',
-         'Defina o preço de partida, contando deslocamento. {preco}',
+         'Defina o seu preço, contando o deslocamento. {preco}',
          'Defina os bairros e horários em que você atende.'],
         ['Prepare {amostras}.'],
         ['Mande a mensagem pronta para {qtd_ofertas} pessoas ({publico}): "{mensagem}"',
@@ -501,15 +501,17 @@ def modelo_de(r):
     return 'servico_avulso'
 
 
-def referencia_preco(r):
-    """Faixa de preço encontrada na pesquisa, com a fonte. Nunca um preço único garantido."""
-    achados = [e for e in r['demand_evidence']['contratacao'] + r['demand_evidence']['demanda']
-               if re.search(r'R\$ ?\d', e['achado'])]
-    base = 'Na dúvida, comece pelo menor valor que você encontrou na etapa 1.'
-    if not achados:
-        return base
-    e = achados[0]
-    return f'Referência da pesquisa: {e["achado"]} (fonte: {e["fonte"]}). {base}'
+def base_de_preco(ja_faz):
+    """Roteiro para a própria pessoa definir o preço. Sem valores tirados da internet (decisão de 27/11/2026)."""
+    pesquisa = ('Faça sua própria pesquisa: veja quanto 10 pessoas que oferecem isso cobram e anote o menor e o maior valor. '
+                'Anote também quantas horas leva cada entrega, para conferir se o valor paga o seu tempo.')
+    if ja_faz:
+        base = ('Como você já fez isso por dinheiro, use o que você já cobra como base e compare com a sua pesquisa: '
+                'se estiver bem abaixo, este é um bom momento para ajustar.')
+    else:
+        base = ('Como você está começando, uma boa base é um valor perto do menor que você encontrou, '
+                'enquanto monta seu portfólio. Depois das primeiras entregas, reveja o preço.')
+    return f'{pesquisa} {base}'
 
 
 def _minuscula(s):
@@ -528,7 +530,7 @@ def montar_sprint(r, perfil=None):
     valores = dict(comecar=f['comecar'], amostras=amostras, pacote=f['pacote'], publico=f['publico'],
                    mensagem=f['mensagem'], onde=_minuscula(r['channels'].rstrip('.')),
                    limite=r['scope_limit'] or 'nada além do pacote combinado; pedido extra é orçado à parte.',
-                   preco=referencia_preco(r), qtd_ofertas=5 if poucas_horas else 10)
+                   preco=base_de_preco(perfil.get('ja_faz', False)), qtd_ofertas=5 if poucas_horas else 10)
     modelo = MODELOS[modelo_de(r)]
     etapas = []
     for i, ((nome, dias), tarefas) in enumerate(zip(ETAPAS, modelo['etapas'])):
@@ -588,7 +590,7 @@ def main():
         ('Redes sociais para pequenos negócios — precisa aprender Canva',
          'PG001', dict(horas='5 a 10', aprender=['Canva'], a_vontade=['mensagem', 'oferecer'])),
         ('Planilhas simples sob encomenda — computador, já fez por dinheiro',
-         'RE004', dict(horas='5 a 10', a_vontade=['mensagem', 'oferecer'])),
+         'RE004', dict(horas='5 a 10', a_vontade=['mensagem', 'oferecer'], ja_faz=True)),
     ]
     por_id = {r['opportunity_id']: r for r in lib}
     md = ['# Planos de 30 dias — exemplos montados para pessoas diferentes', '']

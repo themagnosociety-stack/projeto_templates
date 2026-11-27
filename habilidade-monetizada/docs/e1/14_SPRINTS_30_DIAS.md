@@ -11,7 +11,9 @@
    - **até 5 horas por semana:** menos amostras, e 5 ofertas em vez de 10;
    - **ferramenta fácil ainda não conhecida:** tarefa de aprender o básico na etapa 1;
    - **não marcou "oferecer meu trabalho para quem não conheço":** a divulgação começa pelos conhecidos.
-4. **Preço:** mostra a faixa encontrada na pesquisa, com a fonte, quando existir, mais o método "veja 10 concorrentes e comece pelo menor valor". Nunca um preço único, como se fosse garantido.
+4. **Preço (decisão de 27/11/2026):** o Mapa não mostra valores tirados da internet. A pessoa faz a própria pesquisa (10 pessoas que oferecem o mesmo, menor e maior valor, horas por entrega) e decide. O plano dá só uma base:
+   - **começando:** perto do menor valor encontrado, revendo depois das primeiras entregas;
+   - **já fez por dinheiro (pergunta 5):** o que já cobra, comparado com a pesquisa.
 5. **Sucesso:** mede o que a pessoa controla (amostras feitas, ofertas enviadas, respostas recebidas). A primeira venda é objetivo, não condição.
 6. **Um plano ativo por vez** (Doc 11 §12).
 
@@ -54,10 +56,9 @@ Cada renda preenche 5 campos próprios:
 - público inicial;
 - mensagem pronta para oferecer.
 
-Outros três vêm da biblioteca:
+Outros dois vêm da biblioteca:
 - onde oferecer;
-- limite do serviço;
-- referência de preço com fonte.
+- limite do serviço.
 
 ## 5. Em aberto
 

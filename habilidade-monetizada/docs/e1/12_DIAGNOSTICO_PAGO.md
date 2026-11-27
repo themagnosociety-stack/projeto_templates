@@ -122,4 +122,5 @@ A implementação de referência está em `revisao/mapa_pago/montar_mapa.py`, e 
 
 - Calibrar os pesos com respostas reais (piloto).
 - Quantas habilidades o Mapa mostra, e como (Doc 11 §19).
-- Evidências de mercado no Mapa e o plano de 30 dias de cada renda (Docs 13 e 14 previstos no Doc 11).
+- **Evidências de mercado não aparecem no Mapa** (decisão de 27/11/2026). Elas continuam na biblioteca, como base interna para escolher quais rendas entram.
+- Os planos de 30 dias estão no Doc 14.

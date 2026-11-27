@@ -12,7 +12,7 @@
 
 **Montar a oferta (dias 6–10)**
 - [ ] Defina o pacote: 1 convite com até 2 rodadas de ajuste, entregue em até 3 dias.
-- [ ] Defina o preço de partida. Referência da pesquisa: Convites digitais personalizados vendidos por cerca de R$ 16 a R$ 19. (fonte: Mercado Livre — convites e kits por tema). Na dúvida, comece pelo menor valor que você encontrou na etapa 1.
+- [ ] Defina o seu preço. Faça sua própria pesquisa: veja quanto 10 pessoas que oferecem isso cobram e anote o menor e o maior valor. Anote também quantas horas leva cada entrega, para conferir se o valor paga o seu tempo. Como você está começando, uma boa base é um valor perto do menor que você encontrou, enquanto monta seu portfólio. Depois das primeiras entregas, reveja o preço.
 - [ ] Escreva a lista do que o cliente precisa te mandar para você começar.
 
 **Provar que sabe (dias 11–15)**
@@ -50,7 +50,7 @@
 
 **Montar a oferta (dias 6–10)**
 - [ ] Defina o pacote mensal: 12 posts e 8 stories por mês, com calendário aprovado pelo cliente.
-- [ ] Defina o preço de partida. Referência da pesquisa: Em pesquisa citada, iniciantes cobram de R$ 500 a R$ 1.000 por mês no pacote básico. (fonte: mLabs — preço de pacote de social media). Na dúvida, comece pelo menor valor que você encontrou na etapa 1.
+- [ ] Defina o seu preço. Faça sua própria pesquisa: veja quanto 10 pessoas que oferecem isso cobram e anote o menor e o maior valor. Anote também quantas horas leva cada entrega, para conferir se o valor paga o seu tempo. Como você está começando, uma boa base é um valor perto do menor que você encontrou, enquanto monta seu portfólio. Depois das primeiras entregas, reveja o preço.
 - [ ] Escreva um combinado simples: o que está incluído, horário de resposta, como e quando você recebe.
 
 **Provar que sabe (dias 11–15)**
@@ -87,7 +87,7 @@
 
 **Montar a oferta (dias 6–10)**
 - [ ] Defina o pacote: 1 planilha simples com até 3 abas, uma explicação em vídeo curto e 1 rodada de ajuste.
-- [ ] Defina o preço de partida. Na dúvida, comece pelo menor valor que você encontrou na etapa 1.
+- [ ] Defina o seu preço. Faça sua própria pesquisa: veja quanto 10 pessoas que oferecem isso cobram e anote o menor e o maior valor. Anote também quantas horas leva cada entrega, para conferir se o valor paga o seu tempo. Como você já fez isso por dinheiro, use o que você já cobra como base e compare com a sua pesquisa: se estiver bem abaixo, este é um bom momento para ajustar.
 - [ ] Escreva a lista do que o cliente precisa te mandar para você começar.
 
 **Provar que sabe (dias 11–15)**

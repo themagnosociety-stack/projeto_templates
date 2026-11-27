@@ -3722,7 +3722,7 @@
   "typical_request": "Perco cliente porque não consigo responder o WhatsApp enquanto atendo.",
   "purchase_reason": "Quem atende o dia todo não consegue responder mensagens a tempo.",
   "channels": "Indicação, grupos de profissionais, Workana.",
-  "public_condition": "Essa possibilidade faz mais sentido se você responde mensagens com rapidez e é organizada com horários.",
+  "public_condition": "Essa possibilidade faz mais sentido se você responde mensagens com rapidez e tem facilidade para organizar horários.",
   "scope_limit": "Para profissionais de saúde, não fazer triagem nem orientação: só agenda. Horário de resposta combinado por escrito.",
   "opportunity_family": "atendimento_vendas",
   "anchor_skill_ids": [
@@ -4194,7 +4194,7 @@
   "typical_request": "Tenho um apartamento no Airbnb e não consigo responder os hóspedes.",
   "purchase_reason": "Resposta rápida e anúncio bem cuidado aumentam as reservas.",
   "channels": "Rede de Coanfitriões do Airbnb, indicação, grupos de anfitriões.",
-  "public_condition": "Essa possibilidade faz mais sentido se você já usou o Airbnb, responde mensagens com rapidez e é organizada com agenda.",
+  "public_condition": "Essa possibilidade faz mais sentido se você já usou o Airbnb, responde mensagens com rapidez e tem facilidade para organizar agenda.",
   "scope_limit": "Limpeza e entrega de chaves ficam com equipe local contratada pelo dono; remuneração e responsabilidades em contrato.",
   "opportunity_family": "atendimento_vendas",
   "anchor_skill_ids": [
@@ -4619,7 +4619,7 @@
   "typical_request": "Muita gente coloca no carrinho e não finaliza. Preciso de alguém para chamar essas pessoas.",
   "purchase_reason": "Recuperar uma parte das vendas perdidas paga o serviço.",
   "channels": "Workana, lojistas, infoprodutores.",
-  "public_condition": "Essa possibilidade faz mais sentido se você escreve mensagens simpáticas e sabe insistir sem ser chata.",
+  "public_condition": "Essa possibilidade faz mais sentido se você escreve mensagens simpáticas e sabe insistir sem incomodar.",
   "scope_limit": "Seguir a LGPD: só contatar quem deixou contato com a loja; sem mensagens em massa não autorizadas.",
   "opportunity_family": "atendimento_vendas",
   "anchor_skill_ids": [
@@ -5008,7 +5008,7 @@
   "typical_request": "Não sei quanto entra e quanto sai. Preciso de alguém para organizar.",
   "purchase_reason": "Sem controle, o dono não sabe se tem lucro.",
   "channels": "Indicação, contadores, Workana.",
-  "public_condition": "Essa possibilidade faz mais sentido se você é organizada com contas e usa bem planilhas ou aplicativos de controle financeiro.",
+  "public_condition": "Essa possibilidade faz mais sentido se você tem facilidade para organizar contas e usa bem planilhas ou aplicativos de controle financeiro.",
   "scope_limit": "Sem contabilidade, impostos ou declarações: isso é do contador. Acesso só de leitura ao banco.",
   "opportunity_family": "pesquisa_organização",
   "anchor_skill_ids": [
