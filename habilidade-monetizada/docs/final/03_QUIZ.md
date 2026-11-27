@@ -154,9 +154,9 @@ As evidências são utilizadas para registrar qual manifestação do perfil apar
 ## Q01
 
 **Pergunta:**  
-Você e alguns amigos estão há vinte minutos tentando decidir onde comer. Ninguém decide nada. O que tem mais chance de acontecer com você?
+Você e alguns amigos estão há vinte minutos tentando escolher onde comer, e ninguém decide nada. O que tem mais chance de acontecer com você?
 
-**A)** Tento descobrir o que está travando a decisão, preço, distância, restrição de alguém, e resolvo esse ponto primeiro.  
+**A)** Tento descobrir o que está travando a escolha (preço, distância, alguém que não come alguma coisa) e resolvo isso primeiro.  
 `profile: SOL`  
 `evidence: SOL_DIAGNOSIS`
 
@@ -164,7 +164,7 @@ Você e alguns amigos estão há vinte minutos tentando decidir onde comer. Ning
 `profile: COM`  
 `evidence: COM_ALIGNMENT`
 
-**C)** Eu toparia escolher um lugar que ninguém conhece direito, só para sair do looping e ver no que dá.  
+**C)** Eu toparia escolher um lugar que ninguém conhece direito, só para parar de dar voltas e ver no que dá.  
 `profile: PIO`  
 `evidence: PIO_EXPLORATION`
 
@@ -177,13 +177,13 @@ Você e alguns amigos estão há vinte minutos tentando decidir onde comer. Ning
 ## Q02
 
 **Pergunta:**  
-Você e alguns amigos resolvem fazer uma festa surpresa. Qual papel tem mais chance de acabar sobrando naturalmente para você?
+Você e alguns amigos resolvem fazer uma festa surpresa. Qual parte provavelmente acaba ficando com você?
 
 **A)** Provavelmente viro a pessoa que manda lembrete, confirma horário e repete o combinado, às vezes mais do que precisava.  
 `profile: COM`  
 `evidence: COM_ALIGNMENT`
 
-**B)** Se percebo que alguma parte está sem dono, começo a puxar definições para cada coisa ficar com alguém.  
+**B)** Se percebo que ninguém ficou responsável por alguma parte, começo a dividir as tarefas para cada coisa ficar com alguém.  
 `profile: CMD`  
 `evidence: CMD_RESPONSIBILITY`
 
@@ -191,7 +191,7 @@ Você e alguns amigos resolvem fazer uma festa surpresa. Qual papel tem mais cha
 `profile: CRI`  
 `evidence: CRI_IDENTITY`
 
-**D)** Vou para o que precisa realmente estar comprado, reservado ou feito para a festa acontecer de verdade.  
+**D)** Cuido do que precisa ser comprado, reservado ou feito para a festa acontecer de verdade.  
 `profile: REA`  
 `evidence: REA_SEQUENCE`
 
@@ -210,11 +210,11 @@ Faltam poucas horas para entregar algo importante e ainda está uma bagunça. O 
 `profile: SOL`  
 `evidence: SOL_BOTTLENECK`
 
-**C)** Foco estritamente no que precisa estar pronto e faço aquilo o mais rápido e bem possível.  
+**C)** Foco só no que precisa ficar pronto e faço o mais rápido e bem que der.  
 `profile: REA`  
 `evidence: REA_CLOSURE`
 
-**D)** Antes de cortar qualquer coisa, tento entender o que ainda sustenta o objetivo e o que pode sair sem mudar o resultado.  
+**D)** Antes de cortar qualquer coisa, tento entender o que é essencial para o objetivo e o que pode sair sem prejudicar o resultado.  
 `profile: EST`  
 `evidence: EST_PRIORITY`
 
@@ -233,7 +233,7 @@ Alguém te conta uma ideia de negócio ainda meio confusa. O que sua cabeça ten
 `profile: REA`  
 `evidence: REA_INITIATION`
 
-**C)** Tento organizar a ideia: que problema resolve, para quem e o que precisaria ser verdade para fazer sentido.  
+**C)** Tento organizar a ideia: que problema ela resolve, para quem e se faz sentido.  
 `profile: EST`  
 `evidence: EST_ANTICIPATION`
 
@@ -248,7 +248,7 @@ Alguém te conta uma ideia de negócio ainda meio confusa. O que sua cabeça ten
 **Pergunta:**  
 Você vai viajar com outras pessoas e ninguém organizou praticamente nada. Para onde sua cabeça tende a ir primeiro?
 
-**A)** Já começo a juntar referências de lugares, programas e estilos para montar uma viagem com uma cara própria.  
+**A)** Já começo a juntar ideias de lugares e passeios para montar uma viagem com a nossa cara.  
 `profile: CRI`  
 `evidence: CRI_RECOMBINATION`
 
@@ -256,11 +256,11 @@ Você vai viajar com outras pessoas e ninguém organizou praticamente nada. Para
 `profile: EST`  
 `evidence: EST_ANTICIPATION`
 
-**C)** Se ninguém está puxando, acabo fazendo a pesquisa andar e combinando quem olha cada parte.  
+**C)** Se ninguém toma a frente, acabo dividindo a pesquisa e combinando quem olha cada parte.  
 `profile: CMD`  
 `evidence: CMD_MOBILIZATION`
 
-**D)** Não me incomoda deixar uma parte em aberto. Acho legal chegar lá com espaço para descobrir lugares e mudar o plano se aparecer alguma coisa interessante.  
+**D)** Não me incomoda deixar coisas em aberto. Gosto de chegar lá com espaço para descobrir lugares e mudar o plano.  
 `profile: PIO`  
 `evidence: PIO_UNCERTAINTY`
 
@@ -275,7 +275,7 @@ Você entra em um site e imediatamente sente que “tem alguma coisa errada”. 
 `profile: EST`  
 `evidence: EST_DIRECTION`
 
-**B)** Acho tudo genérico, sem personalidade ou visualmente mal resolvido.  
+**B)** Acho tudo genérico, sem personalidade ou com um visual malfeito.  
 `profile: CRI`  
 `evidence: CRI_IDENTITY`
 
@@ -306,7 +306,7 @@ Em um grupo fazendo alguma coisa junto, qual dessas situações tende a te irrit
 `profile: SOL`  
 `evidence: SOL_DIAGNOSIS`
 
-**D)** Duas pessoas estão discutindo e claramente nem perceberam que entenderam a situação de maneiras diferentes.  
+**D)** Duas pessoas discutindo sem perceber que entenderam a mesma coisa de jeitos diferentes.  
 `profile: COM`  
 `evidence: COM_CONNECTION`
 
@@ -329,7 +329,7 @@ Qual dessas pequenas manias tem mais chance de ser sua?
 `profile: SOL`  
 `evidence: SOL_RESTORATION`
 
-**D)** Mexer numa coisa que já estava perfeitamente aceitável porque, para mim, ainda estava sem graça ou genérica demais.  
+**D)** Mexer numa coisa que já estava boa porque, para mim, ainda estava sem graça.  
 `profile: CRI`  
 `evidence: CRI_REFINEMENT`
 
@@ -361,21 +361,21 @@ Pensando no que as pessoas costumam pedir para você, qual dessas situações pa
 ## Q10
 
 **Pergunta:**  
-Quando a pressão aumenta e você não está exatamente na sua melhor versão, qual dessas coisas tem mais chance de acontecer?
+Quando a pressão aumenta e você não está nos seus melhores dias, qual dessas coisas tem mais chance de acontecer?
 
-**A)** Entro num modo de fazer só o estritamente necessário e posso acabar cortando alguma coisa que valeria a pena preservar.  
+**A)** Passo a fazer só o essencial e posso acabar cortando algo que valia a pena manter.  
 `profile: REA`  
 `evidence: REA_PROGRESS`
 
-**B)** Fico tão focado em resolver uma coisa específica que posso esquecer que existe todo um resto acontecendo.  
+**B)** Fico com a atenção tão presa em resolver uma coisa que esqueço que tem todo o resto acontecendo.  
 `profile: SOL`  
 `evidence: SOL_RESTORATION`
 
-**C)** Começo a tomar decisões pelos outros porque esperar todo mundo se organizar começa a me irritar.  
+**C)** Começo a decidir pelos outros, porque esperar todo mundo se organizar me irrita.  
 `profile: CMD`  
 `evidence: CMD_DECISION`
 
-**D)** Continuo tentando entender todas as implicações quando talvez já devesse simplesmente escolher alguma coisa.  
+**D)** Continuo tentando entender todos os lados quando talvez já devesse escolher alguma coisa.  
 `profile: EST`  
 `evidence: EST_ANTICIPATION`
 
@@ -413,11 +413,11 @@ Você e alguns amigos resolvem gravar um vídeo juntos, mas ninguém tem um plan
 `profile: PIO`  
 `evidence: PIO_EXPERIMENTATION`
 
-**B)** Já começo a imaginar um conceito, um jeito de filmar ou algum detalhe que faria aquele vídeo ter mais personalidade.  
+**B)** Já começo a imaginar um jeito de filmar ou algum detalhe que deixaria o vídeo com mais personalidade.  
 `profile: CRI`  
 `evidence: CRI_FORM`
 
-**C)** Quero definir primeiro qual é a ideia central, porque senão tenho a sensação de que vai virar um monte de cenas soltas que não levam a lugar nenhum.  
+**C)** Quero definir primeiro a ideia principal, senão vira um monte de cenas soltas que não levam a lugar nenhum.  
 `profile: EST`  
 `evidence: EST_DIRECTION`
 
@@ -455,7 +455,7 @@ Alguém te mostra uma ideia que está “quase boa”. Qual desses problemas pro
 **Pergunta:**  
 Você resolve reorganizar um armário e, no meio do processo, percebe que conseguiu deixar tudo mais bagunçado do que estava antes. O que tende a fazer?
 
-**A)** Tento descobrir por que aquele armário sempre acaba bagunçado, falta espaço, divisória ruim, coisas no lugar errado, e mexo nisso.  
+**A)** Tento descobrir por que aquele armário sempre bagunça (falta espaço, divisória ruim, coisa no lugar errado) e mexo nisso.  
 `profile: SOL`  
 `evidence: SOL_DIAGNOSIS`
 
@@ -467,7 +467,7 @@ Você resolve reorganizar um armário e, no meio do processo, percebe que conseg
 `profile: EST`  
 `evidence: EST_CAUSALITY`
 
-**D)** Começo a mexer na disposição, recipientes e detalhes para aquilo ficar visualmente mais agradável e mais com a minha cara.  
+**D)** Começo a mexer na arrumação, nas caixas e nos detalhes para ficar mais bonito e com a minha cara.  
 `profile: CRI`  
 `evidence: CRI_RECOMBINATION`
 
@@ -476,7 +476,7 @@ Você resolve reorganizar um armário e, no meio do processo, percebe que conseg
 ## Q15
 
 **Pergunta:**  
-Você e outras pessoas querem fazer um grupo topar uma ideia, mas cada um está explicando de um jeito e a coisa está começando a ficar confusa. Para onde você tende a ir?
+Você e outras pessoas querem convencer um grupo de uma ideia, mas cada um explica de um jeito e está ficando confuso. Para onde você tende a ir?
 
 **A)** Em algum momento eu ajudo o grupo a decidir qual versão vamos defender, quem vai falar e o que queremos conseguir.  
 `profile: CMD`  
@@ -486,7 +486,7 @@ Você e outras pessoas querem fazer um grupo topar uma ideia, mas cada um está 
 `profile: COM`  
 `evidence: COM_RECEPTOR`
 
-**C)** Começo a pensar em um jeito mais interessante de apresentar aquilo, talvez uma comparação, um conceito ou uma forma diferente de mostrar a ideia.  
+**C)** Começo a pensar em um jeito mais interessante de apresentar aquilo, talvez uma comparação, um exemplo ou uma forma diferente de mostrar a ideia.  
 `profile: CRI`  
 `evidence: CRI_FORM`
 
@@ -505,7 +505,7 @@ Você acorda num sábado e um grupo de amigos decide fazer alguma coisa junto, m
 `profile: EST`  
 `evidence: EST_PRIORITY`
 
-**B)** Se ninguém toma a frente, puxo um prazo para decidir e faço cada pessoa resolver uma parte do combinado.  
+**B)** Se ninguém toma a frente, combino um horário para decidir e peço para cada pessoa resolver uma parte.  
 `profile: CMD`  
 `evidence: CMD_MOBILIZATION`
 
@@ -513,7 +513,7 @@ Você acorda num sábado e um grupo de amigos decide fazer alguma coisa junto, m
 `profile: PIO`  
 `evidence: PIO_UNCERTAINTY`
 
-**D)** Puxo alguma opção viável e começo a resolver o que precisa para a gente realmente sair, porque senão vamos passar o sábado inteiro decidindo.  
+**D)** Sugiro uma opção possível e começo a resolver o que precisa para a gente sair mesmo, senão o sábado passa inteiro na decisão.  
 `profile: REA`  
 `evidence: REA_INITIATION`
 
@@ -528,7 +528,7 @@ Uma pessoa te pede ajuda porque está tentando fazer alguma coisa em um aplicati
 `profile: COM`  
 `evidence: COM_TRANSLATION`
 
-**B)** Primeiro reconstruo mentalmente o que ela quer fazer e em que sequência o aplicativo deveria levá-la até lá.  
+**B)** Primeiro tento entender o que ela quer fazer e qual caminho o aplicativo deveria seguir até lá.  
 `profile: EST`  
 `evidence: EST_CAUSALITY`
 
@@ -536,7 +536,7 @@ Uma pessoa te pede ajuda porque está tentando fazer alguma coisa em um aplicati
 `profile: SOL`  
 `evidence: SOL_TESTING`
 
-**D)** Começo a fuçar em caminhos diferentes para descobrir se existe outro jeito de chegar no mesmo resultado.  
+**D)** Começo a explorar outros caminhos no aplicativo para ver se existe outro jeito de chegar ao mesmo resultado.  
 `profile: PIO`  
 `evidence: PIO_ALTERNATIVES`
 
@@ -570,7 +570,7 @@ Você decide dar um presente para alguém, mas ainda não sabe qual. O que tende
 **Pergunta:**  
 Você está fazendo uma receita e descobre no meio que falta um ingrediente importante. O que tem mais chance de você fazer?
 
-**A)** Já começo a pensar se não dá para abandonar um pouco a receita original e transformar aquilo em outra versão que fique boa do meu jeito.  
+**A)** Já penso em mudar a receita e fazer outra versão, do meu jeito.  
 `profile: CRI`  
 `evidence: CRI_RECOMBINATION`
 
@@ -593,11 +593,11 @@ Você está fazendo uma receita e descobre no meio que falta um ingrediente impo
 **Pergunta:**  
 Falta uma hora para algumas pessoas chegarem na sua casa e você percebe que ainda tem várias coisas mal resolvidas. O que tende a prender mais sua atenção?
 
-**A)** Se existe alguma coisa que não está funcionando direito, uma lâmpada, uma cadeira, um aparelho, alguma coisa prática, minha atenção provavelmente vai direto para aquilo.  
+**A)** Se alguma coisa não está funcionando direito (uma lâmpada, uma cadeira, um aparelho), minha atenção vai direto para ela.  
 `profile: SOL`  
 `evidence: SOL_BOTTLENECK`
 
-**B)** Começo a mexer nos detalhes porque quero que o ambiente fique agradável e tenha alguma intenção, em vez de simplesmente estar arrumado.  
+**B)** Começo a mexer nos detalhes porque quero que o lugar fique gostoso de estar, e não só arrumado.  
 `profile: CRI`  
 `evidence: CRI_REFINEMENT`
 
@@ -616,7 +616,7 @@ Falta uma hora para algumas pessoas chegarem na sua casa e você percebe que ain
 **Pergunta:**  
 Você combina um almoço com várias pessoas e, quando todo mundo chega, percebe que cada um entendeu uma coisa diferente sobre horário, compras e quem faria o quê. O que você tende a fazer?
 
-**A)** Vejo o que ainda precisa efetivamente ser feito naquele momento e começo pelo essencial para o almoço sair.  
+**A)** Vejo o que ainda precisa ser feito e começo pelo essencial para o almoço sair.  
 `profile: REA`  
 `evidence: REA_SEQUENCE`
 
@@ -628,7 +628,7 @@ Você combina um almoço com várias pessoas e, quando todo mundo chega, percebe
 `profile: CMD`  
 `evidence: CMD_RESPONSIBILITY`
 
-**D)** Tento alinhar rapidamente o que cada pessoa entendeu e deixar claro qual é o combinado agora, porque continuar com informações diferentes só vai piorar.  
+**D)** Tento juntar o que cada um entendeu e deixar claro qual é o combinado agora, senão a confusão só piora.  
 `profile: COM`  
 `evidence: COM_ALIGNMENT`
 

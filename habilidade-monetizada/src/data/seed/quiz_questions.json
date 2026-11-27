@@ -3,14 +3,14 @@
     "question_id": "Q01",
     "quiz_version": "HM_QUIZ_V2_21_PILOT",
     "position": 1,
-    "question_text": "Você e alguns amigos estão há vinte minutos tentando decidir onde comer. Ninguém decide nada. O que tem mais chance de acontecer com você?",
+    "question_text": "Você e alguns amigos estão há vinte minutos tentando escolher onde comer, e ninguém decide nada. O que tem mais chance de acontecer com você?",
     "status": "active"
   },
   {
     "question_id": "Q02",
     "quiz_version": "HM_QUIZ_V2_21_PILOT",
     "position": 2,
-    "question_text": "Você e alguns amigos resolvem fazer uma festa surpresa. Qual papel tem mais chance de acabar sobrando naturalmente para você?",
+    "question_text": "Você e alguns amigos resolvem fazer uma festa surpresa. Qual parte provavelmente acaba ficando com você?",
     "status": "active"
   },
   {
@@ -66,7 +66,7 @@
     "question_id": "Q10",
     "quiz_version": "HM_QUIZ_V2_21_PILOT",
     "position": 10,
-    "question_text": "Quando a pressão aumenta e você não está exatamente na sua melhor versão, qual dessas coisas tem mais chance de acontecer?",
+    "question_text": "Quando a pressão aumenta e você não está nos seus melhores dias, qual dessas coisas tem mais chance de acontecer?",
     "status": "active"
   },
   {
@@ -101,7 +101,7 @@
     "question_id": "Q15",
     "quiz_version": "HM_QUIZ_V2_21_PILOT",
     "position": 15,
-    "question_text": "Você e outras pessoas querem fazer um grupo topar uma ideia, mas cada um está explicando de um jeito e a coisa está começando a ficar confusa. Para onde você tende a ir?",
+    "question_text": "Você e outras pessoas querem convencer um grupo de uma ideia, mas cada um explica de um jeito e está ficando confuso. Para onde você tende a ir?",
     "status": "active"
   },
   {
