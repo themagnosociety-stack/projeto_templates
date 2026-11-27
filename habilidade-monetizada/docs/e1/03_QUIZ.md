@@ -154,7 +154,7 @@ As evidências registram qual manifestação do perfil apareceu na resposta e s�
 ## Q01
 
 **Pergunta:**  
-Você e alguns amigos estão há vinte minutos tentando decidir onde comer. Ninguém fecha nada. O que tem mais chance de acontecer com você?
+Você e alguns amigos estão há vinte minutos tentando decidir onde comer. Ninguém decide nada. O que tem mais chance de acontecer com você?
 
 **A)** Tento descobrir o que está travando a decisão, preço, distância, restrição de alguém, e resolvo esse ponto primeiro.  
 `profile: SOL`  
@@ -168,7 +168,7 @@ Você e alguns amigos estão há vinte minutos tentando decidir onde comer. Ning
 `profile: PIO`  
 `evidence: PIO_EXPLORATION`
 
-**D)** Chega uma hora em que eu provavelmente falo “gente, vamos fechar isso” e puxo uma decisão.  
+**D)** Chega uma hora em que eu falo “gente, vamos decidir” e ajudo todo mundo a escolher de uma vez.  
 `profile: CMD`  
 `evidence: CMD_DECISION`
 
@@ -202,7 +202,7 @@ Você e alguns amigos resolvem fazer uma festa surpresa. Qual papel tem mais cha
 **Pergunta:**  
 Faltam poucas horas para entregar algo importante e ainda está uma bagunça. O que você provavelmente faria?
 
-**A)** Começo a fechar decisões com o grupo para cada pessoa sair sabendo o que precisa resolver.  
+**A)** Começo a decidir com o grupo o que cada pessoa vai resolver, para ninguém sair sem saber a sua parte.  
 `profile: CMD`  
 `evidence: CMD_DISTRIBUTION`
 
@@ -421,7 +421,7 @@ Você e alguns amigos resolvem gravar um vídeo juntos, mas ninguém tem um plan
 `profile: EST`  
 `evidence: EST_DIRECTION`
 
-**D)** Faço o grupo decidir quem grava, quem aparece e quem fecha cada parte.  
+**D)** Faço o grupo decidir quem grava, quem aparece e quem cuida de cada parte.  
 `profile: CMD`  
 `evidence: CMD_DISTRIBUTION`
 
@@ -478,7 +478,7 @@ Você resolve reorganizar um armário e, no meio do processo, percebe que conseg
 **Pergunta:**  
 Você e outras pessoas querem fazer um grupo topar uma ideia, mas cada um está explicando de um jeito e a coisa está começando a ficar confusa. Para onde você tende a ir?
 
-**A)** Em algum momento eu puxo um fechamento: qual versão vamos defender, quem vai falar e qual decisão queremos tirar dali.  
+**A)** Em algum momento eu ajudo o grupo a decidir qual versão vamos defender, quem vai falar e o que queremos conseguir.  
 `profile: CMD`  
 `evidence: CMD_DECISION`
 
@@ -605,7 +605,7 @@ Falta uma hora para algumas pessoas chegarem na sua casa e você percebe que ain
 `profile: PIO`  
 `evidence: PIO_ALTERNATIVES`
 
-**D)** Se tem gente me ajudando, começo a fechar decisões para cada pessoa sair com uma responsabilidade clara.  
+**D)** Se tem gente me ajudando, começo a decidir com elas o que fica com cada pessoa, para todo mundo saber o que fazer.  
 `profile: CMD`  
 `evidence: CMD_MOBILIZATION`
 
@@ -624,7 +624,7 @@ Você combina um almoço com várias pessoas e, quando todo mundo chega, percebe
 `profile: SOL`  
 `evidence: SOL_RESTORATION`
 
-**C)** Se a confusão continua, puxo um fechamento e faço cada pendência ficar claramente com alguém.  
+**C)** Se a confusão continua, ajudo o grupo a decidir e faço cada pendência ficar claramente com alguém.  
 `profile: CMD`  
 `evidence: CMD_RESPONSIBILITY`
 
