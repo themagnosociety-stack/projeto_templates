@@ -111,13 +111,21 @@ p { margin: 0 0 14px; }
   .linha-forte { flex-direction: column; align-items: flex-start; }
 }
 
-/* PDF: imprime só o conteúdo, em papel branco */
+/* PDF: igual à tela, com folha de caderno em todas as páginas e margem confortável */
+@page { size: A4; margin: 0; }
 @media print {
-  body { background: #fff; }
+  html, body { background: var(--papel); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .topo, .espiral, .abas, .rodape, .btn, .so-tela { display: none !important; }
   .mesa { padding: 0; max-width: none; }
-  .pagina { box-shadow: none; background: #fff; padding: 0; min-height: 0; }
-  .nota { transform: none !important; box-shadow: none; break-inside: avoid; }
+  .caderno { display: block; }
+  .pagina { box-shadow: none; border-radius: 0; min-height: 0;
+            padding: 22mm 20mm 22mm 30mm;
+            -webkit-box-decoration-break: clone; box-decoration-break: clone;
+            background-image: linear-gradient(90deg, transparent 20mm, var(--margem) 20mm, var(--margem) calc(20mm + 2px), transparent calc(20mm + 2px)),
+                              repeating-linear-gradient(transparent 0 31px, var(--pauta) 31px 32px); }
+  .nota, .linha-forte, .tarefa, .etapa { break-inside: avoid; }
+  .nota { transform: none !important; }
+  h1, h2, .bloco-titulo, .etapa { break-after: avoid; }
 }
 </style>
 </head>
