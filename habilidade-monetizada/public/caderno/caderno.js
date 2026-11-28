@@ -1,31 +1,37 @@
-/* Caderno do produto pago: entrar, criar senha, painel, diagnóstico, Mapa e planos.
-   Tudo vem do servidor (/api/conta e /api/caderno); nada fica guardado só no navegador. */
+/* Área de membros do Mapa de Habilidades Monetizáveis.
+   Telas: entrar, esqueci a senha, criar senha, volta do pagamento, painel (quadro
+   Perfis → Habilidades → Mapa), diagnóstico em cards na frente do painel, Mapa
+   completo, plano de 30 dias e conta. Tudo vem do servidor (/api/conta e
+   /api/caderno); o navegador só guarda a vez do cumprimento. */
 (function () {
   'use strict'
 
-  var pag = document.getElementById('pagina')
-  var cache = { perguntas: null, mapas: {} }
-  var diag = null // diagnóstico em andamento: { id, pagina, respostas }
+  var $ = function (id) { return document.getElementById(id) }
+  var P = $('principal')
+  var estado = { painel: null, perguntas: null, mapas: {}, coluna: 0, selecionada: null }
 
   // ---------------------------------------------------------------- utilidades
 
   function el(tag, attrs, filhos) {
     var e = document.createElement(tag)
+    if (typeof attrs === 'string') attrs = { class: attrs }
     for (var k in attrs || {}) {
-      if (attrs[k] === null || attrs[k] === undefined || attrs[k] === false) continue
-      if (k === 'text') e.textContent = attrs[k]
-      else if (k === 'onclick') e.onclick = attrs[k]
-      else if (k === 'onsubmit') e.onsubmit = attrs[k]
-      else e.setAttribute(k, attrs[k])
+      var v = attrs[k]
+      if (v === null || v === undefined || v === false) continue
+      if (k === 'text') e.textContent = v
+      else if (k === 'onclick') e.onclick = v
+      else e.setAttribute(k, v)
     }
     ;(filhos || []).forEach(function (f) {
-      if (f) e.appendChild(typeof f === 'string' ? document.createTextNode(f) : f)
+      if (f === null || f === undefined || f === false) return
+      e.appendChild(typeof f === 'string' ? document.createTextNode(f) : f)
     })
     return e
   }
-  /** Texto com um trecho marcado em limão (sem interpretar HTML). */
-  function marcado(tag, antes, marca, depois, attrs) {
-    return el(tag, attrs, [antes, el('span', { class: 'marca', text: marca }), depois || ''])
+  function botao(classe, texto, acao, attrs) {
+    var b = el('button', Object.assign({ type: 'button', class: classe, text: texto }, attrs || {}))
+    b.onclick = acao
+    return b
   }
 
   function api(metodo, caminho, corpo) {
@@ -49,628 +55,671 @@
     if (location.hash === '#' + rota) desenhar()
     else location.hash = rota
   }
-
   function dataBr(iso) {
     if (!iso) return ''
     var d = new Date(iso)
     return ('0' + d.getDate()).slice(-2) + '/' + ('0' + (d.getMonth() + 1)).slice(-2) + '/' + d.getFullYear()
   }
+  function total(c) { return c.plano.etapas.reduce(function (n, e) { return n + e.tarefas.length }, 0) }
+  function barra(f, t) { return el('div', 'barra', [el('div', { style: 'width:' + (t ? Math.round((100 * f) / t) : 0) + '%' })]) }
 
-  function mostrar(aba, nos) {
-    pag.innerHTML = ''
-    nos.forEach(function (n) { if (n) pag.appendChild(n) })
-    var abas = document.getElementById('abas')
-    abas.innerHTML = ''
-    ABAS.forEach(function (a, n) {
-      abas.appendChild(el('div', { class: 'aba' + (n === aba ? ' ativa' : ''), style: 'background:' + a[1], text: a[0] }))
-    })
-  }
-
-  function carregando() { mostrar(-1, [el('p', { class: 'carregando', text: 'um instante…' })]) }
-
-  /** Erro de API: sem login vai para entrar; sem acesso mostra o aviso; o resto aparece na página. */
   function tratarErro(err) {
     if (err.status === 401) return ir('entrar')
     if (err.code === 'SEM_ACESSO') return telaSemAcesso()
-    mostrar(-1, [
-      el('h2', { text: 'Não deu certo agora' }),
+    casca(true)
+    P.innerHTML = ''
+    P.appendChild(el('div', 'pagina-int', [
+      el('h1', { text: 'Não deu certo agora' }),
       el('p', { text: err.message }),
-      el('button', { class: 'btn', text: 'Tentar de novo', onclick: desenhar }),
-    ])
+      botao('btn', 'Tentar de novo', desenhar),
+    ]))
   }
 
-  function menu(logado) {
-    document.getElementById('menu').classList.toggle('oculto', !logado)
+  /** Mostra a área de membros (menu + conteúdo) ou as telas de fora. */
+  function casca(dentro, rotaAtiva) {
+    $('app').classList.toggle('oculto', !dentro)
+    $('barra-app').classList.toggle('oculto', !dentro)
+    $('porta').classList.toggle('oculto', dentro)
+    document.querySelectorAll('[data-ir]').forEach(function (b) {
+      if (b.dataset.ir === rotaAtiva) b.setAttribute('aria-current', 'page')
+      else b.removeAttribute('aria-current')
+    })
   }
-
-  var ABAS = [['Seu jeito', 'var(--aba1)'], ['O que sabe', 'var(--aba2)'], ['Sua vida', 'var(--aba3)'], ['O que quer', 'var(--aba4)'], ['Seu Mapa', 'var(--aba5)']]
-
-  // ---------------------------------------------------------------- entrar, senha, compra
-
-  function campo(rotulo, attrs) {
-    return el('label', { class: 'campo' }, [el('span', { text: rotulo }), el('input', attrs)])
+  function porta(nos) {
+    casca(false)
+    var c = $('porta-cartao')
+    c.innerHTML = ''
+    c.appendChild(el('div', 'logo-escuro', [el('img', { src: '/caderno/logo.png', alt: 'Habilidade Monetizada', width: '560', height: '166' })]))
+    nos.forEach(function (n) { if (n) c.appendChild(n) })
   }
+  function campo(rotulo, attrs) { return el('label', 'campo', [el('span', { text: rotulo }), el('input', attrs)]) }
 
-  function telaEntrar(modo) {
-    menu(false)
-    var esqueci = modo === 'esqueci'
+  // ---------------------------------------------------------------- entrar, esqueci, senha, compra
+
+  function telaEntrar(esqueci) {
     var msg = el('p', { class: 'erro', role: 'alert' })
-    var form = el('form', { novalidate: 'novalidate' }, [
-      campo('Seu e-mail', { type: 'email', id: 'f-email', autocomplete: 'email', required: 'required' }),
-      esqueci ? null : campo('Sua senha', { type: 'password', id: 'f-senha', autocomplete: 'current-password', required: 'required' }),
-      el('button', { class: 'btn cheio', type: 'submit', text: esqueci ? 'Mandar o link' : 'Entrar' }),
+    var form = el('form', { novalidate: 'novalidate', style: 'display:grid;gap:12px' }, [
+      campo('Seu e-mail', { type: 'email', id: 'f-email', autocomplete: 'email' }),
+      esqueci ? null : campo('Sua senha', { type: 'password', id: 'f-senha', autocomplete: 'current-password' }),
+      el('button', { type: 'submit', class: 'btn cheio', text: esqueci ? 'Mandar o link' : 'Entrar' }),
     ])
     form.onsubmit = function (e) {
       e.preventDefault()
       msg.textContent = ''
-      var botao = form.querySelector('button')
-      botao.disabled = true
-      var email = document.getElementById('f-email').value.trim()
-      var pedido = esqueci
-        ? api('POST', '/api/conta/esqueci', { email: email })
-        : api('POST', '/api/conta/entrar', { email: email, senha: document.getElementById('f-senha').value })
+      var b = form.querySelector('button'); b.disabled = true
+      var email = $('f-email').value.trim()
+      var pedido = esqueci ? api('POST', '/api/conta/esqueci', { email: email }) : api('POST', '/api/conta/entrar', { email: email, senha: $('f-senha').value })
       pedido.then(function (r) {
-        if (esqueci) {
-          form.replaceWith(el('p', { class: 'ok', role: 'status', text: r.mensagem }))
-        } else {
-          ir('painel')
-        }
-      }).catch(function (err) {
-        botao.disabled = false
-        msg.textContent = err.message
-      })
+        if (esqueci) form.replaceWith(el('p', { class: 'ok', role: 'status', text: r.mensagem }))
+        else { estado.painel = null; ir('painel') }
+      }).catch(function (err) { b.disabled = false; msg.textContent = err.message })
     }
-    mostrar(-1, [
-      el('p', { class: 'capitulo', text: 'Mapa de Habilidades Monetizáveis' }),
-      el('h1', { text: esqueci ? 'Esqueci minha senha' : 'Entrar no meu caderno' }),
-      el('p', { class: 'dica', text: esqueci ? 'mandamos um link para criar uma senha nova' : 'use o e-mail da sua compra' }),
-      form,
-      msg,
-      el('p', { style: 'margin-top:18px' }, [
-        el('button', {
-          class: 'link', type: 'button', text: esqueci ? 'Voltar para entrar' : 'Esqueci minha senha',
-          onclick: function () { ir(esqueci ? 'entrar' : 'esqueci') },
-        }),
-      ]),
-      esqueci ? el('p', { style: 'font-size:15px;color:var(--suave)', text: 'Comprou e ainda não criou sua senha? Use esta mesma opção: o link serve para criar a primeira senha.' }) : null,
+    porta([
+      el('h1', { text: esqueci ? 'Esqueci minha senha' : 'Entrar no meu Mapa' }),
+      el('p', { text: esqueci ? 'Mandamos um link para o seu e-mail. Ele também serve para criar a primeira senha, se você ainda não criou.' : 'Use o e-mail da sua compra.' }),
+      form, msg,
+      botao('link', esqueci ? 'Voltar para entrar' : 'Esqueci minha senha', function () { ir(esqueci ? 'entrar' : 'esqueci') }),
     ])
-    document.getElementById('f-email').focus()
-  }
-
-  /** Como a pessoa prefere ser chamada no painel. Opcional; dá para mudar depois. */
-  var FORMAS = [
-    ['feminino', 'No feminino', 'Olá, Ana Criadora.'],
-    ['masculino', 'No masculino', 'Olá, Ana Criador.'],
-    ['perfil', 'Não quero personalização', 'Olá, Ana. Seu lado Criador.'],
-  ]
-  function escolhaForma(atual, aoEscolher) {
-    var caixa = el('div', { class: 'opcoes', role: 'radiogroup', 'aria-label': 'Como você prefere que a gente te chame?' })
-    FORMAS.forEach(function (f) {
-      var marcada = atual === f[0]
-      var item = el('div', { class: 'opcao radio' + (marcada ? ' marcada' : ''), role: 'radio', 'aria-checked': String(marcada), tabindex: '0' },
-        [el('span', { class: 'caixa', 'aria-hidden': 'true' }), el('span', {}, [el('strong', { text: f[1] }), el('br'), el('span', { style: 'font-size:14px;color:var(--suave)', text: 'ex.: ' + f[2] })])])
-      item.onclick = function () { aoEscolher(f[0]) }
-      item.onkeydown = function (e) { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); aoEscolher(f[0]) } }
-      caixa.appendChild(item)
-    })
-    return caixa
+    $('f-email').focus()
   }
 
   function telaSenha(token) {
-    menu(false)
     var msg = el('p', { class: 'erro', role: 'alert' })
-    var form = el('form', { novalidate: 'novalidate' }, [
-      campo('Crie uma senha (pelo menos 8 caracteres)', { type: 'password', id: 'f-s1', autocomplete: 'new-password', minlength: '8' }),
-      campo('Repita a senha', { type: 'password', id: 'f-s2', autocomplete: 'new-password', minlength: '8' }),
-      el('p', { class: 'bloco-titulo', text: 'Como você prefere que a gente te chame?' }),
-      el('div', { id: 'f-forma' }),
-      el('p', { style: 'font-size:14px;color:var(--suave)', text: 'É opcional e dá para mudar depois, no painel.' }),
-      el('button', { class: 'btn cheio', type: 'submit', text: 'Salvar senha e entrar' }),
+    var form = el('form', { novalidate: 'novalidate', style: 'display:grid;gap:12px' }, [
+      campo('Crie uma senha (pelo menos 8 caracteres)', { type: 'password', id: 'f-s1', autocomplete: 'new-password' }),
+      campo('Repita a senha', { type: 'password', id: 'f-s2', autocomplete: 'new-password' }),
+      el('button', { type: 'submit', class: 'btn cheio', text: 'Salvar senha e entrar' }),
     ])
-    var forma = null
-    function desenharForma() {
-      var alvo = form.querySelector('#f-forma'); alvo.innerHTML = ''
-      alvo.appendChild(escolhaForma(forma, function (f) { forma = f; desenharForma() }))
-    }
-    desenharForma()
     form.onsubmit = function (e) {
       e.preventDefault()
-      var s1 = document.getElementById('f-s1').value
-      var s2 = document.getElementById('f-s2').value
+      var s1 = $('f-s1').value, s2 = $('f-s2').value
       msg.textContent = ''
       if (s1.length < 8) { msg.textContent = 'A senha precisa ter pelo menos 8 caracteres.'; return }
       if (s1 !== s2) { msg.textContent = 'As duas senhas não estão iguais.'; return }
-      var botao = form.querySelector('button')
-      botao.disabled = true
-      api('POST', '/api/conta/senha', { token: token, senha: s1, forma: forma })
-        .then(function () {
-          history.replaceState(null, '', location.pathname + '#painel') // o link não fica no histórico
-          desenhar()
-        })
-        .catch(function (err) {
-          botao.disabled = false
-          msg.textContent = err.message
-        })
+      var b = form.querySelector('button'); b.disabled = true
+      api('POST', '/api/conta/senha', { token: token, senha: s1 })
+        .then(function () { history.replaceState(null, '', location.pathname + '#painel'); estado.painel = null; desenhar() })
+        .catch(function (err) { b.disabled = false; msg.textContent = err.message })
     }
-    mostrar(-1, [
-      el('p', { class: 'capitulo', text: 'Mapa de Habilidades Monetizáveis' }),
-      el('h1', { text: 'Crie sua senha' }),
-      el('p', { class: 'dica', text: 'é com ela e com o seu e-mail que você entra no caderno' }),
-      form,
-      msg,
-    ])
-    document.getElementById('f-s1').focus()
+    porta([el('h1', { text: 'Crie sua senha' }), el('p', { text: 'É com ela e com o seu e-mail que você entra no seu Mapa.' }), form, msg])
+    $('f-s1').focus()
   }
 
-  /** Volta do Mercado Pago. Mostra o status; quem libera é o aviso do Mercado Pago, não esta página. */
+  /** Volta do Mercado Pago. Só mostra o status: quem libera o acesso é o aviso do Mercado Pago. */
   function telaCompra(ref, tentativa) {
-    menu(false)
     api('GET', '/api/mapa/compra/' + encodeURIComponent(ref)).then(function (r) {
       if (r.status === 'approved') {
-        return mostrar(-1, [
-          el('div', { class: 'carimbo', style: 'position:static;margin:0 0 18px auto', text: 'pago!' }),
-          marcado('h1', 'Pagamento ', 'confirmado', '.'),
-          el('p', { text: 'Enviamos para o seu e-mail o link para criar sua senha. Ele chega em alguns minutos; confira também a caixa de spam e de promoções.' }),
-          el('p', { text: 'Depois de criar a senha, é só entrar e começar o diagnóstico.' }),
-          el('button', { class: 'btn cheio', text: 'Já criei minha senha: entrar', onclick: function () { ir('entrar') } }),
-          el('button', { class: 'btn vazado cheio', text: 'O e-mail não chegou', onclick: function () { ir('esqueci') } }),
+        return porta([
+          el('h1', { text: 'Pagamento confirmado!' }),
+          el('p', { text: 'Enviamos para o seu e-mail o link para criar sua senha. Ele chega em alguns minutos; confira também o spam e a aba de promoções.' }),
+          botao('btn cheio', 'Já criei minha senha: entrar', function () { ir('entrar') }),
+          botao('link', 'O e-mail não chegou', function () { ir('esqueci') }),
         ])
       }
       if (r.status === 'rejected') {
-        return mostrar(-1, [
-          el('h1', { text: 'O pagamento não foi aprovado' }),
-          el('p', { text: 'Nenhum valor foi cobrado. Você pode tentar de novo, com outro cartão ou pelo Pix.' }),
-          el('a', { class: 'btn cheio', href: '/', text: 'Voltar ao site' }),
-        ])
+        return porta([el('h1', { text: 'O pagamento não foi aprovado' }), el('p', { text: 'Nenhum valor foi cobrado. Você pode tentar de novo, com outro cartão ou pelo Pix.' }), el('a', { class: 'btn cheio', href: '/', text: 'Voltar ao site', style: 'text-align:center;text-decoration:none' })])
       }
-      // Ainda sem resposta do Mercado Pago (ou Pix/boleto em processamento): espera um pouco.
       var n = tentativa || 0
-      mostrar(-1, [
+      porta([
         el('h1', { text: 'Estamos confirmando seu pagamento' }),
-        el('p', { class: 'dica', text: n < 20 ? 'isso costuma levar alguns segundos…' : 'está demorando mais que o normal' }),
-        el('p', { text: 'Assim que o Mercado Pago confirmar, enviamos para o seu e-mail o link para criar sua senha. Se você pagou por Pix ou boleto, a confirmação pode levar mais tempo. Pode fechar esta página: o e-mail chega do mesmo jeito.' }),
+        el('p', { text: 'Assim que o Mercado Pago confirmar, enviamos para o seu e-mail o link para criar sua senha. Pix e boleto podem levar mais tempo. Pode fechar esta página: o e-mail chega do mesmo jeito.' }),
       ])
       if (n < 40) setTimeout(function () { telaCompra(ref, n + 1) }, 3000)
     }).catch(function () {
-      mostrar(-1, [el('h1', { text: 'Compra não encontrada' }), el('a', { class: 'btn', href: '/', text: 'Voltar ao site' })])
+      porta([el('h1', { text: 'Compra não encontrada' }), el('a', { class: 'btn cheio', href: '/', text: 'Voltar ao site', style: 'text-align:center;text-decoration:none' })])
     })
   }
 
   function telaSemAcesso() {
-    menu(true)
-    mostrar(-1, [
+    porta([
       el('h1', { text: 'Seu acesso não está ativo' }),
       el('p', { text: 'O acesso ao Mapa dura 12 meses a partir do pagamento. Se você acabou de pagar, espere alguns minutos e entre de novo.' }),
-      el('a', { class: 'btn cheio', href: '/', text: 'Ir para o site' }),
+      el('a', { class: 'btn cheio', href: '/', text: 'Ir para o site', style: 'text-align:center;text-decoration:none' }),
     ])
+  }
+
+  // ---------------------------------------------------------------- dados do painel
+
+  function carregarPainel(forcar) {
+    if (estado.painel && !forcar) return Promise.resolve(estado.painel)
+    var vez = 0
+    try { vez = Number(localStorage.getItem('hm_painel_vez') || 0) + 1; localStorage.setItem('hm_painel_vez', String(vez)) } catch (e) { vez = Math.floor(Math.random() * 2) }
+    return api('GET', '/api/caderno/painel?vez=' + vez).then(function (p) { estado.painel = p; return p })
+  }
+  function rendaDoMapa(m, id) {
+    return m.mapa.prioritarias.concat(m.mapa.fortes).filter(function (c) { return c.id === id })[0]
+  }
+  /** Marca ou desmarca tarefas de um plano e atualiza o que está na memória. */
+  function salvarProgresso(m, rendaId, feitas) {
+    m.progresso[rendaId] = feitas.slice().sort(function (a, b) { return a - b })
+    m.plano_ativo = rendaId
+    return api('PUT', '/api/caderno/mapa/' + m.id + '/plano/' + rendaId, { feitas: m.progresso[rendaId] })
+  }
+
+  // ---------------------------------------------------------------- ilustrações dos perfis (traço)
+
+  var T = 'stroke="#0d1036" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"'
+  var ILU = {
+    CRI: '<path d="M150 20l7 15 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2z" fill="#cff033" ' + T + '/><path d="M40 96c18-30 40-44 62-40 18 3 22 22 6 26-14 3-20-14-4-26" fill="none" ' + T + '/><path d="M178 70l-58 40-12 4 4-12 58-40z" fill="#fff" ' + T + '/><path d="M170 62l8 8M196 30l6-6M204 44h8" ' + T + '/>',
+    COM: '<path d="M44 22h96a14 14 0 0 1 14 14v30a14 14 0 0 1-14 14H82l-22 18 4-18H44a14 14 0 0 1-14-14V36a14 14 0 0 1 14-14z" fill="#fff" ' + T + '/><path d="M50 42h70M50 56h50" ' + T + '/><path d="M136 50h62a12 12 0 0 1 12 12v24a12 12 0 0 1-12 12h-10l4 14-18-14h-38a12 12 0 0 1-12-12V62a12 12 0 0 1 12-12z" fill="#cff033" ' + T + '/><circle cx="152" cy="74" r="3.5" fill="#0d1036"/><circle cx="167" cy="74" r="3.5" fill="#0d1036"/><circle cx="182" cy="74" r="3.5" fill="#0d1036"/>',
+    EST: '<circle cx="120" cy="58" r="40" fill="#fff" ' + T + '/><circle cx="120" cy="58" r="24" fill="none" ' + T + '/><circle cx="120" cy="58" r="9" fill="#cff033" ' + T + '/><path d="M120 58l58-40M168 14l12 2-2 12" fill="none" ' + T + '/><path d="M40 102h40M50 90h20" ' + T + '/>',
+    REA: '<rect x="70" y="16" width="100" height="94" rx="10" fill="#fff" ' + T + '/><path d="M100 10h40v14h-40z" fill="#cff033" ' + T + '/><path d="M88 46l7 7 12-12M88 76l7 7 12-12M120 48h36M120 78h28" fill="none" ' + T + '/><path d="M190 30l8-8M196 46h10" ' + T + '/>',
+    CMD: '<path d="M30 108l50-62 26 30 20-22 54 54z" fill="#fff" ' + T + '/><path d="M106 76V18l34 12-34 12" fill="#cff033" ' + T + '/><path d="M190 24l8-6M196 38h10M40 30l-6-6" ' + T + '/>',
+    PIO: '<path d="M120 14c24 16 30 46 22 74h-44c-8-28-2-58 22-74z" fill="#fff" ' + T + '/><circle cx="120" cy="48" r="9" fill="#cff033" ' + T + '/><path d="M98 76l-16 18 18-2M142 76l16 18-18-2M110 96c2 10 6 16 10 20 4-4 8-10 10-20" fill="none" ' + T + '/><path d="M60 40l-8-6M54 58H42M180 40l8-6M186 58h12" ' + T + '/>',
+    SOL: '<circle cx="150" cy="58" r="26" fill="#cff033" ' + T + '/><circle cx="150" cy="58" r="9" fill="#fff" ' + T + '/><path d="M150 22v10M150 84v10M114 58h10M176 58h10M125 33l7 7M168 76l7 7M125 83l7-7M168 40l7-7" ' + T + '/><path d="M44 104l44-44a16 16 0 1 1 18 6l-44 44z" fill="#fff" ' + T + '/>',
+  }
+  function ilustracao(code) {
+    var s = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
+    s.setAttribute('viewBox', '0 0 240 118'); s.setAttribute('aria-hidden', 'true')
+    s.innerHTML = ILU[code] || ''
+    return s
   }
 
   // ---------------------------------------------------------------- painel
 
-  function telaPainel() {
-    carregando()
-    var vez = 0
-    try { vez = Number(localStorage.getItem('hm_painel_vez') || 0) + 1; localStorage.setItem('hm_painel_vez', String(vez)) } catch (e) { vez = Math.floor(Math.random() * 2) }
-    api('GET', '/api/caderno/painel?vez=' + vez).then(function (p) {
-      menu(true)
-      var L = [
-        el('p', { class: 'capitulo', text: 'Seu painel' }),
-        el('h1', {}, [p.saudacao.antes, p.saudacao.grifo ? el('span', { class: 'marca', text: p.saudacao.grifo }) : null, p.saudacao.depois]),
-        el('p', { class: 'dica', text: 'seu Mapa e seus planos ficam guardados aqui' }),
-      ]
-      var atual = p.mapas[0]
-      if (p.rascunho || !atual) {
-        L.push(el('span', { class: 'etiqueta', text: 'Diagnóstico' }))
-        L.push(el('div', { class: 'ficha' }, [
-          el('h3', { text: p.rascunho ? 'Seu diagnóstico está pela metade' : 'Seu diagnóstico está esperando por você' }),
-          el('p', { text: 'Leva uns 10 minutos. Suas respostas ficam salvas a cada página.' }),
-          el('button', { class: 'btn cheio', text: p.rascunho ? 'Continuar de onde parei' : 'Começar o diagnóstico', onclick: function () { ir('diagnostico') } }),
-        ]))
-      }
-      if (atual) {
-        L.push(el('span', { class: 'etiqueta', text: 'Meu Mapa' }))
-        L.push(el('div', { class: 'ficha' }, [
-          el('div', { class: 'carimbo', text: 'mapa pronto' }),
-          el('p', { class: 'capitulo', text: 'A renda que mais combina com você agora' }),
-          el('h2', { text: atual.primeira || 'Seu Mapa', style: 'max-width:80%' }),
-          el('div', { class: 'pilulas' }, [
-            el('span', { text: atual.n_prioritarias + ' prioritárias' }),
-            el('span', { text: atual.n_outras + ' outras' }),
-            el('span', { text: 'Feito em ' + dataBr(atual.feito_em) }),
-          ]),
-          el('button', { class: 'btn cheio', text: 'Consultar meu Mapa', onclick: function () { ir('mapa/' + atual.id) } }),
-          p.rascunho ? null : el('div', { class: 'botoes' }, [
-            el('button', {
-              class: 'btn vazado', text: 'Refazer o diagnóstico', onclick: function () {
-                if (confirm('Você vai responder o diagnóstico de novo. O Mapa de hoje continua guardado aqui no painel.')) ir('diagnostico')
-              },
-            }),
-            p.mapas[1]
-              ? el('button', { class: 'btn vazado', text: 'Ver o Mapa de ' + dataBr(p.mapas[1].feito_em), onclick: function () { ir('mapa/' + p.mapas[1].id) } })
-              : null,
-          ]),
-        ]))
-        L.push(el('span', { class: 'etiqueta', text: 'Meu plano de 30 dias' }))
-        var ativo = atual.plano_ativo
-        if (ativo) {
-          L.push(el('div', { class: 'ficha' }, [
-            el('h3', { text: ativo.titulo }),
-            barra(ativo.feitas, ativo.total),
-            el('p', { text: ativo.feitas + ' de ' + ativo.total + ' tarefas feitas', style: 'font-size:14px;color:var(--suave)' }),
-            el('button', { class: 'btn cheio', text: 'Continuar meu plano', onclick: function () { ir('plano/' + atual.id + '/' + ativo.id) } }),
-          ]))
-        } else {
-          L.push(el('div', { class: 'ficha' }, [
-            el('p', { text: 'Você ainda não começou um plano. Abra o seu Mapa e escolha uma renda para testar por 30 dias.' }),
-            el('button', { class: 'btn cheio', text: 'Escolher uma renda', onclick: function () { ir('mapa/' + atual.id) } }),
-          ]))
-        }
-        if (p.mapas.length > 2) {
-          L.push(el('p', { class: 'bloco-titulo', text: 'Mapas anteriores' }))
-          L.push(el('ul', { class: 'lista-simples mapas-antigos' }, p.mapas.slice(1).map(function (m) {
-            return el('li', {}, [
-              el('span', { text: dataBr(m.feito_em) + (m.primeira ? ' · ' + m.primeira : '') }),
-              el('button', { class: 'link', text: 'abrir', onclick: function () { ir('mapa/' + m.id) } }),
-            ])
-          })))
-        }
-      }
-      L.push(el('p', { style: 'font-size:14px;color:var(--suave);margin-top:24px', text: 'Seu acesso vai até ' + dataBr(p.acesso_ate) + '.' }))
-      var trocar = el('div', { class: 'oculto' })
-      L.push(el('p', { style: 'font-size:14px' }, [el('button', { class: 'link', text: 'Mudar como a gente te chama', onclick: function () { trocar.classList.toggle('oculto') } })]))
-      trocar.appendChild(escolhaForma(p.forma_tratamento, function (f) {
-        api('PUT', '/api/conta/tratamento', { forma: f }).then(telaPainel).catch(tratarErro)
-      }))
-      L.push(trocar)
-      mostrar(-1, L)
-    }).catch(tratarErro)
-  }
-
-  function barra(feitas, total) {
-    return el('div', { class: 'barra' }, [el('div', { style: 'width:' + (total ? Math.round((100 * feitas) / total) : 0) + '%' })])
-  }
-
-  // ---------------------------------------------------------------- diagnóstico
-
-  function opcoes(campo, lista, multipla) {
-    // lista: [[valor, texto], ...]
-    var caixa = el('div', { class: 'opcoes', role: multipla ? 'group' : 'radiogroup' })
-    lista.forEach(function (o) {
-      var valor = o[0]
-      var marcada = multipla ? (diag.respostas[campo] || []).indexOf(valor) >= 0 : diag.respostas[campo] === valor
-      var alternar = function () {
-        if (multipla) {
-          var sel = (diag.respostas[campo] = (diag.respostas[campo] || []).slice())
-          var i = sel.indexOf(valor)
-          if (i >= 0) sel.splice(i, 1)
-          else sel.push(valor)
-        } else {
-          diag.respostas[campo] = valor
-        }
-        telaDiagnostico()
-        var foco = pag.querySelector('[data-campo="' + campo + '"][data-valor="' + String(valor) + '"]')
-        if (foco) foco.focus()
-      }
-      var item = el('div', {
-        class: 'opcao' + (multipla ? '' : ' radio') + (marcada ? ' marcada' : ''),
-        role: multipla ? 'checkbox' : 'radio',
-        'aria-checked': String(marcada),
-        tabindex: '0',
-        'data-campo': campo,
-        'data-valor': String(valor),
-        onclick: alternar,
-      }, [el('span', { class: 'caixa', 'aria-hidden': 'true' }), el('span', { text: o[1] })])
-      item.onkeydown = function (e) {
-        if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); alternar() }
-      }
-      caixa.appendChild(item)
-    })
-    return caixa
-  }
-
-  function vinte() {
-    return Object.keys(cache.perguntas.opcoes).map(function (k) { return [Number(k), cache.perguntas.opcoes[k]] })
-  }
-  function q4(de, ate) {
-    var l = []
-    for (var i = de; i <= ate; i++) l.push([i, cache.perguntas.q4[String(i)].texto])
-    return l
-  }
-
-  /** Páginas do diagnóstico. `campos`: o que a página responde; `obrigatorias`: o que precisa ter resposta para seguir. */
-  var PAGINAS = [
-    { aba: -1, campos: [], corpo: function () {
-      return [
-        el('p', { class: 'capitulo', text: 'Mapa de Habilidades Monetizáveis' }),
-        marcado('h1', 'Meu caderno de ', 'renda extra'),
-        el('p', { class: 'dica', text: 'leva uns 10 minutos — dá para parar e voltar depois' }),
-        el('p', { text: 'Aqui você responde, com calma, sobre o que já faz bem, o que te cansa e como está a sua vida hoje. No fim, recebe as rendas que mais combinam com você e um plano de 30 dias para testar uma delas.' }),
-        el('p', { text: 'Não existe resposta certa. Marque o que é verdade hoje. Suas respostas ficam salvas a cada página.' }),
-      ]
-    } },
-    { aba: 0, campos: ['pedem'], corpo: function () {
-      return [el('p', { class: 'capitulo', text: 'Parte 1 · Seu jeito' }), el('h2', { text: 'O que as pessoas costumam te pedir ajuda?' }), el('p', { class: 'dica', text: 'pode marcar várias' }), opcoes('pedem', vinte(), true)]
-    } },
-    { aba: 0, campos: ['facil'], corpo: function () {
-      return [el('p', { class: 'capitulo', text: 'Parte 1 · Seu jeito' }), el('h2', { text: 'O que você faz com facilidade?' }), el('p', { class: 'dica', text: 'aquilo que sai sem esforço' }), opcoes('facil', vinte(), true)]
-    } },
-    { aba: 0, campos: ['cansa'], corpo: function () {
-      return [el('p', { class: 'capitulo', text: 'Parte 1 · Seu jeito' }), el('h2', { text: 'O que te cansa, mesmo quando você faz bem?' }), el('p', { class: 'dica', text: 'pode marcar várias, ou nenhuma' }), opcoes('cansa', vinte(), true)]
-    } },
-    { aba: 1, campos: ['sabe_usar'], corpo: function () {
-      var L = [el('p', { class: 'capitulo', text: 'Parte 2 · O que você já sabe fazer' }), el('h2', { text: 'O que você já sabe usar ou fazer?' }), el('p', { class: 'dica', text: 'pode marcar várias' })]
-      cache.perguntas.blocos_q4.forEach(function (b) {
-        L.push(el('p', { class: 'bloco-titulo', text: b[0] }))
-        L.push(opcoes('sabe_usar', q4(b[1], b[2]), true))
-      })
-      return L
-    } },
-    { aba: 1, campos: ['ja_recebeu'], corpo: function () {
-      var marcadas = (diag.respostas.sabe_usar || []).slice().sort(function (a, b) { return a - b })
-      var L = [el('p', { class: 'capitulo', text: 'Parte 2 · O que você já sabe fazer' }), el('h2', { text: 'Alguma dessas coisas você já fez em troca de dinheiro?' })]
-      if (!marcadas.length) {
-        L.push(el('p', { class: 'dica', text: 'você não marcou nada na página anterior, então pode seguir' }))
-        return L
-      }
-      L.push(el('p', { class: 'dica', text: 'mesmo que tenha sido uma vez só' }))
-      L.push(opcoes('ja_recebeu', marcadas.map(function (i) { return [i, cache.perguntas.q4[String(i)].texto] }), true))
-      return L
-    } },
-    { aba: 2, campos: ['horas', 'horario_fixo'], obrigatorias: ['horas', 'horario_fixo'], corpo: function () {
-      return [
-        el('p', { class: 'capitulo', text: 'Parte 3 · Sua vida hoje' }),
-        el('h2', { text: 'Quantas horas por semana você teria para isso?' }), opcoes('horas', cache.perguntas.horas, false),
-        el('h2', { text: 'Você consegue reservar o mesmo horário todos os dias, por exemplo das 9h às 12h?', style: 'margin-top:26px' }),
-        opcoes('horario_fixo', cache.perguntas.horario_fixo, false),
-      ]
-    } },
-    { aba: 2, campos: ['investimento', 'aparelho'], obrigatorias: ['investimento', 'aparelho'], corpo: function () {
-      return [
-        el('p', { class: 'capitulo', text: 'Parte 3 · Sua vida hoje' }),
-        el('h2', { text: 'Quanto você poderia investir para começar?' }), opcoes('investimento', cache.perguntas.investimento, false),
-        el('h2', { text: 'Você tem computador ou notebook?', style: 'margin-top:26px' }), opcoes('aparelho', cache.perguntas.aparelho, false),
-      ]
-    } },
-    { aba: 3, campos: ['a_vontade'], corpo: function () {
-      return [el('p', { class: 'capitulo', text: 'Parte 4 · O que você quer' }), el('h2', { text: 'Com o que você se sente à vontade?' }), el('p', { class: 'dica', text: 'pode marcar várias' }), opcoes('a_vontade', cache.perguntas.a_vontade, true)]
-    } },
-    { aba: 3, campos: ['formato'], obrigatorias: ['formato'], corpo: function () {
-      return [el('p', { class: 'capitulo', text: 'Parte 4 · O que você quer' }), el('h2', { text: 'Como você prefere trabalhar?' }), opcoes('formato', cache.perguntas.formato, false)]
-    } },
+  var FRASES = [
+    ['🌱', 'Começar pequeno também é começar. Uma tarefa feita hoje já move o seu plano.'],
+    ['✨', 'Você não precisa saber tudo para dar o primeiro passo. Só o próximo.'],
+    ['🎯', 'Escolha uma tarefa só para hoje. Terminar uma vale mais do que começar cinco.'],
+    ['💬', 'Mostrar o seu trabalho para uma pessoa conhecida já conta como ir para o mundo.'],
+    ['🧩', 'Errar o preço ou o formato no começo faz parte. É assim que se ajusta.'],
+    ['🔥', 'Feito é melhor que perfeito. A primeira versão existe para ser melhorada.'],
+    ['🗓️', 'Dez minutos por dia, todos os dias, rendem mais do que uma tarde por mês.'],
+    ['🙌', 'Cada tarefa marcada aqui é uma prova de que você está fazendo acontecer.'],
   ]
+  var CORES = ['var(--lavanda)', 'var(--pessego)', 'var(--ceu)', 'var(--salvia)', '#eef6c4']
+  var frase = FRASES[Math.floor(Math.random() * FRASES.length)]
 
-  /** Respostas que valem para a página atual: ja_recebeu só com o que foi marcado na pergunta 4. */
-  function respostasLimpas() {
-    var r = {}
-    for (var k in diag.respostas) r[k] = diag.respostas[k]
-    if (r.ja_recebeu) {
-      var sabe = r.sabe_usar || []
-      r.ja_recebeu = r.ja_recebeu.filter(function (x) { return sabe.indexOf(x) >= 0 })
-    }
-    return r
-  }
-
-  function iniciarDiagnostico() {
-    carregando()
-    var perguntas = cache.perguntas ? Promise.resolve(cache.perguntas) : api('GET', '/api/caderno/diagnostico/perguntas')
-    perguntas.then(function (q) {
-      cache.perguntas = q
-      return api('POST', '/api/caderno/diagnostico', {})
-    }).then(function (novo) {
-      return api('GET', '/api/caderno/diagnostico/' + novo.id)
-    }).then(function (d) {
-      diag = { id: d.id, pagina: Math.min(d.pagina, PAGINAS.length - 1), respostas: d.respostas || {} }
-      menu(true)
-      telaDiagnostico()
+  function telaPainel() {
+    casca(true, 'painel')
+    P.innerHTML = ''
+    P.appendChild(el('p', 'carregando', ['Abrindo o seu Mapa…']))
+    carregarPainel(true).then(function (p) {
+      desenharPainel(p)
+      // Primeiro acesso (sem Mapa ainda): os cards do diagnóstico vêm na frente do painel.
+      if (!p.mapa_atual) abrirDiag(false)
     }).catch(tratarErro)
   }
 
-  function telaDiagnostico() {
-    var p = PAGINAS[diag.pagina]
-    var L = p.corpo()
-    var ultima = diag.pagina === PAGINAS.length - 1
-    var aviso = el('p', { class: 'erro', role: 'alert' })
-    L.push(aviso)
-    var voltar = el('button', { class: 'btn vazado', text: diag.pagina === 0 ? 'Painel' : 'Voltar' })
-    var seguir = el('button', { class: 'btn', text: ultima ? 'Ver meu Mapa' : 'Continuar' })
-    voltar.onclick = function () {
-      if (diag.pagina === 0) return ir('painel')
-      diag.pagina--
-      salvarRascunho()
-      telaDiagnostico()
-      scrollTo(0, 0)
+  function desenharPainel(p) {
+    var m = p.mapa_atual
+    P.innerHTML = ''
+    var ola = el('h1', { id: 'ola' }, [p.saudacao.antes, p.saudacao.grifo ? el('span', { class: 'grifo', text: p.saudacao.grifo }) : null, p.saudacao.depois])
+    P.appendChild(el('header', 'topo', [
+      el('div', {}, [ola, el('p', { class: 'mao', text: 'Chegou a hora de ganhar dinheiro com sua habilidade' })]),
+      el('div', { class: 'avatar', 'aria-hidden': 'true', text: (p.nome || '·').charAt(0).toUpperCase() }),
+    ]))
+
+    if (m && p.rascunho) {
+      P.appendChild(el('div', 'recado', ['Seu novo diagnóstico está pela metade. ', botao('link', 'Continuar de onde parei', function () { abrirDiag(true) })]))
     }
-    seguir.onclick = function () {
-      var falta = (p.obrigatorias || []).filter(function (c) { return diag.respostas[c] === undefined })
-      if (falta.length) { aviso.textContent = 'Escolha uma resposta para seguir.'; return }
-      // Pergunta de várias respostas visitada e deixada em branco vale como "nenhuma".
-      p.campos.forEach(function (c) { if (diag.respostas[c] === undefined && !(p.obrigatorias || []).length) diag.respostas[c] = [] })
-      if (!ultima) {
-        diag.pagina++
-        salvarRascunho()
-        telaDiagnostico()
-        scrollTo(0, 0)
+
+    // faixa: plano em andamento + incentivo
+    var faixa = el('section', { class: 'faixa', 'aria-label': 'Seu plano de 30 dias' })
+    var ativo = m && (rendaDoMapa(m, m.plano_ativo) || m.mapa.prioritarias[0] || m.mapa.fortes[0])
+    if (ativo) {
+      var f = (m.progresso[ativo.id] || []).length, t = total(ativo)
+      faixa.appendChild(el('div', 'agora', [
+        el('span', { class: 'rotulo', text: m.plano_ativo ? 'Plano de 30 dias em andamento' : 'Sugestão para começar' }),
+        el('h2', { text: ativo.titulo }),
+        el('div', 'progresso', [barra(f, t), el('span', { text: f + ' de ' + t + ' tarefas' })]),
+        botao('btn', m.plano_ativo ? 'Continuar meu plano' : 'Começar este plano', function () { ir('plano/' + m.id + '/' + ativo.id) }),
+      ]))
+    } else {
+      faixa.appendChild(el('div', 'agora', [el('span', { class: 'rotulo', text: 'Plano de 30 dias' }), el('h2', { text: 'Seu plano aparece aqui' }), el('p', { class: 'mao', text: 'Depois do diagnóstico, você escolhe uma renda e começa.' })]))
+    }
+    var inc = el('div', { class: 'incentivo' }, [
+      $('tpl-rabisco').content.cloneNode(true),
+      el('span', { class: 'rotulo', text: 'Para hoje' }),
+      el('span', { class: 'emoji', 'aria-hidden': 'true', text: frase[0] }),
+      el('blockquote', { text: frase[1] }),
+    ])
+    if (ativo) inc.appendChild(el('div', 'rodape-inc', [el('span'), botao('outra', 'Fazer minha próxima tarefa', function () { ir('plano/' + m.id + '/' + ativo.id) })]))
+    faixa.appendChild(inc)
+    P.appendChild(faixa)
+
+    // abas do celular
+    var abas = el('div', { class: 'abas', role: 'tablist', 'aria-label': 'Partes do painel' })
+    ;['Perfis', 'Habilidades', 'Mapa'].forEach(function (nome, n) {
+      abas.appendChild(botao('', nome, function () { irColuna(n) }, { role: 'tab', 'aria-selected': String(n === estado.coluna), 'data-aba': String(n) }))
+    })
+    P.appendChild(abas)
+
+    var Q = el('div', { class: 'quadro', id: 'quadro' }, [colunaPerfis(p), colunaHabilidades(p), colunaMapa(p)])
+    Q.addEventListener('scroll', function () {
+      if (!Q.clientWidth || Q.scrollWidth <= Q.clientWidth + 4) return
+      var passo = (Q.children[1].offsetLeft - Q.children[0].offsetLeft) || Q.clientWidth
+      marcarAba(Math.round(Q.scrollLeft / passo))
+    }, { passive: true })
+    P.appendChild(Q)
+    ajustarLinhas()
+  }
+
+  function cabecalho(n, titulo, conta, nota) {
+    return [
+      el('header', {}, [el('span', { class: 'passo', text: String(n) }), el('h2', { id: 'c-' + n, text: titulo }), conta !== null ? el('span', { class: 'conta', text: String(conta) }) : null]),
+      el('p', { class: 'nota-col mao', text: nota }),
+    ]
+  }
+
+  function colunaPerfis(p) {
+    var g = p.gratuito
+    var col = el('section', { class: 'coluna', 'aria-labelledby': 'c-1' }, cabecalho(1, 'Perfis', g ? 2 : null, 'como você costuma agir'))
+    if (!g) {
+      col.appendChild(el('div', 'vazio-mapa', [el('h3', { text: 'Seus perfis aparecem aqui' }), el('p', { text: 'Eles vêm do quiz gratuito feito com o mesmo e-mail da compra. Se você fez o quiz com outro e-mail, fale com a gente.' })]))
+      return col
+    }
+    ;[[g.principal, 'p1', 'Perfil principal'], [g.secundario, 'p2', 'Perfil secundário']].forEach(function (x) {
+      col.appendChild(el('article', 'card perfil ' + x[1], [ilustracao(x[0].code), el('span', { class: 'etiqueta', text: x[2] }), el('h3', { text: x[0].nome }), el('p', { text: x[0].frase })]))
+    })
+    if (g.combinacao) col.appendChild(el('article', 'card combinacao', [el('span', { class: 'rotulo', text: 'Sua combinação' }), el('h3', { text: g.combinacao.titulo }), el('p', { text: g.combinacao.resumo })]))
+    return col
+  }
+
+  function colunaHabilidades(p) {
+    var g = p.gratuito, h = g && g.habilidades
+    var n = h ? h.principal.length + h.secundario.length + h.combinacao.length : null
+    var col = el('section', { class: 'coluna', 'aria-labelledby': 'c-2' }, cabecalho(2, 'Habilidades', n, 'o que você já sabe fazer bem'))
+    if (!h) {
+      col.appendChild(el('div', 'vazio-mapa', [el('h3', { text: 'Suas habilidades aparecem aqui' }), el('p', { text: 'Elas vêm do resultado do quiz gratuito feito com o mesmo e-mail da compra.' })]))
+      return col
+    }
+    var grupo = el('div', 'grupo')
+    ;[[g.principal.nome, h.principal, 't-p1'], [g.secundario.nome, h.secundario, 't-p2'], ['Da combinação', h.combinacao, 't-c']].forEach(function (x) {
+      grupo.appendChild(el('span', { class: 'etiqueta ' + x[2], text: x[0] }))
+      x[1].forEach(function (s) { grupo.appendChild(el('div', 'hab', [el('b', { text: s.nome }), el('span', { text: s.frase })])) })
+    })
+    col.appendChild(grupo)
+    return col
+  }
+
+  function anel(f, t, tam) {
+    var s = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
+    s.setAttribute('viewBox', '0 0 44 44'); s.setAttribute('class', 'anel'); s.setAttribute('aria-hidden', 'true')
+    s.style.width = s.style.height = tam + 'px'; s.style.flexBasis = tam + 'px'
+    var c = 2 * Math.PI * 18, pc = t ? f / t : 0
+    s.innerHTML = '<circle class="fundo-anel" cx="22" cy="22" r="18"/><circle class="cheio" cx="22" cy="22" r="18" stroke-dasharray="' + c + '" stroke-dashoffset="' + c * (1 - pc) + '"/><text x="22" y="26" text-anchor="middle">' + Math.round(100 * pc) + '%</text>'
+    return s
+  }
+
+  function proximas(m, c, quantas) {
+    var feitas = m.progresso[c.id] || [], out = [], k = 0
+    c.plano.etapas.forEach(function (e) {
+      e.tarefas.forEach(function (tx) { var n = k++; if (feitas.indexOf(n) < 0 && out.length < quantas) out.push({ n: n, etapa: e.nome, dias: e.dias, texto: tx }) })
+    })
+    return out
+  }
+
+  function colunaMapa(p) {
+    var m = p.mapa_atual
+    var col = el('section', { class: 'coluna', 'aria-labelledby': 'c-3' }, cabecalho(3, 'Mapa de Habilidades Monetizáveis', m ? m.mapa.prioritarias.length : null, 'as rendas que mais combinam com você'))
+    if (!m) {
+      col.appendChild(el('div', 'vazio-mapa', [el('h3', { text: 'Seu Mapa aparece aqui' }), el('p', { text: 'Ele é montado com as respostas do diagnóstico.' })]))
+      return col
+    }
+    var lista = m.mapa.prioritarias.length ? m.mapa.prioritarias : m.mapa.fortes
+    if (!estado.selecionada || !lista.some(function (c) { return c.id === estado.selecionada })) {
+      estado.selecionada = (rendaDoMapa(m, m.plano_ativo) && m.plano_ativo) || (lista[0] && lista[0].id)
+    }
+    var alvo = el('div', { class: 'grupo', id: 'rendas' })
+    var ordem = lista.filter(function (c) { return c.id === estado.selecionada }).concat(lista.filter(function (c) { return c.id !== estado.selecionada }))
+    ordem.forEach(function (c) {
+      var cor = CORES[lista.indexOf(c) % CORES.length]
+      var f = (m.progresso[c.id] || []).length, t = total(c), andamento = f > 0
+      var estadoEl = el('span', { class: 'estado' + (andamento ? ' andamento' : ''), text: andamento ? 'Em andamento' : 'Para testar' })
+      if (c.id !== estado.selecionada) {
+        var b = el('button', { type: 'button', class: 'renda-fechada', style: 'background:' + cor, 'aria-label': c.titulo + ', ' + (andamento ? 'em andamento' : 'para testar') + '. Abrir' }, [el('div', 'meio', [estadoEl, el('h3', { text: c.titulo })]), anel(f, t, 38)])
+        b.onclick = function () { estado.selecionada = c.id; redesenharMapa() }
+        alvo.appendChild(b)
         return
       }
-      seguir.disabled = true
-      seguir.textContent = 'Montando seu Mapa…'
-      api('POST', '/api/caderno/diagnostico/' + diag.id + '/concluir', { respostas: respostasLimpas() })
-        .then(function (r) {
-          var id = diag.id
-          diag = null
-          ir('mapa/' + (r.id || id))
-        })
-        .catch(function (err) {
-          seguir.disabled = false
-          seguir.textContent = 'Ver meu Mapa'
-          aviso.textContent = err.code === 'INCOMPLETO' ? 'Falta responder alguma pergunta. Volte as páginas e confira.' : err.message
-        })
-    }
-    L.push(el('div', { class: 'rodape' }, [voltar, el('span', { class: 'numero', text: 'página ' + (diag.pagina + 1) + ' de ' + PAGINAS.length }), seguir]))
-    mostrar(p.aba, L)
+      var card = el('article', { class: 'card renda-aberta', tabindex: '-1' }, [
+        el('span', 'selo', [anel(f, t, 46)]),
+        estadoEl,
+        el('h3', { text: c.titulo }),
+        el('p', { text: c.entrega }),
+        c.motivos[0] ? el('p', { class: 'mao porque', text: c.motivos[0] }) : null,
+        botao('btn', 'Ver o plano completo', function () { ir('plano/' + m.id + '/' + c.id) }),
+      ])
+      var px = proximas(m, c, 3)
+      var subs = el('div', 'proximas', [el('span', { class: 'rotulo', text: px.length ? (andamento ? 'Próximas etapas' : 'Para começar') : 'Plano concluído' })])
+      px.forEach(function (x) {
+        var feito = botao('feito', '', function () {
+          salvarProgresso(m, c.id, (m.progresso[c.id] || []).concat([x.n])).catch(tratarErro)
+          redesenharTudo()
+        }, { 'aria-label': 'Marcar como feita: ' + x.texto })
+        feito.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+        subs.appendChild(el('div', 'sub', [el('span', { class: 'pilula', text: x.etapa + ' · dias ' + x.dias }), el('p', { text: x.texto }), el('div', 'acoes', [feito])]))
+      })
+      alvo.appendChild(el('div', 'selecionado', [card, subs]))
+    })
+    col.appendChild(alvo)
+    var resto = el('article', 'card', [el('span', { class: 'rotulo', text: 'Também combinam com você' })])
+    var fortes = m.mapa.prioritarias.length ? m.mapa.fortes : []
+    if (fortes.length) resto.appendChild(el('ul', 'lista-mais', fortes.map(function (c) { return el('li', { text: c.titulo }) })))
+    if (m.mapa.adicionais.length) resto.appendChild(el('p', { class: 'mao', text: '+ ' + m.mapa.adicionais.length + ' para guardar para depois', style: 'font-size:14px' }))
+    resto.appendChild(botao('link', 'Ver o Mapa completo', function () { ir('mapa') }))
+    col.appendChild(resto)
+    return col
   }
 
-  function salvarRascunho() {
-    api('PUT', '/api/caderno/diagnostico/' + diag.id, { respostas: respostasLimpas(), pagina: diag.pagina }).catch(function (err) {
-      if (err.status === 401) ir('entrar')
+  function redesenharMapa() {
+    var Q = $('quadro'); if (!Q) return
+    Q.replaceChild(colunaMapa(estado.painel), Q.children[2])
+    ajustarLinhas()
+  }
+  function redesenharTudo() {
+    var y = scrollY, x = $('quadro') ? $('quadro').scrollLeft : 0
+    desenharPainel(estado.painel)
+    scrollTo(0, y); if ($('quadro')) $('quadro').scrollLeft = x
+  }
+  /** A linha tracejada termina no meio do último sub-card. */
+  function ajustarLinhas() {
+    document.querySelectorAll('.proximas').forEach(function (L) {
+      var u = L.lastElementChild
+      if (u && u.classList.contains('sub')) L.style.setProperty('--fim', (u.offsetHeight / 2 - 1) + 'px')
     })
   }
 
-  // ---------------------------------------------------------------- Mapa e planos
+  function irColuna(n) {
+    estado.coluna = n
+    var Q = $('quadro'); if (!Q) return
+    var col = Q.children[n]
+    if (Q.scrollWidth > Q.clientWidth + 4) Q.scrollTo({ left: col.offsetLeft - Q.offsetLeft, behavior: 'smooth' })
+    else col.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    marcarAba(n)
+  }
+  function marcarAba(n) {
+    estado.coluna = n
+    document.querySelectorAll('.abas [data-aba]').forEach(function (b) { b.setAttribute('aria-selected', String(Number(b.dataset.aba) === n)) })
+  }
+
+  // ---------------------------------------------------------------- diagnóstico em cards
+
+  var FORMAS = [['feminino', 'No feminino', 'Olá, Ana Criadora.'], ['masculino', 'No masculino', 'Olá, Ana Criador.'], ['perfil', 'Não quero personalização', 'Olá, Ana. Seu lado Criador.']]
+  var ILU_INTRO = '<svg class="ilu" viewBox="0 0 260 170" aria-hidden="true"><path d="M40 40l56-18 64 20 62-20v108l-62 20-64-20-56 18z" fill="#fff" ' + T + '/><path d="M96 22v108M160 42v108" ' + T + '/><path d="M62 112c14-26 34-6 50-28s30-30 48-12 26 10 34-6" fill="none" stroke="#0d1036" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="2 8"/><circle cx="62" cy="112" r="7" fill="#cff033" ' + T + '/><path d="M194 66V30l24 9-24 9" fill="#cff033" ' + T + '/><path d="M194 66v6" ' + T + '/><path d="M222 112l-38 30-10 3 3-10 38-30z" fill="#e6def8" ' + T + '/><path d="M24 30l-8-6M28 18l-2-9M18 44H8M236 20l6-7M246 32h9" ' + T + '/></svg>'
+
+  var D = { id: null, R: {}, qi: -1, refazendo: false, perguntas: [] }
+
+  function montarPerguntas(G, comForma) {
+    var V = function (k) { return Object.keys(G[k]).map(function (n) { return [Number(n), G[k][n].texto || G[k][n]] }) }
+    var L = []
+    if (comForma) L.push({ campo: 'forma', unica: true, pre: 'Antes de começar', titulo: 'Como você prefere que a gente te chame?', ajuda: 'Usamos isso para escrever o nome do seu perfil no painel. Dá para mudar depois, em "Minha conta".', alts: function () { return FORMAS } })
+    L.push(
+      { campo: 'pedem', titulo: 'O que as pessoas costumam te pedir ajuda?', alts: function () { return V('opcoes') } },
+      { campo: 'facil', titulo: 'O que você faz com facilidade?', ajuda: 'Aquilo que sai sem esforço.', alts: function () { return V('opcoes') } },
+      { campo: 'cansa', titulo: 'O que te cansa, mesmo quando você faz bem?', alts: function () { return V('opcoes') } },
+      { campo: 'sabe_usar', titulo: 'O que você já sabe usar ou fazer?', blocos: true, alts: function () { return V('q4') } },
+      { campo: 'ja_recebeu', titulo: 'Alguma dessas coisas você já fez em troca de dinheiro?', ajuda: 'Mesmo que tenha sido uma vez só.', alts: function () { return (D.R.sabe_usar || []).slice().sort(function (a, b) { return a - b }).map(function (n) { return [n, G.q4[String(n)].texto] }) } },
+      { campo: 'horas', unica: true, titulo: 'Quantas horas por semana você teria para isso?', alts: function () { return G.horas } },
+      { campo: 'horario_fixo', unica: true, titulo: 'Você consegue reservar o mesmo horário todos os dias, por exemplo das 9h às 12h?', alts: function () { return G.horario_fixo } },
+      { campo: 'investimento', unica: true, titulo: 'Quanto você poderia investir para começar?', alts: function () { return G.investimento } },
+      { campo: 'aparelho', unica: true, titulo: 'Você tem computador ou notebook?', alts: function () { return G.aparelho } },
+      { campo: 'a_vontade', titulo: 'Com o que você se sente à vontade?', alts: function () { return G.a_vontade } },
+      { campo: 'formato', unica: true, titulo: 'Como você prefere trabalhar?', alts: function () { return G.formato } }
+    )
+    return L
+  }
+
+  /** refazer=true: pelo menu "Refazer" (ou para continuar um diagnóstico novo); false: primeiro acesso. */
+  function abrirDiag(refazer) {
+    var perguntas = estado.perguntas ? Promise.resolve(estado.perguntas) : api('GET', '/api/caderno/diagnostico/perguntas')
+    perguntas.then(function (G) {
+      estado.perguntas = G
+      return api('POST', '/api/caderno/diagnostico', {})
+    }).then(function (novo) {
+      return api('GET', '/api/caderno/diagnostico/' + novo.id).then(function (d) { return [novo, d] })
+    }).then(function (x) {
+      var novo = x[0], d = x[1], p = estado.painel || {}
+      D.id = d.id
+      D.R = d.respostas || {}
+      D.refazendo = Boolean(refazer || novo.tem_mapa)
+      // A pergunta de como chamar só aparece para quem ainda não escolheu.
+      D.perguntas = montarPerguntas(estado.perguntas, !p.forma_tratamento)
+      // Página guardada no servidor: 0 = abertura; n = n-ésima pergunta do diagnóstico
+      // (sem contar a de como chamar, que pode ou não estar na lista).
+      var sem = D.perguntas.filter(function (q) { return q.campo !== 'forma' })
+      D.qi = d.pagina ? D.perguntas.indexOf(sem[Math.min(d.pagina, sem.length) - 1]) : (D.refazendo ? 0 : -1)
+      $('app').classList.add('fraco'); $('barra-app').classList.add('fraco'); $('app').setAttribute('aria-hidden', 'true')
+      $('diag').hidden = false
+      desenharQ()
+    }).catch(tratarErro)
+  }
+  function fecharDiag() {
+    $('diag').hidden = true
+    $('app').classList.remove('fraco'); $('barra-app').classList.remove('fraco'); $('app').removeAttribute('aria-hidden')
+  }
+  function respostas() {
+    var r = {}
+    for (var k in D.R) if (k !== 'forma') r[k] = D.R[k]
+    if (r.ja_recebeu) { var s = r.sabe_usar || []; r.ja_recebeu = r.ja_recebeu.filter(function (x) { return s.indexOf(x) >= 0 }) }
+    return r
+  }
+  function guardar() {
+    var atual = D.perguntas[D.qi]
+    var pagina = !atual || atual.campo === 'forma' ? 0 : D.perguntas.filter(function (q) { return q.campo !== 'forma' }).indexOf(atual) + 1
+    api('PUT', '/api/caderno/diagnostico/' + D.id, { respostas: respostas(), pagina: pagina }).catch(function (err) { if (err.status === 401) ir('entrar') })
+  }
+  function cartaoNovo() {
+    var C = $('cartao-q')
+    C.innerHTML = ''; C.classList.remove('entra'); void C.offsetWidth; C.classList.add('entra')
+    return C
+  }
+
+  function desenharIntro() {
+    var C = cartaoNovo()
+    var corpo = el('div', 'q-corpo intro')
+    corpo.insertAdjacentHTML('beforeend', ILU_INTRO)
+    corpo.appendChild(el('h2', { id: 'q-titulo', text: 'Agora que você já deu o primeiro passo para monetizar a sua habilidade, precisamos de mais algumas informações para aperfeiçoar o seu Mapa.' }))
+    corpo.appendChild(el('p', { class: 'ajuda', text: 'Vai levar uns 12 minutos, mas é muito importante: é com as suas respostas que montamos as rendas que mais combinam com você e o seu plano de 30 dias. Suas respostas ficam salvas, então dá para parar e continuar depois.' }))
+    C.appendChild(corpo)
+    var b = botao('q-seguir', 'Começar', function () { D.qi = 0; guardar(); desenharQ() })
+    C.appendChild(el('div', 'q-pe', [b]))
+    b.focus()
+  }
+
+  function desenharQ() {
+    if (D.qi < 0) return desenharIntro()
+    var q = D.perguntas[D.qi], alts = q.alts(), C = cartaoNovo()
+    var nPerg = D.perguntas.filter(function (x) { return x.campo !== 'forma' }).length
+    var numero = D.perguntas.slice(0, D.qi + 1).filter(function (x) { return x.campo !== 'forma' }).length
+
+    var passos = el('div', { class: 'passos', 'aria-hidden': 'true' })
+    D.perguntas.forEach(function (_, n) { passos.appendChild(el('i', n < D.qi ? 'feito' : n === D.qi ? 'agora' : '')) })
+    var topo = el('div', 'q-topo', [passos])
+    if (D.refazendo) topo.appendChild(botao('q-depois', '×', fecharDiag, { 'aria-label': 'Fechar e continuar depois' }))
+    C.appendChild(topo)
+
+    var corpo = el('div', 'q-corpo')
+    corpo.appendChild(el('span', { class: 'mono', text: q.pre || ('Pergunta ' + String(numero).padStart(2, '0') + ' de ' + nPerg) }))
+    corpo.appendChild(el('h2', { id: 'q-titulo', text: q.titulo }))
+    if (q.ajuda) corpo.appendChild(el('p', { class: 'ajuda', text: q.ajuda }))
+    corpo.appendChild(el('span', { class: 'mono', text: q.unica ? 'Escolha uma' : 'Marque quantas quiser, ou nenhuma' }))
+    var lista = el('div', { class: 'alts', role: q.unica ? 'radiogroup' : 'group', 'aria-labelledby': 'q-titulo' })
+    if (q.campo === 'ja_recebeu' && !alts.length) lista.appendChild(el('p', { class: 'ajuda', text: 'Você não marcou nada na pergunta anterior, então pode seguir.' }))
+    alts.forEach(function (a, i) {
+      if (q.blocos) estado.perguntas.blocos_q4.forEach(function (b) { if (b[1] === a[0]) lista.appendChild(el('span', { class: 'mono bloco', text: b[0] })) })
+      var marcado = q.unica ? D.R[q.campo] === a[0] : (D.R[q.campo] || []).indexOf(a[0]) >= 0
+      var b = el('button', { type: 'button', class: 'alt' + (q.unica ? '' : ' multi'), role: q.unica ? 'radio' : 'checkbox', 'aria-checked': String(marcado) },
+        [el('span', 'marca-alt'), el('span', {}, [a[1], a[2] ? el('small', { text: a[2] }) : null])])
+      b.onclick = function () {
+        if (q.unica) D.R[q.campo] = a[0]
+        else { var l = D.R[q.campo] = (D.R[q.campo] || []).slice(), j = l.indexOf(a[0]); if (j >= 0) l.splice(j, 1); else l.push(a[0]) }
+        if (q.campo !== 'forma') guardar()
+        var y = corpo.scrollTop
+        desenharQ(); $('cartao-q').classList.remove('entra')
+        document.querySelector('.q-corpo').scrollTop = y
+        var foco = document.querySelectorAll('.alt')[i]; if (foco) foco.focus()
+      }
+      lista.appendChild(b)
+    })
+    corpo.appendChild(lista)
+    C.appendChild(corpo)
+
+    var aviso = el('span', { class: 'aviso', role: 'alert' })
+    var pe = el('div', 'q-pe', [aviso])
+    if (D.qi > 0) pe.appendChild(botao('q-voltar', 'Voltar', function () { D.qi--; guardar(); desenharQ() }))
+    var ultima = D.qi === D.perguntas.length - 1
+    var seguir = botao('q-seguir', ultima ? 'Ver meu painel' : 'Próxima', function () {
+      if (q.unica && D.R[q.campo] === undefined && q.campo !== 'forma') { aviso.textContent = 'Escolha uma resposta para seguir.'; return }
+      if (!q.unica && !D.R[q.campo]) D.R[q.campo] = []
+      if (q.campo === 'forma') {
+        var forma = D.R.forma || 'perfil'
+        api('PUT', '/api/conta/tratamento', { forma: forma }).catch(function () {})
+        if (estado.painel) estado.painel.forma_tratamento = forma
+      }
+      if (!ultima) { D.qi++; guardar(); desenharQ(); var sc = document.querySelector('.q-corpo'); if (sc) sc.scrollTop = 0; return }
+      seguir.disabled = true; seguir.textContent = 'Montando seu Mapa…'
+      api('POST', '/api/caderno/diagnostico/' + D.id + '/concluir', { respostas: respostas() }).then(function () {
+        fecharDiag()
+        estado.selecionada = null
+        telaPainel()
+      }).catch(function (err) {
+        seguir.disabled = false; seguir.textContent = 'Ver meu painel'
+        aviso.textContent = err.code === 'INCOMPLETO' ? 'Falta responder alguma pergunta. Volte e confira.' : err.message
+      })
+    })
+    pe.appendChild(seguir)
+    C.appendChild(pe)
+  }
+
+  // ---------------------------------------------------------------- Mapa completo, plano e conta
+
+  function pagina(rota, nos) {
+    casca(true, rota)
+    P.innerHTML = ''
+    P.appendChild(el('div', 'pagina-int', nos))
+  }
 
   function carregarMapa(id) {
-    if (cache.mapas[id]) return Promise.resolve(cache.mapas[id])
+    if (!id) return carregarPainel(false).then(function (p) { return p.mapa_atual })
+    if (estado.painel && estado.painel.mapa_atual && estado.painel.mapa_atual.id === id) return Promise.resolve(estado.painel.mapa_atual)
+    if (estado.mapas[id]) return Promise.resolve(estado.mapas[id])
     return api('GET', '/api/caderno/mapa/' + encodeURIComponent(id)).then(function (m) {
-      cache.mapas[id] = m
-      return m
+      var x = { id: m.id, feito_em: m.feito_em, plano_ativo: m.plano_ativo, mapa: m.mapa, progresso: m.progresso }
+      estado.mapas[id] = x
+      return x
     })
-  }
-
-  function totalDe(c) {
-    return c.plano.etapas.reduce(function (n, e) { return n + e.tarefas.length }, 0)
-  }
-
-  function notaPrioritaria(m, c, n) {
-    var feitas = (m.progresso[c.id] || []).length
-    return el('section', { class: 'nota' }, [
-      el('div', { class: 'fita', 'aria-hidden': 'true' }),
-      el('span', { class: 'num', text: String(n) }),
-      el('h3', { text: c.titulo }),
-      el('p', { text: c.entrega }),
-      c.motivos.length ? el('div', { class: 'porque' }, [el('span', { text: 'Por que está aqui:' }), el('ul', {}, c.motivos.map(function (t) { return el('li', { text: t }) }))]) : null,
-      el('p', {}, [el('strong', { text: 'Pedido típico: ' }), '“' + c.pedido + '”']),
-      el('div', { class: 'cond', text: c.condicao }),
-      c.avisos.length ? el('div', { class: 'aviso', text: c.avisos.join(' · ') }) : null,
-      el('button', {
-        class: 'btn cheio so-tela',
-        text: feitas ? 'Continuar meu plano de 30 dias (' + feitas + ' de ' + totalDe(c) + ')' : 'Ver o plano de 30 dias',
-        onclick: function () { ir('plano/' + m.id + '/' + c.id) },
-      }),
-    ])
   }
 
   function telaMapa(id) {
-    carregando()
     carregarMapa(id).then(function (m) {
-      menu(true)
+      if (!m) return ir('painel')
       var s = m.mapa
-      var L = [
-        el('p', { class: 'capitulo', text: 'Seu Mapa · feito em ' + dataBr(m.feito_em) }),
-        el('h1', {}, [m.nome ? m.nome + ',' : '', m.nome ? el('br') : null, 'seu ', el('span', { class: 'marca', text: 'Mapa' }), ' ficou pronto.']),
-        el('button', { class: 'btn vazado cheio so-tela', text: 'Salvar em PDF', onclick: function () { print() } }),
+      var nos = [
+        el('span', { class: 'rotulo', text: 'Seu Mapa · feito em ' + dataBr(m.feito_em) }),
+        el('h1', { text: 'Mapa de Habilidades Monetizáveis' }),
+        el('div', 'acoes-topo so-tela', [botao('btn vazado', 'Salvar em PDF', function () { print() }), botao('btn vazado', 'Voltar ao painel', function () { ir('painel') })]),
       ]
-      if (s.prioritarias.length) {
-        L.push(el('p', { class: 'dica', style: 'margin-top:22px', text: s.prioritarias.length === 1 ? 'esta é a que mais combina com você agora' : 'estas ' + s.prioritarias.length + ' são as que mais combinam com você agora' }))
+      if (s.aviso) nos.push(el('p', { class: 'recado', text: s.aviso }))
+      function cartao(c, comPlano) {
+        return el('article', 'renda-mapa', [
+          el('h3', { text: c.titulo }), el('p', { text: c.entrega }),
+          c.motivos && c.motivos.length ? el('p', { class: 'mao porque', text: 'Por que está aqui: ' + c.motivos.join('; ') }) : null,
+          c.pedido ? el('p', { text: 'Pedido típico: “' + c.pedido + '”' }) : null,
+          c.condicao ? el('p', { class: 'cond', text: c.condicao }) : null,
+          c.avisos && c.avisos.length ? el('p', { class: 'avisos', text: c.avisos.join(' · ') }) : null,
+          comPlano ? botao('btn so-tela', 'Ver o plano de 30 dias', function () { ir('plano/' + m.id + '/' + c.id) }) : null,
+        ])
       }
-      if (s.aviso) L.push(el('p', { class: 'recado', text: s.aviso }))
-      s.prioritarias.forEach(function (c, n) { L.push(notaPrioritaria(m, c, n + 1)) })
-      if (s.fortes.length) {
-        L.push(el('h2', { text: 'Também combinam com você', style: 'margin-top:30px' }))
-        s.fortes.forEach(function (c) {
-          L.push(el('div', { class: 'linha-forte' }, [
-            el('div', {}, [el('h3', { text: c.titulo }), el('div', { text: c.entrega, style: 'font-size:15px' })]),
-            el('button', { class: 'btn vazado so-tela', text: 'Ver plano', onclick: function () { ir('plano/' + m.id + '/' + c.id) } }),
-          ]))
-        })
-      }
-      if (s.adicionais.length) {
-        L.push(el('p', { class: 'bloco-titulo', text: 'Para guardar para depois' }))
-        L.push(el('ul', { class: 'lista-simples' }, s.adicionais.map(function (c) {
-          return el('li', { text: c.titulo + (c.avisos.length ? ' — ' + c.avisos.join('; ') : '') })
-        })))
-      }
-      if (s.bonus.length) {
-        L.push(el('p', { class: 'bloco-titulo', text: 'Se você também puder atender presencialmente' }))
-        L.push(el('ul', { class: 'lista-simples' }, s.bonus.map(function (c) { return el('li', { text: c.titulo }) })))
-      }
-      if (!s.prioritarias.length && !s.fortes.length) {
-        L.push(el('p', { class: 'recado', text: 'Com as respostas de hoje, poucas rendas combinaram com você. Isso costuma acontecer quando sobra pouco tempo ou quando quase nada foi marcado em "faço com facilidade". Você pode refazer o diagnóstico pelo painel quando quiser.' }))
-      }
-      L.push(el('div', { class: 'rodape' }, [el('button', { class: 'btn vazado', text: 'Ir para o painel', onclick: function () { ir('painel') } })]))
-      mostrar(4, L)
+      if (s.prioritarias.length) { nos.push(el('h2', { text: 'As que mais combinam com você agora' })); s.prioritarias.forEach(function (c) { nos.push(cartao(c, true)) }) }
+      if (s.fortes.length) { nos.push(el('h2', { text: 'Também combinam com você' })); s.fortes.forEach(function (c) { nos.push(cartao(c, true)) }) }
+      if (s.adicionais.length) nos.push(el('div', 'bloco-int', [el('h2', { text: 'Para guardar para depois' }), el('ul', 'lista-simples', s.adicionais.map(function (c) { return el('li', { text: c.titulo + (c.avisos.length ? ' — ' + c.avisos.join('; ') : '') }) }))]))
+      if (s.bonus.length) nos.push(el('div', 'bloco-int', [el('h2', { text: 'Se você também puder atender presencialmente' }), el('ul', 'lista-simples', s.bonus.map(function (c) { return el('li', { text: c.titulo }) }))]))
+      if (!s.prioritarias.length && !s.fortes.length) nos.push(el('p', { class: 'recado', text: 'Com as respostas de hoje, poucas rendas combinaram com você. Isso costuma acontecer quando sobra pouco tempo ou quando quase nada foi marcado em "faço com facilidade". Você pode refazer o diagnóstico quando quiser.' }))
+      pagina('mapa', nos)
     }).catch(tratarErro)
   }
 
   function telaPlano(id, renda) {
-    carregando()
     carregarMapa(id).then(function (m) {
-      menu(true)
-      desenharPlano(m, id, renda)
-    }).catch(tratarErro)
-  }
-
-  function desenharPlano(m, id, renda) {
-      var c = m.mapa.prioritarias.concat(m.mapa.fortes).filter(function (x) { return x.id === renda })[0]
-      if (!c) return ir('mapa/' + id)
-      var feitas = (m.progresso[c.id] || []).slice()
-      var total = totalDe(c)
-      var L = [
-        el('p', { class: 'capitulo', text: 'Seu plano de 30 dias' }),
-        el('h2', { text: c.titulo }),
-        el('p', { class: 'dica', text: 'faça cada tarefa quando der, dentro dos dias da etapa' }),
-        barra(feitas.length, total),
-        el('p', { text: feitas.length + ' de ' + total + ' tarefas feitas', style: 'font-size:14px;color:var(--suave)' }),
-        el('button', { class: 'btn vazado cheio so-tela', text: 'Salvar em PDF', onclick: function () { print() } }),
+      if (!m) return ir('painel')
+      var c = rendaDoMapa(m, renda || m.plano_ativo) || m.mapa.prioritarias[0] || m.mapa.fortes[0]
+      if (!c) return ir('mapa')
+      var feitas = (m.progresso[c.id] || []).slice(), t = total(c)
+      var nos = [
+        el('span', { class: 'rotulo', text: 'Plano de 30 dias' }),
+        el('h1', { text: c.titulo }),
+        el('div', 'progresso', [barra(feitas.length, t), el('span', { text: feitas.length + ' de ' + t + ' tarefas feitas', style: 'font-size:14px;color:var(--suave)' })]),
+        el('div', 'acoes-topo so-tela', [botao('btn vazado', 'Salvar em PDF', function () { print() }), botao('btn vazado', 'Voltar ao painel', function () { ir('painel') })]),
       ]
       var k = 0
       c.plano.etapas.forEach(function (e) {
-        L.push(el('div', { class: 'etapa' }, [el('h3', { text: e.nome }), el('span', { class: 'dias', text: 'dias ' + e.dias })]))
-        e.tarefas.forEach(function (t) {
-          var n = k++
-          var feita = feitas.indexOf(n) >= 0
-          var alternar = function () {
-            var i = feitas.indexOf(n)
-            if (i >= 0) feitas.splice(i, 1)
-            else feitas.push(n)
-            m.progresso[c.id] = feitas.slice()
-            m.plano_ativo = c.id
-            desenharPlano(m, id, renda)
-            api('PUT', '/api/caderno/mapa/' + m.id + '/plano/' + c.id, { feitas: feitas }).catch(tratarErro)
+        var bloco = el('section', 'etapa-pag', [el('h2', {}, [e.nome, el('span', { text: 'dias ' + e.dias })])])
+        e.tarefas.forEach(function (tx) {
+          var n = k++, feita = feitas.indexOf(n) >= 0
+          var b = el('button', { type: 'button', class: 'tarefa', role: 'checkbox', 'aria-checked': String(feita) }, [el('span', 'caixa'), el('span', { class: 'txt', text: tx })])
+          b.onclick = function () {
+            var i = feitas.indexOf(n); if (i >= 0) feitas.splice(i, 1); else feitas.push(n)
+            salvarProgresso(m, c.id, feitas).catch(tratarErro)
+            var y = scrollY; telaPlano(m.id, c.id); setTimeout(function () { scrollTo(0, y) }, 0)
           }
-          var item = el('div', { class: 'tarefa' + (feita ? ' feita' : ''), role: 'checkbox', 'aria-checked': String(feita), tabindex: '0', onclick: alternar },
-            [el('span', { class: 'caixa', 'aria-hidden': 'true' }), el('span', { text: t })])
-          item.onkeydown = function (ev) { if (ev.key === ' ' || ev.key === 'Enter') { ev.preventDefault(); alternar() } }
-          L.push(item)
+          bloco.appendChild(b)
         })
+        nos.push(bloco)
       })
-      L.push(el('p', { class: 'bloco-titulo', text: 'No fim dos 30 dias, responda' }))
-      L.push(el('ul', { class: 'lista-simples' }, c.plano.avaliacao.map(function (q) { return el('li', { text: q }) })))
-      L.push(el('p', { class: 'bloco-titulo', text: 'E escolha um caminho' }))
-      L.push(el('ul', { class: 'lista-simples' }, c.plano.saidas.map(function (q) { return el('li', { text: q }) })))
-      L.push(el('p', { class: 'recado', style: 'margin-top:14px', text: c.plano.medida_de_sucesso }))
-      L.push(el('div', { class: 'rodape' }, [
-        el('button', { class: 'btn vazado', text: 'Voltar ao Mapa', onclick: function () { ir('mapa/' + id) } }),
-        el('button', { class: 'btn', text: 'Painel', onclick: function () { ir('painel') } }),
-      ]))
-      var y = scrollY
-      mostrar(4, L)
-      scrollTo(0, y)
+      nos.push(el('div', 'bloco-int', [el('h2', { text: 'No fim dos 30 dias, responda' }), el('ul', 'lista-simples', c.plano.avaliacao.map(function (x) { return el('li', { text: x }) }))]))
+      nos.push(el('div', 'bloco-int', [el('h2', { text: 'E escolha um caminho' }), el('ul', 'lista-simples', c.plano.saidas.map(function (x) { return el('li', { text: x }) }))]))
+      nos.push(el('p', { class: 'recado', text: c.plano.medida_de_sucesso }))
+      pagina('plano', nos)
+    }).catch(tratarErro)
+  }
+
+  function telaConta() {
+    carregarPainel(false).then(function (p) {
+      var escolha = el('div', { class: 'forma-opcoes', role: 'radiogroup', 'aria-label': 'Como você prefere que a gente te chame?' })
+      FORMAS.forEach(function (f) {
+        var b = el('button', { type: 'button', role: 'radio', 'aria-checked': String(p.forma_tratamento === f[0]) }, [el('b', { text: f[1] }), el('span', { text: f[2] })])
+        b.onclick = function () {
+          api('PUT', '/api/conta/tratamento', { forma: f[0] }).then(function () { estado.painel = null; return carregarPainel(true) }).then(telaConta).catch(tratarErro)
+        }
+        escolha.appendChild(b)
+      })
+      var nos = [
+        el('span', { class: 'rotulo', text: 'Minha conta' }),
+        el('h1', { text: p.nome ? p.nome : 'Minha conta' }),
+        el('div', 'bloco-int', [el('h2', { text: 'Como você prefere que a gente te chame?' }), escolha]),
+        el('div', 'bloco-int', [el('h2', { text: 'Diagnóstico' }), el('p', { text: 'Sua vida mudou? Responda de novo e receba um Mapa novo. O de hoje continua guardado.' }), botao('btn', 'Refazer o diagnóstico', function () { abrirDiag(true) })]),
+      ]
+      if (p.mapas.length > 1) {
+        nos.push(el('div', 'bloco-int', [el('h2', { text: 'Mapas anteriores' }), el('ul', 'lista-simples mapas-antigos', p.mapas.slice(1).map(function (x) {
+          return el('li', {}, [el('span', { text: dataBr(x.feito_em) + (x.primeira ? ' · ' + x.primeira : '') }), botao('link', 'Abrir', function () { ir('mapa/' + x.id) })])
+        }))]))
+      }
+      nos.push(el('div', 'bloco-int', [el('p', { text: 'Seu acesso vai até ' + dataBr(p.acesso_ate) + '.' }), botao('btn vazado', 'Sair', sair)]))
+      pagina('conta', nos)
+    }).catch(tratarErro)
+  }
+
+  function sair() {
+    api('POST', '/api/conta/sair', {}).catch(function () {}).then(function () { estado.painel = null; estado.mapas = {}; ir('entrar') })
   }
 
   // ---------------------------------------------------------------- rotas
 
-  document.getElementById('m-sair').onclick = function () {
-    api('POST', '/api/conta/sair', {}).then(function () { cache.mapas = {}; ir('entrar') }).catch(function () { ir('entrar') })
-  }
+  document.querySelectorAll('[data-ir]').forEach(function (b) { b.addEventListener('click', function () { ir(b.dataset.ir) }) })
+  document.querySelectorAll('[data-coluna]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (!$('quadro')) { estado.coluna = Number(b.dataset.coluna); return ir('painel') }
+      irColuna(Number(b.dataset.coluna))
+    })
+  })
+  $('btn-refazer').onclick = function () { abrirDiag(true) }
 
   function desenhar() {
     var compra = new URLSearchParams(location.search).get('compra')
     var rota = (location.hash || '#painel').slice(1)
-    if (compra && /^[0-9a-f]{32}$/.test(compra) && (!location.hash || rota === 'obrigado')) return telaCompra(compra)
-    var partes = rota.split('/')
-    if (partes[0] === 'entrar') return telaEntrar('entrar')
-    if (partes[0] === 'esqueci') return telaEntrar('esqueci')
-    if (partes[0] === 'senha' && /^[0-9a-f]{64}$/.test(partes[1] || '')) return telaSenha(partes[1])
-    if (partes[0] === 'diagnostico') return diag ? telaDiagnostico() : iniciarDiagnostico()
-    if (partes[0] === 'mapa' && partes[1]) return telaMapa(partes[1])
-    if (partes[0] === 'plano' && partes[1] && partes[2]) return telaPlano(partes[1], partes[2])
+    if (compra && /^[0-9a-f]{32}$/.test(compra) && !location.hash) return telaCompra(compra)
+    var p = rota.split('/')
+    if (p[0] === 'entrar') return telaEntrar(false)
+    if (p[0] === 'esqueci') return telaEntrar(true)
+    if (p[0] === 'senha' && /^[0-9a-f]{64}$/.test(p[1] || '')) return telaSenha(p[1])
+    if (p[0] === 'mapa') return telaMapa(p[1])
+    if (p[0] === 'plano') return telaPlano(p[1], p[2])
+    if (p[0] === 'conta') return telaConta()
     telaPainel()
   }
-
-  window.addEventListener('hashchange', function () {
-    if (!/^#diagnostico/.test(location.hash)) diag = null
-    desenhar()
-    scrollTo(0, 0)
-  })
+  window.addEventListener('hashchange', function () { fecharDiag(); desenhar(); scrollTo(0, 0) })
+  window.addEventListener('resize', ajustarLinhas)
   desenhar()
 })()

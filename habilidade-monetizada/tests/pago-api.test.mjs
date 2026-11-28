@@ -272,7 +272,7 @@ test('diagnóstico: rascunho a cada página, conclusão confere tudo, Mapa conge
   assert.equal(novo.status, 201)
   diagId = (await novo.json()).id
   const retomado = await (await pedir('POST', '/api/caderno/diagnostico', {}, cookie)).json()
-  assert.deepEqual(retomado, { id: diagId, retomado: true })
+  assert.deepEqual(retomado, { id: diagId, retomado: true, tem_mapa: false })
 
   const parcial = await pedir('PUT', `/api/caderno/diagnostico/${diagId}`, { respostas: { pedem: [9, 10] }, pagina: 1 }, cookie)
   assert.equal(parcial.status, 200)
@@ -299,6 +299,14 @@ test('diagnóstico: rascunho a cada página, conclusão confere tudo, Mapa conge
   assert.ok(m.mapa.adicionais.every((c) => !c.plano))
   assert.ok(m.mapa.prioritarias[0].titulo && m.mapa.prioritarias[0].condicao)
   assert.doesNotMatch(JSON.stringify(m), /demand_evidence|pontos/)
+
+  // o painel traz o Mapa atual inteiro; sem quiz gratuito com este e-mail, sem perfis
+  const painel = await (await pedir('GET', '/api/caderno/painel', undefined, cookie)).json()
+  assert.equal(painel.gratuito, null)
+  assert.equal(painel.mapa_atual.id, diagId)
+  assert.deepEqual(painel.mapa_atual.mapa.prioritarias.map((c) => c.id), esperado.prioritarias.map((c) => c.id))
+  const novoComMapa = await (await pedir('POST', '/api/caderno/diagnostico', {}, cookie)).json()
+  assert.equal(novoComMapa.tem_mapa, true)
 
   const fechado = await pedir('PUT', `/api/caderno/diagnostico/${diagId}`, { respostas: {}, pagina: 0 }, cookie)
   assert.equal(fechado.status, 409)

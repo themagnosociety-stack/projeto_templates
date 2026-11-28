@@ -16,6 +16,7 @@ import { montarMapa } from './mapa.mjs'
 import { montarPlano } from './planos.mjs'
 import { novoId, origemPermitida } from './seguranca.mjs'
 import { saudacao } from './tratamento.mjs'
+import { carregarConteudoE1, VERSOES_E1, RESULTADO_PADRAO } from '../e1/conteudo.mjs'
 
 const PERFIS = new Set(['EST', 'CRI', 'COM', 'REA', 'SOL', 'CMD', 'PIO'])
 const ID_OK = /^[0-9a-f-]{36}$/
@@ -26,8 +27,17 @@ export function criarCaderno(db, conta) {
 
   /** Os dois perfis do quiz gratuito mais recente com o mesmo e-mail (só desempatam). */
   async function perfisDoQuiz(email) {
+    return (await resultadoGratuito(email))?.codigos || []
+  }
+
+  /**
+   * Perfis, combinação e as 9 habilidades do quiz gratuito mais recente feito
+   * com o mesmo e-mail, do jeito que a pessoa viu no resultado (snapshot).
+   * Resultado antigo (sem snapshot E1) traz só os perfis. Sem quiz: null.
+   */
+  async function resultadoGratuito(email) {
     const linhas = await q(
-      `SELECT r.dominant_profile AS a, r.secondary_profile AS b
+      `SELECT r.dominant_profile AS a, r.secondary_profile AS b, r.result_snapshot AS snap
          FROM quiz_results r
          JOIN quiz_sessions s ON s.id = r.session_id
          JOIN leads l ON l.id = s.lead_id
@@ -36,7 +46,26 @@ export function criarCaderno(db, conta) {
       email,
     )
     const p = linhas[0]
-    return p && PERFIS.has(p.a) && PERFIS.has(p.b) ? [p.a, p.b] : []
+    if (!p || !PERFIS.has(p.a) || !PERFIS.has(p.b)) return null
+    const E1 = carregarConteudoE1(VERSOES_E1[RESULTADO_PADRAO])
+    const perfil = (code) => {
+      const x = E1.perfis.get(code)
+      return { code, nome: x.name, frase: x.identity_phrase }
+    }
+    const out = { codigos: [p.a, p.b], principal: perfil(p.a), secundario: perfil(p.b), combinacao: null, habilidades: null }
+    let pub = null
+    try {
+      pub = JSON.parse(p.snap || 'null')?.public
+    } catch {
+      pub = null
+    }
+    if (pub && pub.layout === 'e1' && pub.status === 'ok') {
+      const resumo = Array.isArray(pub.combination.summary) ? pub.combination.summary[0] : pub.combination.summary
+      const h = (l) => (l || []).map((x) => ({ nome: x.name, frase: x.phrase || '' }))
+      out.combinacao = { titulo: pub.combination.title, resumo }
+      out.habilidades = { principal: h(pub.primarySkills), secundario: h(pub.secondarySkills), combinacao: h(pub.combinedSkills) }
+    }
+    return out
   }
 
   async function diagnosticoDe(userId, id) {
@@ -122,7 +151,8 @@ export function criarCaderno(db, conta) {
         })
       }
       // Cumprimento com o perfil do quiz gratuito, alternando entre o principal e o secundário a cada entrada.
-      const perfis = await perfisDoQuiz(user.email)
+      const gratuito = await resultadoGratuito(user.email)
+      const perfis = gratuito?.codigos || []
       const forma = await conta.formaDe(user.id)
       const vez = Number.parseInt(req.query.vez, 10)
       const perfil = perfis.length ? perfis[(Number.isFinite(vez) ? Math.abs(vez) : 0) % perfis.length] : null
@@ -134,11 +164,19 @@ export function criarCaderno(db, conta) {
         acesso_ate: acessoAte,
         rascunho: rascunho ? { id: rascunho.id, pagina: rascunho.page } : null,
         mapas,
+        gratuito,
+        mapa_atual: await mapaAtual(linhas.find((l) => l.status === 'done')),
       })
     } catch (err) {
       next(err)
     }
   })
+
+  /** O Mapa mais recente inteiro, para o quadro do painel. */
+  async function mapaAtual(l) {
+    if (!l) return null
+    return { id: l.id, feito_em: l.completed_at, plano_ativo: l.active_plan, mapa: JSON.parse(l.map_snapshot), progresso: await progressoDe(l.id) }
+  }
 
   /** As perguntas e alternativas do diagnóstico (versão atual). */
   r.get('/diagnostico/perguntas', (_req, res) => {
@@ -150,8 +188,11 @@ export function criarCaderno(db, conta) {
   r.post('/diagnostico', async (req, res, next) => {
     try {
       const { user } = req.conta
+      // Quem ainda não tem Mapa está no primeiro acesso: a tela mostra as boas-vindas e não oferece o painel.
+      const feitos = await q("SELECT COUNT(*) AS n FROM paid_diagnostics WHERE user_id = ? AND status = 'done'", user.id)
+      const temMapa = Number(feitos[0].n) > 0
       const aberto = await q("SELECT id FROM paid_diagnostics WHERE user_id = ? AND status = 'draft' LIMIT 1", user.id)
-      if (aberto.length) return res.json({ id: aberto[0].id, retomado: true })
+      if (aberto.length) return res.json({ id: aberto[0].id, retomado: true, tem_mapa: temMapa })
       const id = novoId()
       const agora = new Date()
       await x(
@@ -163,7 +204,7 @@ export function criarCaderno(db, conta) {
         agora,
         agora,
       )
-      res.status(201).json({ id, retomado: false })
+      res.status(201).json({ id, retomado: false, tem_mapa: temMapa })
     } catch (err) {
       next(err)
     }
