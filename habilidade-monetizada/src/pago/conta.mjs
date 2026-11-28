@@ -11,6 +11,7 @@ import { Router } from 'express'
 
 import { envioLigado, enviar } from '../email.mjs'
 import { montarEmailConta } from './emails.mjs'
+import { formaValida } from './tratamento.mjs'
 import {
   sha,
   novoToken,
@@ -103,6 +104,22 @@ export function criarConta(db) {
     gravarCookie(res, token)
   }
 
+  // ---------------------------------------------------------------- como prefere ser chamada
+
+  async function formaDe(userId) {
+    const l = await q('SELECT call_form FROM paid_user_settings WHERE user_id = ? LIMIT 1', userId)
+    return l[0]?.call_form || null
+  }
+  async function gravarForma(userId, forma) {
+    await x(
+      `INSERT INTO paid_user_settings (user_id, call_form, updated_at) VALUES (?, ?, ?)
+       ON DUPLICATE KEY UPDATE call_form = VALUES(call_form), updated_at = VALUES(updated_at)`,
+      userId,
+      forma,
+      new Date(),
+    )
+  }
+
   // ---------------------------------------------------------------- limite de tentativas
 
   async function tentativas(chave, janelaMs) {
@@ -185,6 +202,7 @@ export function criarConta(db) {
         email: s.user.email,
         tem_acesso: Boolean(ate),
         acesso_ate: ate,
+        forma_tratamento: await formaDe(s.user.id),
       })
     } catch (err) {
       next(err)
@@ -206,6 +224,10 @@ export function criarConta(db) {
         'SELECT id, user_id, used_at, expires_at FROM paid_password_tokens WHERE token_hash = ? LIMIT 1',
         sha(token),
       )
+      const forma = req.body?.forma ?? null
+      if (forma !== null && !formaValida(forma)) {
+        return res.status(400).json({ error: 'Escolha inválida.', code: 'FORMA' })
+      }
       const t = linhas[0]
       if (!t || t.used_at || new Date(t.expires_at) < new Date()) {
         return res.status(400).json({
@@ -225,8 +247,23 @@ export function criarConta(db) {
       })
       // Trocar a senha encerra as sessões abertas em outros aparelhos.
       await x('UPDATE paid_login_sessions SET revoked_at = ? WHERE user_id = ? AND revoked_at IS NULL', agora, user.id)
+      if (forma) await gravarForma(user.id, forma)
       await abrirSessao(res, user.id)
       res.json({ ok: true })
+    } catch (err) {
+      next(err)
+    }
+  })
+
+  /** Muda como a pessoa prefere ser chamada ("feminino", "masculino" ou "perfil"). */
+  r.put('/tratamento', async (req, res, next) => {
+    try {
+      const s = await usuarioDaSessao(req)
+      if (!s) return res.status(401).json({ error: 'Entre na sua conta para continuar.', code: 'LOGIN' })
+      const forma = req.body?.forma
+      if (!formaValida(forma)) return res.status(400).json({ error: 'Escolha inválida.', code: 'FORMA' })
+      await gravarForma(s.user.id, forma)
+      res.json({ ok: true, forma_tratamento: forma })
     } catch (err) {
       next(err)
     }
@@ -299,5 +336,5 @@ export function criarConta(db) {
     }
   })
 
-  return { router: r, exigirAcesso, usuarioDaSessao, acessoAtivo, enviarLinkSenha, avisarAcessoLiberado }
+  return { router: r, exigirAcesso, usuarioDaSessao, acessoAtivo, enviarLinkSenha, avisarAcessoLiberado, formaDe }
 }

@@ -15,6 +15,7 @@ import { validarRespostas } from './diagnostico.mjs'
 import { montarMapa } from './mapa.mjs'
 import { montarPlano } from './planos.mjs'
 import { novoId, origemPermitida } from './seguranca.mjs'
+import { saudacao } from './tratamento.mjs'
 
 const PERFIS = new Set(['EST', 'CRI', 'COM', 'REA', 'SOL', 'CMD', 'PIO'])
 const ID_OK = /^[0-9a-f-]{36}$/
@@ -120,8 +121,16 @@ export function criarCaderno(db, conta) {
           plano_ativo: ativo ? { id: ativo.id, titulo: ativo.titulo, feitas: (prog[ativo.id] || []).length, total } : null,
         })
       }
+      // Cumprimento com o perfil do quiz gratuito, alternando entre o principal e o secundário a cada entrada.
+      const perfis = await perfisDoQuiz(user.email)
+      const forma = await conta.formaDe(user.id)
+      const vez = Number.parseInt(req.query.vez, 10)
+      const perfil = perfis.length ? perfis[(Number.isFinite(vez) ? Math.abs(vez) : 0) % perfis.length] : null
       res.json({
         nome: user.name || null,
+        perfis,
+        forma_tratamento: forma,
+        saudacao: saudacao(user.name, perfil, forma),
         acesso_ate: acessoAte,
         rascunho: rascunho ? { id: rascunho.id, pagina: rascunho.page } : null,
         mapas,

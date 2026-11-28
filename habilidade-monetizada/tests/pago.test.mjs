@@ -14,6 +14,7 @@ import { montarMapa } from '../src/pago/mapa.mjs'
 import { montarPlano } from '../src/pago/planos.mjs'
 import { carregarConteudoPago, VERSAO_MAPA } from '../src/pago/conteudo.mjs'
 import { validarRespostas } from '../src/pago/diagnostico.mjs'
+import { saudacao, NOMES, FORMAS } from '../src/pago/tratamento.mjs'
 
 const AQUI = dirname(fileURLToPath(import.meta.url))
 const REF = JSON.parse(readFileSync(join(AQUI, 'fixtures', 'pago_referencia.json'), 'utf8'))
@@ -106,5 +107,19 @@ test('respostas do diagnóstico: aceita as válidas e recusa as estranhas', () =
     { ...ok.respostas, horario_fixo: 'sim' },
   ]) {
     assert.equal(validarRespostas(ruim).ok, false, JSON.stringify(ruim))
+  }
+})
+
+test('cumprimento: forma escolhida pela pessoa; sem escolha, a forma que serve para qualquer pessoa', () => {
+  assert.deepEqual(saudacao('Ana', 'CRI', 'feminino'), { antes: 'Olá, Ana ', grifo: 'Criadora', depois: '.' })
+  assert.deepEqual(saudacao('Ana', 'COM', 'masculino'), { antes: 'Olá, Ana ', grifo: 'Comunicador', depois: '.' })
+  assert.deepEqual(saudacao('Ana', 'PIO', null), { antes: 'Olá, Ana. Seu lado ', grifo: 'Pioneiro', depois: '.' })
+  assert.deepEqual(saudacao('Ana', 'PIO', 'qualquer'), saudacao('Ana', 'PIO', 'perfil'))
+  assert.deepEqual(saudacao(null, null, 'feminino'), { antes: 'Olá.', grifo: null, depois: '' })
+  // a forma "perfil" é o nome como está cadastrado nos perfis do quiz
+  const perfis = JSON.parse(readFileSync(join(AQUI, '..', 'src', 'data', 'e1', 'HM_CONTENT_E1_V3', 'profiles.json'), 'utf8'))
+  for (const p of perfis) {
+    assert.equal(NOMES[p.code].perfil, p.name, p.code)
+    for (const f of FORMAS) assert.ok(NOMES[p.code][f], `${p.code} ${f}`)
   }
 })

@@ -87,6 +87,13 @@ const TABELAS = {
     INDEX paid_diagnostics_user_id_idx (user_id),
     PRIMARY KEY (id)`,
 
+  /** Preferências da pessoa no caderno. Hoje: como prefere ser chamada (src/pago/tratamento.mjs). */
+  paid_user_settings: `
+    user_id VARCHAR(191) NOT NULL,
+    call_form VARCHAR(16) NULL,
+    updated_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    PRIMARY KEY (user_id)`,
+
   /** Tarefas marcadas em cada plano de 30 dias. */
   paid_plan_progress: `
     id VARCHAR(191) NOT NULL,

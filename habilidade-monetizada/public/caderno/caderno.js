@@ -137,14 +137,42 @@
     document.getElementById('f-email').focus()
   }
 
+  /** Como a pessoa prefere ser chamada no painel. Opcional; dá para mudar depois. */
+  var FORMAS = [
+    ['feminino', 'No feminino', 'Olá, Ana Criadora.'],
+    ['masculino', 'No masculino', 'Olá, Ana Criador.'],
+    ['perfil', 'Só pelo nome do perfil', 'Olá, Ana. Seu lado Criador.'],
+  ]
+  function escolhaForma(atual, aoEscolher) {
+    var caixa = el('div', { class: 'opcoes', role: 'radiogroup', 'aria-label': 'Como você prefere que a gente te chame?' })
+    FORMAS.forEach(function (f) {
+      var marcada = atual === f[0]
+      var item = el('div', { class: 'opcao radio' + (marcada ? ' marcada' : ''), role: 'radio', 'aria-checked': String(marcada), tabindex: '0' },
+        [el('span', { class: 'caixa', 'aria-hidden': 'true' }), el('span', {}, [el('strong', { text: f[1] }), el('br'), el('span', { style: 'font-size:14px;color:var(--suave)', text: 'ex.: ' + f[2] })])])
+      item.onclick = function () { aoEscolher(f[0]) }
+      item.onkeydown = function (e) { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); aoEscolher(f[0]) } }
+      caixa.appendChild(item)
+    })
+    return caixa
+  }
+
   function telaSenha(token) {
     menu(false)
     var msg = el('p', { class: 'erro', role: 'alert' })
     var form = el('form', { novalidate: 'novalidate' }, [
       campo('Crie uma senha (pelo menos 8 caracteres)', { type: 'password', id: 'f-s1', autocomplete: 'new-password', minlength: '8' }),
       campo('Repita a senha', { type: 'password', id: 'f-s2', autocomplete: 'new-password', minlength: '8' }),
+      el('p', { class: 'bloco-titulo', text: 'Como você prefere que a gente te chame?' }),
+      el('div', { id: 'f-forma' }),
+      el('p', { style: 'font-size:14px;color:var(--suave)', text: 'É opcional e dá para mudar depois, no painel.' }),
       el('button', { class: 'btn cheio', type: 'submit', text: 'Salvar senha e entrar' }),
     ])
+    var forma = null
+    function desenharForma() {
+      var alvo = form.querySelector('#f-forma'); alvo.innerHTML = ''
+      alvo.appendChild(escolhaForma(forma, function (f) { forma = f; desenharForma() }))
+    }
+    desenharForma()
     form.onsubmit = function (e) {
       e.preventDefault()
       var s1 = document.getElementById('f-s1').value
@@ -154,7 +182,7 @@
       if (s1 !== s2) { msg.textContent = 'As duas senhas não estão iguais.'; return }
       var botao = form.querySelector('button')
       botao.disabled = true
-      api('POST', '/api/conta/senha', { token: token, senha: s1 })
+      api('POST', '/api/conta/senha', { token: token, senha: s1, forma: forma })
         .then(function () {
           history.replaceState(null, '', location.pathname + '#painel') // o link não fica no histórico
           desenhar()
@@ -221,11 +249,13 @@
 
   function telaPainel() {
     carregando()
-    api('GET', '/api/caderno/painel').then(function (p) {
+    var vez = 0
+    try { vez = Number(localStorage.getItem('hm_painel_vez') || 0) + 1; localStorage.setItem('hm_painel_vez', String(vez)) } catch (e) { vez = Math.floor(Math.random() * 2) }
+    api('GET', '/api/caderno/painel?vez=' + vez).then(function (p) {
       menu(true)
       var L = [
         el('p', { class: 'capitulo', text: 'Seu painel' }),
-        el('h1', { text: p.nome ? 'Olá, ' + p.nome + '.' : 'Olá.' }),
+        el('h1', {}, [p.saudacao.antes, p.saudacao.grifo ? el('span', { class: 'marca', text: p.saudacao.grifo }) : null, p.saudacao.depois]),
         el('p', { class: 'dica', text: 'seu Mapa e seus planos ficam guardados aqui' }),
       ]
       var atual = p.mapas[0]
@@ -286,6 +316,12 @@
         }
       }
       L.push(el('p', { style: 'font-size:14px;color:var(--suave);margin-top:24px', text: 'Seu acesso vai até ' + dataBr(p.acesso_ate) + '.' }))
+      var trocar = el('div', { class: 'oculto' })
+      L.push(el('p', { style: 'font-size:14px' }, [el('button', { class: 'link', text: 'Mudar como a gente te chama', onclick: function () { trocar.classList.toggle('oculto') } })]))
+      trocar.appendChild(escolhaForma(p.forma_tratamento, function (f) {
+        api('PUT', '/api/conta/tratamento', { forma: f }).then(telaPainel).catch(tratarErro)
+      }))
+      L.push(trocar)
       mostrar(-1, L)
     }).catch(tratarErro)
   }

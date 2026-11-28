@@ -222,7 +222,9 @@ let cookie
 test('criar a senha pelo link entra na conta; o link não serve duas vezes', async () => {
   const curta = await pedir('POST', '/api/conta/senha', { token: tokenSenha, senha: '123' })
   assert.equal(curta.status, 400)
-  const r = await pedir('POST', '/api/conta/senha', { token: tokenSenha, senha: 'minha senha boa' })
+  const formaRuim = await pedir('POST', '/api/conta/senha', { token: tokenSenha, senha: 'minha senha boa', forma: 'x' })
+  assert.equal(formaRuim.status, 400)
+  const r = await pedir('POST', '/api/conta/senha', { token: tokenSenha, senha: 'minha senha boa', forma: 'feminino' })
   assert.equal(r.status, 200)
   cookie = cookieDe(r)
   assert.match(r.headers.get('set-cookie'), /HttpOnly/)
@@ -232,6 +234,7 @@ test('criar a senha pelo link entra na conta; o link não serve duas vezes', asy
   assert.equal(conta.email, EMAIL)
   assert.equal(conta.nome, 'Ana')
   assert.equal(conta.tem_acesso, true)
+  assert.equal(conta.forma_tratamento, 'feminino')
 
   const [u] = await db.$queryRawUnsafe('SELECT password_hash FROM users WHERE email = ?', EMAIL)
   assert.match(u.password_hash, /^scrypt\$/)
@@ -251,6 +254,13 @@ let diagId
 test('diagnóstico: rascunho a cada página, conclusão confere tudo, Mapa congelado', async () => {
   const p0 = await (await pedir('GET', '/api/caderno/painel', undefined, cookie)).json()
   assert.equal(p0.nome, 'Ana')
+  // sem quiz gratuito com este e-mail, o cumprimento fica só com o nome
+  assert.deepEqual(p0.saudacao, { antes: 'Olá, Ana.', grifo: null, depois: '' })
+  assert.equal(p0.forma_tratamento, 'feminino')
+  assert.equal((await pedir('PUT', '/api/conta/tratamento', { forma: 'nada' }, cookie)).status, 400)
+  assert.equal((await pedir('PUT', '/api/conta/tratamento', { forma: 'perfil' })).status, 401)
+  const mudou = await (await pedir('PUT', '/api/conta/tratamento', { forma: 'perfil' }, cookie)).json()
+  assert.equal(mudou.forma_tratamento, 'perfil')
   assert.equal(p0.rascunho, null)
   assert.deepEqual(p0.mapas, [])
 
