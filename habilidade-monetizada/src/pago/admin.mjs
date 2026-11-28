@@ -17,6 +17,7 @@ import { EMAIL_ADMIN } from './cortesia.mjs'
 import { envioLigado } from '../email.mjs'
 import { pacoteE1, VERSOES_E1, RESULTADO_PADRAO } from '../e1/conteudo.mjs'
 import { pacotePago } from './conteudo.mjs'
+import { vendasAbertas, pendenciasDeVenda, precoEmCentavos, formatarPreco } from './mercadopago.mjs'
 import { CAMPOS, edicaoDe, validarCampos, salvarTextos, voltarAoOriginal, marcarExcluida } from '../edicoes.mjs'
 
 const DIA = 24 * 60 * 60 * 1000
@@ -182,6 +183,13 @@ export function criarAdmin(db, conta) {
           acessos_ativos: vendas.filter((v) => v.acesso_ativo).length,
           em_revisao: vendas.filter((v) => v.status === 'review').length,
           cortesias: vendas.filter((v) => v.tipo === 'cortesia' && v.acesso_ativo).length,
+        },
+        // Situação da venda: só nomes de variáveis que faltam, nunca valores.
+        config: {
+          abertas: vendasAbertas(),
+          faltam: pendenciasDeVenda(),
+          preco: precoEmCentavos() ? formatarPreco(precoEmCentavos()) : null,
+          link: (process.env.SITE_URL || '').replace(/\/+$/, '') + '/comprar/',
         },
         vendas,
       })

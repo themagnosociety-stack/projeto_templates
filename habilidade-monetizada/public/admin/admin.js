@@ -310,6 +310,35 @@
     return el('span', { class: 'pilula ' + s[1], text: s[0] })
   }
 
+  /** Link de compra e o que falta para a venda funcionar. */
+  function cartaoVenda(c) {
+    c = c || { faltam: [] }
+    var link = c.link && /^https?:\/\//.test(c.link) ? c.link : location.origin + '/comprar/'
+    var pronto = c.faltam.length === 0
+    var situacao = c.abertas && pronto ? ['🟢 Vendas abertas', 'ok'] : c.abertas ? ['🟠 Vendas ligadas, mas falta configurar', 'revisao'] : ['⏸️ Vendas fechadas', 'fim']
+    var nos = [
+      el('div', 'linha-topo', [el('h2', { text: 'Link de compra do Mapa 🔗' }), el('span', { class: 'pilula ' + situacao[1], text: situacao[0] })]),
+      el('div', 'copiar', [
+        el('code', { text: link }),
+        el('div', 'acoes-pessoa', [
+          botao('btn vazado', 'Copiar o link', function (ev) { var b = ev.currentTarget; navigator.clipboard.writeText(link).then(function () { b.textContent = 'Copiado ✅' }) }),
+          el('a', { class: 'btn vazado', href: link, target: '_blank', rel: 'noopener', text: 'Abrir a página' }),
+        ]),
+      ]),
+      el('p', { class: 'nota', text: c.preco ? 'Preço: ' + c.preco + ' · pagamento único · 12 meses de acesso.' : 'Preço ainda não definido.' }),
+    ]
+    if (!c.abertas || !pronto) {
+      var falta = c.faltam.slice()
+      if (!c.abertas) falta.push('VENDAS_MAPA = abertas (é o que abre as vendas, por último)')
+      nos.push(el('div', 'confirmar', [
+        el('strong', { text: 'Para abrir as vendas, falta colocar nas variáveis do site na Hostinger:' }),
+        el('ul', 'lista-simples', falta.map(function (f) { return el('li', { text: f }) })),
+        el('span', { class: 'nota', text: 'Enquanto isso, quem abrir o link vê "as vendas abrem em breve".' }),
+      ]))
+    }
+    return el('section', 'cartao-adm', nos)
+  }
+
   function telaVendas() {
     carregando('vendas')
     api('GET', '/api/admin/vendas').then(function (d) {
@@ -324,6 +353,7 @@
           bloco('', '🔎', r.em_revisao, 'em revisão'),
         ]),
       ]
+      nos.splice(2, 0, cartaoVenda(d.config))
       if (revisao.length) {
         nos.push(el('section', 'cartao-adm', [
           el('h2', { text: 'Compras em revisão 🔎' }),
@@ -345,7 +375,7 @@
               el('td', { text: data(v.acesso_ate) }),
             ])
           })),
-        ])]) : el('p', { class: 'vazio', text: 'Nenhuma venda ainda. As vendas estão fechadas até você abrir. 🛌' }),
+        ])]) : el('p', { class: 'vazio', text: 'Nenhuma venda ainda. 🛌' }),
       ]))
       pagina('vendas', nos)
     }).catch(erro)

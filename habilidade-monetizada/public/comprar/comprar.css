@@ -1,0 +1,19 @@
+/* Página de compra do Mapa: o mesmo cartão verde do login, um pouco mais largo. */
+html, body { margin: 0; }
+.compra { padding-inline: 16px; }
+.compra .porta-pilha { width: min(520px, 100%); }
+.compra .porta-cartao { gap: 16px; }
+.compra .selo-login img { width: 120px; }
+.compra h1 { font-size: clamp(1.45rem, 4.6vw, 1.9rem); }
+.rotulo-compra { font: 500 11px 'IBM Plex Mono', monospace; letter-spacing: .14em; text-transform: uppercase; text-align: center; margin: 0; }
+.inclui { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.inclui li { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 8px; align-items: start; background: rgba(255,255,255,.55); border-radius: 16px; padding: 10px 12px; font-size: 14px; line-height: 1.4; }
+.inclui span { font-size: 18px; line-height: 1.2; }
+.preco { display: grid; justify-items: center; gap: 2px; margin: 4px 0; }
+.preco b { font-size: 2.3rem; font-weight: 800; letter-spacing: -.03em; line-height: 1; font-variant-numeric: tabular-nums; }
+.preco small { font-size: 13px; opacity: .75; }
+.form-compra { display: grid; gap: 12px; }
+.form-compra .seguro { font-size: 12.5px; text-align: center; opacity: .75; margin: 0; }
+.erro-compra { background: #fff; color: #8a2a0f; border-radius: 12px; padding: 8px 12px; font-size: 14px; margin: 0; }
+.fechado { display: grid; gap: 12px; text-align: center; }
+.fechado .btn { justify-self: center; text-decoration: none; }

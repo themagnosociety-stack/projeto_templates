@@ -494,6 +494,12 @@ test('área administrativa: só a conta de administração entra; números, list
 
   const pagina = await fetch(base + '/admin/')
   assert.equal(pagina.status, 200)
+
+  // link de compra: a página existe e o admin mostra a situação sem revelar valores
+  assert.equal((await fetch(base + '/comprar/')).status, 200)
+  assert.ok(vendas.config && Array.isArray(vendas.config.faltam))
+  assert.match(vendas.config.link, /\/comprar\/$/)
+  assert.ok(!JSON.stringify(vendas.config).includes(process.env.MP_ACCESS_TOKEN || '@@sem-token@@'))
 })
 
 test('área administrativa: perfis, habilidades e rendas editáveis; rendas excluídas saem dos resultados novos', async () => {
