@@ -153,11 +153,17 @@ export function criarConta(db) {
         new Date(),
       )
       const link = `${siteUrl()}/mapa/#senha/${token}`
-      await mandar(user.email, montarEmailConta({ tipo: proposito, firstName: firstName ?? user.name, link }))
-      return true
+      // Devolve o link também, para a área administrativa poder copiar e mandar por outro meio.
+      let enviado = false
+      try {
+        enviado = await mandar(user.email, montarEmailConta({ tipo: proposito, firstName: firstName ?? user.name, link }))
+      } catch (err) {
+        console.error('falha ao enviar o link de senha:', err.message)
+      }
+      return { link, enviado }
     } catch (err) {
-      console.error('falha ao enviar o link de senha:', err.message)
-      return false
+      console.error('falha ao criar o link de senha:', err.message)
+      return null
     }
   }
 
@@ -174,9 +180,10 @@ export function criarConta(db) {
   async function mandar(para, { assunto, html, texto }) {
     if (!envioLigado()) {
       console.warn(`[e-mail desligado] "${assunto}" para ${para.replace(/(.).*@/, '$1***@')} não foi enviado.`)
-      return
+      return false
     }
     await enviar({ para, assunto, html, texto })
+    return true
   }
 
   // ---------------------------------------------------------------- rotas

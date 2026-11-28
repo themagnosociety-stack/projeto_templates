@@ -440,3 +440,58 @@ test('conta da administradora: entra como se tivesse comprado; dá para desligar
   await garantirContaAdmin(db, () => {}, hash)
   assert.equal((await pedir('GET', '/api/caderno/painel', undefined, c)).status, 200)
 })
+
+test('área administrativa: só a conta de administração entra; números, lista, vendas e ações sobre uma pessoa', async () => {
+  await db.$executeRawUnsafe('DELETE FROM paid_login_attempts')
+  // sem login e com conta comum: fora
+  assert.equal((await pedir('GET', '/api/admin/eu')).status, 401)
+  const comum = await pedir('POST', '/api/conta/entrar', { email: `segunda.${sufixo}@exemplo.test`, senha: 'segunda pessoa' })
+  assert.equal((await pedir('GET', '/api/admin/eu', undefined, cookieDe(comum))).status, 403)
+
+  const hash = await gerarHashSenha('senha da admin de teste')
+  await garantirContaAdmin(db, () => {}, hash)
+  const r = await pedir('POST', '/api/conta/entrar', { email: EMAIL_ADMIN, senha: 'senha da admin de teste' })
+  const c = cookieDe(r)
+  assert.equal((await pedir('GET', '/api/admin/eu', undefined, c)).status, 200)
+
+  const quiz = await (await pedir('GET', '/api/admin/quiz?dias=7', undefined, c)).json()
+  assert.equal(quiz.por_dia.length, 7)
+  assert.ok(quiz.totais.comecaram >= quiz.totais.terminaram)
+
+  const espera = await pedir('GET', '/api/admin/espera.csv', undefined, c)
+  assert.equal(espera.status, 200)
+  assert.match(espera.headers.get('content-type'), /text\/csv/)
+  assert.match(await espera.text(), /nome;email;data/)
+
+  const vendas = await (await pedir('GET', '/api/admin/vendas', undefined, c)).json()
+  assert.ok(vendas.resumo.vendas >= 1)
+  assert.ok(vendas.resumo.em_revisao >= 1)
+
+  // cortesia para uma pessoa nova: cria a conta, libera e devolve o link de criar senha
+  const nova = `cortesia.${sufixo}@exemplo.test`
+  const antes = await (await pedir('GET', '/api/admin/pessoa?email=' + nova, undefined, c)).json()
+  assert.equal(antes.conta, null)
+  assert.equal(antes.acesso_ate, null)
+  const cort = await (await pedir('POST', '/api/admin/pessoa/cortesia', { email: nova, nome: 'Cora' }, c)).json()
+  assert.ok(cort.ficha.acesso_ate)
+  assert.match(cort.link, /\/mapa\/#senha\/[0-9a-f]{64}$/)
+  assert.equal(cort.email_enviado, true)
+  const token = cort.link.split('#senha/')[1]
+  const entrou = await pedir('POST', '/api/conta/senha', { token, senha: 'senha da cora' })
+  assert.equal(entrou.status, 200)
+  const cc = cookieDe(entrou)
+  assert.equal((await pedir('GET', '/api/caderno/painel', undefined, cc)).status, 200)
+
+  const link = await (await pedir('POST', '/api/admin/pessoa/link', { email: nova }, c)).json()
+  assert.match(link.link, /#senha\//)
+
+  const fim = await (await pedir('POST', '/api/admin/pessoa/encerrar', { email: nova }, c)).json()
+  assert.ok(fim.encerrados >= 1)
+  assert.equal(fim.ficha.acesso_ate, null)
+  assert.equal((await pedir('GET', '/api/caderno/painel', undefined, cc)).status, 403)
+  assert.equal((await pedir('POST', '/api/admin/pessoa/encerrar', { email: EMAIL_ADMIN }, c)).status, 400)
+  assert.equal((await pedir('POST', '/api/admin/pessoa/cortesia', { email: 'nao-e-email' }, c)).status, 400)
+
+  const pagina = await fetch(base + '/admin/')
+  assert.equal(pagina.status, 200)
+})

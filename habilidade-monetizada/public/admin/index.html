@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Administração · Habilidade Monetizada</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="/mapa/caderno.css">
+<link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-inicio" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-perfis" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.8a3.3 3.3 0 0 1 0 6.4M18 14.6c1.9.7 3.1 2.6 3.5 5.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-hab" viewBox="0 0 24 24"><path d="M12 3l2.3 5.2 5.7.6-4.3 3.8 1.3 5.6L12 15.3 7 18.2l1.3-5.6L4 8.8l5.7-.6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-mapa" viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-plano" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 9l1.5 1.5L12 8M8 15l1.5 1.5L12 14M14.5 9.5H17M14.5 15.5H17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-conta" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-lista" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-vendas" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M7 15h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-busca" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+</svg>
+
+<main class="porta oculto" id="porta"><div class="porta-pilha"><div class="porta-cartao" id="porta-cartao"></div></div></main>
+
+<div class="app oculto" id="app">
+  <aside class="lateral" aria-label="Menu">
+    <div class="logo"><img class="logo-inteiro" src="/mapa/logo.png" alt="Habilidade Monetizada" width="560" height="166"><img class="logo-mao" src="/mapa/logo-mao.png" alt="Habilidade Monetizada" width="120" height="165"></div>
+    <span class="selo-admin">administração</span>
+    <nav class="nav">
+      <button type="button" data-ir="quiz"><svg><use href="#i-inicio"/></svg><span>Números do quiz</span></button>
+      <button type="button" data-ir="espera"><svg><use href="#i-lista"/></svg><span>Lista de espera</span></button>
+      <button type="button" data-ir="vendas"><svg><use href="#i-vendas"/></svg><span>Vendas e acessos</span></button>
+      <button type="button" data-ir="pessoa"><svg><use href="#i-busca"/></svg><span>Buscar pessoa</span></button>
+    </nav>
+    <div class="refazer">
+      <strong>Área de membros</strong>
+      <span style="font-size:13px">Ver o Mapa como uma pessoa que comprou.</span>
+      <a class="btn-mini" href="/mapa/">Abrir o Mapa</a>
+    </div>
+  </aside>
+  <main class="principal" id="principal" aria-live="polite"></main>
+</div>
+
+<nav class="barra-app oculto" id="barra-app" aria-label="Navegação">
+  <button type="button" data-ir="quiz"><svg><use href="#i-inicio"/></svg>Quiz</button>
+  <button type="button" data-ir="espera"><svg><use href="#i-lista"/></svg>Espera</button>
+  <button type="button" data-ir="vendas"><svg><use href="#i-vendas"/></svg>Vendas</button>
+  <button type="button" data-ir="pessoa"><svg><use href="#i-busca"/></svg>Pessoa</button>
+</nav>
+
+<script src="/admin/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+/* Área administrativa: mesmo estilo do painel (/mapa/caderno.css), com estes acréscimos. */
+.selo-admin { align-self: flex-start; margin: -10px 8px 0; font: 600 11px var(--corpo, inherit); letter-spacing: .12em; text-transform: uppercase; color: var(--limao); }
+.btn-mini { justify-self: start; border: 2px solid var(--tinta); border-radius: 99px; padding: 6px 14px; font-weight: 600; color: var(--tinta); text-decoration: none; }
+.adm { display: grid; gap: 18px; min-width: 0; }
+.adm h1 { font-size: clamp(1.8rem, 4vw, 2.4rem); }
+.adm .subtitulo { color: var(--suave); }
+.linha-topo { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; }
+.filtro { display: inline-flex; gap: 4px; background: var(--trilho); border-radius: 99px; padding: 4px; }
+.filtro button { border: 0; background: none; border-radius: 99px; padding: 7px 14px; font-weight: 600; cursor: pointer; font-size: 13px; }
+.filtro button[aria-pressed="true"] { background: var(--tinta); color: var(--limao); }
+
+/* blocos de número */
+.numeros { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.num { border-radius: 22px; padding: 16px 18px; display: grid; gap: 2px; background: var(--cartao); }
+.num b { font-size: 2rem; font-weight: 700; letter-spacing: -.03em; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.num span { font-size: 13px; color: var(--suave); }
+.num:nth-child(1) { background: var(--ceu); } .num:nth-child(2) { background: var(--limao); } .num:nth-child(3) { background: var(--lavanda); } .num:nth-child(4) { background: var(--pessego); }
+.num.limao span { color: var(--tinta); opacity: .75; }
+
+.cartao-adm { background: var(--cartao); border-radius: 24px; padding: 20px; display: grid; gap: 12px; min-width: 0; align-content: start; }
+.cartao-adm h2 { font-size: 1.15rem; }
+.cartao-adm .nota { font-size: 13px; color: var(--suave); }
+.duas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+
+/* gráfico de barras por dia (uma série: quizzes terminados) */
+.grafico { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px; }
+.eixo { display: grid; align-content: space-between; font-size: 11px; color: var(--suave); text-align: right; font-variant-numeric: tabular-nums; height: 180px; }
+.barras { position: relative; height: 180px; display: flex; align-items: flex-end; gap: 2px; border-bottom: 1px solid var(--trilho);
+          background: repeating-linear-gradient(to top, transparent 0 59px, var(--trilho) 59px 60px); }
+.barra-dia { flex: 1; min-width: 3px; background: var(--tinta); border-radius: 4px 4px 0 0; position: relative; }
+.barra-dia.zero { background: transparent; }
+.barra-dia:hover, .barra-dia:focus-visible { background: #3a49c4; outline: none; }
+.datas { grid-column: 2; display: flex; justify-content: space-between; font-size: 11px; color: var(--suave); }
+.dica { position: fixed; z-index: 50; pointer-events: none; background: var(--tinta); color: #fff; border-radius: 10px; padding: 8px 10px; font-size: 12px; line-height: 1.35; box-shadow: 0 8px 20px rgba(13,16,54,.25); }
+.dica b { color: var(--limao); }
+
+/* barras horizontais (perfis) */
+.hbarras { display: grid; gap: 8px; }
+.hbarra { display: grid; grid-template-columns: 110px minmax(0, 1fr) 40px; align-items: center; gap: 10px; font-size: 13px; }
+.hbarra .trilho-h { height: 14px; background: var(--osso); border-radius: 99px; overflow: hidden; }
+.hbarra .cheio-h { height: 100%; background: var(--tinta); border-radius: 99px; }
+.hbarra b { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* tabelas */
+.tabela-caixa { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th { text-align: left; font: 600 11px var(--corpo, inherit); letter-spacing: .08em; text-transform: uppercase; color: var(--suave); padding: 8px 10px; border-bottom: 1px solid var(--trilho); white-space: nowrap; }
+td { padding: 10px; border-bottom: 1px solid var(--trilho); vertical-align: top; }
+td.num-col, th.num-col { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+.pilula { display: inline-block; font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 99px; background: var(--osso); white-space: nowrap; }
+.pilula.ok { background: var(--verde); } .pilula.revisao { background: #ffd9c2; } .pilula.cortesia { background: var(--lavanda); } .pilula.fim { background: var(--trilho); color: var(--suave); }
+.vazio { color: var(--suave); padding: 10px 0; }
+
+/* busca de pessoa */
+.busca { display: flex; gap: 8px; flex-wrap: wrap; }
+.busca input { flex: 1; min-width: 220px; font: inherit; font-size: 16px; padding: 12px 14px; border-radius: 14px; border: 1.5px solid #cfcfc4; background: #fff; color: var(--tinta); }
+.acoes-pessoa { display: flex; flex-wrap: wrap; gap: 8px; }
+.copiar { display: grid; gap: 6px; background: var(--verde); border-radius: 16px; padding: 12px 14px; font-size: 14px; }
+.copiar .btn { justify-self: start; }
+.copiar code { word-break: break-all; font-size: 12px; background: #fff; border-radius: 8px; padding: 6px 8px; }
+.confirmar { background: #ffe9dc; border-radius: 16px; padding: 12px 14px; display: grid; gap: 8px; font-size: 14px; }
+
+@media (max-width: 900px) {
+  .numeros { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .duas { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 720px) {
+  .hbarra { grid-template-columns: 92px minmax(0, 1fr) 34px; }
+  .num b { font-size: 1.6rem; }
+}

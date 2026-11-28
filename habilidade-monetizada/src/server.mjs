@@ -39,6 +39,7 @@ import { criarConta } from './pago/conta.mjs'
 import { criarCobranca, vendasAbertas, pendenciasDeVenda } from './pago/mercadopago.mjs'
 import { criarCaderno } from './pago/caderno.mjs'
 import { garantirContaAdmin } from './pago/cortesia.mjs'
+import { criarAdmin } from './pago/admin.mjs'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const QUIZ_VERSION = process.env.QUIZ_VERSION || 'HM_QUIZ_V2_21_PILOT'
@@ -648,6 +649,7 @@ const conta = criarConta(db)
 app.use('/api/conta', conta.router)
 app.use('/api', criarCobranca(db, conta).router)
 app.use('/api/caderno', criarCaderno(db, conta).router)
+app.use('/api/admin', criarAdmin(db, conta).router)
 
 /** O que a tela inicial precisa saber da configuração (sem nada interno). */
 app.get('/api/quiz/config', (_req, res) => {
