@@ -299,8 +299,8 @@ p { margin: 0; }
 .porta-pilha::after { transform: rotate(3deg) translate(10px, 4px); background: var(--trilho); }
 /* o card do login: limão, a cor do logo, com o selo no centro */
 .porta-cartao { position: relative; z-index: 1; background: var(--limao); border-radius: 28px; padding: 28px; display: grid; gap: 14px; box-shadow: 0 24px 60px rgba(13,16,54,.16); }
-.porta-cartao .selo-login { justify-self: center; width: 148px; height: 148px; border-radius: 50%; background: #fff; display: grid; place-items: center; box-shadow: 0 8px 20px rgba(13,16,54,.10); margin-bottom: 4px; }
-.porta-cartao .selo-login img { width: 128px; height: auto; display: block; }
+.porta-cartao .selo-login { justify-self: center; margin-bottom: 4px; }
+.porta-cartao .selo-login img { width: 150px; height: auto; display: block; }
 .porta-cartao h1, .porta-cartao > p { text-align: center; }
 .porta-cartao p { color: var(--tinta); opacity: .8; }
 .porta-cartao .campo input { border-color: transparent; }
