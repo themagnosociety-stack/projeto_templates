@@ -363,3 +363,4 @@ p { margin: 0; }
 }
 .pagina-int .progresso { display: flex; align-items: center; gap: 12px; max-width: 520px; }
 .pagina-int .progresso .barra { flex: 1; }
+.alt.nenhuma { margin-top: 8px; border-top: 1px dashed var(--trilho); border-radius: 0 0 12px 12px; padding-top: 12px; }

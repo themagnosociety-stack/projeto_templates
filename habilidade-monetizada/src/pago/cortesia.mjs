@@ -20,7 +20,7 @@ import { selecionarE1, montarSnapshotE1 } from '../e1/montagem.mjs'
  * quando o servidor sobe, para os cards do início aparecerem de novo.
  * Para zerar outra vez, é só trocar a data e publicar.
  */
-const ZERAR_ANTES = new Date('2026-11-28T19:40:00Z')
+const ZERAR_ANTES = new Date('2026-11-28T19:47:32Z')
 
 /** Exemplo de resultado do quiz gratuito para a conta de administradora: a Ana, Criador + Comunicador. */
 const EXEMPLO = { nome: 'Ana', dominant: 'CRI', secondary: 'COM', pairId: 'PAIR_CRI_COM', combinationId: 'CRI_COM' }

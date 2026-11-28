@@ -439,7 +439,7 @@
   var FORMAS = [['feminino', 'No feminino', 'Olá, Ana Criadora.'], ['masculino', 'No masculino', 'Olá, Ana Criador.'], ['perfil', 'Não quero personalização', 'Olá, Ana. Seu lado Criador.']]
   var ILU_INTRO = '<svg class="ilu" viewBox="0 0 260 170" aria-hidden="true"><path d="M40 40l56-18 64 20 62-20v108l-62 20-64-20-56 18z" fill="#fff" ' + T + '/><path d="M96 22v108M160 42v108" ' + T + '/><path d="M62 112c14-26 34-6 50-28s30-30 48-12 26 10 34-6" fill="none" stroke="#0d1036" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="2 8"/><circle cx="62" cy="112" r="7" fill="#cff033" ' + T + '/><path d="M194 66V30l24 9-24 9" fill="#cff033" ' + T + '/><path d="M194 66v6" ' + T + '/><path d="M222 112l-38 30-10 3 3-10 38-30z" fill="#e6def8" ' + T + '/><path d="M24 30l-8-6M28 18l-2-9M18 44H8M236 20l6-7M246 32h9" ' + T + '/></svg>'
 
-  var D = { id: null, R: {}, qi: -1, refazendo: false, perguntas: [] }
+  var D = { id: null, R: {}, qi: -1, refazendo: false, perguntas: [], nenhuma: {} }
 
   function montarPerguntas(G, comForma) {
     var V = function (k) { return Object.keys(G[k]).map(function (n) { return [Number(n), G[k][n].texto || G[k][n]] }) }
@@ -473,6 +473,9 @@
       var novo = x[0], d = x[1], p = estado.painel || {}
       D.id = d.id
       D.R = d.respostas || {}
+      // Lista já salva vazia = a pessoa marcou "Nenhuma dessas".
+      D.nenhuma = {}
+      for (var c in D.R) if (Array.isArray(D.R[c]) && !D.R[c].length) D.nenhuma[c] = true
       D.refazendo = Boolean(refazer || novo.tem_mapa)
       // A pergunta de como chamar só aparece para quem ainda não escolheu.
       D.perguntas = montarPerguntas(estado.perguntas, !p.forma_tratamento)
@@ -534,7 +537,7 @@
     corpo.appendChild(el('span', { class: 'mono', text: q.pre || ('Pergunta ' + String(numero).padStart(2, '0') + ' de ' + nPerg) }))
     corpo.appendChild(el('h2', { id: 'q-titulo', text: q.titulo }))
     if (q.ajuda) corpo.appendChild(el('p', { class: 'ajuda', text: q.ajuda }))
-    corpo.appendChild(el('span', { class: 'mono', text: q.unica ? 'Escolha uma' : 'Marque quantas quiser, ou nenhuma' }))
+    corpo.appendChild(el('span', { class: 'mono', text: q.unica ? 'Escolha uma' : 'Marque quantas quiser' }))
     var lista = el('div', { class: 'alts', role: q.unica ? 'radiogroup' : 'group', 'aria-labelledby': 'q-titulo' })
     if (q.campo === 'ja_recebeu' && !alts.length) lista.appendChild(el('p', { class: 'ajuda', text: 'Você não marcou nada na pergunta anterior, então pode seguir.' }))
     alts.forEach(function (a, i) {
@@ -544,7 +547,7 @@
         [el('span', 'marca-alt'), el('span', {}, [a[1], a[2] ? el('small', { text: a[2] }) : null])])
       b.onclick = function () {
         if (q.unica) D.R[q.campo] = a[0]
-        else { var l = D.R[q.campo] = (D.R[q.campo] || []).slice(), j = l.indexOf(a[0]); if (j >= 0) l.splice(j, 1); else l.push(a[0]) }
+        else { D.nenhuma[q.campo] = false; var l = D.R[q.campo] = (D.R[q.campo] || []).slice(), j = l.indexOf(a[0]); if (j >= 0) l.splice(j, 1); else l.push(a[0]) }
         if (q.campo !== 'forma') guardar()
         var y = corpo.scrollTop
         desenharQ(); $('cartao-q').classList.remove('entra')
@@ -553,6 +556,21 @@
       }
       lista.appendChild(b)
     })
+    // Nas perguntas de marcar várias, "Nenhuma dessas" é a resposta para quem não marca nada.
+    if (!q.unica && alts.length) {
+      var nada = Boolean(D.nenhuma[q.campo])
+      var bn = el('button', { type: 'button', class: 'alt multi nenhuma', role: 'checkbox', 'aria-checked': String(nada) }, [el('span', 'marca-alt'), el('span', { text: 'Nenhuma dessas' })])
+      bn.onclick = function () {
+        D.nenhuma[q.campo] = !D.nenhuma[q.campo]
+        D.R[q.campo] = []
+        guardar()
+        var y = corpo.scrollTop
+        desenharQ(); $('cartao-q').classList.remove('entra')
+        document.querySelector('.q-corpo').scrollTop = y
+        var foco = document.querySelector('.alt.nenhuma'); if (foco) foco.focus()
+      }
+      lista.appendChild(bn)
+    }
     corpo.appendChild(lista)
     C.appendChild(corpo)
 
@@ -561,10 +579,15 @@
     if (D.qi > 0) pe.appendChild(botao('q-voltar', 'Voltar', function () { D.qi--; guardar(); desenharQ() }))
     var ultima = D.qi === D.perguntas.length - 1
     var seguir = botao('q-seguir', ultima ? 'Ver meu painel' : 'Próxima', function () {
-      if (q.unica && D.R[q.campo] === undefined && q.campo !== 'forma') { aviso.textContent = 'Escolha uma resposta para seguir.'; return }
+      // Nenhuma pergunta fica sem resposta.
+      if (q.unica && D.R[q.campo] === undefined) { aviso.textContent = 'Escolha uma resposta para seguir.'; return }
+      if (!q.unica && alts.length && !(D.R[q.campo] || []).length && !D.nenhuma[q.campo]) {
+        aviso.textContent = 'Marque pelo menos uma opção, ou "Nenhuma dessas".'
+        return
+      }
       if (!q.unica && !D.R[q.campo]) D.R[q.campo] = []
       if (q.campo === 'forma') {
-        var forma = D.R.forma || 'perfil'
+        var forma = D.R.forma
         api('PUT', '/api/conta/tratamento', { forma: forma }).catch(function () {})
         if (estado.painel) estado.painel.forma_tratamento = forma
       }
@@ -667,6 +690,7 @@
 
   function telaConta() {
     carregarPainel(false).then(function (p) {
+      if (!p.mapa_atual) return ir('painel') // primeiro acesso: antes, o diagnóstico
       var escolha = el('div', { class: 'forma-opcoes', role: 'radiogroup', 'aria-label': 'Como você prefere que a gente te chame?' })
       FORMAS.forEach(function (f) {
         var b = el('button', { type: 'button', role: 'radio', 'aria-checked': String(p.forma_tratamento === f[0]) }, [el('b', { text: f[1] }), el('span', { text: f[2] })])
