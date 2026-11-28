@@ -38,6 +38,7 @@ import { protegerResultado, protegerResultadosAntigos } from './e1/snapshot-lega
 import { criarConta } from './pago/conta.mjs'
 import { criarCobranca, vendasAbertas, pendenciasDeVenda } from './pago/mercadopago.mjs'
 import { criarCaderno } from './pago/caderno.mjs'
+import { garantirContaAdmin } from './pago/cortesia.mjs'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const QUIZ_VERSION = process.env.QUIZ_VERSION || 'HM_QUIZ_V2_21_PILOT'
@@ -735,6 +736,8 @@ async function tentarPrepararBanco() {
     banco.pronto = true
     banco.erro = null
     console.log('banco pronto.')
+    // Conta da administradora na área de membros (src/pago/cortesia.mjs).
+    garantirContaAdmin(db).catch((err) => console.error('falha na conta da administradora:', err.message))
     // Congela o texto dos resultados antigos. Roda depois de liberar a API:
     // um resultado aberto antes de ser protegido é protegido na própria abertura.
     protegerResultadosAntigos(db).catch((err) =>

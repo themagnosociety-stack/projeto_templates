@@ -17,6 +17,8 @@ const { prepararBanco } = await import('../src/setup.mjs')
 const { setResendEndpoint } = await import('../src/email.mjs')
 const { setMercadoPagoBase, precoEmCentavos, assinaturaValida } = await import('../src/pago/mercadopago.mjs')
 const { montarMapa } = await import('../src/pago/mapa.mjs')
+const { garantirContaAdmin, EMAIL_ADMIN } = await import('../src/pago/cortesia.mjs')
+const { gerarHashSenha } = await import('../src/pago/seguranca.mjs')
 
 const SEGREDO = 'segredo-de-teste'
 const sufixo = randomBytes(4).toString('hex')
@@ -354,6 +356,7 @@ test('refazer o diagnóstico guarda o Mapa anterior', async () => {
 })
 
 test('entrar e sair; senha errada várias vezes bloqueia por um tempo', async () => {
+  await db.$executeRawUnsafe('DELETE FROM paid_login_attempts') // começa sem tentativas de rodadas anteriores
   const errado = await pedir('POST', '/api/conta/entrar', { email: EMAIL, senha: 'errada demais' })
   assert.equal(errado.status, 401)
   const certo = await pedir('POST', '/api/conta/entrar', { email: EMAIL, senha: 'minha senha boa' })
@@ -408,4 +411,24 @@ test('estorno ou fim do prazo fecham o caderno', async () => {
   assert.equal(sem.status, 403)
   assert.equal((await sem.json()).code, 'SEM_ACESSO')
   assert.equal((await (await pedir('GET', '/api/conta', undefined, cookie)).json()).tem_acesso, false)
+})
+
+test('conta da administradora: entra como se tivesse comprado; dá para desligar', async () => {
+  // as rodadas anteriores de teste deixam tentativas erradas do mesmo IP
+  await db.$executeRawUnsafe('DELETE FROM paid_login_attempts')
+  const hash = await gerarHashSenha('senha da admin de teste')
+  assert.ok(await garantirContaAdmin(db, () => {}, hash))
+  await garantirContaAdmin(db, () => {}, hash) // rodar de novo não duplica
+  const [{ n }] = await db.$queryRawUnsafe("SELECT COUNT(*) AS n FROM paid_purchases WHERE email = ? AND provider = 'cortesia' AND status = 'approved'", EMAIL_ADMIN)
+  assert.equal(Number(n), 1)
+  const r = await pedir('POST', '/api/conta/entrar', { email: EMAIL_ADMIN, senha: 'senha da admin de teste' })
+  assert.equal(r.status, 200)
+  const c = cookieDe(r)
+  assert.equal((await pedir('GET', '/api/caderno/painel', undefined, c)).status, 200)
+  process.env.MAPA_ADMIN = 'desligado'
+  await garantirContaAdmin(db, () => {}, hash)
+  assert.equal((await pedir('GET', '/api/caderno/painel', undefined, c)).status, 403)
+  delete process.env.MAPA_ADMIN
+  await garantirContaAdmin(db, () => {}, hash)
+  assert.equal((await pedir('GET', '/api/caderno/painel', undefined, c)).status, 200)
 })
