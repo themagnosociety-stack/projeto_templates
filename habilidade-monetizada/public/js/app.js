@@ -294,11 +294,30 @@
     })
   }
 
+  // Ilustrações em traço de cada perfil (as mesmas da área de membros).
+  var T = 'stroke="#0d1036" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"'
+  var ILU = {
+    Criador: '<path d="M150 20l7 15 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2z" fill="#cff033" ' + T + '/><path d="M40 96c18-30 40-44 62-40 18 3 22 22 6 26-14 3-20-14-4-26" fill="none" ' + T + '/><path d="M178 70l-58 40-12 4 4-12 58-40z" fill="#fff" ' + T + '/><path d="M170 62l8 8M196 30l6-6M204 44h8" ' + T + '/>',
+    Comunicador: '<path d="M44 22h96a14 14 0 0 1 14 14v30a14 14 0 0 1-14 14H82l-22 18 4-18H44a14 14 0 0 1-14-14V36a14 14 0 0 1 14-14z" fill="#fff" ' + T + '/><path d="M50 42h70M50 56h50" ' + T + '/><path d="M136 50h62a12 12 0 0 1 12 12v24a12 12 0 0 1-12 12h-10l4 14-18-14h-38a12 12 0 0 1-12-12V62a12 12 0 0 1 12-12z" fill="#cff033" ' + T + '/><circle cx="152" cy="74" r="3.5" fill="#0d1036"/><circle cx="167" cy="74" r="3.5" fill="#0d1036"/><circle cx="182" cy="74" r="3.5" fill="#0d1036"/>',
+    Estrategista: '<circle cx="120" cy="58" r="40" fill="#fff" ' + T + '/><circle cx="120" cy="58" r="24" fill="none" ' + T + '/><circle cx="120" cy="58" r="9" fill="#cff033" ' + T + '/><path d="M120 58l58-40M168 14l12 2-2 12" fill="none" ' + T + '/><path d="M40 102h40M50 90h20" ' + T + '/>',
+    Realizador: '<rect x="70" y="16" width="100" height="94" rx="10" fill="#fff" ' + T + '/><path d="M100 10h40v14h-40z" fill="#cff033" ' + T + '/><path d="M88 46l7 7 12-12M88 76l7 7 12-12M120 48h36M120 78h28" fill="none" ' + T + '/><path d="M190 30l8-8M196 46h10" ' + T + '/>',
+    Comandante: '<path d="M30 108l50-62 26 30 20-22 54 54z" fill="#fff" ' + T + '/><path d="M106 76V18l34 12-34 12" fill="#cff033" ' + T + '/><path d="M190 24l8-6M196 38h10M40 30l-6-6" ' + T + '/>',
+    Pioneiro: '<path d="M120 14c24 16 30 46 22 74h-44c-8-28-2-58 22-74z" fill="#fff" ' + T + '/><circle cx="120" cy="48" r="9" fill="#cff033" ' + T + '/><path d="M98 76l-16 18 18-2M142 76l16 18-18-2M110 96c2 10 6 16 10 20 4-4 8-10 10-20" fill="none" ' + T + '/><path d="M60 40l-8-6M54 58H42M180 40l8-6M186 58h12" ' + T + '/>',
+    Solucionador: '<circle cx="150" cy="58" r="26" fill="#cff033" ' + T + '/><circle cx="150" cy="58" r="9" fill="#fff" ' + T + '/><path d="M150 22v10M150 84v10M114 58h10M176 58h10M125 33l7 7M168 76l7 7M125 83l7-7M168 40l7-7" ' + T + '/><path d="M44 104l44-44a16 16 0 1 1 18 6l-44 44z" fill="#fff" ' + T + '/>',
+  }
+  function ilustrar(caixa, nome) {
+    if (!caixa) return
+    caixa.innerHTML = ILU[nome] ? '<svg viewBox="0 0 240 118">' + ILU[nome] + '</svg>' : ''
+  }
+
   function renderizarResultadoE1(r) {
     $('topo-tag').textContent = 'seu resultado'
 
     texto($('e1-ola'), r.firstName ? r.firstName + ', aqui está o que suas respostas mostraram.' : 'Aqui está o que suas respostas mostraram.')
     texto($('e1-principal'), r.primary.name)
+    texto($('e1-principal-nome'), r.primary.name)
+    ilustrar($('e1-ilu-principal'), r.primary.name)
+    ilustrar($('e1-ilu-secundario'), r.secondary.name)
     texto($('e1-principal-frase'), r.primary.identityPhrase)
     texto($('e1-principal-def'), r.primary.shortDefinition)
 
