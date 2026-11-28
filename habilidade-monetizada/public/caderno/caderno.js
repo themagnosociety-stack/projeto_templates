@@ -141,7 +141,7 @@
   var FORMAS = [
     ['feminino', 'No feminino', 'Olá, Ana Criadora.'],
     ['masculino', 'No masculino', 'Olá, Ana Criador.'],
-    ['perfil', 'Só pelo nome do perfil', 'Olá, Ana. Seu lado Criador.'],
+    ['perfil', 'Não quero personalização', 'Olá, Ana. Seu lado Criador.'],
   ]
   function escolhaForma(atual, aoEscolher) {
     var caixa = el('div', { class: 'opcoes', role: 'radiogroup', 'aria-label': 'Como você prefere que a gente te chame?' })
