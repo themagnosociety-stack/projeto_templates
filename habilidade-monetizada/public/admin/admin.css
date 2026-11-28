@@ -75,7 +75,7 @@ tr:last-child td { border-bottom: 0; }
    (diferente do menu lateral da área de membros).
    ====================================================================== */
 .adm-app { min-height: 100%; background: var(--tinta); padding-top: env(safe-area-inset-top, 0px); }
-.adm-topo { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 16px; padding-block: 18px 26px;
+.adm-topo { position: relative; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 16px; padding-block: 18px 26px;
             padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); color: var(--osso); }
 .adm-logo { display: flex; align-items: center; gap: 8px; text-decoration: none; }
 .adm-logo img { width: 36px; height: auto; display: block; }
@@ -95,7 +95,6 @@ tr:last-child td { border-bottom: 0; }
 /* a "folha" clara de conteúdo, com os cantos de cima arredondados e o entalhe no meio */
 .adm-folha { position: relative; background: var(--osso); border-radius: 32px 32px 0 0; min-height: calc(100vh - 90px);
              padding-block: 32px 130px; padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); }
-.adm-folha::before { content: ''; position: absolute; top: -12px; left: 50%; width: 120px; height: 24px; margin-left: -60px; background: var(--osso); border-radius: 0 0 40px 40px / 0 0 24px 24px; clip-path: inset(12px 0 0 0); }
 .adm-folha > .adm { max-width: 1200px; margin: 0 auto; }
 
 /* barra flutuante embaixo, com botões redondos coloridos */
@@ -128,3 +127,59 @@ tr:last-child td { border-bottom: 0; }
 /* a faixa escura vai até a borda da tela */
 html, body { margin: 0; }
 body:has(.adm-app:not(.oculto)) { background: var(--tinta); }
+
+/* a voltinha: a folha sobe numa curva embaixo da aba ativa */
+.adm-volta { position: absolute; left: 0; bottom: -1px; width: 220px; height: 22px; opacity: 0; pointer-events: none;
+             transition: transform .4s cubic-bezier(.3,1.3,.5,1), opacity .2s; z-index: 1; }
+.adm-volta.visivel { opacity: 1; }
+.adm-volta svg { display: block; width: 100%; height: 100%; }
+.adm-volta path { fill: var(--osso); }
+.adm-nav { position: relative; z-index: 2; }
+@media (max-width: 720px) { .adm-volta { display: none; } }
+@media (prefers-reduced-motion: reduce) { .adm-volta { transition: none; } }
+
+/* mais divertido: emojis, cartão de hoje, anel e semana */
+.emo { display: inline-block; transform: rotate(-6deg); }
+.num { position: relative; }
+.num .num-emo { position: absolute; top: 12px; right: 12px; width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,.75);
+                display: grid; place-items: center; font-style: normal; font-size: 19px; line-height: 1; }
+.num b { padding-right: 44px; }
+.tres-num { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.tres { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 16px; }
+.adm-hoje { background: var(--limao); border-radius: 24px; padding: 20px 22px; display: grid; gap: 6px; align-content: center; transform: rotate(-.6deg);
+            box-shadow: 0 14px 30px rgba(13,16,54,.12); }
+.adm-hoje .rotulo { font: 500 11px 'IBM Plex Mono', monospace; letter-spacing: .14em; text-transform: uppercase; opacity: .75; margin: 0; }
+.adm-hoje h2 { font-size: clamp(1.3rem, 2.6vw, 1.7rem); }
+.adm-hoje p { margin: 0; }
+.anel-cartao { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 16px; align-content: center; }
+.anel { position: relative; width: 104px; height: 104px; }
+.anel svg { width: 100%; height: 100%; display: block; }
+.anel b { position: absolute; inset: 0; display: grid; place-items: center; font-size: 1.4rem; font-variant-numeric: tabular-nums; }
+.barra-dia .fogo { position: absolute; top: -24px; left: 50%; transform: translateX(-50%); font-style: normal; font-size: 16px; line-height: 1; }
+.grafico { margin-top: 16px; }
+.barra-dia.zero:hover, .barra-dia.zero:focus-visible { background: rgba(13,16,54,.06); }
+.semana { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; align-items: end; }
+.semana-col { display: grid; gap: 6px; justify-items: center; font-size: 12px; color: var(--suave); }
+.semana-col small { font-size: 12px; font-weight: 700; color: var(--tinta); min-height: 16px; font-variant-numeric: tabular-nums; }
+.semana-trilho { width: 100%; max-width: 44px; height: 150px; background: var(--osso); border-radius: 12px; display: flex; align-items: flex-end; overflow: visible; }
+.semana-barra { width: 100%; background: var(--tinta); border-radius: 12px; position: relative; min-height: 0; }
+.hbarra { grid-template-columns: 140px minmax(0, 1fr) 40px; }
+.hbarra:first-child .cheio-h { background: linear-gradient(90deg, var(--tinta), #3a49c4); }
+.combos { display: grid; gap: 8px; }
+.combo { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 16px; background: var(--osso); }
+.combo-pos { font-size: 20px; text-align: center; font-weight: 700; color: var(--suave); }
+.combo-par { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.combo .mais { font-weight: 700; color: var(--suave); }
+.combo b { font-size: 13px; white-space: nowrap; }
+.chip { display: inline-block; padding: 4px 10px; border-radius: 99px; font-size: 13px; font-weight: 600; }
+.chip.c0 { background: var(--lavanda); } .chip.c1 { background: var(--pessego); } .chip.c2 { background: var(--ceu); } .chip.c3 { background: var(--verde); }
+@media (max-width: 900px) { .tres { grid-template-columns: minmax(0, 1fr); } .tres-num { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tres-num .num:last-child { grid-column: 1 / -1; } }
+@media (max-width: 720px) {
+  .hbarra { grid-template-columns: 124px minmax(0, 1fr) 30px; }
+  .num .num-emo { width: 32px; height: 32px; font-size: 16px; top: 10px; right: 10px; }
+  .num b { padding-right: 36px; }
+  .semana-trilho { height: 120px; }
+  .combo { grid-template-columns: 28px minmax(0, 1fr); }
+  .combo b { grid-column: 2; }
+}
+a.btn { text-decoration: none; }
