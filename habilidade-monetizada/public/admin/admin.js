@@ -438,6 +438,237 @@
     }
   }
 
+  // ---------------------------------------------------------------- conteúdo (perfis e rendas em kanban)
+
+  var CORES_PERFIL = { EST: 'var(--ceu)', CRI: 'var(--lavanda)', COM: 'var(--pessego)', REA: 'var(--salvia)', CMD: 'var(--rosa)', PIO: 'var(--verde)', SOL: '#eef6c4' }
+  var CORES_COLUNA = ['var(--ceu)', 'var(--lavanda)', 'var(--pessego)', 'var(--verde)', 'var(--rosa)', 'var(--salvia)']
+  var FAMILIAS = {
+    planilhas: ['📊', 'Planilhas'], 'pesquisa_organização': ['🔍', 'Pesquisa e organização'], produtos_digitais: ['💾', 'Produtos digitais'],
+    documentos: ['📄', 'Documentos'], design_documentos: ['🖍️', 'Design de documentos'], festas_design: ['🎈', 'Festas e design'],
+    design_identidade: ['🎨', 'Identidade visual'], video_imagem: ['🎬', 'Vídeo e imagem'], tecnologia_suporte: ['💻', 'Tecnologia e suporte'],
+    presenca_digital: ['🌐', 'Presença digital'], ensino: ['📚', 'Ensino'], operacao_digital: ['⚙️', 'Operação digital'],
+    memoria: ['📸', 'Memória e lembranças'], eventos: ['🎉', 'Eventos'], organizacao_presencial: ['🧺', 'Organização presencial'],
+    assistencia_administrativa: ['🗂️', 'Assistência administrativa'], revenda: ['🛍️', 'Revenda'], marketplace: ['🏪', 'Marketplace'],
+    casa_reparos: ['🔧', 'Casa e reparos'], presentes_encomenda: ['🎁', 'Presentes sob encomenda'], reparos_roupas: ['🧵', 'Ajustes de roupas'],
+    eventos_comunitarios: ['🤝', 'Eventos comunitários'], eventos_online: ['📡', 'Eventos online'], atendimento_vendas: ['💬', 'Atendimento e vendas'],
+    vendas_online: ['🛒', 'Vendas online'], redes_sociais: ['📱', 'Redes sociais'], personalizacao: ['✨', 'Personalização'],
+    produto_fisico_online: ['📦', 'Produto físico online'], texto_dados: ['✍️', 'Texto e dados'], marketing_digital: ['📣', 'Marketing digital'],
+  }
+  function familia(code) {
+    var f = FAMILIAS[code]
+    if (f) return f
+    var t = String(code || 'outras').replace(/_/g, ' ')
+    return ['🧩', t.charAt(0).toUpperCase() + t.slice(1)]
+  }
+  var ROTULOS = {
+    identity_phrase: 'Frase de identidade', short_definition: 'Definição curta',
+    name: 'Nome', description: 'Descrição (uso interno)', public_phrase: 'Frase que a pessoa vê',
+    title: 'Título', delivery: 'O que entrega', typical_request: 'Pedido típico', public_condition: 'Condição ("faz mais sentido se…")',
+    scope_limit: 'Limite do serviço (não aparece para a pessoa)',
+  }
+  var CURTOS = { name: 1, title: 1 }
+
+  function selos(lista) { return el('div', 'selos', lista.filter(Boolean).map(function (t) { return el('span', { class: 'selo', text: t }) })) }
+
+  /** Quadro kanban: colunas [{ chave, emoji, titulo, cor, cards: [nós] }]. Guarda a rolagem entre redesenhos. */
+  var rolagem = {}
+  function quadro(nome, colunas) {
+    var q = el('div', { class: 'kanban-adm', tabindex: '0', 'aria-label': 'Quadro' })
+    colunas.forEach(function (c) {
+      q.appendChild(el('section', { class: 'coluna-adm' + (c.extra ? ' ' + c.extra : ''), 'aria-label': c.titulo }, [
+        el('header', { class: 'coluna-topo', style: 'background:' + c.cor }, [
+          el('span', { class: 'coluna-emo', 'aria-hidden': 'true', text: c.emoji }),
+          el('h2', { text: c.titulo }),
+          el('span', { class: 'coluna-n', text: String(c.n !== undefined ? c.n : c.cards.length) }),
+        ]),
+        el('div', 'coluna-cards', c.cards.length ? c.cards : [el('p', { class: 'vazio', text: 'Nada aqui.' })]),
+      ]))
+    })
+    q.addEventListener('scroll', function () { rolagem[nome] = q.scrollLeft })
+    setTimeout(function () { q.scrollLeft = rolagem[nome] || 0 }, 0)
+    return q
+  }
+
+  function cardItem(classe, titulo, texto, sel, abrir, cor) {
+    var b = el('button', { type: 'button', class: 'card-adm ' + classe, style: cor ? 'background:' + cor : null }, [
+      el('strong', { text: titulo }),
+      texto ? el('p', { text: texto }) : null,
+      sel,
+    ])
+    b.onclick = abrir
+    return b
+  }
+
+  /**
+   * Janela de edição. op: { titulo, escopo, tipo, id, item, extra (nó), excluir: { aviso } , depois(item) }
+   */
+  function editor(op) {
+    var d = el('dialog', { class: 'editor-adm', 'aria-label': op.titulo })
+    var msg = el('p', { class: 'erro', role: 'alert' })
+    var campos = Object.keys(op.item.textos)
+    var form = el('form', { method: 'dialog', novalidate: 'novalidate', class: 'editor-form' })
+    form.appendChild(el('div', 'editor-topo', [el('h2', { text: op.titulo }), botao('fechar-adm', '✕', function () { d.close() }, { 'aria-label': 'Fechar' })]))
+    if (op.extra) form.appendChild(op.extra)
+    campos.forEach(function (k) {
+      var attrs = { id: 'ed-' + k, name: k, maxlength: CURTOS[k] ? (k === 'name' ? '80' : '120') : '600' }
+      var campo = CURTOS[k] ? el('input', Object.assign({ type: 'text' }, attrs)) : el('textarea', Object.assign({ rows: k === 'description' || k === 'delivery' || k === 'public_condition' || k === 'short_definition' ? '3' : '2' }, attrs))
+      campo.value = op.item.textos[k]
+      var lbl = el('label', 'campo editor-campo', [el('span', { text: ROTULOS[k] || k }), campo])
+      if (op.item.textos[k] !== op.item.original[k]) lbl.appendChild(el('small', { class: 'original', text: 'Original: ' + op.item.original[k] }))
+      form.appendChild(lbl)
+    })
+    var acoes = el('div', 'editor-acoes')
+    var salvar = el('button', { type: 'submit', class: 'btn cheio', text: 'Salvar' })
+    acoes.appendChild(salvar)
+    acoes.appendChild(botao('btn vazado', 'Cancelar', function () { d.close() }))
+    if (op.item.editado) acoes.appendChild(botao('btn vazado', '↩️ Voltar ao texto original', function () { enviar('POST', '/original') }))
+    var confirmar = el('div', { class: 'confirmar oculto' })
+    if (op.excluir) {
+      if (op.item.excluida) acoes.appendChild(botao('btn vazado', '♻️ Restaurar renda', function () { enviar('POST', '/restaurar') }))
+      else {
+        acoes.appendChild(botao('btn perigo', '🗑️ Excluir renda', function () { confirmar.classList.remove('oculto'); confirmar.querySelector('button').focus() }))
+        confirmar.appendChild(el('span', { text: op.excluir.aviso }))
+        confirmar.appendChild(el('div', 'acoes-pessoa', [
+          botao('btn perigo', 'Sim, excluir', function () { enviar('POST', '/excluir') }),
+          botao('btn vazado', 'Cancelar', function () { confirmar.classList.add('oculto') }),
+        ]))
+      }
+    }
+    form.appendChild(acoes)
+    form.appendChild(confirmar)
+    form.appendChild(msg)
+    form.onsubmit = function (e) {
+      e.preventDefault()
+      var corpo = {}
+      campos.forEach(function (k) { corpo[k] = form.elements[k].value })
+      enviar('PUT', '', corpo)
+    }
+    function enviar(metodo, sufixo, corpo) {
+      msg.textContent = ''
+      form.querySelectorAll('button').forEach(function (b) { b.disabled = true })
+      api(metodo, '/api/admin/conteudo/' + op.escopo + '/' + op.tipo + '/' + encodeURIComponent(op.id) + sufixo, corpo)
+        .then(function (r) { d.close(); op.depois(r.item) })
+        .catch(function (err) {
+          form.querySelectorAll('button').forEach(function (b) { b.disabled = false })
+          if (err.status === 401 || err.code === 'NAO_ADMIN') { d.close(); return erro(err) }
+          msg.textContent = err.message
+        })
+    }
+    d.appendChild(form)
+    d.addEventListener('close', function () { d.remove() })
+    document.body.appendChild(d)
+    d.showModal()
+    var primeiro = form.querySelector('input, textarea'); if (primeiro) primeiro.focus()
+  }
+
+  function avisoMudanca() {
+    return el('p', { class: 'nota aviso-adm', text: '💡 As mudanças valem para os resultados e Mapas novos. Quem já recebeu o seu continua vendo o texto da época.' })
+  }
+
+  // ---------------------------------------------------------------- perfis
+
+  function telaPerfis() {
+    carregando('perfis')
+    api('GET', '/api/admin/conteudo/perfis').then(function (d) {
+      estado.perfis = d
+      desenharPerfis()
+    }).catch(erro)
+  }
+  function desenharPerfis() {
+    var d = estado.perfis
+    var so = Boolean(estado.soQuiz)
+    var filtro = el('div', { class: 'filtro', role: 'group', 'aria-label': 'Quais habilidades' })
+    ;[[false, 'Todas'], [true, '⭐ Só as do quiz grátis']].forEach(function (o) {
+      filtro.appendChild(botao('', o[1], function () { estado.soQuiz = o[0]; desenharPerfis() }, { 'aria-pressed': String(so === o[0]) }))
+    })
+    var colunas = d.perfis.map(function (p) {
+      var cor = CORES_PERFIL[p.code] || 'var(--trilho)'
+      var habs = d.habilidades.filter(function (h) { return h.perfil === p.code && (!so || h.no_quiz) })
+        .sort(function (a, b) { return (b.no_quiz - a.no_quiz) || ((a.ordem || 99) - (b.ordem || 99)) || a.textos.name.localeCompare(b.textos.name) })
+      var cards = [cardItem('card-perfil', p.nome, p.textos.identity_phrase, selos([p.editado && '✏️ editado']), function () {
+        editor({ titulo: (EMO[p.code] || '') + ' ' + p.nome, escopo: 'e1', tipo: 'perfil', id: p.code, item: p,
+          extra: el('p', { class: 'nota', text: 'O nome do perfil não muda por aqui, porque ele é usado em todo o site.' }),
+          depois: function (item) { Object.assign(p, item); desenharPerfis() } })
+      }, cor)]
+      habs.forEach(function (h) {
+        cards.push(cardItem('', h.textos.name, h.textos.public_phrase, selos([h.no_quiz && '⭐ no quiz grátis', h.editado && '✏️ editado']), function () {
+          editor({ titulo: h.textos.name, escopo: 'e1', tipo: 'habilidade', id: h.id, item: h,
+            extra: el('p', { class: 'nota', text: (EMO[p.code] || '') + ' ' + p.nome + (h.no_quiz ? ' · aparece no resultado do quiz grátis' : '') }),
+            depois: function (item) { Object.assign(h, item); desenharPerfis() } })
+        }))
+      })
+      return { emoji: EMO[p.code] || '🧩', titulo: p.nome, cor: cor, cards: cards, n: habs.length }
+    })
+    pagina('perfis', [
+      el('div', 'linha-topo', [el('div', {}, [titulo('Perfis e habilidades', '🧬'), el('p', { class: 'subtitulo', text: 'Os 7 perfis do quiz e as habilidades de cada um. Toque num card para editar o texto.' })]), filtro]),
+      avisoMudanca(),
+      quadro('perfis', colunas),
+    ])
+  }
+
+  // ---------------------------------------------------------------- rendas extras
+
+  function telaRendas() {
+    var escopo = estado.escopoRendas || 'e1'
+    carregando('rendas')
+    api('GET', '/api/admin/conteudo/rendas?escopo=' + escopo).then(function (d) {
+      estado.rendas = d
+      desenharRendas()
+    }).catch(erro)
+  }
+  function desenharRendas() {
+    var d = estado.rendas, escopo = d.escopo
+    var busca = (estado.buscaRenda || '').trim().toLowerCase()
+    var abas = el('div', { class: 'filtro', role: 'group', 'aria-label': 'Biblioteca' })
+    ;[['e1', '🆓 Quiz gratuito'], ['pago', '🗺️ Mapa pago']].forEach(function (o) {
+      abas.appendChild(botao('', o[1], function () { if (estado.escopoRendas !== o[0]) { estado.escopoRendas = o[0]; telaRendas() } }, { 'aria-pressed': String(escopo === o[0]) }))
+    })
+    var campoBusca = el('input', { type: 'search', class: 'busca-renda', placeholder: '🔎 Procurar renda…', value: estado.buscaRenda || '', 'aria-label': 'Procurar renda' })
+    campoBusca.oninput = function () { estado.buscaRenda = campoBusca.value; clearTimeout(estado.tBusca); estado.tBusca = setTimeout(function () { desenharRendas(); var c = document.querySelector('.busca-renda'); if (c) { c.focus(); c.setSelectionRange(c.value.length, c.value.length) } }, 200) }
+
+    var bate = function (x) { return !busca || (x.textos.title + ' ' + x.textos.delivery + ' ' + familia(x.familia)[1]).toLowerCase().indexOf(busca) >= 0 }
+    var ativas = d.rendas.filter(function (x) { return !x.excluida && bate(x) })
+    var excluidas = d.rendas.filter(function (x) { return x.excluida && bate(x) })
+    var grupos = {}
+    ativas.forEach(function (x) { (grupos[x.familia] = grupos[x.familia] || []).push(x) })
+    var ordem = Object.keys(grupos).sort(function (a, b) { return grupos[b].length - grupos[a].length || familia(a)[1].localeCompare(familia(b)[1]) })
+
+    function card(x) {
+      var uso = x.uso
+      return cardItem(x.excluida ? 'card-excluida' : '', x.textos.title, x.textos.delivery, selos([
+        uso && uso.destaque ? '⭐ destaque em ' + plural(uso.destaque, 'par', 'pares') : null,
+        uso && uso.pares ? '🧩 em ' + plural(uso.pares, 'par', 'pares') : (escopo === 'e1' ? '💤 em nenhum par' : null),
+        x.editado && '✏️ editado',
+        x.excluida && '🗑️ excluída',
+      ]), function () { abrirRenda(x) })
+    }
+    function abrirRenda(x) {
+      var aviso = escopo === 'e1'
+        ? 'Excluir "' + x.textos.title + '"? ' + (x.uso && x.uso.pares ? 'Ela sai do resultado de ' + plural(x.uso.pares, 'par', 'pares') + ' de perfis do quiz gratuito' + (x.uso.destaque ? ' (é destaque em ' + x.uso.destaque + ')' : '') + ', que passam a mostrar uma renda a menos. ' : '') + 'Quem já fez o quiz continua vendo. Dá para restaurar depois.'
+        : 'Excluir "' + x.textos.title + '"? Ela deixa de aparecer nos Mapas novos. Quem já tem um Mapa com ela continua vendo. Dá para restaurar depois.'
+      var f = familia(x.familia)
+      editor({ titulo: x.textos.title, escopo: escopo, tipo: 'renda', id: x.id, item: x,
+        extra: el('p', { class: 'nota', text: f[0] + ' ' + f[1] + ' · ' + (escopo === 'e1' ? 'Quiz gratuito' : 'Mapa pago') + (x.tambem_no_outro ? ' · também existe no ' + (escopo === 'e1' ? 'Mapa pago' : 'quiz gratuito') + ', e lá muda à parte' : '') }),
+        excluir: { aviso: aviso },
+        depois: function (item) { Object.assign(x, item); desenharRendas() } })
+    }
+
+    var colunas = ordem.map(function (k, i) {
+      var f = familia(k)
+      return { emoji: f[0], titulo: f[1], cor: CORES_COLUNA[i % CORES_COLUNA.length], cards: grupos[k].sort(function (a, b) { return a.textos.title.localeCompare(b.textos.title) }).map(card) }
+    })
+    if (excluidas.length) colunas.push({ emoji: '🗑️', titulo: 'Excluídas', cor: 'var(--trilho)', extra: 'coluna-excluidas', cards: excluidas.map(card) })
+
+    var total = d.rendas.filter(function (x) { return !x.excluida }).length
+    var editadas = d.rendas.filter(function (x) { return x.editado }).length
+    pagina('rendas', [
+      el('div', 'linha-topo', [el('div', {}, [titulo('Rendas extras', '💡'), el('p', { class: 'subtitulo', text: plural(total, 'renda ativa', 'rendas ativas') + ' no ' + d.nome + (editadas ? ' · ' + plural(editadas, 'editada', 'editadas') : '') + (excluidas.length ? ' · ' + plural(d.rendas.filter(function (x) { return x.excluida }).length, 'excluída', 'excluídas') : '') + '. Toque numa renda para editar ou excluir.' })]), abas]),
+      el('div', 'linha-busca', [campoBusca]),
+      avisoMudanca(),
+      colunas.length ? quadro('rendas-' + escopo, colunas) : el('p', { class: 'vazio', text: 'Nenhuma renda encontrada. 🤷' }),
+    ])
+  }
+
   // ---------------------------------------------------------------- rotas
 
   document.querySelectorAll('[data-ir]').forEach(function (b) { b.addEventListener('click', function () { ir(b.dataset.ir) }) })
@@ -453,6 +684,8 @@
       if (rota === 'espera') return telaEspera()
       if (rota === 'vendas') return telaVendas()
       if (rota === 'pessoa') return telaPessoa()
+      if (rota === 'perfis') return telaPerfis()
+      if (rota === 'rendas') return telaRendas()
       telaQuiz()
     }).catch(erro)
   }

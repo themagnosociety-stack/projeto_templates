@@ -40,6 +40,7 @@ import { criarCobranca, vendasAbertas, pendenciasDeVenda } from './pago/mercadop
 import { criarCaderno } from './pago/caderno.mjs'
 import { garantirContaAdmin } from './pago/cortesia.mjs'
 import { criarAdmin } from './pago/admin.mjs'
+import { carregarEdicoes, vigiarEdicoes } from './edicoes.mjs'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const QUIZ_VERSION = process.env.QUIZ_VERSION || 'HM_QUIZ_V2_21_PILOT'
@@ -735,6 +736,9 @@ async function tentarPrepararBanco() {
   banco.tentativas += 1
   try {
     await prepararBanco(db)
+    // Edições de conteúdo da área administrativa, antes de liberar a API.
+    await carregarEdicoes(db)
+    vigiarEdicoes(db)
     banco.pronto = true
     banco.erro = null
     console.log('banco pronto.')

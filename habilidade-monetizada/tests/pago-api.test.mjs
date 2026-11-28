@@ -495,3 +495,99 @@ test('área administrativa: só a conta de administração entra; números, list
   const pagina = await fetch(base + '/admin/')
   assert.equal(pagina.status, 200)
 })
+
+test('área administrativa: perfis, habilidades e rendas editáveis; rendas excluídas saem dos resultados novos', async () => {
+  const { carregarConteudoE1 } = await import('../src/e1/conteudo.mjs')
+  const { carregarConteudoPago } = await import('../src/pago/conteudo.mjs')
+  const { selecionarE1, montarSnapshotE1 } = await import('../src/e1/montagem.mjs')
+  const { carregarEdicoes } = await import('../src/edicoes.mjs')
+  const limpar = async () => {
+    await db.$executeRawUnsafe('DELETE FROM admin_content_edits')
+    await carregarEdicoes(db)
+  }
+  await limpar()
+  await db.$executeRawUnsafe('DELETE FROM paid_login_attempts')
+  const hash = await gerarHashSenha('senha da admin de teste')
+  await garantirContaAdmin(db, () => {}, hash)
+  const c = cookieDe(await pedir('POST', '/api/conta/entrar', { email: EMAIL_ADMIN, senha: 'senha da admin de teste' }))
+  const comum = cookieDe(await pedir('POST', '/api/conta/entrar', { email: `segunda.${sufixo}@exemplo.test`, senha: 'segunda pessoa' }))
+  assert.equal((await pedir('GET', '/api/admin/conteudo/perfis', undefined, comum)).status, 403)
+  assert.equal((await pedir('PUT', '/api/admin/conteudo/e1/renda/RE009', { title: 'x' }, comum)).status, 403)
+
+  try {
+    const perfis = await (await pedir('GET', '/api/admin/conteudo/perfis', undefined, c)).json()
+    assert.equal(perfis.perfis.length, 7)
+    assert.equal(perfis.habilidades.length, 97)
+    assert.equal(perfis.habilidades.filter((h) => h.no_quiz).length, 21)
+
+    const e1 = await (await pedir('GET', '/api/admin/conteudo/rendas?escopo=e1', undefined, c)).json()
+    assert.equal(e1.rendas.length, 48)
+    const re009 = e1.rendas.find((x) => x.id === 'RE009')
+    assert.ok(re009.uso.pares >= 1 && re009.uso.destaque >= 1)
+    const pago = await (await pedir('GET', '/api/admin/conteudo/rendas?escopo=pago', undefined, c)).json()
+    assert.equal(pago.rendas.length, 84)
+
+    // validação
+    assert.equal((await pedir('PUT', '/api/admin/conteudo/e1/renda/RE009', { title: '   ' }, c)).status, 400)
+    assert.equal((await pedir('PUT', '/api/admin/conteudo/e1/renda/RE009', { title: 'x'.repeat(121) }, c)).status, 400)
+    assert.equal((await pedir('PUT', '/api/admin/conteudo/e1/renda/NAOEXISTE', { title: 'Nova' }, c)).status, 404)
+    assert.equal((await pedir('PUT', '/api/admin/conteudo/pago/perfil/EST', { identity_phrase: 'x' }, c)).status, 404)
+    assert.equal((await pedir('POST', '/api/admin/conteudo/e1/habilidade/EST_PLANEJAMENTO/excluir', {}, c)).status, 404)
+
+    // editar habilidade, perfil e renda: o resultado novo mostra o texto novo
+    const h = await (await pedir('PUT', '/api/admin/conteudo/e1/habilidade/EST_PLANEJAMENTO', { name: 'Planejamento de verdade', public_phrase: 'Frase nova.' }, c)).json()
+    assert.equal(h.item.editado, true)
+    assert.equal(h.item.textos.name, 'Planejamento de verdade')
+    await pedir('PUT', '/api/admin/conteudo/e1/perfil/EST', { identity_phrase: 'Frase de identidade nova.' }, c)
+    await pedir('PUT', '/api/admin/conteudo/e1/renda/RE009', { title: 'Título novo da renda' }, c)
+    const C = carregarConteudoE1('HM_CONTENT_E1_V3')
+    const alvo = { dominant: 'EST', secondary: 'CRI', pairId: 'PAIR_EST_CRI', combinationId: 'EST_CRI' }
+    let snap = montarSnapshotE1(C, 'HM_FREE_E1_V3', alvo, selecionarE1(C, alvo))
+    assert.equal(snap.public.primary.identityPhrase, 'Frase de identidade nova.')
+    assert.ok(snap.public.primarySkills.some((s) => s.name === 'Planejamento de verdade' && s.phrase === 'Frase nova.'))
+    const dest = snap.public.income.highlights.find((x) => x.title === 'Título novo da renda')
+    assert.ok(dest, 'renda editada aparece com o título novo')
+    if (dest.skillNames.some((n) => /Planejamento/.test(n))) assert.ok(dest.skillNames.includes('Planejamento de verdade'))
+
+    // voltar ao original
+    const o = await (await pedir('POST', '/api/admin/conteudo/e1/habilidade/EST_PLANEJAMENTO/original', {}, c)).json()
+    assert.equal(o.item.editado, false)
+    assert.equal(o.item.textos.name, 'Planejamento')
+    // salvar o mesmo texto do original não conta como edição
+    const igual = await (await pedir('PUT', '/api/admin/conteudo/e1/renda/RE009', { title: re009.original.title }, c)).json()
+    assert.equal(igual.item.editado, false)
+
+    // excluir uma renda do gratuito: sai da curadoria do par, que fica com uma a menos
+    const antes = selecionarE1(carregarConteudoE1('HM_CONTENT_E1_V3'), alvo)
+    assert.ok(antes.opportunity_ids.includes('RE009'))
+    const ex = await (await pedir('POST', '/api/admin/conteudo/e1/renda/RE009/excluir', {}, c)).json()
+    assert.equal(ex.item.excluida, true)
+    const depois = selecionarE1(carregarConteudoE1('HM_CONTENT_E1_V3'), alvo)
+    assert.equal(depois.opportunity_ids.length, antes.opportunity_ids.length - 1)
+    assert.ok(!depois.opportunity_ids.includes('RE009'))
+    assert.ok(!depois.highlighted_opportunity_ids.includes('RE009'))
+    snap = montarSnapshotE1(carregarConteudoE1('HM_CONTENT_E1_V3'), 'HM_FREE_E1_V3', alvo, depois)
+    assert.equal(snap.public.income.title, `${antes.opportunity_ids.length - 1} formas de começar uma renda extra`)
+    const lista = await (await pedir('GET', '/api/admin/conteudo/rendas?escopo=e1', undefined, c)).json()
+    assert.equal(lista.rendas.find((x) => x.id === 'RE009').excluida, true)
+    await pedir('POST', '/api/admin/conteudo/e1/renda/RE009/restaurar', {}, c)
+    assert.ok(selecionarE1(carregarConteudoE1('HM_CONTENT_E1_V3'), alvo).opportunity_ids.includes('RE009'))
+
+    // excluir uma renda do Mapa pago: sai da biblioteca dos Mapas novos, mas continua no índice
+    const idPago = pago.rendas[0].id
+    await pedir('PUT', '/api/admin/conteudo/pago/renda/' + idPago, { scope_limit: 'Limite novo.' }, c)
+    assert.equal(carregarConteudoPago().rendas.get(idPago).scope_limit, 'Limite novo.')
+    await pedir('POST', '/api/admin/conteudo/pago/renda/' + idPago + '/excluir', {}, c)
+    assert.ok(!carregarConteudoPago().biblioteca.some((x) => x.opportunity_id === idPago))
+    assert.ok(carregarConteudoPago().rendas.has(idPago))
+    assert.equal(carregarConteudoPago().biblioteca.length, 83)
+    // o gratuito não é afetado pelo pago
+    assert.ok(selecionarE1(carregarConteudoE1('HM_CONTENT_E1_V3'), alvo).opportunity_ids.length === antes.opportunity_ids.length)
+
+    const [{ n }] = await db.$queryRawUnsafe('SELECT COUNT(*) AS n FROM admin_content_log WHERE by_email = ?', EMAIL_ADMIN)
+    assert.ok(Number(n) >= 8)
+  } finally {
+    await limpar()
+  }
+  assert.equal(carregarConteudoPago().biblioteca.length, 84)
+})

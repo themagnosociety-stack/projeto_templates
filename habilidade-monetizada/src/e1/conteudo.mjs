@@ -17,6 +17,7 @@ import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import { IntegrityError } from '../domain/result.mjs'
+import { aplicarE1, versaoEdicoes } from '../edicoes.mjs'
 
 const PASTA = join(dirname(fileURLToPath(import.meta.url)), '..', 'data', 'e1')
 
@@ -48,6 +49,16 @@ export function versaoDoResultado() {
 }
 
 const cache = new Map()
+// Pacote + edições da área administrativa (src/edicoes.mjs), refeito quando as edições mudam.
+const comEdicoes = new Map()
+function aplicado(pasta, base) {
+  const v = versaoEdicoes()
+  const d = comEdicoes.get(pasta)
+  if (d && d.v === v && d.base === base) return d.c
+  const c = aplicarE1(base)
+  comEdicoes.set(pasta, { v, base, c })
+  return c
+}
 
 /**
  * Lê e confere uma versão de conteúdo. Devolve índices por ID.
@@ -55,7 +66,7 @@ const cache = new Map()
  */
 export function carregarConteudoE1(contentVersion, base = PASTA) {
   const pasta = join(base, contentVersion)
-  if (cache.has(pasta)) return cache.get(pasta)
+  if (cache.has(pasta)) return aplicado(pasta, cache.get(pasta))
 
   let manifesto
   try {
@@ -91,5 +102,11 @@ export function carregarConteudoE1(contentVersion, base = PASTA) {
     correcoes: por(ler('import_corrections.json'), 'id'),
   }
   cache.set(pasta, c)
-  return c
+  return aplicado(pasta, c)
+}
+
+/** O pacote como foi publicado, sem as edições da área administrativa. */
+export function pacoteE1(contentVersion) {
+  carregarConteudoE1(contentVersion)
+  return cache.get(join(PASTA, contentVersion))
 }

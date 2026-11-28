@@ -91,12 +91,16 @@ export function selecionarE1(conteudo, { dominant, secondary, pairId, combinatio
     if (!r || r.status !== 'active') throw new IntegrityError(`renda ${id} inexistente ou inativa`)
   }
 
+  // Rendas excluídas pela área administrativa saem daqui (o par fica com menos).
+  const fora = conteudo.rendasExcluidas
+  const visiveis = fora?.size ? todas.filter((id) => !fora.has(id)) : todas
+
   return {
     primary_skill_ids: habilidadesDoPerfil(conteudo, dominant).map((s) => s.skill_id),
     secondary_skill_ids: habilidadesDoPerfil(conteudo, secondary).map((s) => s.skill_id),
     combined_skill_ids: habilidadesDoPar(conteudo, pairId).map((s) => s.combined_skill_id),
-    opportunity_ids: todas,
-    highlighted_opportunity_ids: destaques,
+    opportunity_ids: visiveis,
+    highlighted_opportunity_ids: destaques.filter((id) => visiveis.includes(id)),
   }
 }
 

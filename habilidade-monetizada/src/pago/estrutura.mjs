@@ -123,6 +123,35 @@ export async function garantirEstruturaPago(db, log = console.log) {
     )
     criado.push(tabela)
   }
+  // Edições de conteúdo feitas na área administrativa (src/edicoes.mjs).
+  await db.$executeRawUnsafe(`
+    CREATE TABLE IF NOT EXISTS admin_content_edits (
+      scope VARCHAR(8) NOT NULL,
+      kind VARCHAR(16) NOT NULL,
+      item_id VARCHAR(64) NOT NULL,
+      data LONGTEXT NULL,
+      deleted TINYINT(1) NOT NULL DEFAULT 0,
+      updated_by VARCHAR(190) NULL,
+      updated_at DATETIME(3) NOT NULL,
+      PRIMARY KEY (scope, kind, item_id)
+    ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci
+  `)
+  await db.$executeRawUnsafe(`
+    CREATE TABLE IF NOT EXISTS admin_content_log (
+      id VARCHAR(36) NOT NULL,
+      scope VARCHAR(8) NOT NULL,
+      kind VARCHAR(16) NOT NULL,
+      item_id VARCHAR(64) NOT NULL,
+      action VARCHAR(16) NOT NULL,
+      before_json LONGTEXT NULL,
+      after_json LONGTEXT NULL,
+      by_email VARCHAR(190) NULL,
+      created_at DATETIME(3) NOT NULL,
+      INDEX admin_content_log_item_idx (scope, kind, item_id),
+      PRIMARY KEY (id)
+    ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci
+  `)
+
   if (criado.length) log(`estrutura do produto pago acrescentada: ${criado.join(', ')}.`)
   return criado
 }

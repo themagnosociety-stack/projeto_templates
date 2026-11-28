@@ -15,6 +15,9 @@ import { novoId, origemPermitida } from './seguranca.mjs'
 import { normalizarEmail, emailValido } from './conta.mjs'
 import { EMAIL_ADMIN } from './cortesia.mjs'
 import { envioLigado } from '../email.mjs'
+import { pacoteE1, VERSOES_E1, RESULTADO_PADRAO } from '../e1/conteudo.mjs'
+import { pacotePago } from './conteudo.mjs'
+import { CAMPOS, edicaoDe, validarCampos, salvarTextos, voltarAoOriginal, marcarExcluida } from '../edicoes.mjs'
 
 const DIA = 24 * 60 * 60 * 1000
 const MESES_CORTESIA = 12
@@ -292,6 +295,147 @@ export function criarAdmin(db, conta) {
       next(err)
     }
   })
+
+  // ---------------------------------------------------------------- conteúdo: perfis, habilidades e rendas
+
+  const E1 = () => pacoteE1(VERSOES_E1[RESULTADO_PADRAO])
+  const ESCOPOS = { e1: 'Quiz gratuito', pago: 'Mapa pago' }
+
+  /** Item do pacote, sem edições. */
+  function original(escopo, tipo, id) {
+    if (escopo === 'e1') {
+      const P = E1()
+      if (tipo === 'perfil') return P.perfis.get(id)
+      if (tipo === 'habilidade') return P.habilidades.find((h) => h.skill_id === id && h.status === 'active')
+      if (tipo === 'renda') {
+        const x = P.rendas.get(id)
+        return x && x.status === 'active' ? x : undefined
+      }
+    }
+    if (escopo === 'pago' && tipo === 'renda') return pacotePago().rendas.get(id)
+    return undefined
+  }
+
+  /** Textos atuais, originais e se foi editado/excluído. */
+  function vista(escopo, tipo, id, obj) {
+    const e = edicaoDe(escopo, tipo, id)
+    const textos = {}
+    const orig = {}
+    for (const k of CAMPOS[escopo][tipo]) {
+      orig[k] = obj[k] ?? ''
+      textos[k] = typeof e?.dados?.[k] === 'string' ? e.dados[k] : orig[k]
+    }
+    return { textos, original: orig, editado: Boolean(e && Object.keys(e.dados).length), excluida: Boolean(e?.excluida) }
+  }
+
+  /** Em quais pares do quiz gratuito cada renda aparece. */
+  function usoNoGratuito() {
+    const uso = new Map()
+    for (const cur of E1().curadorias.values()) {
+      for (const id of [...cur.highlight_ids, ...cur.additional_ids]) {
+        const u = uso.get(id) || { pares: 0, destaque: 0 }
+        u.pares += 1
+        if (cur.highlight_ids.includes(id)) u.destaque += 1
+        uso.set(id, u)
+      }
+    }
+    return uso
+  }
+
+  function itemRenda(escopo, r, uso, noOutro) {
+    return {
+      id: r.opportunity_id,
+      familia: r.opportunity_family,
+      ...vista(escopo, 'renda', r.opportunity_id, r),
+      ...(escopo === 'e1' ? { uso: uso.get(r.opportunity_id) || { pares: 0, destaque: 0 } } : {}),
+      tambem_no_outro: noOutro.has(r.opportunity_id),
+    }
+  }
+
+  r.get('/conteudo/perfis', (_req, res, next) => {
+    try {
+      const P = E1()
+      res.json({
+        perfis: [...P.perfis.values()].map((p) => ({ code: p.code, nome: p.name, ...vista('e1', 'perfil', p.code, p) })),
+        habilidades: P.habilidades
+          .filter((h) => h.status === 'active')
+          .map((h) => ({ id: h.skill_id, perfil: h.primary_profile, no_quiz: Boolean(h.free_display), ordem: h.free_order ?? null, ...vista('e1', 'habilidade', h.skill_id, h) })),
+      })
+    } catch (err) {
+      next(err)
+    }
+  })
+
+  r.get('/conteudo/rendas', (req, res, next) => {
+    try {
+      const escopo = req.query.escopo === 'pago' ? 'pago' : 'e1'
+      const P = E1()
+      const doGratuito = [...P.rendas.values()].filter((x) => x.status === 'active')
+      const doPago = pacotePago().biblioteca
+      const lista = escopo === 'e1' ? doGratuito : doPago
+      const outro = new Set((escopo === 'e1' ? doPago : doGratuito).map((x) => x.opportunity_id))
+      const uso = usoNoGratuito()
+      res.json({ escopo, nome: ESCOPOS[escopo], rendas: lista.map((x) => itemRenda(escopo, x, uso, outro)) })
+    } catch (err) {
+      next(err)
+    }
+  })
+
+  function alvo(req, res) {
+    const { escopo, tipo, id } = req.params
+    if (!CAMPOS[escopo]?.[tipo]) {
+      res.status(404).json({ error: 'Conteúdo não encontrado.', code: 'NAO_ENCONTRADO' })
+      return null
+    }
+    const obj = original(escopo, tipo, id)
+    if (!obj) {
+      res.status(404).json({ error: 'Conteúdo não encontrado.', code: 'NAO_ENCONTRADO' })
+      return null
+    }
+    return { escopo, tipo, id, obj }
+  }
+
+  /** Edita os textos de um perfil, habilidade ou renda. */
+  r.put('/conteudo/:escopo/:tipo/:id', async (req, res, next) => {
+    try {
+      const a = alvo(req, res)
+      if (!a) return
+      const v = validarCampos(a.escopo, a.tipo, req.body)
+      if (v.erro) return res.status(400).json({ error: v.erro, code: 'TEXTO' })
+      if (!Object.keys(v.dados).length) return res.status(400).json({ error: 'Nada para salvar.', code: 'TEXTO' })
+      await salvarTextos(db, { ...a, dados: v.dados, original: a.obj, por: req.admin.email })
+      res.json({ ok: true, item: vista(a.escopo, a.tipo, a.id, a.obj) })
+    } catch (err) {
+      next(err)
+    }
+  })
+
+  /** Volta os textos ao original publicado. */
+  r.post('/conteudo/:escopo/:tipo/:id/original', async (req, res, next) => {
+    try {
+      const a = alvo(req, res)
+      if (!a) return
+      await voltarAoOriginal(db, { ...a, por: req.admin.email })
+      res.json({ ok: true, item: vista(a.escopo, a.tipo, a.id, a.obj) })
+    } catch (err) {
+      next(err)
+    }
+  })
+
+  /** Exclui ou restaura uma renda extra. */
+  for (const [acao, excluir] of [['excluir', true], ['restaurar', false]]) {
+    r.post(`/conteudo/:escopo/:tipo/:id/${acao}`, async (req, res, next) => {
+      try {
+        if (req.params.tipo !== 'renda') return res.status(404).json({ error: 'Só rendas extras podem ser excluídas.', code: 'NAO_ENCONTRADO' })
+        const a = alvo(req, res)
+        if (!a) return
+        await marcarExcluida(db, { escopo: a.escopo, id: a.id, excluir, por: req.admin.email })
+        res.json({ ok: true, item: vista(a.escopo, a.tipo, a.id, a.obj) })
+      } catch (err) {
+        next(err)
+      }
+    })
+  }
 
   return { router: r }
 }
