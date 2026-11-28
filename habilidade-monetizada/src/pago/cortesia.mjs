@@ -7,9 +7,23 @@
  * - Acesso de cortesia de 12 meses, registrado como compra "cortesia", valor zero,
  *   sem passar pelo Mercado Pago. Renova sozinho quando o servidor sobe.
  * - Para desligar: MAPA_ADMIN=desligado no painel da Hostinger (e reiniciar).
+ * - Vem com o resultado do quiz gratuito da Ana de exemplo (Criador + Comunicador).
  */
 
+import crypto from 'node:crypto'
 import { novoId } from './seguranca.mjs'
+import { carregarConteudoE1, VERSOES_E1, RESULTADO_PADRAO } from '../e1/conteudo.mjs'
+import { selecionarE1, montarSnapshotE1 } from '../e1/montagem.mjs'
+
+/**
+ * Respostas da conta de administradora dadas antes deste momento são apagadas
+ * quando o servidor sobe, para os cards do início aparecerem de novo.
+ * Para zerar outra vez, é só trocar a data e publicar.
+ */
+const ZERAR_ANTES = new Date('2026-11-28T19:40:00Z')
+
+/** Exemplo de resultado do quiz gratuito para a conta de administradora: a Ana, Criador + Comunicador. */
+const EXEMPLO = { nome: 'Ana', dominant: 'CRI', secondary: 'COM', pairId: 'PAIR_CRI_COM', combinationId: 'CRI_COM' }
 
 export const EMAIL_ADMIN = 'admin@habilidademonetizada.com'
 const HASH_ADMIN = 'scrypt$16384$8$1$0sgHPqkZmrX/GvOJob+FaA==$1nCVhrkz0V+Lr2y1B62MEp5tfTAVref82CogVKgZ+bsE2OWuQQ68znUe5UJz6EFaddcZMafVam73DKy5TvCP9g=='
@@ -46,6 +60,55 @@ export async function garantirContaAdmin(db, log = console.log, hash = HASH_ADMI
       novoId(), EMAIL_ADMIN, user.id, 'cortesia-' + novoId(), agora, ate, agora, agora,
     )
   }
+  await dadosDeExemplo(db, user)
   log('conta da administradora pronta.')
   return user.id
+}
+
+/** Nome, resultado do quiz gratuito da Ana e respostas zeradas (uma vez, ver ZERAR_ANTES). */
+async function dadosDeExemplo(db, user) {
+  const x = (sql, ...a) => db.$executeRawUnsafe(sql, ...a)
+  if (user.name !== EXEMPLO.nome) await db.user.update({ where: { id: user.id }, data: { name: EXEMPLO.nome } })
+
+  const lead = await db.lead.upsert({
+    where: { email: EMAIL_ADMIN },
+    create: { email: EMAIL_ADMIN, firstName: EXEMPLO.nome },
+    update: {},
+  })
+  const temResultado = await db.quizResult.findFirst({ where: { session: { leadId: lead.id }, technicalTie: false } })
+  if (!temResultado) {
+    const conteudo = carregarConteudoE1(VERSOES_E1[RESULTADO_PADRAO])
+    const ids = selecionarE1(conteudo, EXEMPLO)
+    const snap = montarSnapshotE1(conteudo, RESULTADO_PADRAO, EXEMPLO, ids)
+    const agora = new Date()
+    const sessao = await db.quizSession.create({
+      data: { sessionId: crypto.randomUUID(), quizVersion: 'HM_QUIZ_V2_21_PILOT', status: 'completed', answerCount: 21, completedAt: agora, leadId: lead.id },
+    })
+    await db.quizResult.create({
+      data: {
+        sessionId: sessao.id,
+        quizVersion: 'HM_QUIZ_V2_21_PILOT',
+        profileScores: { exemplo: true },
+        evidenceCounts: { exemplo: true },
+        dominantProfile: EXEMPLO.dominant,
+        secondaryProfile: EXEMPLO.secondary,
+        pairId: EXEMPLO.pairId,
+        combinationId: EXEMPLO.combinationId,
+        resultVersion: RESULTADO_PADRAO,
+        contentVersion: snap.content_version,
+        selectionVersion: snap.selection_version,
+        resultSnapshot: JSON.stringify(snap),
+        snapshotAt: agora,
+      },
+    })
+  }
+
+  // Zera o que a conta respondeu antes de ZERAR_ANTES: diagnósticos, progresso dos planos e como prefere ser chamada.
+  await x(
+    'DELETE FROM paid_plan_progress WHERE diagnostic_id IN (SELECT id FROM paid_diagnostics WHERE user_id = ? AND created_at < ?)',
+    user.id,
+    ZERAR_ANTES,
+  )
+  await x('DELETE FROM paid_diagnostics WHERE user_id = ? AND created_at < ?', user.id, ZERAR_ANTES)
+  await x('DELETE FROM paid_user_settings WHERE user_id = ? AND updated_at < ?', user.id, ZERAR_ANTES)
 }
