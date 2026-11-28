@@ -343,10 +343,14 @@
   // ---------------------------------------------------------------- rotas
 
   document.querySelectorAll('[data-ir]').forEach(function (b) { b.addEventListener('click', function () { ir(b.dataset.ir) }) })
+  $('adm-sair').onclick = function () { api('POST', '/api/conta/sair', {}).then(telaEntrar, telaEntrar) }
 
   function desenhar() {
     esconderDica()
-    api('GET', '/api/admin/eu').then(function () {
+    api('GET', '/api/admin/eu').then(function (eu) {
+      $('adm-nome').textContent = eu.nome || 'Administração'
+      $('adm-email').textContent = eu.email
+      $('adm-avatar').textContent = (eu.nome || eu.email).charAt(0).toUpperCase()
       var rota = (location.hash || '#quiz').slice(1)
       if (rota === 'espera') return telaEspera()
       if (rota === 'vendas') return telaVendas()
