@@ -255,7 +255,7 @@ test('a área de membros fica em /mapa; o endereço antigo /caderno leva para l�
   const m = await fetch(base + '/mapa/')
   assert.equal(m.status, 200)
   assert.match(await m.text(), /\/mapa\/caderno\.js/)
-  assert.equal((await fetch(base + '/mapa/logo-claro.png')).status, 200)
+  assert.equal((await fetch(base + '/mapa/selo.png')).status, 200)
 })
 
 test('sem login, o caderno não abre', async () => {

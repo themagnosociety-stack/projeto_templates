@@ -89,7 +89,7 @@
     casca(false)
     var c = $('porta-cartao')
     c.innerHTML = ''
-    c.appendChild(el('img', { class: 'logo-claro', src: '/mapa/logo-claro.png', alt: 'Habilidade Monetizada', width: '520', height: '151' }))
+    c.appendChild(el('div', 'selo-login', [el('img', { src: '/mapa/selo.png', alt: 'Habilidade Monetizada', width: '358', height: '360' })]))
     nos.forEach(function (n) { if (n) c.appendChild(n) })
   }
   function campo(rotulo, attrs) { return el('label', 'campo', [el('span', { text: rotulo }), el('input', attrs)]) }

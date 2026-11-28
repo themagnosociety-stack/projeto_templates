@@ -293,10 +293,23 @@ p { margin: 0; }
 /* entrar, criar senha, esqueci, volta do pagamento */
 .porta { min-height: 100%; display: grid; place-items: center; padding-block: 32px;
          padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
-.porta-cartao { width: min(460px, 100%); background: var(--cartao); border-radius: 28px; padding: 28px; display: grid; gap: 14px; box-shadow: 0 24px 60px rgba(13,16,54,.12); }
-.porta-cartao .logo-claro { justify-self: start; width: 190px; max-width: 70%; height: auto; display: block; margin-bottom: 4px; }
+.porta-pilha { position: relative; width: min(460px, 100%); }
+.porta-pilha::before, .porta-pilha::after { content: ''; position: absolute; inset: 0; border-radius: 28px; background: var(--cartao); box-shadow: 0 10px 30px rgba(13,16,54,.08); }
+.porta-pilha::before { transform: rotate(-4deg) translate(-10px, 6px); opacity: .8; }
+.porta-pilha::after { transform: rotate(3deg) translate(10px, 4px); background: var(--trilho); }
+/* o card do login: limão, a cor do logo, com o selo no centro */
+.porta-cartao { position: relative; z-index: 1; background: var(--limao); border-radius: 28px; padding: 28px; display: grid; gap: 14px; box-shadow: 0 24px 60px rgba(13,16,54,.16); }
+.porta-cartao .selo-login { justify-self: center; width: 148px; height: 148px; border-radius: 50%; background: #fff; display: grid; place-items: center; box-shadow: 0 8px 20px rgba(13,16,54,.10); margin-bottom: 4px; }
+.porta-cartao .selo-login img { width: 128px; height: auto; display: block; }
+.porta-cartao h1, .porta-cartao > p { text-align: center; }
+.porta-cartao p { color: var(--tinta); opacity: .8; }
+.porta-cartao .campo input { border-color: transparent; }
+.porta-cartao .campo input:focus { outline-color: var(--tinta); }
+.porta-cartao .erro { color: #8a2c0b; text-align: center; }
+.porta-cartao .link { justify-self: center; }
+.porta-cartao .ok { background: rgba(255,255,255,.75); }
 .porta-cartao h1 { font-size: clamp(1.6rem, 5vw, 2rem); }
-.porta-cartao p { color: var(--suave); font-size: 15px; }
+.porta-cartao p { font-size: 15px; }
 .campo { display: grid; gap: 6px; }
 .campo span { font-size: 13px; font-weight: 600; }
 .campo input { font: inherit; font-size: 16px; padding: 12px 14px; border-radius: 14px; border: 1.5px solid #cfcfc4; background: #fff; color: var(--tinta); }
