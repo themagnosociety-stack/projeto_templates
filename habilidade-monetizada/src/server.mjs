@@ -699,6 +699,12 @@ app.get('/r/:token', async (req, res) => {
   res.redirect(`/?acesso=${encodeURIComponent(req.params.token)}`)
 })
 
+// A área de membros fica em /mapa/. O endereço antigo (/caderno) leva para lá, com o mesmo pedido.
+app.get(['/caderno', '/caderno/'], (req, res) => {
+  const i = req.originalUrl.indexOf('?')
+  res.redirect(301, '/mapa/' + (i >= 0 ? req.originalUrl.slice(i) : ''))
+})
+
 app.use(express.static(join(ROOT, 'public')))
 
 /** §47 — mensagens funcionais e neutras; nada de interpretação metodológica. */

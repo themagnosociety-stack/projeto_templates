@@ -294,8 +294,7 @@ p { margin: 0; }
 .porta { min-height: 100%; display: grid; place-items: center; padding-block: 32px;
          padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 .porta-cartao { width: min(460px, 100%); background: var(--cartao); border-radius: 28px; padding: 28px; display: grid; gap: 14px; box-shadow: 0 24px 60px rgba(13,16,54,.12); }
-.porta-cartao .logo-escuro { justify-self: start; background: var(--tinta); border-radius: 14px; padding: 10px 14px; }
-.porta-cartao .logo-escuro img { width: 132px; height: auto; display: block; }
+.porta-cartao .logo-claro { justify-self: start; width: 190px; max-width: 70%; height: auto; display: block; margin-bottom: 4px; }
 .porta-cartao h1 { font-size: clamp(1.6rem, 5vw, 2rem); }
 .porta-cartao p { color: var(--suave); font-size: 15px; }
 .campo { display: grid; gap: 6px; }

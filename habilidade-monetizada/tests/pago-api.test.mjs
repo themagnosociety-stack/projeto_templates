@@ -106,7 +106,7 @@ function avisoAssinado(id, { segredo = SEGREDO, requestId = 'req-' + id } = {}) 
   })
 }
 
-const linkDoEmail = (e) => e.text.match(/https:\/\/exemplo\.test\/caderno\/#senha\/([0-9a-f]{64})/)?.[1]
+const linkDoEmail = (e) => e.text.match(/https:\/\/exemplo\.test\/mapa\/#senha\/([0-9a-f]{64})/)?.[1]
 
 const RESP_ANA = {
   pedem: [9, 10, 1], facil: [9, 10, 12, 5], cansa: [18, 4], sabe_usar: [1, 11], ja_recebeu: [1],
@@ -155,6 +155,7 @@ test('compra: cria a preferência com o preço da variável', async () => {
   assert.equal(p.body.items[0].currency_id, 'BRL')
   assert.equal(p.body.payer.email, EMAIL)
   assert.equal(p.body.notification_url, 'https://exemplo.test/api/pagamentos/mercadopago')
+  assert.match(p.body.back_urls.success, /^https:\/\/exemplo\.test\/mapa\/\?compra=[0-9a-f]{32}$/)
   ref = p.body.external_reference
   assert.match(ref, /^[0-9a-f]{32}$/)
   assert.equal(p.idempotencia, ref)
@@ -243,6 +244,16 @@ test('criar a senha pelo link entra na conta; o link não serve duas vezes', asy
   const deNovo = await pedir('POST', '/api/conta/senha', { token: tokenSenha, senha: 'outra senha boa' })
   assert.equal(deNovo.status, 400)
   assert.equal((await deNovo.json()).code, 'LINK_VENCIDO')
+})
+
+test('a área de membros fica em /mapa; o endereço antigo /caderno leva para lá', async () => {
+  const r = await fetch(base + '/caderno/?compra=abc', { redirect: 'manual' })
+  assert.equal(r.status, 301)
+  assert.equal(r.headers.get('location'), '/mapa/?compra=abc')
+  const m = await fetch(base + '/mapa/')
+  assert.equal(m.status, 200)
+  assert.match(await m.text(), /\/mapa\/caderno\.js/)
+  assert.equal((await fetch(base + '/mapa/logo-claro.png')).status, 200)
 })
 
 test('sem login, o caderno não abre', async () => {
