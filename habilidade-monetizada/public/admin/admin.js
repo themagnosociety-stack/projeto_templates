@@ -699,6 +699,49 @@
     ])
   }
 
+  // ---------------------------------------------------------------- links
+
+  var LINKS = [
+    ['Para divulgar 📣', [
+      ['🏠', 'Página inicial', '/', 'A home do site, com o quiz, os perfis e o Mapa.'],
+      ['🧩', 'Quiz gratuito', '/quiz/', 'Direto para o quiz.'],
+      ['🗺️', 'Comprar o Mapa', '/comprar-mapa/', 'Página de compra. Com as vendas fechadas, mostra "abrem em breve".'],
+    ]],
+    ['Para quem comprou 🔑', [
+      ['🚪', 'Entrar na área de membros', '/mapa/#entrar', 'Login com e-mail e senha.'],
+      ['🤔', 'Esqueci a senha', '/mapa/#esqueci', 'Manda por e-mail um link para criar uma senha nova.'],
+      ['📒', 'Área de membros', '/mapa/', 'O painel com o diagnóstico, o Mapa e o plano de 30 dias.'],
+    ]],
+    ['Administração 🛠️', [
+      ['📊', 'Área administrativa', '/admin/', 'Esta área. Só entra a conta de administração.'],
+    ]],
+    ['Técnicos ⚙️', [
+      ['🔔', 'Aviso de pagamento (Mercado Pago)', '/api/pagamentos/mercadopago', 'Vai no Mercado Pago, em Webhooks → Pagamentos. Não é para abrir no navegador.', true],
+      ['🩺', 'Saúde do site', '/api/health', 'Mostra se o site e o banco estão funcionando e o que falta configurar.'],
+    ]],
+  ]
+
+  function telaLinks() {
+    var base = location.origin
+    var nos = [el('div', {}, [titulo('Links', '🔗'), el('p', { class: 'subtitulo', text: 'Todos os endereços do site, para copiar e mandar.' })])]
+    LINKS.forEach(function (g) {
+      nos.push(el('section', 'cartao-adm', [el('h2', { text: g[0] }), el('div', 'links-lista', g[1].map(function (l) {
+        var url = base + l[2]
+        var acoes = [botao('btn vazado', 'Copiar', function (ev) {
+          var b = ev.currentTarget
+          navigator.clipboard.writeText(url).then(function () { b.textContent = 'Copiado ✅'; setTimeout(function () { b.textContent = 'Copiar' }, 1800) })
+        })]
+        if (!l[4]) acoes.push(el('a', { class: 'btn vazado', href: url, target: '_blank', rel: 'noopener', text: 'Abrir' }))
+        return el('div', 'link-item', [
+          el('span', { class: 'link-emo', 'aria-hidden': 'true', text: l[0] }),
+          el('div', 'link-texto', [el('strong', { text: l[1] }), el('code', { text: url }), el('small', { text: l[3] })]),
+          el('div', 'link-acoes', acoes),
+        ])
+      }))]))
+    })
+    pagina('links', nos)
+  }
+
   // ---------------------------------------------------------------- rotas
 
   document.querySelectorAll('[data-ir]').forEach(function (b) { b.addEventListener('click', function () { ir(b.dataset.ir) }) })
@@ -716,6 +759,7 @@
       if (rota === 'pessoa') return telaPessoa()
       if (rota === 'perfis') return telaPerfis()
       if (rota === 'rendas') return telaRendas()
+      if (rota === 'links') return telaLinks()
       telaQuiz()
     }).catch(erro)
   }
