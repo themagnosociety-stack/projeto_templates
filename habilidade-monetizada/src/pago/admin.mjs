@@ -189,7 +189,7 @@ export function criarAdmin(db, conta) {
           abertas: vendasAbertas(),
           faltam: pendenciasDeVenda(),
           preco: precoEmCentavos() ? formatarPreco(precoEmCentavos()) : null,
-          link: (process.env.SITE_URL || '').replace(/\/+$/, '') + '/mapa-habmonet/',
+          link: (process.env.SITE_URL || '').replace(/\/+$/, '') + '/comprar-mapa/',
         },
         vendas,
       })

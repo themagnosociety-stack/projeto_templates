@@ -496,15 +496,17 @@ test('área administrativa: só a conta de administração entra; números, list
   assert.equal(pagina.status, 200)
 
   // link de compra: a página existe e o admin mostra a situação sem revelar valores
-  assert.equal((await fetch(base + '/mapa-habmonet/')).status, 200)
-  const velho = await fetch(base + '/comprar', { redirect: 'manual' })
-  assert.equal(velho.headers.get('location'), '/mapa-habmonet/')
+  assert.equal((await fetch(base + '/comprar-mapa/')).status, 200)
+  for (const v of ['/comprar', '/mapa-habmonet/']) {
+    const velho = await fetch(base + v, { redirect: 'manual' })
+    assert.equal(velho.headers.get('location'), '/comprar-mapa/')
+  }
   const antigo = await fetch(base + '/?acesso=abc', { redirect: 'manual' })
   assert.equal(antigo.headers.get('location'), '/quiz/?acesso=abc')
   const perfisPub = await (await fetch(base + '/api/perfis')).json()
   assert.equal(perfisPub.perfis.length, 7)
   assert.ok(vendas.config && Array.isArray(vendas.config.faltam))
-  assert.match(vendas.config.link, /\/mapa-habmonet\/$/)
+  assert.match(vendas.config.link, /\/comprar-mapa\/$/)
   assert.ok(!JSON.stringify(vendas.config).includes(process.env.MP_ACCESS_TOKEN || '@@sem-token@@'))
 })
 

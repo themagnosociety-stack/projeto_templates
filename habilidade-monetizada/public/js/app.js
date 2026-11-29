@@ -392,7 +392,7 @@
         if (o.vendas) {
           // A compra fica numa página própria; o nome já vai preenchido.
           try { if (estado.primeiroNome) sessionStorage.setItem('hm_compra_nome', estado.primeiroNome) } catch (_) {}
-          location.href = '/mapa-habmonet/'
+          location.href = '/comprar-mapa/'
           return
         }
         mostrarListaDeEspera()

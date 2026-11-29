@@ -157,7 +157,7 @@
         ])
       }
       if (r.status === 'rejected') {
-        return porta([el('h1', { text: 'O pagamento não foi aprovado' }), el('p', { text: 'Nenhum valor foi cobrado. Você pode tentar de novo, com outro cartão ou pelo Pix.' }), el('a', { class: 'btn cheio', href: '/mapa-habmonet/', text: 'Tentar de novo', style: 'text-align:center;text-decoration:none' })])
+        return porta([el('h1', { text: 'O pagamento não foi aprovado' }), el('p', { text: 'Nenhum valor foi cobrado. Você pode tentar de novo, com outro cartão ou pelo Pix.' }), el('a', { class: 'btn cheio', href: '/comprar-mapa/', text: 'Tentar de novo', style: 'text-align:center;text-decoration:none' })])
       }
       var n = tentativa || 0
       porta([
@@ -166,7 +166,7 @@
       ])
       if (n < 40) setTimeout(function () { telaCompra(ref, n + 1) }, 3000)
     }).catch(function () {
-      porta([el('h1', { text: 'Compra não encontrada' }), el('a', { class: 'btn cheio', href: '/mapa-habmonet/', text: 'Tentar de novo', style: 'text-align:center;text-decoration:none' })])
+      porta([el('h1', { text: 'Compra não encontrada' }), el('a', { class: 'btn cheio', href: '/', text: 'Voltar ao site', style: 'text-align:center;text-decoration:none' })])
     })
   }
 

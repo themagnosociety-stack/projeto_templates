@@ -718,10 +718,10 @@ app.get('/', (req, res, next) => {
   }
   next()
 })
-// A página de compra mudou de /comprar para /mapa-habmonet.
-app.get(['/comprar', '/comprar/'], (req, res) => {
+// A página de compra mudou de /comprar e /mapa-habmonet para /comprar-mapa.
+app.get(['/comprar', '/comprar/', '/mapa-habmonet', '/mapa-habmonet/'], (req, res) => {
   const i = req.originalUrl.indexOf('?')
-  res.redirect(301, '/mapa-habmonet/' + (i >= 0 ? req.originalUrl.slice(i) : ''))
+  res.redirect(301, '/comprar-mapa/' + (i >= 0 ? req.originalUrl.slice(i) : ''))
 })
 
 /** Os 7 perfis para a página inicial (com os textos editados no admin). */
