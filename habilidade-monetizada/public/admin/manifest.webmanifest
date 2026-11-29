@@ -1,0 +1,28 @@
+{
+  "name": "Administração · Habilidade Monetizada",
+  "short_name": "Admin HM",
+  "start_url": "/admin/",
+  "scope": "/admin/",
+  "display": "standalone",
+  "background_color": "#0d1036",
+  "theme_color": "#0d1036",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "/icones/admin-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icones/admin-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/icones/admin-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
