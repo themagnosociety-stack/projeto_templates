@@ -4,375 +4,152 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Habilidade Monetizada</title>
-<meta name="description" content="Descubra o padrão que já existe em você e como ele pode gerar valor. Quiz gratuito, 21 perguntas.">
+<meta name="description" content="Descubra o que você já sabe fazer e como isso pode virar renda extra. Comece pelo quiz gratuito.">
 <meta name="theme-color" content="#f2f1ea">
-<!-- O código do link do e-mail viaja na barra de endereço. Sem isto, o
-     navegador o mandaria no cabeçalho Referer para todo domínio externo que
-     a página consulta, incluindo o das fontes. -->
 <meta name="referrer" content="same-origin">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500&display=swap">
-<link rel="stylesheet" href="/css/styles.css?v=20261128c">
+<link rel="stylesheet" href="/css/styles.css?v=20261129a">
+<link rel="stylesheet" href="/css/home.css?v=1">
 </head>
-<body>
+<body class="home">
 
 <header class="topo">
   <div class="wrap topo__inner">
     <a href="/" class="logo"><img src="/img/logo-claro.png" alt="Habilidade Monetizada" width="400" height="116"></a>
-    <span class="topo__tag" id="topo-tag">quiz gratuito</span>
+    <nav class="home-nav" aria-label="Seções">
+      <a href="#quiz">O quiz</a>
+      <a href="#perfis">Os perfis</a>
+      <a href="#mapa">O Mapa</a>
+    </nav>
+    <a class="topo__entrar" href="/mapa/#entrar">Entrar</a>
   </div>
 </header>
 
-<main id="app">
-
-  <!-- ============================================ TELA: INÍCIO ========= -->
-  <section id="tela-inicio" class="tela">
-    <div class="hero">
-      <div class="wrap">
-        <div class="hero__cartao">
-          <svg class="rabisco" viewBox="0 0 150 120" aria-hidden="true">
-            <path d="M112 18l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#fff" stroke="#0d1036" stroke-width="2" stroke-linejoin="round"/>
-            <path d="M60 30c8-14 22-14 26-4" fill="none" stroke="#0d1036" stroke-width="2" stroke-linecap="round"/>
-            <circle cx="58" cy="34" r="5" fill="#fff" stroke="#0d1036" stroke-width="2"/>
-            <path d="M70 70q10-12 20 0t20 0 20 0" fill="none" stroke="#0d1036" stroke-width="2" stroke-linecap="round"/>
-            <path d="M138 54l4-6M142 66h7M30 12l-3-7" stroke="#0d1036" stroke-width="2" stroke-linecap="round"/>
-          </svg>
-          <span class="mono">Quiz gratuito</span>
-          <h1>Você não precisa começar do zero. <em>Precisa reconhecer o que já existe.</em></h1>
-          <p class="hero__sub">
-            Existe um jeito próprio seu de perceber situações, resolver problemas e fazer
-            as coisas acontecerem. Esse padrão pode gerar valor — mas só depois de você
-            conseguir enxergá-lo com clareza.
-          </p>
-          <button class="btn btn--principal" id="btn-comecar">Fazer o quiz gratuito</button>
-          <div class="hero__selos">
-            <span>21 perguntas</span>
-            <span>cerca de 7 minutos</span>
-            <span>sem criar senha</span>
-            <span>resultado na hora</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="secao secao--salvia">
-      <div class="wrap">
-        <p class="olho">Como funciona</p>
-        <h2>Três etapas, nenhuma pegadinha</h2>
-        <div class="passos">
-          <div class="passo">
-            <div class="passo__n">1</div>
-            <h3>Você responde</h3>
-            <p>21 situações do dia a dia. Não existe resposta certa — só a que mais parece com você.</p>
-          </div>
-          <div class="passo">
-            <div class="passo__n">2</div>
-            <h3>O sistema calcula</h3>
-            <p id="inicio-calcula">Identifica seu perfil principal e o secundário, e como os dois se combinam.</p>
-          </div>
-          <div class="passo">
-            <div class="passo__n">3</div>
-            <h3>Você recebe</h3>
-            <p id="inicio-recebe">Seus dois perfis, 9 habilidades possíveis e até 12 formas de renda extra relacionadas ao seu resultado.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="secao">
-      <div class="wrap">
-        <p class="olho">Antes de começar</p>
-        <h2>O que este quiz <span class="marca-texto">não</span> é</h2>
-        <ul class="lista-marcada" style="margin-top:24px;max-width:56ch">
-          <li>Não é diagnóstico psicológico nem avaliação clínica.</li>
-          <li>Não é teste vocacional e não define profissão.</li>
-          <li>Não mede inteligência nem capacidade.</li>
-          <li>Não é uma classificação definitiva de personalidade.</li>
-        </ul>
-        <p style="margin-top:24px;max-width:56ch;color:var(--texto-suave)">
-          É uma leitura de tendências, dentro de um framework próprio, a partir das
-          respostas que você der. Serve como ponto de partida — não como veredito.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================================ TELA: IDENTIFICAÇÃO == -->
-  <section id="tela-identificacao" class="tela oculto">
-    <div class="porta">
-      <div class="pilha">
-        <div class="porta-cartao">
-          <span class="mono">Quase lá</span>
-          <h2>Para onde enviamos seu resultado?</h2>
-          <p>
-            Você recebe o resultado na tela assim que terminar. O e-mail serve para você
-            conseguir voltar nele depois.
-          </p>
-          <form id="form-identificacao" novalidate>
-            <label class="campo">
-              <span>Seu primeiro nome</span>
-              <input type="text" id="campo-nome" placeholder="Como podemos te chamar?" autocomplete="given-name" required>
-            </label>
-            <label class="campo">
-              <span>Seu e-mail</span>
-              <input type="email" id="campo-email" placeholder="voce@email.com" autocomplete="email" required>
-            </label>
-            <p class="erro oculto" id="erro-identificacao"></p>
-            <button type="submit" class="btn btn--principal btn--cheio">Começar o quiz</button>
-          </form>
-          <p class="porta__pe">
-            Prefere não informar?
-            <a href="#" id="link-pular">Fazer o quiz sem se identificar</a>
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================================ TELA: QUIZ =========== -->
-  <section id="tela-quiz" class="tela oculto">
-    <div class="quiz">
-      <div class="pilha">
-        <div class="cartao-q">
-          <div class="q-topo">
-            <div class="progresso__barra"><div class="progresso__fill" id="barra"></div></div>
-            <span class="progresso__pct" id="pct">5%</span>
-          </div>
-          <div class="q-corpo">
-            <span class="mono" id="contador">Pergunta 1 de 21</span>
-            <h2 class="pergunta" id="texto-pergunta"></h2>
-            <span class="mono">Escolha a que mais parece com você</span>
-            <div class="opcoes" id="opcoes"></div>
-          </div>
-          <div class="q-pe">
-            <button class="q-voltar" id="btn-voltar">Voltar</button>
-            <button class="q-seguir" id="btn-avancar" disabled>Avançar</button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================================ TELA: RESULTADO E1 === -->
-  <!-- Resultado gratuito novo (doc 09). O antigo, logo abaixo, continua
-       servindo os resultados gravados antes dele. -->
-  <section id="tela-resultado-e1" class="tela oculto">
-    <div class="wrap res">
-      <header class="res-topo">
-        <p class="mono" id="e1-ola"></p>
-        <h1>Seu perfil principal é <span class="grifo" id="e1-principal"></span></h1>
-      </header>
-
-      <div class="res-perfis">
-        <article class="cartao-perfil p1">
-          <div class="ilu-perfil" id="e1-ilu-principal" aria-hidden="true"></div>
-          <span class="etiqueta">Perfil principal</span>
-          <h2 id="e1-principal-nome"></h2>
-          <p class="perfil-frase" id="e1-principal-frase"></p>
-          <p id="e1-principal-def"></p>
-        </article>
-        <article class="cartao-perfil p2">
-          <div class="ilu-perfil" id="e1-ilu-secundario" aria-hidden="true"></div>
-          <span class="etiqueta">Perfil secundário</span>
-          <h2 id="e1-secundario"></h2>
-          <p class="perfil-frase" id="e1-secundario-frase"></p>
-          <p id="e1-secundario-def"></p>
-        </article>
-      </div>
-
-      <article class="cartao-comb">
-        <span class="mono">Como os dois perfis funcionam juntos</span>
-        <h2 id="e1-comb-titulo"></h2>
-        <div class="texto-corrido" id="e1-comb-resumo"></div>
-      </article>
-
-      <section class="res-bloco">
-        <h2>Suas 9 habilidades</h2>
-        <div class="res-colunas">
-          <div class="coluna"><span class="etiqueta t-p1">Do perfil principal</span><div class="habilidades" id="e1-hab-principal"></div></div>
-          <div class="coluna"><span class="etiqueta t-p2">Do perfil secundário</span><div class="habilidades" id="e1-hab-secundario"></div></div>
-          <div class="coluna"><span class="etiqueta t-c">Da combinação</span><div class="habilidades" id="e1-hab-combinacao"></div></div>
-        </div>
-      </section>
-
-      <section class="res-bloco">
-        <h2 id="e1-renda-titulo"></h2>
-        <p class="bloco__intro" id="e1-renda-intro"></p>
-        <div class="rendas" id="e1-destaques"></div>
-        <p class="mono rendas__mais">Mais formas de renda extra</p>
-        <div class="rendas rendas--compactas" id="e1-adicionais"></div>
-      </section>
-
-      <div class="cta-final" id="e1-mapa">
-        <h2 id="e1-mapa-titulo"></h2>
-        <div id="e1-mapa-texto"></div>
-        <button type="button" class="btn btn--limao" id="e1-btn-mapa"></button>
-
-        <!-- Compra do Mapa: só aparece quando as vendas estão abertas (VENDAS_MAPA=abertas). -->
-        <div class="mapa-interesse oculto" id="e1-compra">
-          <p class="mapa-interesse__aviso">
-            <strong id="e1-compra-preco"></strong> em pagamento único, com acesso por 12 meses.
-            Depois do pagamento, você recebe por e-mail o link para criar sua senha e começar o diagnóstico.
-          </p>
-          <form id="e1-form-compra" novalidate>
-            <label class="campo campo--escuro">
-              <span>Seu primeiro nome</span>
-              <input type="text" id="e1-compra-nome" autocomplete="given-name">
-            </label>
-            <label class="campo campo--escuro">
-              <span>Seu e-mail (é por ele que você vai entrar)</span>
-              <input type="email" id="e1-compra-email" autocomplete="email" placeholder="voce@email.com">
-            </label>
-            <button type="submit" class="btn btn--limao" id="e1-btn-compra">Ir para o pagamento</button>
-          </form>
-          <p class="mapa-interesse__ok">Já comprou? <a href="/mapa/#entrar">Entre no seu Mapa</a>.</p>
-          <p class="erro oculto" id="e1-compra-erro" role="alert"></p>
-        </div>
-
-        <div class="mapa-interesse oculto" id="e1-interesse">
-          <p class="mapa-interesse__aviso">
-            <strong>Em breve.</strong> O Mapa ainda está em desenvolvimento.
-            Deixe seu nome na lista e avisamos você por e-mail quando ele abrir.
-          </p>
-          <form id="e1-form-interesse" novalidate>
-            <div id="e1-interesse-campos" class="oculto">
-              <label class="campo campo--escuro">
-                <span>Seu primeiro nome</span>
-                <input type="text" id="e1-interesse-nome" autocomplete="given-name">
-              </label>
-              <label class="campo campo--escuro">
-                <span>Seu e-mail</span>
-                <input type="email" id="e1-interesse-email" autocomplete="email" placeholder="voce@email.com">
-              </label>
-            </div>
-            <button type="submit" class="btn btn--limao" id="e1-btn-interesse">Quero receber o aviso</button>
-          </form>
-          <p class="mapa-interesse__ok oculto" id="e1-interesse-ok" role="status"></p>
-          <p class="erro oculto" id="e1-interesse-erro" role="alert"></p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================================ TELA: RESULTADO ====== -->
-  <section id="tela-resultado" class="tela oculto">
-    <div class="res-hero">
-      <div class="wrap">
-        <p class="res-hero__ola" id="res-ola"></p>
-        <h1>Seu perfil dominante é<span class="nome" id="res-dominante"></span></h1>
-        <p class="res-hero__frase" id="res-frase"></p>
-      </div>
-    </div>
-
+<main>
+  <!-- abertura -->
+  <section class="hero">
     <div class="wrap">
-      <!-- 1 e 2 -->
-      <div class="bloco">
-        <h2>Como esse perfil funciona</h2>
-        <p id="res-dom-def"></p>
-        <ul class="lista-marcada" id="res-dom-caracts" style="margin-top:20px"></ul>
-      </div>
-
-      <div class="bloco">
-        <p class="olho">Perfil complementar</p>
-        <div class="perfil-nome" id="res-secundario"></div>
-        <p class="perfil-frase" id="res-sec-frase"></p>
-        <p id="res-sec-def"></p>
-      </div>
-
-      <!-- 3 e 4 -->
-      <div class="bloco">
-        <h2 id="res-comb-titulo"></h2>
-        <p id="res-comb-resumo"></p>
-        <p id="res-comb-modif"></p>
-        <p class="olho" style="margin-top:28px">Principais características</p>
-        <ul class="lista-marcada" id="res-comb-caracts"></ul>
-      </div>
-
-      <!-- 5 -->
-      <div class="bloco">
-        <h2>3 habilidades que podem<br>aparecer com força</h2>
-        <div class="cartoes" id="res-habilidades"></div>
-      </div>
-
-      <!-- 6 -->
-      <div class="bloco">
-        <h2>Pontos fortes<br>e possíveis bloqueios</h2>
-        <div class="cartoes" id="res-fortes"></div>
-      </div>
-
-      <!-- 7 -->
-      <div class="bloco">
-        <h2>3 caminhos compatíveis</h2>
-        <p style="color:var(--texto-suave);max-width:54ch">
-          Exemplos de onde essa combinação tende a gerar valor. Não são recomendações
-          automáticas nem as únicas possibilidades.
+      <div class="hero__cartao">
+        <svg class="rabisco" viewBox="0 0 150 120" aria-hidden="true">
+          <path d="M112 18l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#fff" stroke="#0d1036" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M60 30c8-14 22-14 26-4" fill="none" stroke="#0d1036" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="58" cy="34" r="5" fill="#fff" stroke="#0d1036" stroke-width="2"/>
+          <path d="M70 70q10-12 20 0t20 0 20 0" fill="none" stroke="#0d1036" stroke-width="2" stroke-linecap="round"/>
+          <path d="M138 54l4-6M142 66h7M30 12l-3-7" stroke="#0d1036" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span class="mono">Habilidade Monetizada</span>
+        <h1>Você já sabe fazer algo que pode virar renda. <em>Vamos descobrir o quê.</em></h1>
+        <p class="hero__sub">
+          Todo mundo tem um jeito próprio de resolver problemas e fazer as coisas acontecerem.
+          A gente ajuda você a enxergar esse jeito, as habilidades que vêm com ele
+          e as formas de renda extra que combinam com você.
         </p>
-        <div class="cartoes" id="res-aplicacoes" style="margin-top:24px"></div>
-      </div>
-
-      <!-- 8 -->
-      <div class="cta-final">
-        <h2>Mapa de Habilidades Monetizáveis</h2>
-        <p>
-          O quiz identifica o padrão. O Mapa vai além: cruza seus perfis, experiências e
-          contexto para encontrar habilidades com potencial econômico e caminhos de
-          monetização compatíveis com a sua realidade.
-        </p>
-        <a class="btn btn--limao" href="#" id="btn-mapa">Quero conhecer o Mapa</a>
+        <div class="home-botoes">
+          <a class="btn btn--principal" href="/quiz/">Fazer o quiz gratuito</a>
+          <a class="btn btn--vazado" href="#mapa">Conhecer o Mapa</a>
+        </div>
+        <div class="hero__selos">
+          <span>21 perguntas</span>
+          <span>cerca de 7 minutos</span>
+          <span>resultado na hora</span>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- ============================================ TELA: EMPATE ========= -->
-  <section id="tela-empate" class="tela oculto">
-    <div class="wrap" style="padding:72px 24px">
-      <div class="aviso">
-        <h2>Suas respostas ficaram equilibradas demais</h2>
-        <p>
-          Dois ou mais perfis apareceram com a mesma força, e o critério de desempate
-          também terminou empatado. Em vez de escolher um por acaso, preferimos não
-          fechar um resultado que não se sustenta.
-        </p>
-        <p>
-          Suas respostas foram registradas e ajudam a calibrar esta versão do
-          instrumento. Você pode refazer o quiz quando quiser.
-        </p>
+  <!-- um gostinho do quiz -->
+  <section class="home-secao" id="quiz">
+    <div class="wrap home-duas">
+      <div class="home-texto">
+        <p class="olho">O quiz gratuito</p>
+        <h2>21 situações do dia a dia. Nenhuma resposta certa.</h2>
+        <p>Você escolhe o que mais parece com você. No final, recebe seus dois perfis, 9 habilidades possíveis e até 12 formas de renda extra ligadas ao seu resultado.</p>
+        <ol class="home-passos">
+          <li><b>1</b> Você responde</li>
+          <li><b>2</b> A gente calcula seus perfis</li>
+          <li><b>3</b> Você recebe o resultado na hora</li>
+        </ol>
       </div>
-      <button class="btn btn--principal" id="btn-refazer">Refazer o quiz</button>
-    </div>
-  </section>
-
-  <!-- ============================================ ESTADOS ============== -->
-  <section id="tela-carregando" class="tela oculto">
-    <div class="centro">
-      <div class="carregando"></div>
-      <p style="margin-top:20px;color:var(--texto-suave)" id="texto-carregando">Carregando…</p>
-    </div>
-  </section>
-
-  <section id="tela-erro" class="tela oculto">
-    <div class="wrap" style="padding:72px 24px">
-      <div class="aviso">
-        <h2>Não foi possível continuar</h2>
-        <p id="texto-erro">Tente novamente em alguns instantes.</p>
+      <div class="amostra" aria-live="polite">
+        <span class="amostra__selo">Um exemplo de pergunta</span>
+        <p class="amostra__q">Um amigo pede sua ajuda para organizar o aniversário dele. O que você faz primeiro?</p>
+        <div class="amostra__ops" id="amostra-ops">
+          <button type="button">Penso no tema e em como deixar a festa com a cara dele</button>
+          <button type="button">Faço uma lista do que precisa e divido as tarefas</button>
+          <button type="button">Chamo o pessoal e já começo a combinar tudo</button>
+        </div>
+        <div class="amostra__fim oculto" id="amostra-fim">
+          <p>Boa! No quiz são 21 situações como essa, e cada resposta ajuda a mostrar o seu jeito. 🎯</p>
+          <a class="btn btn--principal" href="/quiz/">Fazer o quiz completo</a>
+        </div>
       </div>
-      <button class="btn btn--principal" id="btn-tentar">Tentar de novo</button>
     </div>
   </section>
 
+  <!-- os perfis -->
+  <section class="home-secao" id="perfis">
+    <div class="wrap">
+      <p class="olho">Os 7 perfis</p>
+      <h2>Qual é o seu jeito de gerar valor?</h2>
+      <p class="home-intro">O quiz mostra o seu perfil principal e o secundário. Cada combinação abre caminhos diferentes.</p>
+      <div class="perfis-grade" id="perfis-grade"></div>
+    </div>
+  </section>
+
+  <!-- o Mapa (pago) -->
+  <section class="home-secao" id="mapa">
+    <div class="wrap">
+      <div class="mapa-cartao">
+        <div>
+          <p class="mono mapa-cartao__rotulo">O próximo passo · pago</p>
+          <h2>Mapa de Habilidades Monetizáveis</h2>
+          <p>O quiz mostra possibilidades. O Mapa vai fundo: um diagnóstico sobre o que você realmente já sabe fazer, o seu tempo e a sua rotina, e um plano para começar.</p>
+          <ul class="mapa-lista">
+            <li><span aria-hidden="true">🧭</span> Diagnóstico de uns 12 minutos</li>
+            <li><span aria-hidden="true">🗺️</span> As rendas que mais combinam com você, e por quê</li>
+            <li><span aria-hidden="true">📅</span> Plano de 30 dias, passo a passo</li>
+            <li><span aria-hidden="true">🔑</span> 12 meses de acesso, pagamento único</li>
+          </ul>
+          <div class="home-botoes">
+            <a class="btn btn--limao" href="/mapa-habmonet/" id="mapa-botao">Conhecer o Mapa</a>
+            <span class="mapa-preco" id="mapa-preco"></span>
+          </div>
+        </div>
+        <svg class="mapa-ilu" viewBox="0 0 240 200" aria-hidden="true">
+          <path d="M20 40l60-20 60 20 60-20v140l-60 20-60-20-60 20z" fill="#fff" stroke="#0d1036" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M80 20v140M140 40v140" stroke="#0d1036" stroke-width="3"/>
+          <path d="M40 120c20-30 40 10 70-20s40-30 70-10" fill="none" stroke="#0d1036" stroke-width="3" stroke-dasharray="6 8" stroke-linecap="round"/>
+          <circle cx="182" cy="88" r="12" fill="#cff033" stroke="#0d1036" stroke-width="3"/>
+          <path d="M210 30l10-8M218 46h12" stroke="#cff033" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- já tem conta -->
+  <section class="home-secao">
+    <div class="wrap">
+      <div class="ja-tem">
+        <p><b>Já comprou o Mapa?</b> Entre com o seu e-mail e senha para continuar de onde parou.</p>
+        <a class="btn btn--principal" href="/mapa/#entrar">Entrar</a>
+      </div>
+    </div>
+  </section>
 </main>
 
-<footer class="rodape">
+<footer class="home-rodape">
   <div class="wrap">
-    <p>
-      A Habilidade Monetizada usa um framework proprietário. O resultado representa uma
-      interpretação dos seus padrões de resposta e não constitui diagnóstico psicológico,
-      teste psicométrico validado ou avaliação de aptidão profissional.
-    </p>
+    <img src="/img/logo-claro.png" alt="Habilidade Monetizada" width="400" height="116">
+    <nav aria-label="Links">
+      <a href="/quiz/">Quiz gratuito</a>
+      <a href="/mapa-habmonet/">Mapa de Habilidades Monetizáveis</a>
+      <a href="/mapa/#entrar">Entrar</a>
+    </nav>
   </div>
 </footer>
 
-<script src="/js/app.js?v=20261128c"></script>
+<script src="/js/home.js?v=1"></script>
 </body>
 </html>

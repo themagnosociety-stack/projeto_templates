@@ -30,6 +30,7 @@ import { envioLigado, enviar, montarResultado } from './email.mjs'
 import {
   RESULTADO_LEGADO,
   VERSOES_E1,
+  RESULTADO_PADRAO,
   versaoDoResultado,
   carregarConteudoE1,
 } from './e1/conteudo.mjs'
@@ -699,14 +700,39 @@ app.get('/api/health', async (_req, res) => {
  */
 app.get('/r/:token', async (req, res) => {
   const session = await sessionFromAccessToken(req.params.token)
-  if (!session) return res.redirect('/?acesso=expirado')
-  res.redirect(`/?acesso=${encodeURIComponent(req.params.token)}`)
+  if (!session) return res.redirect('/quiz/?acesso=expirado')
+  res.redirect(`/quiz/?acesso=${encodeURIComponent(req.params.token)}`)
 })
 
 // A área de membros fica em /mapa/. O endereço antigo (/caderno) leva para lá, com o mesmo pedido.
 app.get(['/caderno', '/caderno/'], (req, res) => {
   const i = req.originalUrl.indexOf('?')
   res.redirect(301, '/mapa/' + (i >= 0 ? req.originalUrl.slice(i) : ''))
+})
+
+// O quiz saiu da raiz para /quiz/. Links antigos com /?acesso=… continuam abrindo o resultado.
+app.get('/', (req, res, next) => {
+  if (req.query.acesso !== undefined) {
+    const i = req.originalUrl.indexOf('?')
+    return res.redirect(302, '/quiz/' + req.originalUrl.slice(i))
+  }
+  next()
+})
+// A página de compra mudou de /comprar para /mapa-habmonet.
+app.get(['/comprar', '/comprar/'], (req, res) => {
+  const i = req.originalUrl.indexOf('?')
+  res.redirect(301, '/mapa-habmonet/' + (i >= 0 ? req.originalUrl.slice(i) : ''))
+})
+
+/** Os 7 perfis para a página inicial (com os textos editados no admin). */
+app.get('/api/perfis', (_req, res, next) => {
+  try {
+    const C = carregarConteudoE1(VERSOES_E1[RESULTADO_PADRAO])
+    res.set('Cache-Control', 'public, max-age=300')
+    res.json({ perfis: [...C.perfis.values()].map((p) => ({ code: p.code, nome: p.name, frase: p.identity_phrase, definicao: p.short_definition })) })
+  } catch (err) {
+    next(err)
+  }
 })
 
 app.use(express.static(join(ROOT, 'public')))

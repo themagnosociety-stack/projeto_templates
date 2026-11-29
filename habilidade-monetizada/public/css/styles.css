@@ -220,3 +220,8 @@ button { font: inherit; color: inherit; }
 
 /* os cards inclinados da pilha não podem empurrar a página para o lado no celular */
 .tela { overflow-x: clip; }
+
+/* link de entrar no topo (quiz e home) */
+.topo__acoes { display: flex; align-items: center; gap: 8px; }
+.topo__entrar { font: 700 13px var(--corpo); background: var(--tinta); color: var(--limao); border-radius: 99px; padding: 8px 16px; text-decoration: none; }
+.topo__entrar:hover { background: #222660; }

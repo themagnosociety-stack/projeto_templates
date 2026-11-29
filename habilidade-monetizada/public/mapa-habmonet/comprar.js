@@ -18,7 +18,7 @@
     caixa.appendChild(el('div', { class: 'fechado' }, [
       el('p', { text: 'As vendas do Mapa abrem em breve. 🌱' }),
       el('p', { text: 'Enquanto isso, faça o quiz gratuito: ele mostra seus perfis, suas habilidades e algumas rendas para começar, e no final você pode pedir para receber um aviso quando o Mapa abrir.' }),
-      el('a', { class: 'btn', href: '/', text: 'Fazer o quiz gratuito' }),
+      el('a', { class: 'btn', href: '/quiz/', text: 'Fazer o quiz gratuito' }),
     ]))
   }
 
@@ -47,6 +47,7 @@
         .then(function (r) { location.href = r.ja_tem_acesso ? r.entrar : r.url })
         .catch(function (err) { botao.disabled = false; botao.textContent = 'Ir para o pagamento'; erro.textContent = err.message; erro.hidden = false })
     }
+    try { var n = sessionStorage.getItem('hm_compra_nome'); if (n) nome.value = n } catch (_) {}
     caixa.appendChild(form)
   }
 

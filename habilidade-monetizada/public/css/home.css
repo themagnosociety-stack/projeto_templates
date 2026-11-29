@@ -1,0 +1,75 @@
+/* Página inicial: o mesmo estilo do quiz (styles.css), com estas seções. */
+.home .topo__inner { gap: 16px; }
+.home-nav { display: flex; gap: 4px; background: var(--cartao); border-radius: 99px; padding: 4px; margin-left: auto; }
+.home-nav a { text-decoration: none; font-weight: 600; font-size: 14px; padding: 7px 14px; border-radius: 99px; }
+.home-nav a:hover { background: var(--osso); }
+.home-botoes { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+.home-secao { padding-block: 28px; scroll-margin-top: 12px; }
+.home-secao h2 { font-size: clamp(1.6rem, 3.8vw, 2.3rem); max-width: 22ch; }
+.home-intro { color: var(--suave); max-width: 60ch; margin: 8px 0 0; }
+.home-duas { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: center; }
+.home-texto { display: grid; gap: 12px; }
+.home-texto p { margin: 0; }
+.home-passos { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 8px; }
+.home-passos li { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+.home-passos b { width: 30px; height: 30px; border-radius: 50%; background: var(--tinta); color: var(--limao); display: grid; place-items: center; font-size: 14px; flex: 0 0 30px; }
+
+/* pergunta de exemplo */
+.amostra { position: relative; background: var(--cartao); border-radius: 28px; padding: 24px; display: grid; gap: 14px; box-shadow: 0 18px 40px rgba(13,16,54,.08); transform: rotate(.8deg); }
+.amostra::before { content: ''; position: absolute; inset: 0; border-radius: 28px; background: var(--lavanda); transform: rotate(-4deg) translate(-8px, 8px); z-index: -1; }
+.amostra__selo { justify-self: start; font: 600 11px var(--corpo); letter-spacing: .1em; text-transform: uppercase; background: var(--limao); border-radius: 99px; padding: 4px 10px; }
+.amostra__q { font-weight: 700; font-size: 1.15rem; line-height: 1.3; margin: 0; }
+.amostra__ops { display: grid; gap: 8px; }
+.amostra__ops button { text-align: left; font: inherit; font-size: 14.5px; color: var(--tinta); background: var(--osso); border: 2px solid transparent; border-radius: 16px; padding: 12px 14px; cursor: pointer; transition: transform .15s, border-color .15s; }
+.amostra__ops button:hover { border-color: var(--tinta); transform: translateY(-1px); }
+.amostra__ops button[aria-pressed="true"] { background: var(--limao); border-color: var(--tinta); }
+.amostra__fim { display: grid; gap: 10px; justify-items: start; }
+.amostra__fim p { margin: 0; }
+.oculto { display: none !important; }
+
+/* perfis */
+.perfis-grade { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 18px; }
+.perfil-home { border-radius: 24px; padding: 18px; display: grid; gap: 6px; align-content: start; transition: transform .2s; }
+.perfil-home:hover { transform: translateY(-3px) rotate(-.6deg); }
+.perfil-home svg { width: 100%; height: auto; max-height: 96px; }
+.perfil-home h3 { font-size: 1.2rem; }
+.perfil-home p { margin: 0; font-size: 14px; }
+.perfil-home .def { color: var(--suave); font-size: 13px; }
+.perfil-cta { background: var(--tinta); color: var(--osso); justify-content: center; align-content: center; text-align: left; }
+.perfil-cta h3 { color: var(--limao); }
+.perfil-cta .btn { justify-self: start; margin-top: 6px; }
+
+/* Mapa */
+.mapa-cartao { background: var(--tinta); color: var(--osso); border-radius: 32px; padding: clamp(24px, 5vw, 48px); display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 24px; align-items: center; }
+.mapa-cartao h2 { color: var(--limao); margin: 6px 0 12px; }
+.mapa-cartao p { margin: 0 0 14px; max-width: 56ch; }
+.mapa-cartao__rotulo { color: var(--osso); opacity: .7; margin: 0 !important; }
+.mapa-lista { list-style: none; margin: 0 0 20px; padding: 0; display: grid; gap: 8px; }
+.mapa-lista li { display: flex; gap: 10px; align-items: center; background: rgba(255,255,255,.07); border-radius: 14px; padding: 10px 12px; }
+.mapa-preco { font-weight: 700; color: var(--limao); }
+.mapa-ilu { width: 100%; max-width: 300px; justify-self: center; transform: rotate(-4deg); }
+
+.ja-tem { background: var(--cartao); border-radius: 24px; padding: 20px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.ja-tem p { margin: 0; }
+
+.home-rodape { padding-block: 32px 40px; }
+.home-rodape .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+.home-rodape img { width: 130px; height: auto; }
+.home-rodape nav { display: flex; flex-wrap: wrap; gap: 16px; font-size: 14px; }
+
+@media (max-width: 900px) {
+  .perfis-grade { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .home-duas, .mapa-cartao { grid-template-columns: minmax(0, 1fr); }
+  .mapa-ilu { max-width: 200px; order: -1; justify-self: start; }
+}
+@media (max-width: 720px) {
+  .home-nav { display: none; }
+  .home .logo img { width: 130px; }
+  .perfis-grade { gap: 10px; }
+  .perfil-home { padding: 14px; }
+  .perfil-home h3 { font-size: 1.05rem; }
+  .perfil-home .def { display: none; }
+  .amostra { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .perfil-home, .amostra__ops button { transition: none; } .perfil-home:hover { transform: none; } }

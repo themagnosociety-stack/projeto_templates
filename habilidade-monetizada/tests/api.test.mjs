@@ -335,7 +335,7 @@ test('o link do e-mail abre o resultado sem o token da sessão', async () => {
   // A rota do link redireciona para a tela com o código na barra.
   const redir = await fetch(`${base}/r/${bruto}`, { redirect: 'manual' })
   assert.equal(redir.status, 302)
-  assert.equal(redir.headers.get('location'), `/?acesso=${bruto}`)
+  assert.equal(redir.headers.get("location"), `/quiz/?acesso=${bruto}`)
 
   // E o resultado que abre é exatamente o mesmo, sem recalcular nada (§31).
   const pelaLink = await (await get(`/api/quiz/result?acesso=${bruto}`)).json()
@@ -382,7 +382,7 @@ test('link expirado, revogado ou de outra finalidade é recusado', async () => {
     assert.equal(r.status, 401, `link ${rotulo} tem que ser recusado`)
 
     const redir = await fetch(`${base}/r/${t}`, { redirect: 'manual' })
-    assert.equal(redir.headers.get('location'), '/?acesso=expirado', `redireciona ${rotulo}`)
+    assert.equal(redir.headers.get('location'), '/quiz/?acesso=expirado', `redireciona ${rotulo}`)
   }
 })
 

@@ -313,7 +313,7 @@
   /** Link de compra e o que falta para a venda funcionar. */
   function cartaoVenda(c) {
     c = c || { faltam: [] }
-    var link = c.link && /^https?:\/\//.test(c.link) ? c.link : location.origin + '/comprar/'
+    var link = c.link && /^https?:\/\//.test(c.link) ? c.link : location.origin + '/mapa-habmonet/'
     var pronto = c.faltam.length === 0
     var situacao = c.abertas && pronto ? ['🟢 Vendas abertas', 'ok'] : c.abertas ? ['🟠 Vendas ligadas, mas falta configurar', 'revisao'] : ['⏸️ Vendas fechadas', 'fim']
     var nos = [

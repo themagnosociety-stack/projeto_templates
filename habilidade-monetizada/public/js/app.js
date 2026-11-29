@@ -389,7 +389,12 @@
       .then(function (r) { return r.ok ? r.json() : { vendas: false } })
       .catch(function () { return { vendas: false } })
       .then(function (o) {
-        if (o.vendas) return mostrarCompra(o)
+        if (o.vendas) {
+          // A compra fica numa página própria; o nome já vai preenchido.
+          try { if (estado.primeiroNome) sessionStorage.setItem('hm_compra_nome', estado.primeiroNome) } catch (_) {}
+          location.href = '/mapa-habmonet/'
+          return
+        }
         mostrarListaDeEspera()
       })
   })
@@ -569,7 +574,7 @@
     try {
       sessionStorage.removeItem(CHAVE_TOKEN)
     } catch (_) {}
-    window.location.href = '/'
+    window.location.href = '/quiz/'
   })
 
   // ------------------------------------- volta pelo link do e-mail
