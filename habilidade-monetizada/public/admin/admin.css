@@ -338,3 +338,15 @@ a.btn { text-decoration: none; }
   .alt-adm { grid-template-columns: 24px minmax(0, 1fr); }
   .alt-adm > .selo { grid-column: 2; justify-self: start; }
 }
+
+/* atalhos para o site, sempre em nova guia */
+.adm-topo { grid-template-columns: auto 1fr auto auto; }
+.adm-atalhos { display: flex; gap: 6px; }
+.adm-atalhos a { display: inline-flex; align-items: center; gap: 6px; color: var(--osso); text-decoration: none; font-size: 13px; font-weight: 600;
+                 border: 1.5px solid rgba(255,255,255,.25); border-radius: 99px; padding: 6px 12px; white-space: nowrap; }
+.adm-atalhos a:hover { border-color: var(--limao); color: var(--limao); }
+.adm-atalhos svg { width: 16px; height: 16px; }
+.doca-sep { width: 2px; align-self: stretch; margin: 6px 2px; background: rgba(255,255,255,.18); border-radius: 2px; }
+.adm-doca .c5 svg { width: 20px; height: 20px; }
+@media (max-width: 1100px) { .adm-atalhos a { font-size: 0; gap: 0; padding: 8px; } .adm-atalhos a span { display: none; } }
+@media (max-width: 720px) { .adm-topo { grid-template-columns: auto 1fr; } .adm-atalhos { display: none; } }
