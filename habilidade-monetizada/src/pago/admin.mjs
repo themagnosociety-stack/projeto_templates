@@ -122,6 +122,101 @@ export function criarAdmin(db, conta) {
     }
   })
 
+  // ---------------------------------------------------------------- leads (quizzes respondidos)
+
+  /** Filtro comum da lista e da planilha. Fora: a conta de administração. */
+  function filtroLeads(req) {
+    const onde = ['(l.email IS NULL OR l.email <> ?)']
+    const args = [EMAIL_ADMIN]
+    if (req.query.so_email === '1') onde.push('l.id IS NOT NULL')
+    const busca = String(req.query.busca || '').trim().slice(0, 120)
+    if (busca) {
+      onde.push('(l.email LIKE ? OR l.first_name LIKE ?)')
+      args.push(`%${busca}%`, `%${busca}%`)
+    }
+    return { onde, args }
+  }
+  const SQL_LEADS = `SELECT s.id, r.calculated_at AS em, l.first_name AS nome, l.email, l.marketing_opt_in AS aceitou,
+                            r.dominant_profile AS a, r.secondary_profile AS b, r.technical_tie AS empate, s.utm_source AS origem
+                       FROM quiz_results r JOIN quiz_sessions s ON s.id = r.session_id LEFT JOIN leads l ON l.id = s.lead_id`
+  const linhaLead = (x) => ({
+    id: x.id, em: x.em, nome: x.nome || null, email: x.email || null, whatsapp: null, aceitou_contato: Boolean(Number(x.aceitou)),
+    principal: x.a || null, secundario: x.b || null, empate: Boolean(Number(x.empate)), origem: x.origem || null,
+  })
+
+  r.get('/leads', async (req, res, next) => {
+    try {
+      const { onde, args } = filtroLeads(req)
+      const [tot] = await q(
+        `SELECT COUNT(*) AS total, SUM(CASE WHEN l.id IS NOT NULL THEN 1 ELSE 0 END) AS com_email,
+                SUM(CASE WHEN l.marketing_opt_in = 1 THEN 1 ELSE 0 END) AS aceitaram
+           FROM quiz_results r JOIN quiz_sessions s ON s.id = r.session_id LEFT JOIN leads l ON l.id = s.lead_id
+          WHERE (l.email IS NULL OR l.email <> ?)`,
+        EMAIL_ADMIN,
+      )
+      const limite = 50
+      const antes = req.query.antes ? new Date(String(req.query.antes)) : null
+      if (antes && !Number.isNaN(antes.getTime())) { onde.push('r.calculated_at < ?'); args.push(antes) }
+      const l = await q(`${SQL_LEADS} WHERE ${onde.join(' AND ')} ORDER BY r.calculated_at DESC LIMIT ${limite + 1}`, ...args)
+      res.json({
+        totais: { respondidos: n(tot.total), com_email: n(tot.com_email), aceitaram: n(tot.aceitaram) },
+        leads: l.slice(0, limite).map(linhaLead),
+        mais: l.length > limite,
+      })
+    } catch (err) {
+      next(err)
+    }
+  })
+
+  /** As respostas de um quiz, na ordem das perguntas, com o texto de cada opção escolhida. */
+  r.get('/leads/:id/respostas', async (req, res, next) => {
+    try {
+      const [x] = await q(`${SQL_LEADS} WHERE s.id = ? AND (l.email IS NULL OR l.email <> ?)`, String(req.params.id), EMAIL_ADMIN)
+      if (!x) return res.status(404).json({ error: 'Quiz não encontrado.', code: 'NAO_ENCONTRADO' })
+      const respostas = await q(
+        `SELECT qq.position AS n, qq.question_text AS pergunta, a.selected_option_key AS letra, o.option_text AS resposta, a.profile_code AS perfil
+           FROM quiz_answers a
+           LEFT JOIN quiz_questions qq ON qq.question_id = a.question_id AND qq.quiz_version = a.quiz_version
+           LEFT JOIN quiz_options o ON o.option_id = a.selected_option_id AND o.quiz_version = a.quiz_version
+          WHERE a.session_id = ?
+          ORDER BY qq.position, a.question_id`,
+        x.id,
+      )
+      const [pontos] = await q('SELECT profile_scores FROM quiz_results WHERE session_id = ?', x.id)
+      let pontuacao = null
+      try { pontuacao = typeof pontos?.profile_scores === 'string' ? JSON.parse(pontos.profile_scores) : pontos?.profile_scores || null } catch {}
+      res.json({
+        lead: linhaLead(x),
+        pontuacao,
+        respostas: respostas.map((r) => ({ n: n(r.n), pergunta: r.pergunta, letra: r.letra, resposta: r.resposta, perfil: r.perfil })),
+      })
+    } catch (err) {
+      next(err)
+    }
+  })
+
+  /** Planilha com os mesmos filtros da tela (até 10 mil linhas). */
+  r.get('/leads.csv', async (req, res, next) => {
+    try {
+      const { onde, args } = filtroLeads(req)
+      const l = await q(`${SQL_LEADS} WHERE ${onde.join(' AND ')} ORDER BY r.calculated_at DESC LIMIT 10000`, ...args)
+      // Aspas sempre; e um apóstrofo antes de =, +, - ou @ para o Excel não ler como fórmula.
+      const cel = (v) => '"' + String(v ?? '').replace(/^([=+\-@])/, "'$1").replace(/"/g, '""') + '"'
+      const linhas = [['data', 'nome', 'email', 'whatsapp', 'perfil_principal', 'perfil_secundario', 'empate', 'aceitou_contato', 'origem'].join(';')].concat(
+        l.map(linhaLead).map((x) =>
+          [x.em ? new Date(x.em).toISOString().slice(0, 10) : '', x.nome, x.email, x.whatsapp, x.principal, x.secundario, x.empate ? 'sim' : 'não', x.aceitou_contato ? 'sim' : 'não', x.origem]
+            .map(cel)
+            .join(';'),
+        ),
+      )
+      res.set('Content-Type', 'text/csv; charset=utf-8')
+      res.set('Content-Disposition', 'attachment; filename="leads-quiz.csv"')
+      res.send('﻿' + linhas.join('\r\n') + '\r\n')
+    } catch (err) {
+      next(err)
+    }
+  })
+
   // ---------------------------------------------------------------- lista de espera
 
   async function listaDeEspera() {

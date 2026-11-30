@@ -120,8 +120,9 @@ tr:last-child td { border-bottom: 0; }
   .adm-eu-texto small { display: none; }
   .adm-logo img { width: 32px; }
   .adm-folha { border-radius: 26px 26px 0 0; padding-block: 24px 120px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
-  .adm-doca { gap: 5px; padding: 6px; }
-  .adm-doca button, .adm-doca a { width: 38px; height: 38px; }
+  .adm-doca { gap: 4px; padding: 5px; }
+  .adm-doca button, .adm-doca a { width: 35px; height: 35px; }
+  .adm-doca svg { width: 17px; height: 17px; }
   .adm-doca svg { width: 18px; height: 18px; }
 }
 @media (prefers-reduced-motion: reduce) { .adm-doca button, .adm-doca a { transition: none; } }
@@ -249,4 +250,25 @@ a.btn { text-decoration: none; }
   .link-item { grid-template-columns: 34px minmax(0, 1fr); }
   .link-emo { width: 34px; height: 34px; font-size: 16px; }
   .link-acoes { grid-column: 2; }
+}
+
+/* ---------------- leads */
+.adm-doca .c9 { background: #ffd9c2; }
+.tabela-leads td { vertical-align: middle; }
+.tabela-leads td .selo { margin-left: 6px; }
+.acao-col { text-align: right; white-space: nowrap; }
+.btn-mini-adm { padding: 7px 12px; font-size: 13px; }
+.respostas-lead { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.respostas-lead li { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 10px; background: #fff; border-radius: 16px; padding: 12px; }
+.resp-n { width: 28px; height: 28px; border-radius: 50%; background: var(--tinta); color: var(--limao); display: grid; place-items: center; font-size: 12px; font-weight: 700; }
+.resp-q { margin: 0 0 4px; font-weight: 600; font-size: 14px; }
+.resp-a { margin: 0 0 6px; font-size: 14px; color: var(--suave); }
+.pontos-lead summary { cursor: pointer; font-weight: 600; font-size: 14px; margin-bottom: 8px; }
+@media (max-width: 720px) {
+  .tabela-leads thead { display: none; }
+  .tabela-leads, .tabela-leads tbody, .tabela-leads tr, .tabela-leads td { display: block; width: 100%; }
+  .tabela-leads tr { background: var(--osso); border-radius: 18px; padding: 10px 12px; margin-bottom: 8px; }
+  .tabela-leads td { border: 0; padding: 3px 0; }
+  .tabela-leads td[data-rotulo]::before { content: attr(data-rotulo) ': '; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--suave); }
+  .acao-col { text-align: left; padding-top: 8px !important; }
 }

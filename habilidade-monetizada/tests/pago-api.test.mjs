@@ -605,3 +605,41 @@ test('área administrativa: perfis, habilidades e rendas editáveis; rendas excl
   }
   assert.equal(carregarConteudoPago().biblioteca.length, 84)
 })
+
+test('área administrativa: leads do quiz com as respostas de cada um e planilha', async () => {
+  await db.$executeRawUnsafe('DELETE FROM paid_login_attempts')
+  const hash = await gerarHashSenha('senha da admin de teste')
+  await garantirContaAdmin(db, () => {}, hash)
+  const c = cookieDe(await pedir('POST', '/api/conta/entrar', { email: EMAIL_ADMIN, senha: 'senha da admin de teste' }))
+  assert.equal((await pedir('GET', '/api/admin/leads')).status, 401)
+
+  // um quiz terminado, com nome que tenta virar fórmula na planilha
+  const sessao = await db.quizSession.findFirst({ where: { result: { isNot: null }, answers: { some: {} } }, include: { lead: true } })
+  assert.ok(sessao, 'há um quiz terminado no banco de teste')
+  const email = `lead.${sufixo}@exemplo.test`
+  const lead = await db.lead.create({ data: { firstName: '=Lia', email } })
+  await db.quizSession.update({ where: { id: sessao.id }, data: { leadId: lead.id } })
+  try {
+    const d = await (await pedir('GET', '/api/admin/leads?busca=' + encodeURIComponent(email), undefined, c)).json()
+    assert.equal(d.leads.length, 1)
+    assert.equal(d.leads[0].email, email)
+    assert.equal(d.leads[0].whatsapp, null)
+    assert.ok(d.totais.respondidos >= 1)
+    const todos = await (await pedir('GET', '/api/admin/leads', undefined, c)).json()
+    assert.ok(!todos.leads.some((x) => x.email === EMAIL_ADMIN), 'a conta de administração fica de fora')
+
+    const r = await (await pedir('GET', '/api/admin/leads/' + sessao.id + '/respostas', undefined, c)).json()
+    assert.equal(r.respostas.length, await db.quizAnswer.count({ where: { sessionId: sessao.id } }))
+    assert.ok(r.respostas.every((x) => x.pergunta && x.resposta && x.letra))
+    assert.equal((await pedir('GET', '/api/admin/leads/nao-existe/respostas', undefined, c)).status, 404)
+
+    const csv = await pedir('GET', '/api/admin/leads.csv?busca=' + encodeURIComponent(email), undefined, c)
+    const texto = await csv.text()
+    assert.match(csv.headers.get('content-type'), /text\/csv/)
+    assert.match(texto, /"'=Lia"/)
+    assert.ok(texto.includes(email))
+  } finally {
+    await db.quizSession.update({ where: { id: sessao.id }, data: { leadId: sessao.leadId } })
+    await db.lead.delete({ where: { id: lead.id } })
+  }
+})

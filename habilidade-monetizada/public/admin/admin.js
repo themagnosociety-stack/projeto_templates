@@ -699,6 +699,128 @@
     ])
   }
 
+  // ---------------------------------------------------------------- leads (quizzes respondidos)
+
+  function chipPerfil(c, i) { return el('span', { class: 'chip c' + (i % 4), text: perfilNome(c) }) }
+  function resultadoLead(x) {
+    if (x.empate) return el('span', { class: 'chip c3', text: '🤝 Empate técnico' })
+    if (!x.principal) return el('span', { class: 'nota', text: '—' })
+    return el('span', 'combo-par', [chipPerfil(x.principal, 0), el('span', { class: 'mais', text: '+' }), chipPerfil(x.secundario, 1)])
+  }
+  function dataHora(iso) {
+    if (!iso) return '—'
+    var d = new Date(iso)
+    return data(iso) + ' ' + ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2)
+  }
+
+  function telaLeads() {
+    estado.leads = estado.leads || { busca: '', soEmail: false }
+    var f = estado.leads
+    carregando('leads')
+    carregarLeads(null).then(function (d) {
+      f.lista = d.leads; f.mais = d.mais; f.totais = d.totais
+      desenharLeads()
+    }).catch(erro)
+  }
+  function filtrosLeads() {
+    var f = estado.leads
+    return 'busca=' + encodeURIComponent(f.busca || '') + (f.soEmail ? '&so_email=1' : '')
+  }
+  function carregarLeads(antes) {
+    return api('GET', '/api/admin/leads?' + filtrosLeads() + (antes ? '&antes=' + encodeURIComponent(antes) : ''))
+  }
+  function desenharLeads() {
+    var f = estado.leads, t = f.totais
+    var busca = el('input', { type: 'search', class: 'busca-renda', placeholder: '🔎 Procurar por nome ou e-mail…', value: f.busca || '', 'aria-label': 'Procurar lead' })
+    busca.oninput = function () {
+      f.busca = busca.value; clearTimeout(f.t)
+      f.t = setTimeout(function () { telaLeads(); setTimeout(function () { var c = document.querySelector('.busca-renda'); if (c) { c.focus(); c.setSelectionRange(c.value.length, c.value.length) } }, 400) }, 350)
+    }
+    var filtro = el('div', { class: 'filtro', role: 'group', 'aria-label': 'Quais quizzes' })
+    ;[[false, 'Todos'], [true, '💌 Só com e-mail']].forEach(function (o) {
+      filtro.appendChild(botao('', o[1], function () { if (f.soEmail !== o[0]) { f.soEmail = o[0]; telaLeads() } }, { 'aria-pressed': String(f.soEmail === o[0]) }))
+    })
+
+    var corpo = el('tbody')
+    function linha(x) {
+      return el('tr', {}, [
+        el('td', { 'data-rotulo': 'Data', text: dataHora(x.em) }),
+        el('td', { 'data-rotulo': 'Nome' }, [x.nome ? el('strong', { text: x.nome }) : el('span', { class: 'nota', text: 'sem nome' })]),
+        el('td', { 'data-rotulo': 'E-mail' }, [x.email ? el('span', {}, [botao('link', x.email, function () { estado.busca = x.email; ir('pessoa') }), x.aceitou_contato ? el('span', { class: 'selo', title: 'Aceitou receber e-mails', text: '✅ aceita contato' }) : null]) : el('span', { class: 'nota', text: 'não deixou' })]),
+        el('td', { 'data-rotulo': 'WhatsApp', text: x.whatsapp || '—' }),
+        el('td', { 'data-rotulo': 'Resultado' }, [resultadoLead(x)]),
+        el('td', { class: 'acao-col' }, [botao('btn vazado btn-mini-adm', '👀 Ver respostas', function () { verRespostas(x) })]),
+      ])
+    }
+    f.lista.forEach(function (x) { corpo.appendChild(linha(x)) })
+    var mais = f.mais ? botao('btn vazado', 'Carregar mais', function (ev) {
+      var b = ev.currentTarget; b.disabled = true
+      carregarLeads(f.lista[f.lista.length - 1].em).then(function (d) {
+        d.leads.forEach(function (x) { f.lista.push(x); corpo.appendChild(linha(x)) })
+        f.mais = d.mais; if (!d.mais) b.remove(); else b.disabled = false
+      }).catch(erro)
+    }) : null
+
+    pagina('leads', [
+      el('div', 'linha-topo', [
+        el('div', {}, [titulo('Leads do quiz', '🙋'), el('p', { class: 'subtitulo', text: 'Todo mundo que terminou o quiz gratuito, do mais recente para o mais antigo.' })]),
+        el('a', { class: 'btn', href: '/api/admin/leads.csv?' + filtrosLeads(), text: 'Baixar planilha (CSV) 📥' }),
+      ]),
+      el('div', 'numeros tres-num', [
+        bloco('', '🧩', t.respondidos, 'quizzes respondidos'),
+        bloco('limao', '💌', t.com_email, 'deixaram nome e e-mail'),
+        bloco('', '✅', t.aceitaram, 'aceitaram receber e-mails'),
+      ]),
+      el('div', 'linha-topo', [busca, filtro]),
+      el('section', 'cartao-adm', [
+        f.lista.length ? el('div', 'tabela-caixa', [el('table', { class: 'tabela-leads' }, [
+          el('thead', {}, [el('tr', {}, ['Data', 'Nome', 'E-mail', 'WhatsApp', 'Resultado', ''].map(function (h) { return el('th', { text: h }) }))]),
+          corpo,
+        ])]) : el('p', { class: 'vazio', text: 'Nenhum quiz encontrado. 🫥' }),
+        mais,
+      ]),
+    ])
+  }
+
+  function verRespostas(x) {
+    var d = el('dialog', { class: 'editor-adm', 'aria-label': 'Respostas do quiz' })
+    var dentro = el('div', 'editor-form', [
+      el('div', 'editor-topo', [el('h2', { text: 'Respostas de ' + (x.nome || 'quem não se identificou') }), botao('fechar-adm', '✕', function () { d.close() }, { 'aria-label': 'Fechar' })]),
+      el('p', { class: 'nota', text: dataHora(x.em) + (x.email ? ' · ' + x.email : '') + (x.origem ? ' · veio de ' + x.origem : '') }),
+      resultadoLead(x),
+      el('p', { class: 'carregando', text: 'Carregando as respostas…' }),
+    ])
+    d.appendChild(dentro)
+    d.addEventListener('close', function () { d.remove() })
+    document.body.appendChild(d)
+    d.showModal()
+    api('GET', '/api/admin/leads/' + encodeURIComponent(x.id) + '/respostas').then(function (r) {
+      dentro.removeChild(dentro.querySelector('.carregando'))
+      if (r.pontuacao) {
+        var pts = Object.keys(r.pontuacao).map(function (k) { return [k, Number(r.pontuacao[k]) || 0] }).sort(function (a, b) { return b[1] - a[1] })
+        var max = Math.max(1, pts[0] ? pts[0][1] : 1)
+        dentro.appendChild(el('details', { class: 'pontos-lead' }, [el('summary', { text: 'Ver a pontuação de cada perfil' }), el('div', 'hbarras', pts.map(function (p) {
+          return el('div', 'hbarra', [el('span', { text: perfilNome(p[0]) }), el('div', 'trilho-h', [el('div', { class: 'cheio-h', style: 'width:' + (100 * p[1]) / max + '%' })]), el('b', { text: String(p[1]) })])
+        }))]))
+      }
+      dentro.appendChild(el('ol', 'respostas-lead', r.respostas.map(function (q) {
+        return el('li', {}, [
+          el('span', { class: 'resp-n', text: String(q.n || '') }),
+          el('div', {}, [
+            el('p', { class: 'resp-q', text: q.pergunta || '(pergunta não encontrada)' }),
+            el('p', { class: 'resp-a' }, [el('b', { text: (q.letra || '?') + ') ' }), q.resposta || '']),
+            q.perfil ? el('span', { class: 'selo', text: perfilNome(q.perfil) }) : null,
+          ]),
+        ])
+      })))
+      if (!r.respostas.length) dentro.appendChild(el('p', { class: 'vazio', text: 'As respostas deste quiz não foram encontradas.' }))
+    }).catch(function (err) {
+      var c = dentro.querySelector('.carregando'); if (c) c.remove()
+      if (err.status === 401 || err.code === 'NAO_ADMIN') { d.close(); return erro(err) }
+      dentro.appendChild(el('p', { class: 'erro', text: err.message }))
+    })
+  }
+
   // ---------------------------------------------------------------- links
 
   var LINKS = [
@@ -760,6 +882,7 @@
       if (rota === 'perfis') return telaPerfis()
       if (rota === 'rendas') return telaRendas()
       if (rota === 'links') return telaLinks()
+      if (rota === 'leads') return telaLeads()
       telaQuiz()
     }).catch(erro)
   }
