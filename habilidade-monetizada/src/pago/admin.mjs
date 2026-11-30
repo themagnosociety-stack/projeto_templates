@@ -17,6 +17,7 @@ import { EMAIL_ADMIN } from './cortesia.mjs'
 import { envioLigado } from '../email.mjs'
 import { pacoteE1, VERSOES_E1, RESULTADO_PADRAO } from '../e1/conteudo.mjs'
 import { pacotePago } from './conteudo.mjs'
+import { PERGUNTAS_DIAG, opcoesDe } from './diag-textos.mjs'
 import { vendasAbertas, pendenciasDeVenda, precoEmCentavos, formatarPreco } from './mercadopago.mjs'
 import { CAMPOS, edicaoDe, validarCampos, salvarTextos, voltarAoOriginal, marcarExcluida } from '../edicoes.mjs'
 
@@ -490,6 +491,30 @@ export function criarAdmin(db, conta) {
       }
     }
     if (escopo === 'pago' && tipo === 'renda') return pacotePago().rendas.get(id)
+    if (escopo === 'pago' && tipo === 'diag_pergunta') {
+      const p = PERGUNTAS_DIAG.find((x) => x.campo === id)
+      return p ? { titulo: p.titulo, ajuda: p.ajuda } : undefined
+    }
+    if (escopo === 'pago' && tipo === 'diag_opcao') {
+      const [fonte, chave] = String(id).split(':')
+      if (!fonte || chave === undefined || fonte === 'blocos_q4' || !pacotePago().diagnostico[fonte]) return undefined
+      const o = opcoesDe(pacotePago().diagnostico, fonte).find((x) => x[0] === chave)
+      return o ? { texto: o[1] } : undefined
+    }
+    if (escopo === 'quiz') return originalDoQuiz(tipo, id)
+    return undefined
+  }
+
+  /** Pergunta ou alternativa do quiz gratuito como está no banco (o conteúdo oficial). */
+  async function originalDoQuiz(tipo, id) {
+    if (tipo === 'pergunta') {
+      const [x] = await q("SELECT question_text FROM quiz_questions WHERE question_id = ? AND status = 'active' ORDER BY created_at DESC LIMIT 1", id)
+      return x ? { text: x.question_text } : undefined
+    }
+    if (tipo === 'opcao') {
+      const [x] = await q("SELECT option_text FROM quiz_options WHERE option_id = ? AND status = 'active' ORDER BY created_at DESC LIMIT 1", id)
+      return x ? { text: x.option_text } : undefined
+    }
     return undefined
   }
 
@@ -558,13 +583,13 @@ export function criarAdmin(db, conta) {
     }
   })
 
-  function alvo(req, res) {
+  async function alvo(req, res) {
     const { escopo, tipo, id } = req.params
     if (!CAMPOS[escopo]?.[tipo]) {
       res.status(404).json({ error: 'Conteúdo não encontrado.', code: 'NAO_ENCONTRADO' })
       return null
     }
-    const obj = original(escopo, tipo, id)
+    const obj = await original(escopo, tipo, id)
     if (!obj) {
       res.status(404).json({ error: 'Conteúdo não encontrado.', code: 'NAO_ENCONTRADO' })
       return null
@@ -572,10 +597,52 @@ export function criarAdmin(db, conta) {
     return { escopo, tipo, id, obj }
   }
 
+  /** Perguntas do quiz gratuito e da calibragem do Mapa (diagnóstico), com os textos atuais. */
+  r.get('/conteudo/perguntas', async (_req, res, next) => {
+    try {
+      const pergs = await q(
+        "SELECT question_id, position, question_text FROM quiz_questions WHERE quiz_version = ? AND status = 'active' ORDER BY position",
+        process.env.QUIZ_VERSION || 'HM_QUIZ_V2_21_PILOT',
+      )
+      const ops = await q(
+        `SELECT o.option_id, o.option_key, o.option_text, o.profile_code, qq.question_id
+           FROM quiz_options o JOIN quiz_questions qq ON qq.id = o.question_ref_id
+          WHERE qq.quiz_version = ? AND o.status = 'active' ORDER BY qq.position, o.position`,
+        process.env.QUIZ_VERSION || 'HM_QUIZ_V2_21_PILOT',
+      )
+      const quiz = pergs.map((p) => ({
+        id: p.question_id,
+        n: n(p.position),
+        ...vista('quiz', 'pergunta', p.question_id, { text: p.question_text }),
+        opcoes: ops.filter((o) => o.question_id === p.question_id).map((o) => ({
+          id: o.option_id, letra: o.option_key, perfil: o.profile_code, ...vista('quiz', 'opcao', o.option_id, { text: o.option_text }),
+        })),
+      }))
+      const D = pacotePago().diagnostico
+      const vistas = new Set()
+      const diagnostico = PERGUNTAS_DIAG.map((p, i) => {
+        const repetida = vistas.has(p.fonte)
+        vistas.add(p.fonte)
+        return {
+          id: p.campo,
+          n: i + 1,
+          unica: Boolean(p.unica),
+          fonte: p.fonte,
+          mesmas_opcoes_de: repetida ? PERGUNTAS_DIAG.find((x) => x.fonte === p.fonte).campo : null,
+          ...vista('pago', 'diag_pergunta', p.campo, { titulo: p.titulo, ajuda: p.ajuda }),
+          opcoes: repetida ? [] : opcoesDe(D, p.fonte).map(([k, t]) => ({ id: `${p.fonte}:${k}`, ...vista('pago', 'diag_opcao', `${p.fonte}:${k}`, { texto: t }) })),
+        }
+      })
+      res.json({ quiz, diagnostico })
+    } catch (err) {
+      next(err)
+    }
+  })
+
   /** Edita os textos de um perfil, habilidade ou renda. */
   r.put('/conteudo/:escopo/:tipo/:id', async (req, res, next) => {
     try {
-      const a = alvo(req, res)
+      const a = await alvo(req, res)
       if (!a) return
       const v = validarCampos(a.escopo, a.tipo, req.body)
       if (v.erro) return res.status(400).json({ error: v.erro, code: 'TEXTO' })
@@ -590,7 +657,7 @@ export function criarAdmin(db, conta) {
   /** Volta os textos ao original publicado. */
   r.post('/conteudo/:escopo/:tipo/:id/original', async (req, res, next) => {
     try {
-      const a = alvo(req, res)
+      const a = await alvo(req, res)
       if (!a) return
       await voltarAoOriginal(db, { ...a, por: req.admin.email })
       res.json({ ok: true, item: vista(a.escopo, a.tipo, a.id, a.obj) })
@@ -604,7 +671,7 @@ export function criarAdmin(db, conta) {
     r.post(`/conteudo/:escopo/:tipo/:id/${acao}`, async (req, res, next) => {
       try {
         if (req.params.tipo !== 'renda') return res.status(404).json({ error: 'Só rendas extras podem ser excluídas.', code: 'NAO_ENCONTRADO' })
-        const a = alvo(req, res)
+        const a = await alvo(req, res)
         if (!a) return
         await marcarExcluida(db, { escopo: a.escopo, id: a.id, excluir, por: req.admin.email })
         res.json({ ok: true, item: vista(a.escopo, a.tipo, a.id, a.obj) })

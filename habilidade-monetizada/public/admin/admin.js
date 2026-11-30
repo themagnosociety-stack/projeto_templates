@@ -401,7 +401,7 @@
     var form = el('form', { class: 'busca', novalidate: 'novalidate' }, [input, el('button', { type: 'submit', class: 'btn', text: 'Buscar' })])
     var alvo = el('div', { class: 'adm', id: 'ficha' })
     form.onsubmit = function (e) { e.preventDefault(); estado.busca = input.value.trim(); buscar() }
-    pagina('pessoa', [el('div', {}, [titulo('Buscar pessoa', '🔎'), el('p', { class: 'subtitulo', text: 'Veja tudo de uma pessoa pelo e-mail e dê ou encerre o acesso ao Mapa.' })]), el('section', 'cartao-adm', [form]), alvo])
+    pagina('leads', [abasLeads('leads/pessoa'), el('div', {}, [subtitulo('Buscar pessoa', '🔎'), el('p', { class: 'subtitulo', text: 'Veja tudo de uma pessoa pelo e-mail e dê ou encerre o acesso ao Mapa.' })]), el('section', 'cartao-adm', [form]), alvo])
     if (estado.busca) buscar()
     else input.focus()
 
@@ -508,6 +508,7 @@
     name: 'Nome', description: 'Descrição (uso interno)', public_phrase: 'Frase que a pessoa vê',
     title: 'Título', delivery: 'O que entrega', typical_request: 'Pedido típico', public_condition: 'Condição ("faz mais sentido se…")',
     scope_limit: 'Limite do serviço (não aparece para a pessoa)',
+    text: 'Texto', titulo: 'Pergunta', ajuda: 'Texto de ajuda (embaixo da pergunta, pode ficar vazio)', texto: 'Alternativa',
   }
   var CURTOS = { name: 1, title: 1 }
 
@@ -610,18 +611,95 @@
 
   // ---------------------------------------------------------------- Big Idea (perfis e rendas)
 
-  /** Troca entre as telas da Big Idea, no topo de cada uma. */
+  /**
+   * Submenu de páginas: título da seção e abas com ícone, a ativa sublinhada no verde.
+   * abas: [[rota, ícone (id do símbolo), nome]]
+   */
+  function submenu(tituloSecao, emo, atual, abas) {
+    var nav = el('div', { class: 'submenu', role: 'tablist', 'aria-label': tituloSecao })
+    abas.forEach(function (a) {
+      var b = el('button', { type: 'button', role: 'tab', 'aria-selected': String(atual === a[0]), class: 'submenu-aba' })
+      b.innerHTML = '<svg aria-hidden="true"><use href="#' + a[1] + '"/></svg>'
+      b.appendChild(el('span', { text: a[2] }))
+      b.onclick = function () { if (atual !== a[0]) ir(a[0]) }
+      nav.appendChild(b)
+    })
+    return el('div', 'submenu-topo', [titulo(tituloSecao, emo), nav])
+  }
   function abasBigIdea(atual) {
     estado.bigIdea = atual
-    var abas = el('div', { class: 'abas-big', role: 'tablist', 'aria-label': 'Big Idea' })
-    ;[['perfis', '🧬', 'Perfis e habilidades'], ['rendas', '💡', 'Rendas extras']].forEach(function (a) {
-      var b = el('button', { type: 'button', role: 'tab', 'aria-selected': String(atual === a[0]), class: 'aba-big' + (atual === a[0] ? ' ativa' : '') }, [
-        el('span', { class: 'aba-emo', 'aria-hidden': 'true', text: a[1] }), el('span', { text: a[2] }),
-      ])
-      b.onclick = function () { if (atual !== a[0]) ir('bigidea/' + a[0]) }
-      abas.appendChild(b)
+    return submenu('Big Idea', '🧠', 'bigidea/' + atual, [['bigidea/perfis', 'i-perfis', 'Perfis e habilidades'], ['bigidea/rendas', 'i-renda', 'Rendas extras'], ['bigidea/perguntas', 'i-pergunta', 'Perguntas']])
+  }
+  function abasLeads(atual) {
+    return submenu('Leads', '🙋', atual, [['leads', 'i-lead', 'Leads do quiz'], ['leads/pessoa', 'i-busca', 'Buscar pessoa']])
+  }
+  /** Título de uma tela dentro de uma seção com submenu. */
+  function subtitulo(texto, emo) { return el('h2', { class: 'tela-h2' }, [texto + ' ', el('span', { class: 'emo', 'aria-hidden': 'true', text: emo })]) }
+
+  // ---------------------------------------------------------------- perguntas (quiz e calibragem)
+
+  function telaPerguntas() {
+    carregando('bigidea')
+    api('GET', '/api/admin/conteudo/perguntas').then(function (d) {
+      estado.perguntasAdm = d
+      desenharPerguntas()
+    }).catch(erro)
+  }
+  function desenharPerguntas() {
+    var d = estado.perguntasAdm, qual = estado.qualPerguntas || 'quiz'
+    var abas = el('div', { class: 'filtro', role: 'group', 'aria-label': 'Quais perguntas' })
+    ;[['quiz', '🧩 Quiz gratuito (' + d.quiz.length + ')'], ['diag', '🧭 Calibragem do Mapa (' + d.diagnostico.length + ')']].forEach(function (o) {
+      abas.appendChild(botao('', o[1], function () { estado.qualPerguntas = o[0]; desenharPerguntas() }, { 'aria-pressed': String(qual === o[0]) }))
     })
-    return el('div', 'big-topo', [el('p', { class: 'olho-big', text: '🧠 Big Idea' }), abas])
+    function editavel(classe, texto, item, escopo, tipo, id, tituloEd, extra) {
+      var b = el('button', { type: 'button', class: 'editavel ' + classe }, [el('span', { text: texto }), item.editado ? el('span', { class: 'selo', text: '✏️ editado' }) : null])
+      b.onclick = function () {
+        editor({ titulo: tituloEd, escopo: escopo, tipo: tipo, id: id, item: item, extra: extra,
+          depois: function (novo) { Object.assign(item, novo); desenharPerguntas() } })
+      }
+      return b
+    }
+    var lista
+    if (qual === 'quiz') {
+      lista = el('ol', 'perguntas-adm', d.quiz.map(function (p) {
+        return el('li', 'pergunta-adm', [
+          el('span', { class: 'resp-n', text: String(p.n) }),
+          el('div', 'pergunta-corpo', [
+            editavel('pergunta-texto', p.textos.text, p, 'quiz', 'pergunta', p.id, 'Pergunta ' + p.n),
+            el('div', 'alts-adm', p.opcoes.map(function (o) {
+              return el('div', 'alt-adm', [
+                el('b', { class: 'alt-letra', text: o.letra }),
+                editavel('alt-texto', o.textos.text, o, 'quiz', 'opcao', o.id, 'Pergunta ' + p.n + ' · alternativa ' + o.letra,
+                  el('p', { class: 'nota', text: 'Esta alternativa soma pontos para ' + perfilNome(o.perfil) + '. Isso não muda por aqui.' })),
+                el('span', { class: 'selo', text: perfilNome(o.perfil) }),
+              ])
+            })),
+          ]),
+        ])
+      }))
+    } else {
+      lista = el('ol', 'perguntas-adm', d.diagnostico.map(function (p) {
+        var irma = p.mesmas_opcoes_de && d.diagnostico.filter(function (x) { return x.id === p.mesmas_opcoes_de })[0]
+        return el('li', 'pergunta-adm', [
+          el('span', { class: 'resp-n', text: String(p.n) }),
+          el('div', 'pergunta-corpo', [
+            editavel('pergunta-texto', p.textos.titulo, p, 'pago', 'diag_pergunta', p.id, 'Pergunta ' + p.n + ' da calibragem'),
+            p.textos.ajuda ? el('p', { class: 'nota', text: p.textos.ajuda }) : null,
+            el('span', { class: 'selo', text: p.unica ? '☝️ uma resposta' : '✅ várias respostas' }),
+            irma ? el('p', { class: 'nota', text: '↪️ Usa as mesmas alternativas da pergunta ' + irma.n + ' ("' + irma.textos.titulo + '"). Editar lá muda aqui também.' })
+              : el('div', 'alts-adm', p.opcoes.map(function (o) {
+                  return el('div', 'alt-adm', [el('b', { class: 'alt-letra', text: '•' }), editavel('alt-texto', o.textos.texto, o, 'pago', 'diag_opcao', o.id, 'Alternativa da pergunta ' + p.n)])
+                })),
+          ]),
+        ])
+      }))
+    }
+    pagina('bigidea', [
+      abasBigIdea('perguntas'),
+      el('div', 'linha-topo', [el('div', {}, [subtitulo('Perguntas', '❓'), el('p', { class: 'subtitulo', text: qual === 'quiz' ? 'As 21 perguntas do quiz gratuito. Toque numa pergunta ou alternativa para editar o texto.' : 'As perguntas da calibragem que a pessoa responde depois de comprar o Mapa. Toque num texto para editar.' })]), abas]),
+      el('p', { class: 'nota aviso-adm', text: '⚠️ Ajuste palavras, não o sentido: cada alternativa está ligada a um perfil ou a uma regra do Mapa, e mudar o significado muda o resultado. As mudanças valem para quem responder daqui para frente.' }),
+      el('section', 'cartao-adm', [lista]),
+    ])
   }
 
   // ---------------------------------------------------------------- perfis
@@ -660,7 +738,7 @@
     })
     pagina('bigidea', [
       abasBigIdea('perfis'),
-      el('div', 'linha-topo', [el('div', {}, [titulo('Perfis e habilidades', '🧬'), el('p', { class: 'subtitulo', text: 'Os 7 perfis do quiz e as habilidades de cada um. Toque num card para editar o texto.' })]), filtro]),
+      el('div', 'linha-topo', [el('div', {}, [subtitulo('Perfis e habilidades', '🧬'), el('p', { class: 'subtitulo', text: 'Os 7 perfis do quiz e as habilidades de cada um. Toque num card para editar o texto.' })]), filtro]),
       avisoMudanca(),
       quadro('perfis', colunas),
     ])
@@ -723,7 +801,7 @@
     var editadas = d.rendas.filter(function (x) { return x.editado }).length
     pagina('bigidea', [
       abasBigIdea('rendas'),
-      el('div', 'linha-topo', [el('div', {}, [titulo('Rendas extras', '💡'), el('p', { class: 'subtitulo', text: plural(total, 'renda ativa', 'rendas ativas') + ' no ' + d.nome + (editadas ? ' · ' + plural(editadas, 'editada', 'editadas') : '') + (excluidas.length ? ' · ' + plural(d.rendas.filter(function (x) { return x.excluida }).length, 'excluída', 'excluídas') : '') + '. Toque numa renda para editar ou excluir.' })]), abas]),
+      el('div', 'linha-topo', [el('div', {}, [subtitulo('Rendas extras', '💡'), el('p', { class: 'subtitulo', text: plural(total, 'renda ativa', 'rendas ativas') + ' no ' + d.nome + (editadas ? ' · ' + plural(editadas, 'editada', 'editadas') : '') + (excluidas.length ? ' · ' + plural(d.rendas.filter(function (x) { return x.excluida }).length, 'excluída', 'excluídas') : '') + '. Toque numa renda para editar ou excluir.' })]), abas]),
       el('div', 'linha-busca', [campoBusca]),
       avisoMudanca(),
       colunas.length ? quadro('rendas-' + escopo, colunas) : el('p', { class: 'vazio', text: 'Nenhuma renda encontrada. 🤷' }),
@@ -775,7 +853,7 @@
       el('span', { class: 'lead-avatar', 'aria-hidden': 'true', text: (g.nome || g.email || '?').charAt(0).toUpperCase() }),
       el('div', 'lead-quem', [
         el('strong', { text: g.nome || (g.email ? 'Sem nome' : 'Quem não se identificou') }),
-        g.email ? el('span', { class: 'lead-email', text: g.email }) : el('span', { class: 'nota', text: 'não deixou e-mail' }),
+        g.email ? el('span', {}, [botao('link lead-email', g.email, function () { estado.busca = g.email; ir('leads/pessoa') }, { title: 'Ver a ficha e as ações desta pessoa' })]) : el('span', { class: 'nota', text: 'não deixou e-mail' }),
         el('span', { class: 'nota', text: '📱 ' + (g.whatsapp || 'WhatsApp não informado') }),
       ]),
       el('div', 'selos', [cont, g.aceitou_contato ? el('span', { class: 'selo', text: '✅ aceita contato' }) : null]),
@@ -839,8 +917,9 @@
     var tot = bloco('', '🧩', t.respondidos, 'quizzes respondidos'); tot.querySelector('b').id = 'total-respondidos'
 
     pagina('leads', [
+      abasLeads('leads'),
       el('div', 'linha-topo', [
-        el('div', {}, [titulo('Leads do quiz', '🙋'), el('p', { class: 'subtitulo', text: 'Cada pessoa aparece uma vez, com todos os quizzes que fez pelo mesmo e-mail. Quem não deixou e-mail aparece um por quiz.' })]),
+        el('div', {}, [subtitulo('Leads do quiz', '🙋'), el('p', { class: 'subtitulo', text: 'Cada pessoa aparece uma vez, com todos os quizzes que fez pelo mesmo e-mail. Quem não deixou e-mail aparece um por quiz.' })]),
         el('a', { class: 'btn', href: '/api/admin/leads.csv?' + filtrosLeads(), text: 'Baixar planilha (CSV) 📥' }),
       ]),
       el('div', 'numeros', [
@@ -951,10 +1030,11 @@
       var rota = (location.hash || '#quiz').slice(1)
       if (rota === 'espera') return telaEspera()
       if (rota === 'vendas') return telaVendas()
-      if (rota === 'pessoa') return telaPessoa()
       if (rota === 'perfis' || rota === 'bigidea/perfis') return telaPerfis()
       if (rota === 'rendas' || rota === 'bigidea/rendas') return telaRendas()
-      if (rota === 'bigidea') return (estado.bigIdea === 'rendas' ? telaRendas : telaPerfis)()
+      if (rota === 'bigidea/perguntas') return telaPerguntas()
+      if (rota === 'bigidea') return (estado.bigIdea === 'rendas' ? telaRendas : estado.bigIdea === 'perguntas' ? telaPerguntas : telaPerfis)()
+      if (rota === 'leads/pessoa' || rota === 'pessoa') return telaPessoa()
       if (rota === 'links') return telaLinks()
       if (rota === 'leads') return telaLeads()
       telaQuiz()

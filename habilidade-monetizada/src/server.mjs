@@ -41,7 +41,7 @@ import { criarCobranca, vendasAbertas, pendenciasDeVenda } from './pago/mercadop
 import { criarCaderno } from './pago/caderno.mjs'
 import { garantirContaAdmin } from './pago/cortesia.mjs'
 import { criarAdmin } from './pago/admin.mjs'
-import { carregarEdicoes, vigiarEdicoes } from './edicoes.mjs'
+import { carregarEdicoes, vigiarEdicoes, textosDe } from './edicoes.mjs'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const QUIZ_VERSION = process.env.QUIZ_VERSION || 'HM_QUIZ_V2_21_PILOT'
@@ -296,11 +296,11 @@ app.get('/api/quiz/questions', async (_req, res) => {
     questions: questions.map((q) => ({
       question_id: q.questionId,
       position: q.position,
-      text: q.questionText,
+      text: textosDe('quiz', 'pergunta', q.questionId, { text: q.questionText }).text,
       options: q.options.map((o) => ({
         option_id: o.optionId,
         key: o.optionKey,
-        text: o.optionText,
+        text: textosDe('quiz', 'opcao', o.optionId, { text: o.optionText }).text,
         // profileCode e evidenceTag ficam de fora de propósito.
       })),
     })),

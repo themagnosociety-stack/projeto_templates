@@ -309,3 +309,32 @@ a.btn { text-decoration: none; }
 .lead-email { word-break: break-all; }
 @media (max-width: 720px) { .aba-big { padding: 10px 12px; font-size: 14px; } .aba-emo { width: 30px; height: 30px; flex-basis: 30px; font-size: 15px; } }
 @media (prefers-reduced-motion: reduce) { .aba-big { transition: none; } .aba-big:hover { transform: none; } }
+
+/* ---------------- submenu de páginas (abas sublinhadas, verde da marca) */
+.submenu-topo { display: grid; gap: 14px; }
+.submenu { display: flex; gap: 4px; border-bottom: 3px solid var(--trilho); overflow-x: auto; scrollbar-width: none; }
+.submenu::-webkit-scrollbar { display: none; }
+.submenu-aba { display: flex; align-items: center; gap: 10px; border: 0; background: none; color: var(--suave); font: 500 16px var(--corpo);
+               padding: 10px 16px 14px; margin-bottom: -3px; border-bottom: 5px solid transparent; cursor: pointer; white-space: nowrap; border-radius: 0; }
+.submenu-aba svg { width: 22px; height: 22px; flex: 0 0 22px; }
+.submenu-aba:hover { color: var(--tinta); }
+.submenu-aba[aria-selected="true"] { color: var(--tinta); font-weight: 700; border-bottom-color: var(--limao); }
+.tela-h2 { font-size: clamp(1.3rem, 2.6vw, 1.6rem); }
+
+/* ---------------- perguntas */
+.perguntas-adm { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.pergunta-adm { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 12px; background: var(--osso); border-radius: 18px; padding: 14px; }
+.pergunta-corpo { display: grid; gap: 8px; min-width: 0; justify-items: start; }
+.editavel { text-align: left; font: inherit; color: var(--tinta); background: none; border: 2px dashed transparent; border-radius: 12px; padding: 4px 8px; margin: -4px -8px; cursor: pointer; display: inline-flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.editavel:hover, .editavel:focus-visible { border-color: rgba(13,16,54,.3); background: rgba(255,255,255,.7); }
+.pergunta-texto { font-weight: 700; font-size: 15px; }
+.alts-adm { display: grid; gap: 6px; width: 100%; }
+.alt-adm { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; gap: 8px; align-items: center; background: #fff; border-radius: 12px; padding: 8px 10px; }
+.alt-letra { width: 24px; height: 24px; border-radius: 50%; background: var(--trilho); display: grid; place-items: center; font-size: 12px; }
+.alt-texto { font-size: 14px; }
+@media (max-width: 720px) {
+  .submenu-aba { font-size: 14px; padding: 8px 10px 12px; gap: 6px; }
+  .submenu-aba svg { width: 18px; height: 18px; flex-basis: 18px; }
+  .alt-adm { grid-template-columns: 24px minmax(0, 1fr); }
+  .alt-adm > .selo { grid-column: 2; justify-self: start; }
+}

@@ -11,6 +11,8 @@
 import { Router } from 'express'
 
 import { carregarConteudoPago, VERSAO_MAPA } from './conteudo.mjs'
+import { PERGUNTAS_DIAG } from './diag-textos.mjs'
+import { textosDe } from '../edicoes.mjs'
 import { validarRespostas } from './diagnostico.mjs'
 import { montarMapa } from './mapa.mjs'
 import { montarPlano } from './planos.mjs'
@@ -181,7 +183,9 @@ export function criarCaderno(db, conta) {
   /** As perguntas e alternativas do diagnóstico (versão atual). */
   r.get('/diagnostico/perguntas', (_req, res) => {
     const C = carregarConteudoPago(VERSAO_MAPA)
-    res.json({ versao: C.versao, ...C.diagnostico })
+    // Enunciados (com as edições da área administrativa); a tela usa os seus se faltar algum.
+    const textos = Object.fromEntries(PERGUNTAS_DIAG.map((p) => [p.campo, textosDe('pago', 'diag_pergunta', p.campo, { titulo: p.titulo, ajuda: p.ajuda })]))
+    res.json({ versao: C.versao, ...C.diagnostico, textos })
   })
 
   /** Começa um diagnóstico (ou devolve o rascunho em andamento). */

@@ -458,6 +458,13 @@
       { campo: 'a_vontade', titulo: 'Com o que você se sente à vontade?', alts: function () { return G.a_vontade } },
       { campo: 'formato', unica: true, titulo: 'Como você prefere trabalhar?', alts: function () { return G.formato } }
     )
+    // Enunciados ajustados na área administrativa, quando houver.
+    L.forEach(function (p) {
+      var t = G.textos && G.textos[p.campo]
+      if (!t) return
+      if (t.titulo) p.titulo = t.titulo
+      if (typeof t.ajuda === 'string') p.ajuda = t.ajuda || undefined
+    })
     return L
   }
 

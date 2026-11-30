@@ -664,3 +664,47 @@ test('área administrativa: leads do quiz com as respostas de cada um e planilha
     await db.lead.delete({ where: { id: lead.id } })
   }
 })
+
+test('área administrativa: perguntas do quiz e da calibragem editáveis', async () => {
+  const { carregarConteudoPago } = await import('../src/pago/conteudo.mjs')
+  const { carregarEdicoes } = await import('../src/edicoes.mjs')
+  const limpar = async () => { await db.$executeRawUnsafe('DELETE FROM admin_content_edits'); await carregarEdicoes(db) }
+  await limpar()
+  await db.$executeRawUnsafe('DELETE FROM paid_login_attempts')
+  const hash = await gerarHashSenha('senha da admin de teste')
+  await garantirContaAdmin(db, () => {}, hash)
+  const c = cookieDe(await pedir('POST', '/api/conta/entrar', { email: EMAIL_ADMIN, senha: 'senha da admin de teste' }))
+  try {
+    const d = await (await pedir('GET', '/api/admin/conteudo/perguntas', undefined, c)).json()
+    assert.equal(d.quiz.length, 21)
+    assert.ok(d.quiz.every((p) => p.opcoes.length === 4 && p.opcoes.every((o) => o.perfil)))
+    assert.equal(d.diagnostico.length, 11)
+    assert.equal(d.diagnostico.find((p) => p.id === 'facil').mesmas_opcoes_de, 'pedem')
+
+    // quiz gratuito: a pergunta e a alternativa novas aparecem para quem vai responder
+    const p1 = d.quiz[0], o1 = p1.opcoes[0]
+    assert.equal((await pedir('PUT', '/api/admin/conteudo/quiz/pergunta/' + p1.id, { text: 'Pergunta ajustada?' }, c)).status, 200)
+    assert.equal((await pedir('PUT', '/api/admin/conteudo/quiz/opcao/' + o1.id, { text: 'Alternativa ajustada' }, c)).status, 200)
+    const pub = await (await fetch(base + '/api/quiz/questions')).json()
+    const q1 = pub.questions.find((q) => q.question_id === p1.id)
+    assert.equal(q1.text, 'Pergunta ajustada?')
+    assert.equal(q1.options.find((o) => o.option_id === o1.id).text, 'Alternativa ajustada')
+    assert.equal((await pedir('PUT', '/api/admin/conteudo/quiz/pergunta/NAO', { text: 'x' }, c)).status, 404)
+
+    // calibragem: enunciado, ajuda vazia e alternativa
+    assert.equal((await pedir('PUT', '/api/admin/conteudo/pago/diag_pergunta/facil', { titulo: 'O que sai fácil para você?', ajuda: '' }, c)).status, 200)
+    assert.equal((await pedir('PUT', '/api/admin/conteudo/pago/diag_pergunta/facil', { titulo: '' }, c)).status, 400)
+    assert.equal((await pedir('PUT', '/api/admin/conteudo/pago/diag_opcao/opcoes:1', { texto: 'Organizar coisas' }, c)).status, 200)
+    assert.equal((await pedir('PUT', '/api/admin/conteudo/pago/diag_opcao/blocos_q4:0', { texto: 'x' }, c)).status, 404)
+    assert.equal(carregarConteudoPago().diagnostico.opcoes['1'], 'Organizar coisas')
+    const horas = carregarConteudoPago().diagnostico.horas[0][0]
+    assert.equal((await pedir('PUT', '/api/admin/conteudo/pago/diag_opcao/' + encodeURIComponent('horas:' + horas), { texto: 'Pouco tempo' }, c)).status, 200)
+    assert.equal(carregarConteudoPago().diagnostico.horas[0][1], 'Pouco tempo')
+    assert.equal(carregarConteudoPago().diagnostico.horas[0][0], horas, 'a chave da resposta não muda')
+    const de = await (await pedir('GET', '/api/admin/conteudo/perguntas', undefined, c)).json()
+    assert.equal(de.diagnostico.find((p) => p.id === 'facil').textos.titulo, 'O que sai fácil para você?')
+  } finally {
+    await limpar()
+  }
+  assert.notEqual(carregarConteudoPago().diagnostico.opcoes['1'], 'Organizar coisas')
+})

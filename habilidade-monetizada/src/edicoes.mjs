@@ -26,13 +26,21 @@ export const CAMPOS = {
   },
   pago: {
     renda: ['title', 'delivery', 'typical_request', 'public_condition', 'scope_limit'],
+    diag_pergunta: ['titulo', 'ajuda'],
+    diag_opcao: ['texto'],
+  },
+  quiz: {
+    pergunta: ['text'],
+    opcao: ['text'],
   },
 }
+/** Campos que podem ficar vazios (o texto de ajuda é opcional). */
+const OPCIONAIS = new Set(['ajuda'])
 /** Tamanho máximo de cada campo (caracteres). */
-export const LIMITE = { name: 80, title: 120 }
+export const LIMITE = { name: 80, title: 120, titulo: 200, texto: 200, text: 400, ajuda: 200 }
 const LIMITE_PADRAO = 600
 
-const vazio = () => ({ e1: new Map(), pago: new Map() })
+const vazio = () => ({ e1: new Map(), pago: new Map(), quiz: new Map() })
 let estado = vazio()
 let versao = 0
 
@@ -62,8 +70,8 @@ export function definirEdicoes(linhas) {
     const vazia = !Object.keys(dados).length && !l.deleted
     if (!vazia) novo[l.scope].set(chave(l.kind, l.item_id), { dados, excluida: Boolean(Number(l.deleted)) })
   }
-  const antes = JSON.stringify([...estado.e1, ...estado.pago])
-  const depois = JSON.stringify([...novo.e1, ...novo.pago])
+  const antes = JSON.stringify([...estado.e1, ...estado.pago, ...estado.quiz])
+  const depois = JSON.stringify([...novo.e1, ...novo.pago, ...novo.quiz])
   estado = novo
   if (antes !== depois) versao += 1
 }
@@ -82,6 +90,11 @@ export function vigiarEdicoes(db) {
 }
 
 // ---------------------------------------------------------------- aplicar
+
+/** O objeto com os textos editados por cima (ou o próprio objeto, sem edição). */
+export function textosDe(escopo, tipo, id, obj) {
+  return comTextos(escopo, tipo, id, obj)
+}
 
 function comTextos(escopo, tipo, id, obj) {
   const e = edicaoDe(escopo, tipo, id)
@@ -141,7 +154,22 @@ export function aplicarPago(c) {
   if (!estado.pago.size) return c
   const rendas = new Map([...c.rendas].map(([k, r]) => [k, comTextos('pago', 'renda', k, r)]))
   const biblioteca = c.biblioteca.filter((r) => !edicaoDe('pago', 'renda', r.opportunity_id)?.excluida).map((r) => rendas.get(r.opportunity_id))
-  return { ...c, biblioteca, rendas }
+  return { ...c, biblioteca, rendas, diagnostico: aplicarDiagnostico(c.diagnostico) }
+}
+
+/** Alternativas do diagnóstico com os textos editados (id da edição: "fonte:chave"). */
+function aplicarDiagnostico(d) {
+  const t = (fonte, chave, texto) => {
+    const e = edicaoDe('pago', 'diag_opcao', `${fonte}:${chave}`)
+    return typeof e?.dados?.texto === 'string' ? e.dados.texto : texto
+  }
+  const novo = {}
+  for (const [fonte, v] of Object.entries(d)) {
+    if (fonte === 'blocos_q4') novo[fonte] = v
+    else if (Array.isArray(v)) novo[fonte] = v.map((x) => [x[0], t(fonte, String(x[0]), x[1]), ...x.slice(2)])
+    else novo[fonte] = Object.fromEntries(Object.entries(v).map(([k, o]) => [k, typeof o === 'string' ? t(fonte, k, o) : { ...o, texto: t(fonte, k, o.texto) }]))
+  }
+  return novo
 }
 
 // ---------------------------------------------------------------- gravar
@@ -155,7 +183,7 @@ export function validarCampos(escopo, tipo, corpo) {
     if (corpo?.[k] === undefined) continue
     if (typeof corpo[k] !== 'string') return { erro: 'Texto inválido.' }
     const v = corpo[k].replace(/\s+/g, ' ').trim()
-    if (!v) return { erro: 'Nenhum texto pode ficar vazio.' }
+    if (!v && !OPCIONAIS.has(k)) return { erro: 'Nenhum texto pode ficar vazio.' }
     if (v.length > (LIMITE[k] || LIMITE_PADRAO)) return { erro: `Texto longo demais (máximo de ${LIMITE[k] || LIMITE_PADRAO} caracteres).` }
     dados[k] = v
   }
