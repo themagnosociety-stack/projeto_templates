@@ -168,8 +168,13 @@
   }
   function esconderDica() { if (dica) dica.hidden = true }
 
-  function telaQuiz() {
-    carregando('quiz')
+  var relogioQuiz = null
+  function telaQuiz(silencioso) {
+    clearTimeout(relogioQuiz)
+    relogioQuiz = setTimeout(function () {
+      if ((location.hash || '#quiz') === '#quiz' && !document.hidden && !document.querySelector('dialog[open]')) telaQuiz(true)
+    }, 60000)
+    if (!silencioso) carregando('quiz')
     api('GET', '/api/admin/quiz?dias=' + estado.dias).then(function (d) {
       var t = d.totais
       var filtro = el('div', { class: 'filtro', role: 'group', 'aria-label': 'Período' })
@@ -242,8 +247,15 @@
         })),
       ])])])
 
+      var agora = new Date()
+      var hora = ('0' + agora.getHours()).slice(-2) + ':' + ('0' + agora.getMinutes()).slice(-2)
+      var atualiza = el('div', 'atualizado', [
+        el('span', { text: '🟢 Atualizado às ' + hora + ' · conta de novo a cada minuto' }),
+        botao('btn vazado btn-mini-adm', '🔄 Atualizar agora', function () { telaQuiz() }),
+      ])
       pagina('quiz', [
         el('div', 'linha-topo', [el('div', {}, [titulo('Números do quiz', '📊'), el('p', { class: 'subtitulo', text: 'Quiz gratuito, últimos ' + d.dias + ' dias.' })]), filtro]),
+        atualiza,
         ola,
         numeros,
         el('section', 'cartao-adm', [el('h2', { text: 'Quizzes terminados por dia 📈' }), grafico, tabelaDias]),

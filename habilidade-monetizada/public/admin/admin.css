@@ -294,3 +294,5 @@ a.btn { text-decoration: none; }
   .lead-quiz { grid-template-columns: minmax(0, 1fr); }
   .lead-acoes { justify-content: flex-start; }
 }
+
+.atualizado { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 13px; color: var(--suave); }
