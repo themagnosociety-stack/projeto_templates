@@ -718,7 +718,7 @@
     var f = estado.leads
     carregando('leads')
     carregarLeads(null).then(function (d) {
-      f.lista = d.leads; f.mais = d.mais; f.totais = d.totais
+      f.grupos = d.grupos; f.mais = d.mais; f.cursor = d.cursor; f.totais = d.totais
       desenharLeads()
     }).catch(erro)
   }
@@ -729,6 +729,62 @@
   function carregarLeads(antes) {
     return api('GET', '/api/admin/leads?' + filtrosLeads() + (antes ? '&antes=' + encodeURIComponent(antes) : ''))
   }
+
+  /** Cartão de uma pessoa, com os quizzes dela (cada um com ver respostas e apagar). */
+  function cartaoLead(g) {
+    var cartao = el('article', 'lead-cartao')
+    var quizzes = el('div', 'lead-quizzes')
+    function contar() {
+      var n = g.quizzes.length
+      cont.textContent = plural(n, 'quiz', 'quizzes')
+      if (!n) cartao.remove()
+    }
+    var cont = el('span', { class: 'selo selo-n' })
+    cartao.appendChild(el('header', 'lead-topo', [
+      el('span', { class: 'lead-avatar', 'aria-hidden': 'true', text: (g.nome || g.email || '?').charAt(0).toUpperCase() }),
+      el('div', 'lead-quem', [
+        el('strong', { text: g.nome || (g.email ? 'Sem nome' : 'Quem não se identificou') }),
+        g.email ? el('span', {}, [botao('link', g.email, function () { estado.busca = g.email; ir('pessoa') })]) : el('span', { class: 'nota', text: 'não deixou e-mail' }),
+        el('span', { class: 'nota', text: '📱 ' + (g.whatsapp || 'WhatsApp não informado') }),
+      ]),
+      el('div', 'selos', [cont, g.aceitou_contato ? el('span', { class: 'selo', text: '✅ aceita contato' }) : null]),
+    ]))
+    g.quizzes.forEach(function (x) {
+      var confirmar = el('div', { class: 'confirmar oculto' })
+      var linha = el('div', 'lead-quiz', [
+        el('span', { class: 'lead-data', text: dataHora(x.em) }),
+        resultadoLead(x),
+        el('div', 'lead-acoes', [
+          botao('btn vazado btn-mini-adm', '👀 Ver respostas', function () { verRespostas(Object.assign({ nome: g.nome, email: g.email }, x)) }),
+          botao('btn perigo btn-mini-adm', '🗑️ Apagar', function () { confirmar.classList.remove('oculto'); confirmar.querySelector('button').focus() }, { 'aria-label': 'Apagar o quiz de ' + dataHora(x.em) }),
+        ]),
+        confirmar,
+      ])
+      confirmar.appendChild(el('span', { text: 'Apagar o quiz de ' + dataHora(x.em) + '? As 21 respostas e o resultado somem e não dá para desfazer. O nome e o e-mail da pessoa continuam cadastrados.' }))
+      var msg = el('p', { class: 'erro', role: 'alert' })
+      confirmar.appendChild(el('div', 'acoes-pessoa', [
+        botao('btn perigo', 'Sim, apagar', function (ev) {
+          var b = ev.currentTarget; b.disabled = true
+          api('DELETE', '/api/admin/leads/' + encodeURIComponent(x.id)).then(function () {
+            g.quizzes = g.quizzes.filter(function (y) { return y.id !== x.id })
+            var t = estado.leads.totais; if (t) { t.respondidos -= 1; var tl = document.getElementById('total-respondidos'); if (tl) tl.textContent = String(t.respondidos) }
+            linha.remove(); contar()
+          }).catch(function (err) {
+            b.disabled = false
+            if (err.status === 401 || err.code === 'NAO_ADMIN') return erro(err)
+            msg.textContent = err.message
+          })
+        }),
+        botao('btn vazado', 'Cancelar', function () { confirmar.classList.add('oculto') }),
+      ]))
+      confirmar.appendChild(msg)
+      quizzes.appendChild(linha)
+    })
+    cartao.appendChild(quizzes)
+    contar()
+    return cartao
+  }
+
   function desenharLeads() {
     var f = estado.leads, t = f.totais
     var busca = el('input', { type: 'search', class: 'busca-renda', placeholder: '🔎 Procurar por nome ou e-mail…', value: f.busca || '', 'aria-label': 'Procurar lead' })
@@ -736,49 +792,35 @@
       f.busca = busca.value; clearTimeout(f.t)
       f.t = setTimeout(function () { telaLeads(); setTimeout(function () { var c = document.querySelector('.busca-renda'); if (c) { c.focus(); c.setSelectionRange(c.value.length, c.value.length) } }, 400) }, 350)
     }
-    var filtro = el('div', { class: 'filtro', role: 'group', 'aria-label': 'Quais quizzes' })
+    var filtro = el('div', { class: 'filtro', role: 'group', 'aria-label': 'Quais pessoas' })
     ;[[false, 'Todos'], [true, '💌 Só com e-mail']].forEach(function (o) {
       filtro.appendChild(botao('', o[1], function () { if (f.soEmail !== o[0]) { f.soEmail = o[0]; telaLeads() } }, { 'aria-pressed': String(f.soEmail === o[0]) }))
     })
-
-    var corpo = el('tbody')
-    function linha(x) {
-      return el('tr', {}, [
-        el('td', { 'data-rotulo': 'Data', text: dataHora(x.em) }),
-        el('td', { 'data-rotulo': 'Nome' }, [x.nome ? el('strong', { text: x.nome }) : el('span', { class: 'nota', text: 'sem nome' })]),
-        el('td', { 'data-rotulo': 'E-mail' }, [x.email ? el('span', {}, [botao('link', x.email, function () { estado.busca = x.email; ir('pessoa') }), x.aceitou_contato ? el('span', { class: 'selo', title: 'Aceitou receber e-mails', text: '✅ aceita contato' }) : null]) : el('span', { class: 'nota', text: 'não deixou' })]),
-        el('td', { 'data-rotulo': 'WhatsApp', text: x.whatsapp || '—' }),
-        el('td', { 'data-rotulo': 'Resultado' }, [resultadoLead(x)]),
-        el('td', { class: 'acao-col' }, [botao('btn vazado btn-mini-adm', '👀 Ver respostas', function () { verRespostas(x) })]),
-      ])
-    }
-    f.lista.forEach(function (x) { corpo.appendChild(linha(x)) })
+    var lista = el('div', 'lead-lista', f.grupos.map(cartaoLead))
     var mais = f.mais ? botao('btn vazado', 'Carregar mais', function (ev) {
       var b = ev.currentTarget; b.disabled = true
-      carregarLeads(f.lista[f.lista.length - 1].em).then(function (d) {
-        d.leads.forEach(function (x) { f.lista.push(x); corpo.appendChild(linha(x)) })
-        f.mais = d.mais; if (!d.mais) b.remove(); else b.disabled = false
+      carregarLeads(f.cursor).then(function (d) {
+        d.grupos.forEach(function (g) { f.grupos.push(g); lista.appendChild(cartaoLead(g)) })
+        f.mais = d.mais; f.cursor = d.cursor
+        if (!d.mais) b.remove(); else b.disabled = false
       }).catch(erro)
     }) : null
+    var tot = bloco('', '🧩', t.respondidos, 'quizzes respondidos'); tot.querySelector('b').id = 'total-respondidos'
 
     pagina('leads', [
       el('div', 'linha-topo', [
-        el('div', {}, [titulo('Leads do quiz', '🙋'), el('p', { class: 'subtitulo', text: 'Todo mundo que terminou o quiz gratuito, do mais recente para o mais antigo.' })]),
+        el('div', {}, [titulo('Leads do quiz', '🙋'), el('p', { class: 'subtitulo', text: 'Cada pessoa aparece uma vez, com todos os quizzes que fez pelo mesmo e-mail. Quem não deixou e-mail aparece um por quiz.' })]),
         el('a', { class: 'btn', href: '/api/admin/leads.csv?' + filtrosLeads(), text: 'Baixar planilha (CSV) 📥' }),
       ]),
-      el('div', 'numeros tres-num', [
-        bloco('', '🧩', t.respondidos, 'quizzes respondidos'),
-        bloco('limao', '💌', t.com_email, 'deixaram nome e e-mail'),
+      el('div', 'numeros', [
+        tot,
+        bloco('limao', '🙋', t.pessoas, 'pessoas com e-mail'),
+        bloco('', '💌', t.com_email, 'quizzes com nome e e-mail'),
         bloco('', '✅', t.aceitaram, 'aceitaram receber e-mails'),
       ]),
       el('div', 'linha-topo', [busca, filtro]),
-      el('section', 'cartao-adm', [
-        f.lista.length ? el('div', 'tabela-caixa', [el('table', { class: 'tabela-leads' }, [
-          el('thead', {}, [el('tr', {}, ['Data', 'Nome', 'E-mail', 'WhatsApp', 'Resultado', ''].map(function (h) { return el('th', { text: h }) }))]),
-          corpo,
-        ])]) : el('p', { class: 'vazio', text: 'Nenhum quiz encontrado. 🫥' }),
-        mais,
-      ]),
+      f.grupos.length ? lista : el('p', { class: 'vazio', text: 'Nenhum quiz encontrado. 🫥' }),
+      mais,
     ])
   }
 

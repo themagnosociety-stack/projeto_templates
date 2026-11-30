@@ -272,3 +272,25 @@ a.btn { text-decoration: none; }
   .tabela-leads td[data-rotulo]::before { content: attr(data-rotulo) ': '; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--suave); }
   .acao-col { text-align: left; padding-top: 8px !important; }
 }
+
+/* leads agrupados por pessoa */
+.lead-lista { display: grid; gap: 12px; }
+.lead-cartao { background: var(--cartao); border-radius: 24px; padding: 16px; display: grid; gap: 12px; }
+.lead-topo { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 12px; align-items: center; }
+.lead-avatar { width: 44px; height: 44px; border-radius: 50%; background: var(--lavanda); display: grid; place-items: center; font-weight: 700; font-size: 18px; }
+.lead-quem { display: grid; gap: 1px; min-width: 0; }
+.lead-quem strong { font-size: 16px; }
+.lead-quem .link { word-break: break-all; text-align: left; }
+.selo-n { background: var(--limao); }
+.lead-quizzes { display: grid; gap: 6px; }
+.lead-quiz { display: grid; grid-template-columns: 130px minmax(0, 1fr) auto; gap: 10px; align-items: center; background: var(--osso); border-radius: 16px; padding: 8px 10px; }
+.lead-quiz .confirmar { grid-column: 1 / -1; }
+.lead-data { font-size: 13px; color: var(--suave); font-variant-numeric: tabular-nums; }
+.lead-acoes { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+@media (max-width: 720px) {
+  .lead-topo { grid-template-columns: 40px minmax(0, 1fr); }
+  .lead-topo .selos { grid-column: 1 / -1; }
+  .lead-avatar { width: 40px; height: 40px; }
+  .lead-quiz { grid-template-columns: minmax(0, 1fr); }
+  .lead-acoes { justify-content: flex-start; }
+}

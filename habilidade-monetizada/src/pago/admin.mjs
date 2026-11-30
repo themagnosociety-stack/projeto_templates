@@ -144,25 +144,89 @@ export function criarAdmin(db, conta) {
     principal: x.a || null, secundario: x.b || null, empate: Boolean(Number(x.empate)), origem: x.origem || null,
   })
 
+  /**
+   * Leads agrupados por pessoa: quem deixou e-mail vira um grupo só, com todos
+   * os quizzes que fez; quem não deixou aparece um por quiz.
+   */
   r.get('/leads', async (req, res, next) => {
     try {
       const { onde, args } = filtroLeads(req)
       const [tot] = await q(
-        `SELECT COUNT(*) AS total, SUM(CASE WHEN l.id IS NOT NULL THEN 1 ELSE 0 END) AS com_email,
-                SUM(CASE WHEN l.marketing_opt_in = 1 THEN 1 ELSE 0 END) AS aceitaram
+        `SELECT COUNT(*) AS total, COUNT(DISTINCT l.id) AS pessoas, SUM(CASE WHEN l.id IS NOT NULL THEN 1 ELSE 0 END) AS com_email,
+                COUNT(DISTINCT CASE WHEN l.marketing_opt_in = 1 THEN l.id END) AS aceitaram
            FROM quiz_results r JOIN quiz_sessions s ON s.id = r.session_id LEFT JOIN leads l ON l.id = s.lead_id
           WHERE (l.email IS NULL OR l.email <> ?)`,
         EMAIL_ADMIN,
       )
-      const limite = 50
+      const limite = 40
       const antes = req.query.antes ? new Date(String(req.query.antes)) : null
-      if (antes && !Number.isNaN(antes.getTime())) { onde.push('r.calculated_at < ?'); args.push(antes) }
-      const l = await q(`${SQL_LEADS} WHERE ${onde.join(' AND ')} ORDER BY r.calculated_at DESC LIMIT ${limite + 1}`, ...args)
+      const ter = antes && !Number.isNaN(antes.getTime()) ? 'HAVING ultimo < ?' : ''
+      const grupos = await q(
+        `SELECT COALESCE(l.id, CONCAT('s:', s.id)) AS chave, MAX(r.calculated_at) AS ultimo, COUNT(*) AS n
+           FROM quiz_results r JOIN quiz_sessions s ON s.id = r.session_id LEFT JOIN leads l ON l.id = s.lead_id
+          WHERE ${onde.join(' AND ')}
+          GROUP BY chave ${ter} ORDER BY ultimo DESC LIMIT ${limite + 1}`,
+        ...args,
+        ...(ter ? [antes] : []),
+      )
+      const pagina = grupos.slice(0, limite)
+      const leadIds = pagina.filter((g) => !g.chave.startsWith('s:')).map((g) => g.chave)
+      const sessIds = pagina.filter((g) => g.chave.startsWith('s:')).map((g) => g.chave.slice(2))
+      const conds = []
+      const a2 = []
+      if (leadIds.length) { conds.push(`s.lead_id IN (${leadIds.map(() => '?').join(',')})`); a2.push(...leadIds) }
+      if (sessIds.length) { conds.push(`s.id IN (${sessIds.map(() => '?').join(',')})`); a2.push(...sessIds) }
+      const quizzes = conds.length ? await q(`${SQL_LEADS} WHERE ${conds.join(' OR ')} ORDER BY r.calculated_at DESC`, ...a2) : []
+      const porChave = new Map()
+      const chaveDe = (x) => (x.email ? 'L' + x.email : 's:' + x.id)
+      for (const x of quizzes) {
+        const k = chaveDe(x)
+        if (!porChave.has(k)) porChave.set(k, [])
+        porChave.get(k).push(linhaLead(x))
+      }
+      const lista = []
+      for (const x of quizzes) {
+        const k = chaveDe(x)
+        const qs = porChave.get(k)
+        if (!qs || lista.some((g) => g.chave === k)) continue
+        const u = qs[0]
+        lista.push({
+          chave: k, nome: u.nome, email: u.email, whatsapp: u.whatsapp, aceitou_contato: qs.some((z) => z.aceitou_contato),
+          ultimo_em: u.em, total: qs.length, quizzes: qs,
+        })
+      }
+      lista.sort((a, b) => new Date(b.ultimo_em) - new Date(a.ultimo_em))
       res.json({
-        totais: { respondidos: n(tot.total), com_email: n(tot.com_email), aceitaram: n(tot.aceitaram) },
-        leads: l.slice(0, limite).map(linhaLead),
-        mais: l.length > limite,
+        totais: { respondidos: n(tot.total), pessoas: n(tot.pessoas), com_email: n(tot.com_email), aceitaram: n(tot.aceitaram) },
+        grupos: lista,
+        mais: grupos.length > limite,
+        cursor: pagina.length ? pagina[pagina.length - 1].ultimo : null,
       })
+    } catch (err) {
+      next(err)
+    }
+  })
+
+  /**
+   * Apaga um quiz respondido: a sessão, as 21 respostas e o resultado (em
+   * cascata) e os links de acesso a ele. O cadastro da pessoa (nome e e-mail)
+   * continua, assim como compras e lista de espera. Fica registrado no histórico.
+   */
+  r.delete('/leads/:id', async (req, res, next) => {
+    try {
+      const [x] = await q(`${SQL_LEADS} WHERE s.id = ? AND (l.email IS NULL OR l.email <> ?)`, String(req.params.id), EMAIL_ADMIN)
+      if (!x) return res.status(404).json({ error: 'Quiz não encontrado.', code: 'NAO_ENCONTRADO' })
+      await db.$transaction([
+        db.$executeRawUnsafe('DELETE FROM access_tokens WHERE quiz_session_id = ?', x.id),
+        db.$executeRawUnsafe('DELETE FROM quiz_sessions WHERE id = ?', x.id),
+        db.$executeRawUnsafe(
+          'INSERT INTO admin_content_log (id, scope, kind, item_id, action, before_json, after_json, by_email, created_at) VALUES (?, ?, ?, ?, ?, ?, NULL, ?, NOW(3))',
+          novoId(), 'lead', 'quiz', x.id, 'apagar',
+          JSON.stringify({ email: x.email || null, em: x.em, principal: x.a || null, secundario: x.b || null, empate: Boolean(Number(x.empate)) }),
+          req.admin.email,
+        ),
+      ])
+      res.json({ ok: true })
     } catch (err) {
       next(err)
     }
