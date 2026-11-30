@@ -108,7 +108,7 @@ tr:last-child td { border-bottom: 0; }
 .adm-doca button:hover, .adm-doca a:hover { transform: translateY(-3px); }
 .adm-doca [aria-current="page"] { box-shadow: 0 0 0 3px var(--limao); }
 
-@media (max-width: 1560px) {
+@media (max-width: 1260px) {
   .adm-nav span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .adm-nav button { padding: 10px; }
   .adm-nav button[aria-current="page"] span { position: static; width: auto; height: auto; clip: auto; }
@@ -296,3 +296,16 @@ a.btn { text-decoration: none; }
 }
 
 .atualizado { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 13px; color: var(--suave); }
+
+/* ---------------- Big Idea: troca entre Perfis e Rendas */
+.big-topo { display: grid; gap: 8px; }
+.olho-big { margin: 0; font: 600 12px var(--corpo); letter-spacing: .12em; text-transform: uppercase; color: var(--suave); }
+.abas-big { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; max-width: 620px; }
+.aba-big { display: flex; align-items: center; gap: 10px; border: 2px solid transparent; background: var(--cartao); color: var(--tinta); border-radius: 20px; padding: 12px 16px;
+           font: 600 15px var(--corpo); cursor: pointer; text-align: left; transition: transform .15s; }
+.aba-big:hover { transform: translateY(-2px); }
+.aba-big.ativa { background: var(--limao); border-color: var(--tinta); }
+.aba-emo { width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,.75); display: grid; place-items: center; font-size: 18px; flex: 0 0 36px; }
+.lead-email { word-break: break-all; }
+@media (max-width: 720px) { .aba-big { padding: 10px 12px; font-size: 14px; } .aba-emo { width: 30px; height: 30px; flex-basis: 30px; font-size: 15px; } }
+@media (prefers-reduced-motion: reduce) { .aba-big { transition: none; } .aba-big:hover { transform: none; } }

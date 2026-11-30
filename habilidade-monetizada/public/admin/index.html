@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500&display=swap">
 <link rel="stylesheet" href="/mapa/caderno.css">
-<link rel="stylesheet" href="/admin/admin.css?v=20261130c">
+<link rel="stylesheet" href="/admin/admin.css?v=20261130d">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -32,6 +32,7 @@
   <symbol id="i-renda" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M14.6 9.2c-.5-.8-1.5-1.3-2.6-1.3-1.5 0-2.6.8-2.6 2s1.1 1.7 2.6 2 2.7.8 2.7 2.1-1.2 2-2.7 2c-1.2 0-2.2-.5-2.7-1.4M12 6.3v1.6M12 16.1v1.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
   <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3.2-3.2a4.5 4.5 0 0 0-6.4-6.4l-1.1 1.1M14 10a4.5 4.5 0 0 0-6.4 0l-3.2 3.2a4.5 4.5 0 0 0 6.4 6.4l1.1-1.1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
   <symbol id="i-lead" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5 1.6 0 3 .5 4.1 1.4M15 12h6M15 16h6M15 20h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-ideia" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></symbol>
   <symbol id="i-busca" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
 </svg>
 
@@ -45,9 +46,7 @@
       <button type="button" data-ir="leads"><svg><use href="#i-lead"/></svg><span>Leads</span></button>
       <button type="button" data-ir="espera"><svg><use href="#i-lista"/></svg><span>Lista de espera</span></button>
       <button type="button" data-ir="vendas"><svg><use href="#i-vendas"/></svg><span>Vendas e acessos</span></button>
-      <button type="button" data-ir="perfis"><svg><use href="#i-perfis"/></svg><span>Perfis</span></button>
-      <button type="button" data-ir="rendas"><svg><use href="#i-renda"/></svg><span>Rendas extras</span></button>
-      <button type="button" data-ir="pessoa"><svg><use href="#i-busca"/></svg><span>Buscar pessoa</span></button>
+      <button type="button" data-ir="bigidea"><svg><use href="#i-ideia"/></svg><span>Big Idea</span></button>
       <button type="button" data-ir="links"><svg><use href="#i-link"/></svg><span>Links</span></button>
     </nav>
     <div class="adm-eu">
@@ -66,13 +65,11 @@
   <button type="button" data-ir="leads" class="c9" aria-label="Leads"><svg><use href="#i-lead"/></svg><span>Leads</span></button>
   <button type="button" data-ir="espera" class="c2" aria-label="Lista de espera"><svg><use href="#i-lista"/></svg><span>Espera</span></button>
   <button type="button" data-ir="vendas" class="c3" aria-label="Vendas e acessos"><svg><use href="#i-vendas"/></svg><span>Vendas</span></button>
-  <button type="button" data-ir="perfis" class="c6" aria-label="Perfis"><svg><use href="#i-perfis"/></svg><span>Perfis</span></button>
-  <button type="button" data-ir="rendas" class="c7" aria-label="Rendas extras"><svg><use href="#i-renda"/></svg><span>Rendas</span></button>
-  <button type="button" data-ir="pessoa" class="c4" aria-label="Buscar pessoa"><svg><use href="#i-busca"/></svg><span>Pessoa</span></button>
+  <button type="button" data-ir="bigidea" class="c6" aria-label="Big Idea"><svg><use href="#i-ideia"/></svg><span>Big Idea</span></button>
   <button type="button" data-ir="links" class="c8" aria-label="Links"><svg><use href="#i-link"/></svg><span>Links</span></button>
   <a href="/mapa/" class="c5" aria-label="Abrir a área de membros"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>Mapa</span></a>
 </nav>
 
-<script src="/admin/admin.js?v=20261130c"></script>
+<script src="/admin/admin.js?v=20261130d"></script>
 </body>
 </html>
