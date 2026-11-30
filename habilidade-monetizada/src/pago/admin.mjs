@@ -259,6 +259,16 @@ export function criarAdmin(db, conta) {
     }
   })
 
+  /** Histórico do que foi feito na área administrativa (edições, exclusões), mais recente primeiro. */
+  r.get('/historico', async (req, res, next) => {
+    try {
+      const l = await q('SELECT scope, kind, item_id, action, before_json, by_email, created_at FROM admin_content_log ORDER BY created_at DESC LIMIT 200')
+      res.json({ itens: l.map((x) => ({ escopo: x.scope, tipo: x.kind, item: x.item_id, acao: x.action, antes: x.before_json, por: x.by_email, em: x.created_at })) })
+    } catch (err) {
+      next(err)
+    }
+  })
+
   /** Planilha com os mesmos filtros da tela (até 10 mil linhas). */
   r.get('/leads.csv', async (req, res, next) => {
     try {
