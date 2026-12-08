@@ -358,6 +358,14 @@
       return col
     }
     var lista = m.mapa.prioritarias.length ? m.mapa.prioritarias : m.mapa.fortes
+    if (!lista.length) {
+      col.appendChild(el('div', 'vazio-mapa', [
+        el('h3', { text: 'Nenhuma renda combinou desta vez' }),
+        el('p', { text: 'O diagnóstico ficou com pouca coisa marcada. Refaça com calma para ver as rendas que combinam com você.' }),
+        botao('btn', 'Refazer o diagnóstico', function () { abrirDiag(true) }),
+      ]))
+      return col
+    }
     if (!estado.selecionada || !lista.some(function (c) { return c.id === estado.selecionada })) {
       estado.selecionada = (rendaDoMapa(m, m.plano_ativo) && m.plano_ativo) || (lista[0] && lista[0].id)
     }
@@ -632,6 +640,24 @@
     })
   }
 
+  /** Quando nenhuma renda combinou: explica por quê e convida a refazer o diagnóstico. */
+  function mapaVazio() {
+    var c = el('section', 'mapa-vazio', [
+      el('div', { class: 'mapa-vazio-ilu', 'aria-hidden': 'true' }),
+      el('h2', { text: 'Nenhuma renda combinou com as respostas de hoje' }),
+      el('p', { text: 'Isso acontece quando o diagnóstico fica com pouca coisa marcada. As causas mais comuns:' }),
+      el('ul', 'lista-simples', [
+        el('li', { text: '"Nenhuma dessas" em "o que pedem para você", "o que faz com facilidade" ou "o que já sabe usar";' }),
+        el('li', { text: 'pouca coisa marcada em "com o que você se sente à vontade" (por exemplo, conversar com clientes por mensagem);' }),
+        el('li', { text: 'pouco tempo livre por semana ou só celular, o que tira as rendas que pedem computador.' }),
+      ]),
+      el('p', { text: 'Responda de novo com calma, marcando tudo o que for verdade para você, mesmo o que parece pequeno. Este Mapa continua guardado.' }),
+      botao('btn so-tela', 'Refazer o diagnóstico', function () { abrirDiag(true) }),
+    ])
+    c.querySelector('.mapa-vazio-ilu').innerHTML = ILU_INTRO
+    return c
+  }
+
   function telaMapa(id) {
     carregarMapa(id).then(function (m) {
       if (!m) return ir('painel')
@@ -641,7 +667,8 @@
         el('h1', { text: 'Mapa de Habilidades Monetizáveis' }),
         el('div', 'acoes-topo so-tela', [botao('btn vazado', 'Salvar em PDF', function () { print() }), botao('btn vazado', 'Voltar ao painel', function () { ir('painel') })]),
       ]
-      if (s.aviso) nos.push(el('p', { class: 'recado', text: s.aviso }))
+      var nada = !s.prioritarias.length && !s.fortes.length
+      if (s.aviso && !nada) nos.push(el('p', { class: 'recado', text: s.aviso }))
       function cartao(c, comPlano) {
         return el('article', 'renda-mapa', [
           el('h3', { text: c.titulo }), el('p', { text: c.entrega }),
@@ -656,7 +683,7 @@
       if (s.fortes.length) { nos.push(el('h2', { text: 'Também combinam com você' })); s.fortes.forEach(function (c) { nos.push(cartao(c, true)) }) }
       if (s.adicionais.length) nos.push(el('div', 'bloco-int', [el('h2', { text: 'Para guardar para depois' }), el('ul', 'lista-simples', s.adicionais.map(function (c) { return el('li', { text: c.titulo + (c.avisos.length ? ' — ' + c.avisos.join('; ') : '') }) }))]))
       if (s.bonus.length) nos.push(el('div', 'bloco-int', [el('h2', { text: 'Se você também puder atender presencialmente' }), el('ul', 'lista-simples', s.bonus.map(function (c) { return el('li', { text: c.titulo }) }))]))
-      if (!s.prioritarias.length && !s.fortes.length) nos.push(el('p', { class: 'recado', text: 'Com as respostas de hoje, poucas rendas combinaram com você. Isso costuma acontecer quando sobra pouco tempo ou quando quase nada foi marcado em "faço com facilidade". Você pode refazer o diagnóstico quando quiser.' }))
+      if (nada) nos.push(mapaVazio())
       pagina('mapa', nos)
     }).catch(tratarErro)
   }
