@@ -654,6 +654,15 @@ test('área administrativa: leads do quiz com as respostas de cada um e planilha
     assert.ok(r.respostas.every((x) => x.pergunta && x.resposta && x.letra))
     assert.equal((await pedir('GET', '/api/admin/leads/nao-existe/respostas', undefined, c)).status, 404)
 
+    // abrir o resultado como a pessoa vê: link novo que leva à tela do resultado
+    const lk = await (await pedir('POST', '/api/admin/leads/' + sessao.id + '/link', {}, c)).json()
+    assert.match(lk.link, /^\/r\/[0-9a-f]{64}$/)
+    const ida = await fetch(base + lk.link, { redirect: 'manual' })
+    assert.match(ida.headers.get('location'), /^\/quiz\/\?acesso=[0-9a-f]{64}$/)
+    const viu = await (await fetch(base + '/api/quiz/result?acesso=' + lk.link.slice(3))).json()
+    assert.ok(viu.result || viu.public || viu.status, 'o link abre o resultado')
+    assert.equal((await pedir('POST', '/api/admin/leads/nao-existe/link', {}, c)).status, 404)
+
     const csv = await pedir('GET', '/api/admin/leads.csv?busca=' + encodeURIComponent(email), undefined, c)
     const texto = await csv.text()
     assert.match(csv.headers.get('content-type'), /text\/csv/)

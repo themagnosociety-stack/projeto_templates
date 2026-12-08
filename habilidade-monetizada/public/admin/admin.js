@@ -441,13 +441,24 @@
       var linhas = [
         ['👤 Conta no Mapa', f.conta ? 'sim' + (f.conta.nome ? ' · ' + f.conta.nome : '') + (f.conta.tem_senha ? ' · já criou a senha' : ' · ainda não criou a senha') : 'não'],
         ['🔑 Acesso ao Mapa', ativo ? 'ativo até ' + data(f.acesso_ate) : 'sem acesso'],
-        ['🧩 Quiz gratuito', f.quiz.length ? f.quiz.map(function (q) { return q.empate ? 'empate técnico (' + data(q.em) + ')' : (PERFIS[q.principal] || q.principal) + ' + ' + (PERFIS[q.secundario] || q.secundario) + ' (' + data(q.em) + ')' }).join('; ') : 'não fez com este e-mail'],
+        ['🧩 Quiz gratuito', f.quiz.length ? '' : 'não fez com este e-mail'],
         ['🗺️ Diagnóstico do Mapa', f.diagnosticos.length ? f.diagnosticos.map(function (d) { return d.status === 'done' ? 'feito em ' + data(d.terminou) : 'começou em ' + data(d.comecou) + ' (pela metade)' }).join('; ') : 'ainda não fez'],
         ['⏳ Lista de espera', f.na_lista_de_espera ? 'entrou em ' + data(f.na_lista_de_espera) : 'não está'],
       ]
       alvo.appendChild(el('section', 'cartao-adm', [
         el('h2', { text: f.email }),
-        el('div', 'tabela-caixa', [el('table', {}, [el('tbody', {}, linhas.map(function (l) { return el('tr', {}, [el('th', { text: l[0] }), el('td', { text: l[1] })]) }))])]),
+        el('div', 'tabela-caixa', [el('table', {}, [el('tbody', {}, linhas.map(function (l) {
+          var td = el('td', { text: l[1] })
+          if (l[0] === '🧩 Quiz gratuito' && f.quiz.length) {
+            td = el('td', {}, f.quiz.map(function (q) {
+              return el('div', 'quiz-ficha', [
+                el('span', { text: (q.empate ? '🤝 empate técnico' : perfilNome(q.principal) + ' + ' + perfilNome(q.secundario)) + ' · ' + data(q.em) }),
+                botaoAbrirResultado(q.id),
+              ])
+            }))
+          }
+          return el('tr', {}, [el('th', { text: l[0] }), td])
+        }))])]),
         acoes, confirmar,
       ]))
       if (f.compras.length) {
@@ -934,12 +945,24 @@
     ])
   }
 
+  /** Abre numa guia nova o resultado como a pessoa vê (link gerado na hora, vale 7 dias). */
+  function botaoAbrirResultado(id) {
+    return botao('btn vazado btn-mini-adm', '🔗 Abrir o resultado como a pessoa vê', function (ev) {
+      var b = ev.currentTarget, guia = window.open('', '_blank')
+      b.disabled = true
+      api('POST', '/api/admin/leads/' + encodeURIComponent(id) + '/link', {}).then(function (r) {
+        b.disabled = false
+        if (guia) guia.location = r.link; else location.href = r.link
+      }).catch(function (err) { b.disabled = false; if (guia) guia.close(); alert(err.message) })
+    })
+  }
+
   function verRespostas(x) {
     var d = el('dialog', { class: 'editor-adm', 'aria-label': 'Respostas do quiz' })
     var dentro = el('div', 'editor-form', [
       el('div', 'editor-topo', [el('h2', { text: 'Respostas de ' + (x.nome || 'quem não se identificou') }), botao('fechar-adm', '✕', function () { d.close() }, { 'aria-label': 'Fechar' })]),
       el('p', { class: 'nota', text: dataHora(x.em) + (x.email ? ' · ' + x.email : '') + (x.origem ? ' · veio de ' + x.origem : '') }),
-      resultadoLead(x),
+      el('div', 'acoes-pessoa', [resultadoLead(x), x.email ? botaoAbrirResultado(x.id) : null]),
       el('p', { class: 'carregando', text: 'Carregando as respostas…' }),
     ])
     d.appendChild(dentro)

@@ -350,3 +350,5 @@ a.btn { text-decoration: none; }
 .adm-doca .c5 svg { width: 20px; height: 20px; }
 @media (max-width: 1100px) { .adm-atalhos a { font-size: 0; gap: 0; padding: 8px; } .adm-atalhos a span { display: none; } }
 @media (max-width: 720px) { .adm-topo { grid-template-columns: auto 1fr; } .adm-atalhos { display: none; } }
+
+.quiz-ficha { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 6px; }

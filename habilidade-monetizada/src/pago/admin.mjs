@@ -10,6 +10,7 @@
  */
 
 import { Router } from 'express'
+import crypto from 'node:crypto'
 
 import { novoId, origemPermitida } from './seguranca.mjs'
 import { normalizarEmail, emailValido } from './conta.mjs'
@@ -260,6 +261,37 @@ export function criarAdmin(db, conta) {
     }
   })
 
+  /**
+   * Link para abrir o resultado de um quiz exatamente como a pessoa vê (o
+   * mesmo link do e-mail, /r/…). Vale 7 dias e não é enviado para ninguém.
+   * Funciona também para os quizzes da conta de administração (de teste).
+   */
+  r.post('/leads/:id/link', async (req, res, next) => {
+    try {
+      const [x] = await q(
+        'SELECT s.id, s.lead_id, r.id AS rid FROM quiz_sessions s JOIN quiz_results r ON r.session_id = s.id WHERE s.id = ?',
+        String(req.params.id),
+      )
+      if (!x) return res.status(404).json({ error: 'Quiz não encontrado.', code: 'NAO_ENCONTRADO' })
+      if (!x.lead_id) return res.status(400).json({ error: 'Este quiz foi feito sem nome e e-mail, então não tem link de resultado.', code: 'SEM_LEAD' })
+      const bruto = crypto.randomBytes(32).toString('hex')
+      await db.accessToken.create({
+        data: {
+          leadId: x.lead_id,
+          purpose: 'view_results',
+          tokenHash: crypto.createHash('sha256').update(bruto).digest('hex'),
+          status: 'active',
+          expiresAt: new Date(Date.now() + 7 * DIA),
+          quizSessionId: x.id,
+          quizResultId: x.rid,
+        },
+      })
+      res.json({ link: `/r/${bruto}` })
+    } catch (err) {
+      next(err)
+    }
+  })
+
   /** Histórico do que foi feito na área administrativa (edições, exclusões), mais recente primeiro. */
   r.get('/historico', async (req, res, next) => {
     try {
@@ -377,7 +409,7 @@ export function criarAdmin(db, conta) {
       email,
     )
     const quiz = await q(
-      `SELECT r.dominant_profile AS a, r.secondary_profile AS b, r.technical_tie AS empate, r.calculated_at AS em
+      `SELECT s.id, r.dominant_profile AS a, r.secondary_profile AS b, r.technical_tie AS empate, r.calculated_at AS em
          FROM quiz_results r JOIN quiz_sessions s ON s.id = r.session_id JOIN leads l ON l.id = s.lead_id
         WHERE l.email = ? ORDER BY r.calculated_at DESC LIMIT 5`,
       email,
@@ -401,7 +433,7 @@ export function criarAdmin(db, conta) {
         acesso_ate: c.access_until,
         ativa: c.status === 'approved' && c.access_until && new Date(c.access_until) > agora,
       })),
-      quiz: quiz.map((x) => ({ principal: x.a, secundario: x.b, empate: Boolean(x.empate), em: x.em })),
+      quiz: quiz.map((x) => ({ id: x.id, principal: x.a, secundario: x.b, empate: Boolean(x.empate), em: x.em })),
       na_lista_de_espera: espera.length ? espera[0].created_at : null,
       diagnosticos: diagnosticos.map((d) => ({ status: d.status, comecou: d.created_at, terminou: d.completed_at })),
     }
