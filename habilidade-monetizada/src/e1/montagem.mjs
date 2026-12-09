@@ -236,7 +236,12 @@ export function montarSnapshotE1(conteudo, resultVersion, alvo, ids) {
   const direcao = conteudo.direcoes.get(alvo.combinationId)
   const destaque = (id) => {
     const r = conteudo.rendas.get(id)
-    if (v4) return { title: r.title, delivery: r.delivery, badges: r.badges || [] }
+    if (v4) {
+      // A partir da V6, produto digital leva o aviso de venda direta (sem página de vendas nem anúncio).
+      const h = { title: r.title, delivery: r.delivery, badges: r.badges || [] }
+      if (r.public_condition) h.condition = r.public_condition
+      return h
+    }
     return {
       title: r.title,
       delivery: r.delivery,

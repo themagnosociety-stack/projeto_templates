@@ -109,3 +109,26 @@ test('V5 (padrão): igual à V4, mas produto digital nunca aparece no gratuito',
   }
   assert.equal(vistas.size, 81)
 })
+
+test('V6 (padrão): produto digital no gratuito, sempre com o aviso de venda direta', () => {
+  const C6 = carregarConteudoE1('HM_CONTENT_E1_V6')
+  const gratis = [...C6.rendas.values()].filter((r) => r.free_eligible)
+  assert.equal(gratis.length, 94)
+  const produtos = gratis.filter((r) => r.digital_product)
+  assert.equal(produtos.length, 13)
+  assert.ok(produtos.every((r) => /pessoas que você conhece/.test(r.public_condition) && /anúncio/.test(r.public_condition)))
+  assert.ok(gratis.filter((r) => !r.digital_product).every((r) => !r.public_condition))
+  let viuProduto = false
+  for (const alvo of ALVOS) {
+    const ids = selecionarE1(C6, alvo, 'v6')
+    const snap = montarSnapshotE1(C6, 'HM_FREE_E1_V6', alvo, ids)
+    for (const [i, id] of ids.opportunity_ids.entries()) {
+      const h = snap.public.income.highlights[i]
+      if (C6.rendas.get(id).digital_product) {
+        viuProduto = true
+        assert.match(h.condition, /Não precisa de página de vendas nem de anúncio/)
+      } else assert.equal(h.condition, undefined)
+    }
+  }
+  assert.ok(viuProduto)
+})
