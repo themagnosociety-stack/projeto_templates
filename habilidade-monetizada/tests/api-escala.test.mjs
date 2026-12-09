@@ -80,7 +80,7 @@ test('percurso completo: notas por perfil, principal e secundário, resultado V4
   assert.equal(r.income.highlights.length, 4)
 
   const sessao = await db.quizSession.findFirst({ where: { quizVersion: 'HM_QUIZ_V3_SCALE' }, orderBy: { startedAt: 'desc' }, include: { result: true } })
-  assert.equal(sessao.result.resultVersion, 'HM_FREE_E1_V4')
+  assert.equal(sessao.result.resultVersion, 'HM_FREE_E1_V5')
   assert.equal(sessao.result.profileScores.CMD, 5)
   assert.equal(sessao.result.profileScores.SOL, 1)
 })

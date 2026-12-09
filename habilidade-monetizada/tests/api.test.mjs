@@ -610,11 +610,11 @@ test('E1 V4 (padrão): 2+2+2 habilidades, 4 rendas com selos e o Mapa da Renda E
     assert.ok(!out.includes(proibido), `não pode aparecer no resultado: ${proibido}`)
   }
   const row = await resultadoDe(token)
-  assert.equal(row.resultVersion, 'HM_FREE_E1_V4')
-  assert.equal(row.contentVersion, 'HM_CONTENT_E1_V4')
+  assert.equal(row.resultVersion, 'HM_FREE_E1_V5')
+  assert.equal(row.contentVersion, 'HM_CONTENT_E1_V5')
   assert.equal(row.selectionVersion, 'HM_SELECTION_E1_V4')
   const snap = JSON.parse(row.resultSnapshot)
-  const C4 = carregarConteudoE1('HM_CONTENT_E1_V4')
+  const C4 = carregarConteudoE1('HM_CONTENT_E1_V5')
   const rs = snap.ids.opportunity_ids.map((id) => C4.rendas.get(id))
   assert.ok(rs.some((x) => x.profiles.includes('PIO')), 'pelo menos 1 do secundário')
   // Reabrir devolve as mesmas 4.

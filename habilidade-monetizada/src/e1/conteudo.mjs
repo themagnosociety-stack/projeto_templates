@@ -29,13 +29,15 @@ export const VERSOES_E1 = {
   HM_FREE_E1_V3: 'HM_CONTENT_E1_V3',
   // Lista única de rendas, 4 rendas por regra e habilidades 2+2+2 (Lotes 2 a 5, 09/12/2026).
   HM_FREE_E1_V4: 'HM_CONTENT_E1_V4',
+  // Igual à V4, com os produtos digitais só no pago (aparecem depois da entrevista, na trilha do conhecimento).
+  HM_FREE_E1_V5: 'HM_CONTENT_E1_V5',
 }
 
 /**
  * Versão usada quando a variável RESULT_VERSION não está definida.
- * Para voltar ao resultado anterior sem publicar código: RESULT_VERSION=HM_FREE_E1_V3.
+ * Para voltar a um resultado anterior sem publicar código: RESULT_VERSION=HM_FREE_E1_V4 (ou V3).
  */
-export const RESULTADO_PADRAO = 'HM_FREE_E1_V4'
+export const RESULTADO_PADRAO = 'HM_FREE_E1_V5'
 
 /**
  * Qual versão do resultado as sessões novas recebem.

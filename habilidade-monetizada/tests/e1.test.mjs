@@ -183,6 +183,8 @@ test('RESULT_VERSION: padrão é o E1, legado é aceito, valor desconhecido é r
   const antes = process.env.RESULT_VERSION
   try {
     delete process.env.RESULT_VERSION
+    assert.equal(versaoDoResultado(), 'HM_FREE_E1_V5')
+    process.env.RESULT_VERSION = 'HM_FREE_E1_V4'
     assert.equal(versaoDoResultado(), 'HM_FREE_E1_V4')
     process.env.RESULT_VERSION = 'HM_FREE_E1_V3'
     assert.equal(versaoDoResultado(), 'HM_FREE_E1_V3')

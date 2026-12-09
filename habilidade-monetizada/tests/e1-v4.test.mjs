@@ -89,3 +89,23 @@ test('V4: snapshot leva nome, frase e selos; sem adicionais e com o nome novo do
   for (const s of [...snap.public.primarySkills, ...snap.public.combinedSkills]) assert.ok(s.phrase, s.name)
   assert.ok(snap.public.combinedSkills.every((s) => s.example))
 })
+
+test('V5 (padrão): igual à V4, mas produto digital nunca aparece no gratuito', () => {
+  const C5 = carregarConteudoE1('HM_CONTENT_E1_V5')
+  assert.equal(C5.rendas.size, 101)
+  const gratis = [...C5.rendas.values()].filter((r) => r.free_eligible)
+  assert.equal(gratis.length, 81)
+  assert.ok(gratis.every((r) => !r.digital_product))
+  const vistas = new Set()
+  for (const alvo of ALVOS) {
+    for (let i = 0; i < 100; i++) {
+      const rs = selecionarE1(C5, alvo, `p${i}`).opportunity_ids.map((id) => C5.rendas.get(id))
+      assert.ok(rs.every((r) => !r.digital_product), 'sem produto digital')
+      assert.equal(new Set(rs.map((r) => r.opportunity_family)).size, 4)
+      assert.ok(rs.some((r) => r.mobile))
+      assert.ok(rs.some((r) => r.profiles.includes(alvo.secondary)))
+      rs.forEach((r) => vistas.add(r.opportunity_id))
+    }
+  }
+  assert.equal(vistas.size, 81)
+})

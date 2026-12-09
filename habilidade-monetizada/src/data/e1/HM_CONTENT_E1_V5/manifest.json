@@ -1,0 +1,25 @@
+{
+ "content_version": "HM_CONTENT_E1_V5",
+ "selection_version": "HM_SELECTION_E1_V4",
+ "result_version": "HM_FREE_E1_V5",
+ "quiz_version": "HM_QUIZ_V2_21_PILOT",
+ "approved_at": "2026-12-09",
+ "approved_in": [
+  "Lote 2",
+  "Lote 2B",
+  "Lote 3A",
+  "Lote 3B",
+  "Lote 4",
+  "Lote 5",
+  "Correção 09/12: produto digital só no pago, depois da entrevista"
+ ],
+ "files": {
+  "profiles.json": "512c4a8061e9ec88fb1209e901afdaab6daf250d4ec8b4945121a685a4b4bf5c",
+  "directional_interpretations.json": "2d0ba9cc13df169c99c92589f00b56087bd755785576e894499fb89d8030d8e5",
+  "profile_skills.json": "34671067382131c2936880b3eb607a3ae729f51d83ea33f3dc14fd90fa9253bf",
+  "combined_skills.json": "dff729cecf0eb16eaeabefdab57257ba81e0fcea52c69452ae5dc337ae018926",
+  "opportunities.json": "baf256a8ea3480c44491c34c644cbcb38690f1f8075e7da77403ff4755ee09be",
+  "pair_curations.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "import_corrections.json": "52f9ae6ec66209a969dd9025571ab02c2f82246956981b621f55f638ea8e7104"
+ }
+}
