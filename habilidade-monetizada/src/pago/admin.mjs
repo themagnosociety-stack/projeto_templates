@@ -104,6 +104,23 @@ export function criarAdmin(db, conta) {
         desde,
         EMAIL_ADMIN,
       )
+      // Acompanhamento do quiz de escala (Lote 1), desde que entrou no ar: perfis e empates.
+      const NOVO = 'HM_QUIZ_V3_SCALE'
+      const [nv] = await q(
+        `SELECT COUNT(*) AS terminaram, SUM(CASE WHEN r.technical_tie = 1 THEN 1 ELSE 0 END) AS empates
+           FROM quiz_results r JOIN quiz_sessions s ON s.id = r.session_id
+          WHERE s.quiz_version = ? AND ${FORA}`,
+        NOVO,
+        EMAIL_ADMIN,
+      )
+      const perfisNovo = await q(
+        `SELECT r.dominant_profile AS perfil, COUNT(*) AS n
+           FROM quiz_results r JOIN quiz_sessions s ON s.id = r.session_id
+          WHERE s.quiz_version = ? AND r.technical_tie = 0 AND ${FORA}
+          GROUP BY r.dominant_profile ORDER BY n DESC`,
+        NOVO,
+        EMAIL_ADMIN,
+      )
       // Um dia sem quiz aparece como zero, para o gráfico não pular dias.
       const mapa = new Map(porDia.map((d) => [new Date(d.dia).toISOString().slice(0, 10), d]))
       const serie = []
@@ -118,6 +135,7 @@ export function criarAdmin(db, conta) {
         por_dia: serie,
         perfis: perfis.map((p) => ({ perfil: p.perfil, n: n(p.n) })),
         combinacoes: combinacoes.map((c) => ({ principal: c.a, secundario: c.b, n: n(c.n) })),
+        quiz_novo: { terminaram: n(nv?.terminaram), empates: n(nv?.empates), revisar_com: 30, perfis: perfisNovo.map((p) => ({ perfil: p.perfil, n: n(p.n) })) },
       })
     } catch (err) {
       next(err)
@@ -634,13 +652,13 @@ export function criarAdmin(db, conta) {
     try {
       const pergs = await q(
         "SELECT question_id, position, question_text FROM quiz_questions WHERE quiz_version = ? AND status = 'active' ORDER BY position",
-        process.env.QUIZ_VERSION || 'HM_QUIZ_V2_21_PILOT',
+        process.env.QUIZ_VERSION || 'HM_QUIZ_V3_SCALE',
       )
       const ops = await q(
         `SELECT o.option_id, o.option_key, o.option_text, o.profile_code, qq.question_id
            FROM quiz_options o JOIN quiz_questions qq ON qq.id = o.question_ref_id
           WHERE qq.quiz_version = ? AND o.status = 'active' ORDER BY qq.position, o.position`,
-        process.env.QUIZ_VERSION || 'HM_QUIZ_V2_21_PILOT',
+        process.env.QUIZ_VERSION || 'HM_QUIZ_V3_SCALE',
       )
       const quiz = pergs.map((p) => ({
         id: p.question_id,

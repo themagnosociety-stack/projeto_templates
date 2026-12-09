@@ -1,0 +1,109 @@
+/**
+ * Quiz de escala pela API, contra o banco real (Lote 1, 09/12/2026):
+ * 35 frases, respostas de 1 a 5, resultado E1 V4.
+ */
+import { test, before, after } from 'node:test'
+import assert from 'node:assert/strict'
+
+process.env.NODE_ENV = 'test'
+delete process.env.QUIZ_VERSION // o padrão é o quiz de escala
+const { app, db } = await import('../src/server.mjs')
+const { prepararBanco } = await import('../src/setup.mjs')
+
+let server
+let base
+
+before(async () => {
+  await prepararBanco(db, () => {})
+  server = app.listen(0)
+  await new Promise((r) => server.once('listening', r))
+  base = `http://127.0.0.1:${server.address().port}`
+})
+
+after(async () => {
+  server.close()
+  await db.$disconnect()
+})
+
+const post = (path, body) =>
+  fetch(base + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+const get = (path) => fetch(base + path)
+
+/** Responde todas as frases; `valor(perfil)` diz quanto marcar em cada perfil. */
+async function responder(email, valor) {
+  const s = await (await post('/api/quiz/session', { firstName: 'Teste', email })).json()
+  const qs = await (await get('/api/quiz/questions')).json()
+  const perfilDe = Object.fromEntries(
+    (await db.quizQuestion.findMany({ where: { quizVersion: qs.quiz_version }, include: { options: true } })).map((q) => [
+      q.questionId,
+      q.options[0].profileCode,
+    ]),
+  )
+  for (const q of qs.questions) {
+    const v = String(valor(perfilDe[q.question_id], q))
+    const o = q.options.find((x) => x.key === v)
+    const r = await post('/api/quiz/answer', { session_token: s.session_token, question_id: q.question_id, selected_option_id: o.option_id })
+    assert.equal(r.status, 200)
+  }
+  return { token: s.session_token, sessao: s, qs }
+}
+
+test('o quiz padrão é o de escala: 35 frases com 5 respostas, sem perfil na tela', async () => {
+  const qs = await (await get('/api/quiz/questions')).json()
+  assert.equal(qs.quiz_version, 'HM_QUIZ_V3_SCALE')
+  assert.equal(qs.total, 35)
+  for (const q of qs.questions) {
+    assert.deepEqual(q.options.map((o) => o.text), [
+      'Faz muito sentido pra mim',
+      'Faz sentido pra mim em partes',
+      'Mais ou menos',
+      'Faz pouquíssimo sentido pra mim',
+      'Não tem nada a ver comigo',
+    ])
+  }
+  const out = JSON.stringify(qs)
+  for (const proibido of ['profile', 'evidence', 'EST', 'CMD', 'divisora']) assert.ok(!out.includes(proibido), proibido)
+  const s = await (await post('/api/quiz/session', {})).json()
+  assert.equal(s.total_questions, 35)
+})
+
+test('percurso completo: notas por perfil, principal e secundário, resultado V4 com 4 rendas', async () => {
+  const nota = { CMD: 5, PIO: 4, EST: 3, CRI: 3, REA: 2, COM: 2, SOL: 1 }
+  const { token } = await responder(`escala-${Date.now()}@ex.com`, (p) => nota[p])
+  const f = await post('/api/quiz/finalize', { session_token: token })
+  assert.equal(f.status, 200)
+  const r = await (await get(`/api/quiz/result?token=${token}`)).json()
+  assert.equal(r.status, 'ok')
+  assert.equal(r.primary.name, 'Comandante')
+  assert.equal(r.secondary.name, 'Pioneiro')
+  assert.equal(r.primarySkills.length, 2)
+  assert.equal(r.income.highlights.length, 4)
+
+  const sessao = await db.quizSession.findFirst({ where: { quizVersion: 'HM_QUIZ_V3_SCALE' }, orderBy: { startedAt: 'desc' }, include: { result: true } })
+  assert.equal(sessao.result.resultVersion, 'HM_FREE_E1_V4')
+  assert.equal(sessao.result.profileScores.CMD, 5)
+  assert.equal(sessao.result.profileScores.SOL, 1)
+})
+
+test('respostas quase todas iguais: não sai resultado e o quiz pede para responder de novo', async () => {
+  const { token } = await responder(`iguais-${Date.now()}@ex.com`, () => 4)
+  const f = await post('/api/quiz/finalize', { session_token: token })
+  assert.equal(f.status, 422)
+  assert.equal((await f.json()).code, 'RESPOSTAS_IGUAIS')
+  // Respondendo de novo com variação, sai o resultado.
+  const qs = await (await get('/api/quiz/questions')).json()
+  for (const [i, q] of qs.questions.entries()) {
+    const o = q.options.find((x) => x.key === String((i % 5) + 1))
+    await post('/api/quiz/answer', { session_token: token, question_id: q.question_id, selected_option_id: o.option_id })
+  }
+  const g = await post('/api/quiz/finalize', { session_token: token })
+  assert.equal(g.status, 200)
+})
+
+test('não finaliza com frases em aberto', async () => {
+  const s = await (await post('/api/quiz/session', {})).json()
+  const f = await post('/api/quiz/finalize', { session_token: s.session_token })
+  assert.equal(f.status, 400)
+  const corpo = await f.json()
+  assert.equal(corpo.total, 35)
+})

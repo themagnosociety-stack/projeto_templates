@@ -686,8 +686,9 @@ test('área administrativa: perguntas do quiz e da calibragem editáveis', async
   const c = cookieDe(await pedir('POST', '/api/conta/entrar', { email: EMAIL_ADMIN, senha: 'senha da admin de teste' }))
   try {
     const d = await (await pedir('GET', '/api/admin/conteudo/perguntas', undefined, c)).json()
-    assert.equal(d.quiz.length, 21)
-    assert.ok(d.quiz.every((p) => p.opcoes.length === 4 && p.opcoes.every((o) => o.perfil)))
+    // Quiz de escala (padrão): 35 frases, cada uma com as 5 respostas da escala.
+    assert.equal(d.quiz.length, 35)
+    assert.ok(d.quiz.every((p) => p.opcoes.length === 5 && p.opcoes.every((o) => o.perfil)))
     assert.equal(d.diagnostico.length, 11)
     assert.equal(d.diagnostico.find((p) => p.id === 'facil').mesmas_opcoes_de, 'pedem')
 

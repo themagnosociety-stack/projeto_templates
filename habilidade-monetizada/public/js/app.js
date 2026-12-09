@@ -46,7 +46,11 @@
   function api(caminho, opcoes) {
     return fetch(caminho, opcoes).then(function (r) {
       return r.json().then(function (corpo) {
-        if (!r.ok) throw new Error(corpo.error || 'Erro inesperado.')
+        if (!r.ok) {
+          var erro = new Error(corpo.error || 'Erro inesperado.')
+          erro.code = corpo.code
+          throw erro
+        }
         return corpo
       })
     })
@@ -142,48 +146,79 @@
 
   // -------------------------------------------------------------------- quiz
 
+  /** Quiz de escala (Lote 1): as alternativas são os valores 1 a 5. */
+  function ehEscala(q) {
+    return q.options.length === 5 && q.options.every(function (o) { return /^[1-5]$/.test(o.key) })
+  }
+
+  var INSTRUCAO = 'Responda como você é hoje, não como gostaria de ser. Não existe resposta certa.'
+
   function renderizarPergunta() {
     var q = estado.perguntas[estado.indice]
     var total = estado.perguntas.length
     var numero = estado.indice + 1
+    var escala = ehEscala(q)
 
+    // No quiz de escala a pessoa não vê quantas faltam: só a barra vai enchendo.
+    $('contador').classList.toggle('oculto', escala)
+    $('pct').classList.toggle('oculto', escala)
     texto($('contador'), 'Pergunta ' + numero + ' de ' + total)
     $('pct').textContent = Math.round((numero / total) * 100) + '%'
     $('barra').style.width = (numero / total) * 100 + '%'
     texto($('texto-pergunta'), q.text)
+    texto($('dica'), escala ? 'Quanto essa frase tem a ver com você?' : 'Escolha a que mais parece com você')
+    var instrucao = $('instrucao')
+    if (escala && estado.indice === 0) {
+      texto(instrucao, estado.aviso || INSTRUCAO)
+      instrucao.classList.remove('oculto')
+    } else {
+      instrucao.classList.add('oculto')
+    }
 
     var caixa = $('opcoes')
     caixa.innerHTML = ''
+    caixa.classList.toggle('opcoes--escala', escala)
 
     q.options.forEach(function (opcao) {
       var botao = document.createElement('button')
       botao.type = 'button'
-      botao.className = 'opcao'
+      botao.className = escala ? 'opcao opcao--escala' : 'opcao'
       botao.setAttribute('aria-pressed', estado.respostas[q.question_id] === opcao.option_id)
 
-      var letra = document.createElement('span')
-      letra.className = 'opcao__letra'
-      letra.textContent = opcao.key
+      if (!escala) {
+        var letra = document.createElement('span')
+        letra.className = 'opcao__letra'
+        letra.textContent = opcao.key
+        botao.appendChild(letra)
+      }
 
       var frase = document.createElement('span')
       frase.textContent = opcao.text
-
-      botao.appendChild(letra)
       botao.appendChild(frase)
       botao.addEventListener('click', function () {
-        selecionar(q.question_id, opcao.option_id)
+        selecionar(q.question_id, opcao.option_id, escala)
       })
       caixa.appendChild(botao)
     })
 
+    var ultima = numero === total
     $('btn-voltar').disabled = estado.indice === 0
     $('btn-avancar').disabled = !estado.respostas[q.question_id]
-    $('btn-avancar').textContent = numero === total ? 'Ver meu resultado' : 'Avançar'
+    $('btn-avancar').textContent = ultima ? 'Ver meu resultado' : 'Avançar'
+    // Na escala a próxima frase aparece sozinha; o botão só aparece no fim.
+    $('btn-avancar').classList.toggle('oculto', escala && !ultima)
   }
 
-  function selecionar(questionId, optionId) {
+  function selecionar(questionId, optionId, escala) {
     estado.respostas[questionId] = optionId
     renderizarPergunta()
+    if (escala && estado.indice < estado.perguntas.length - 1) {
+      var indice = estado.indice
+      setTimeout(function () {
+        if (estado.indice === indice) avancar()
+      }, 280)
+      return
+    }
 
     // Grava no servidor em segundo plano. Se falhar, a resposta continua na
     // tela e será reenviada quando a pessoa avançar.
@@ -203,7 +238,9 @@
     }
   })
 
-  $('btn-avancar').addEventListener('click', function () {
+  $('btn-avancar').addEventListener('click', avancar)
+
+  function avancar() {
     var q = estado.perguntas[estado.indice]
     var escolha = estado.respostas[q.question_id]
     if (!escolha) return
@@ -227,7 +264,7 @@
       .catch(function (e) {
         falhar(e.message)
       })
-  })
+  }
 
   // -------------------------------------------------------------- resultado
 
@@ -252,6 +289,15 @@
         renderizarResultado(resultado)
       })
       .catch(function (e) {
+        if (e.code === 'RESPOSTAS_IGUAIS') {
+          // Quase tudo com a mesma resposta: volta ao começo e pede para olhar cada frase.
+          estado.respostas = {}
+          estado.indice = 0
+          estado.aviso = 'Suas respostas ficaram quase todas iguais. Responda de novo, com calma, olhando cada frase. ' + INSTRUCAO
+          mostrarTela('tela-quiz')
+          renderizarPergunta()
+          return
+        }
         falhar(e.message)
       })
   }
@@ -330,6 +376,8 @@
     texto($('e1-comb-titulo'), r.combination.title)
     paragrafos($('e1-comb-resumo'), r.combination.summary)
 
+    // 9 nos resultados antigos (3+3+3), 6 nos novos (2+2+2).
+    texto($('e1-hab-titulo'), 'Suas ' + (r.primarySkills.length + r.secondarySkills.length + r.combinedSkills.length) + ' habilidades')
     habilidades($('e1-hab-principal'), r.primarySkills)
     habilidades($('e1-hab-secundario'), r.secondarySkills)
     habilidades($('e1-hab-combinacao'), r.combinedSkills)

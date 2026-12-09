@@ -231,3 +231,8 @@ button { font: inherit; color: inherit; }
 /* Confirmação de computador na compra (Lote 3B) */
 .campo--check { display: flex; gap: 10px; align-items: flex-start; }
 .campo--check input { width: 20px; height: 20px; flex: none; margin: 2px 0 0; }
+
+/* Quiz de escala (Lote 1): 5 botões em coluna, texto inteiro, sem letra */
+.opcoes--escala { gap: 8px; }
+.opcao--escala { justify-content: center; text-align: center; font-weight: 600; padding: 14px; }
+.q-instrucao { margin: 0 0 4px; font-size: 14px; line-height: 1.45; color: #3b4170; background: var(--osso); border-radius: 12px; padding: 10px 12px; }

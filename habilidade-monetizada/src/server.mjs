@@ -35,6 +35,7 @@ import {
   carregarConteudoE1,
 } from './e1/conteudo.mjs'
 import { selecionarE1, montarSnapshotE1, snapshotEmpate } from './e1/montagem.mjs'
+import { QUIZ_ESCALA, ehEscala, calcularEscala } from './domain/escala.mjs'
 import { protegerResultado, protegerResultadosAntigos } from './e1/snapshot-legado.mjs'
 import { criarConta } from './pago/conta.mjs'
 import { criarCobranca, vendasAbertas, pendenciasDeVenda } from './pago/mercadopago.mjs'
@@ -44,7 +45,18 @@ import { criarAdmin } from './pago/admin.mjs'
 import { carregarEdicoes, vigiarEdicoes, textosDe } from './edicoes.mjs'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
-const QUIZ_VERSION = process.env.QUIZ_VERSION || 'HM_QUIZ_V2_21_PILOT'
+// Quiz de escala (Lote 1) é o padrão. Para voltar ao quiz de 21 perguntas sem
+// publicar código: QUIZ_VERSION=HM_QUIZ_V2_21_PILOT no painel.
+const QUIZ_VERSION = process.env.QUIZ_VERSION || QUIZ_ESCALA
+
+/** Quantas perguntas ativas a versão tem (21 no quiz antigo, 35 no de escala). */
+const totais = new Map()
+async function totalDe(quizVersion) {
+  if (!totais.has(quizVersion)) {
+    totais.set(quizVersion, await db.quizQuestion.count({ where: { quizVersion, status: 'active' } }))
+  }
+  return totais.get(quizVersion)
+}
 const PORT = Number(process.env.PORT || 3000)
 
 /**
@@ -267,7 +279,7 @@ app.post('/api/quiz/session', async (req, res) => {
     },
   })
 
-  res.json({ session_token: token, total_questions: 21, started_at: session.startedAt })
+  res.json({ session_token: token, total_questions: await totalDe(QUIZ_VERSION), started_at: session.startedAt })
 })
 
 // ---------------------------------------------------------------------------
@@ -362,10 +374,10 @@ app.post('/api/quiz/answer', async (req, res) => {
   const answerCount = await db.quizAnswer.count({ where: { sessionId: session.id } })
   await db.quizSession.update({
     where: { id: session.id },
-    data: { answerCount, status: answerCount >= 21 ? 'in_progress' : 'in_progress' },
+    data: { answerCount, status: 'in_progress' },
   })
 
-  res.json({ saved: true, answered: answerCount, total: 21 })
+  res.json({ saved: true, answered: answerCount, total: await totalDe(session.quizVersion) })
 })
 
 /** Retomar de onde parou (§44). */
@@ -381,7 +393,7 @@ app.get('/api/quiz/progress', async (req, res) => {
   res.json({
     status: session.status,
     answered: answers.length,
-    total: 21,
+    total: await totalDe(session.quizVersion),
     answers: Object.fromEntries(answers.map((a) => [a.questionId, a.selectedOptionId])),
   })
 })
@@ -404,39 +416,61 @@ app.post('/api/quiz/finalize', async (req, res, next) => {
       orderBy: { questionId: 'asc' },
     })
 
-    if (answers.length < 21) {
+    const totalPerguntas = await totalDe(session.quizVersion)
+    if (answers.length < totalPerguntas) {
       // §18 — não deixa finalizar com perguntas em aberto.
       return res.status(400).json({
-        error: 'Responda todas as 21 perguntas antes de finalizar.',
+        error: 'Responda todas as frases antes de finalizar.',
         answered: answers.length,
-        total: 21,
+        total: totalPerguntas,
       })
     }
 
-    assertResultIntegrity(answers, session.quizVersion, 21)
+    assertResultIntegrity(answers, session.quizVersion, totalPerguntas)
 
-    const scores = calculateProfileScores(answers)
-    const total = Object.values(scores).reduce((a, b) => a + b, 0)
-    if (total !== 21) throw new IntegrityError(`soma das pontuações é ${total}, esperado 21`)
-
-    const evidenceCounts = countEvidenceTags(answers)
-
-    // Perfis disponíveis por pergunta: base do confronto direto (§23).
-    const allOptions = await db.quizOption.findMany({
-      where: { quizVersion: session.quizVersion, status: 'active' },
-      include: { questionRef: { select: { questionId: true } } },
-    })
-    const profilesByQuestion = {}
-    for (const o of allOptions) {
-      const q = o.questionRef.questionId
-      ;(profilesByQuestion[q] ??= []).push(o.profileCode)
+    // --- quiz de escala (Lote 1): média por perfil e desempate próprio ---
+    const escala = ehEscala(session.quizVersion) ? calcularEscala(answers) : null
+    if (escala?.todasIguais) {
+      // Quase tudo com a mesma resposta: não sai resultado, a pessoa responde de novo.
+      return res.status(422).json({
+        error: 'Parece que as respostas ficaram todas iguais. Responda de novo, olhando cada frase.',
+        code: 'RESPOSTAS_IGUAIS',
+      })
     }
 
-    const rank = resolveProfileRanking(scores, answers, profilesByQuestion)
+    let scores, evidenceCounts, rank
+    if (escala) {
+      // Notas de 1 a 5 por perfil e o detalhe do desempate (média, divisora, nº de 5, nº de 1 e 2).
+      scores = escala.scores
+      evidenceCounts = { escala: escala.detalhes }
+      rank = escala.rank
+    } else {
+      scores = calculateProfileScores(answers)
+      const total = Object.values(scores).reduce((a, b) => a + b, 0)
+      if (total !== 21) throw new IntegrityError(`soma das pontuações é ${total}, esperado 21`)
+
+      evidenceCounts = countEvidenceTags(answers)
+
+      // Perfis disponíveis por pergunta: base do confronto direto (§23).
+      const allOptions = await db.quizOption.findMany({
+        where: { quizVersion: session.quizVersion, status: 'active' },
+        include: { questionRef: { select: { questionId: true } } },
+      })
+      const profilesByQuestion = {}
+      for (const o of allOptions) {
+        const q = o.questionRef.questionId
+        ;(profilesByQuestion[q] ??= []).push(o.profileCode)
+      }
+
+      rank = resolveProfileRanking(scores, answers, profilesByQuestion)
+    }
 
     // Versão do resultado que esta sessão recebe. Decidida antes de gravar,
     // e gravada junto: a reabertura nunca depende da configuração atual.
-    const resultVersion = versaoDoResultado()
+    // O resultado antigo (legado) depende das evidências do quiz de 21: com o
+    // quiz de escala, usa sempre o resultado E1.
+    const pedida = versaoDoResultado()
+    const resultVersion = escala && pedida === RESULTADO_LEGADO ? RESULTADO_PADRAO : pedida
     const conteudoE1 =
       resultVersion === RESULTADO_LEGADO ? null : carregarConteudoE1(VERSOES_E1[resultVersion])
 

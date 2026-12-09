@@ -52,6 +52,41 @@ export function impressaoDigital() {
 }
 
 /** Quantos registros cada coleção de conteúdo deve ter. */
+/** Versão do quiz que vem dos documentos oficiais (seed). */
+const QUIZ_OFICIAL = 'HM_QUIZ_V2_21_PILOT'
+
+/**
+ * Quiz de escala (HM_QUIZ_V3_SCALE, Lote 1 aprovado em 09/12/2026): 35 frases,
+ * cada uma com 5 alternativas cujo option_key é o valor (1 a 5). Upsert por
+ * ID: rodar de novo não duplica nem mexe nas outras versões.
+ */
+export async function garantirQuizEscala(db, log = console.log) {
+  const dados = JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), 'data', 'quiz', 'HM_QUIZ_V3_SCALE.json'), 'utf8'))
+  const v = dados.quiz_version
+  const ids = new Set(dados.options.map((o) => o.option_id))
+  const ja = await db.quizOption.findMany({ where: { quizVersion: v, status: 'active' }, select: { optionId: true } })
+  if (ja.length === ids.size && ja.every((o) => ids.has(o.optionId))) return
+  for (const q of dados.questions) {
+    const data = { questionId: q.question_id, quizVersion: v, position: q.position, questionText: q.question_text, status: q.status }
+    await db.quizQuestion.upsert({ where: { question_version: { questionId: q.question_id, quizVersion: v } }, create: data, update: data })
+  }
+  const indice = Object.fromEntries(
+    (await db.quizQuestion.findMany({ where: { quizVersion: v } })).map((q) => [q.questionId, q.id]),
+  )
+  for (const o of dados.options) {
+    const data = {
+      optionId: o.option_id, quizVersion: v, questionRefId: indice[o.question_id], optionKey: o.option_key,
+      optionText: o.option_text, position: o.position, profileCode: o.profile_code, evidenceTag: o.evidence_tag, status: o.status,
+    }
+    await db.quizOption.upsert({ where: { option_version: { optionId: o.option_id, quizVersion: v } }, create: data, update: data })
+  }
+  // O que não está mais no arquivo fica inativo (nunca apagado: respostas antigas apontam para ele).
+  const qids = dados.questions.map((q) => q.question_id)
+  await db.quizQuestion.updateMany({ where: { quizVersion: v, questionId: { notIn: qids } }, data: { status: 'inactive' } })
+  await db.quizOption.updateMany({ where: { quizVersion: v, optionId: { notIn: [...ids] } }, data: { status: 'inactive' } })
+  log(`quiz ${v}: ${dados.questions.length} frases carregadas.`)
+}
+
 const ESPERADO = {
   profiles: 7,
   quizQuestion: 21,
@@ -304,8 +339,9 @@ export async function carregarConteudo(db, log = console.log) {
 async function conteudoCompleto(db) {
   const [p, q, o, pa, i, ps, cs, st, ap] = await Promise.all([
     db.profile.count(),
-    db.quizQuestion.count(),
-    db.quizOption.count(),
+    // Só a versão dos documentos oficiais: o quiz de escala (V3) é carregado à parte.
+    db.quizQuestion.count({ where: { quizVersion: QUIZ_OFICIAL } }),
+    db.quizOption.count({ where: { quizVersion: QUIZ_OFICIAL } }),
     db.profilePair.count(),
     db.directionalInterpretation.count(),
     db.profileSkill.count(),
@@ -372,6 +408,8 @@ export async function prepararBanco(db, log = console.log) {
   await garantirEstruturaE1(db, log)
   // E as tabelas do produto pago (também só acréscimos).
   await garantirEstruturaPago(db, log)
+  // E o quiz de escala (Lote 1): só acrescenta a versão nova, a atual fica como está.
+  await garantirQuizEscala(db, log)
   return estado
 }
 

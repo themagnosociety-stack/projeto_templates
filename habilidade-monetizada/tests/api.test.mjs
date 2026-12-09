@@ -12,6 +12,9 @@ import { createServer } from 'node:http'
 import { randomBytes, createHash } from 'node:crypto'
 
 process.env.NODE_ENV = 'test'
+// Esta suíte cobre o quiz de 21 perguntas, que segue como volta rápida (QUIZ_VERSION).
+// O quiz de escala, que é o padrão, tem a própria suíte: tests/api-escala.test.mjs.
+process.env.QUIZ_VERSION ??= 'HM_QUIZ_V2_21_PILOT'
 const { app, db } = await import('../src/server.mjs')
 const { prepararBanco } = await import('../src/setup.mjs')
 

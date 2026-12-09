@@ -170,6 +170,24 @@
   function esconderDica() { if (dica) dica.hidden = true }
 
   var relogioQuiz = null
+  /** Quiz de frases (Lote 1): perfis principais e empates desde que entrou no ar, até a revisão. */
+  function acompanhamentoNovo(nv) {
+    if (!nv) return null
+    var falta = Math.max(0, nv.revisar_com - nv.terminaram)
+    var maxN = Math.max(1, nv.perfis.reduce(function (m, x) { return Math.max(m, x.n) }, 0))
+    var total = nv.perfis.reduce(function (t, x) { return t + x.n }, 0)
+    var barras = el('div', 'hbarras', nv.perfis.length ? nv.perfis.map(function (x) {
+      var pct = total ? Math.round((100 * x.n) / total) : 0
+      return el('div', 'hbarra', [el('span', { text: perfilNome(x.perfil) }), el('div', 'trilho-h', [el('div', { class: 'cheio-h', style: 'width:' + (100 * x.n) / maxN + '%' })]), el('b', { text: x.n + ' (' + pct + '%)' })])
+    }) : [el('p', { class: 'vazio', text: 'Ninguém terminou o quiz novo ainda. 🌱' })])
+    return el('section', 'cartao-adm', [
+      el('h2', { text: 'Quiz novo (frases): acompanhamento 🔎' }),
+      el('p', { class: 'nota', text: plural(nv.terminaram, 'pessoa terminou', 'pessoas terminaram') + ' · ' + plural(nv.empates, 'empate técnico', 'empates técnicos') + ' · ' +
+        (falta ? 'faltam ' + falta + ' para a revisão das frases' : 'já dá para revisar as frases (meta: ' + nv.revisar_com + ')') }),
+      barras,
+    ])
+  }
+
   function telaQuiz(silencioso) {
     clearTimeout(relogioQuiz)
     relogioQuiz = setTimeout(function () {
@@ -265,6 +283,7 @@
           el('section', 'cartao-adm', [el('h2', { text: 'Dia da semana campeão 📅' }), colunas]),
         ]),
         el('section', 'cartao-adm', [el('h2', { text: 'Combinações mais comuns 🧪' }), comb]),
+        acompanhamentoNovo(d.quiz_novo),
       ])
     }).catch(erro)
   }

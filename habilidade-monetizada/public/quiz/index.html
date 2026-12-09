@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Quiz gratuito · Habilidade Monetizada</title>
-<meta name="description" content="Descubra o padrão que já existe em você e como ele pode gerar valor. Quiz gratuito, 21 perguntas.">
+<meta name="description" content="Descubra o padrão que já existe em você e como ele pode gerar valor. Quiz gratuito, leva poucos minutos.">
 <meta name="theme-color" content="#f2f1ea">
 <!-- O código do link do e-mail viaja na barra de endereço. Sem isto, o
      navegador o mandaria no cabeçalho Referer para todo domínio externo que
@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500&display=swap">
-<link rel="stylesheet" href="/css/styles.css?v=20261209a">
+<link rel="stylesheet" href="/css/styles.css?v=20261209b">
 </head>
 <body>
 
@@ -54,8 +54,8 @@
           </p>
           <button class="btn btn--principal" id="btn-comecar">Fazer o quiz gratuito</button>
           <div class="hero__selos">
-            <span>21 perguntas</span>
-            <span>cerca de 7 minutos</span>
+            <span>frases curtas</span>
+            <span>leva poucos minutos</span>
             <span>sem criar senha</span>
             <span>resultado na hora</span>
           </div>
@@ -71,7 +71,7 @@
           <div class="passo">
             <div class="passo__n">1</div>
             <h3>Você responde</h3>
-            <p>21 situações do dia a dia. Não existe resposta certa — só a que mais parece com você.</p>
+            <p>Frases curtas sobre o seu jeito de pensar e fazer as coisas. Para cada uma, você diz o quanto ela tem a ver com você. Não existe resposta certa.</p>
           </div>
           <div class="passo">
             <div class="passo__n">2</div>
@@ -81,7 +81,7 @@
           <div class="passo">
             <div class="passo__n">3</div>
             <h3>Você recebe</h3>
-            <p id="inicio-recebe">Seus dois perfis, 9 habilidades possíveis e até 12 formas de renda extra relacionadas ao seu resultado.</p>
+            <p id="inicio-recebe">Seus dois perfis, 6 habilidades possíveis e 4 formas de renda extra relacionadas ao seu resultado.</p>
           </div>
         </div>
       </div>
@@ -147,9 +147,10 @@
             <span class="progresso__pct" id="pct">5%</span>
           </div>
           <div class="q-corpo">
+            <p class="q-instrucao oculto" id="instrucao" role="status"></p>
             <span class="mono" id="contador">Pergunta 1 de 21</span>
             <h2 class="pergunta" id="texto-pergunta"></h2>
-            <span class="mono">Escolha a que mais parece com você</span>
+            <span class="mono" id="dica">Escolha a que mais parece com você</span>
             <div class="opcoes" id="opcoes"></div>
           </div>
           <div class="q-pe">
@@ -195,7 +196,7 @@
       </article>
 
       <section class="res-bloco">
-        <h2>Suas 9 habilidades</h2>
+        <h2 id="e1-hab-titulo">Suas 6 habilidades</h2>
         <div class="res-colunas">
           <div class="coluna"><span class="etiqueta t-p1">Do perfil principal</span><div class="habilidades" id="e1-hab-principal"></div></div>
           <div class="coluna"><span class="etiqueta t-p2">Do perfil secundário</span><div class="habilidades" id="e1-hab-secundario"></div></div>
@@ -385,6 +386,6 @@
   </div>
 </footer>
 
-<script src="/js/app.js?v=20261209a"></script>
+<script src="/js/app.js?v=20261209b"></script>
 </body>
 </html>
