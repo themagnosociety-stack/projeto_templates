@@ -15,7 +15,7 @@
     "db:studio": "prisma studio",
     "db:generate": "prisma generate",
     "db:validate": "prisma validate",
-    "test": "node --test tests/domain.test.mjs tests/e1.test.mjs tests/pago.test.mjs",
+    "test": "node --test tests/domain.test.mjs tests/e1.test.mjs tests/e1-v4.test.mjs tests/pago.test.mjs",
     "start": "node src/server.mjs",
     "dev": "node --watch src/server.mjs",
     "test:api": "node --test tests/api.test.mjs tests/pago-api.test.mjs",

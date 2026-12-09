@@ -58,6 +58,18 @@ async function playQuiz(token, questions, first, second) {
  * Roda o trecho com o resultado antigo ligado (rollback leve) e devolve a
  * configuração como estava, mesmo se o trecho falhar.
  */
+/** Roda com o resultado E1 V3 (caminho de volta da V4, por RESULT_VERSION). */
+async function comV3(fn) {
+  const antes = process.env.RESULT_VERSION
+  process.env.RESULT_VERSION = 'HM_FREE_E1_V3'
+  try {
+    return await fn()
+  } finally {
+    if (antes === undefined) delete process.env.RESULT_VERSION
+    else process.env.RESULT_VERSION = antes
+  }
+}
+
 async function comResultadoAntigo(fn) {
   const antes = process.env.RESULT_VERSION
   process.env.RESULT_VERSION = 'HM_FREE_LEGACY_V1'
@@ -526,8 +538,8 @@ async function comoATelaAntigaMostrava(result, firstName) {
   })
 }
 
-test('E1: percurso completo entrega 2 perfis, 3+3+3 habilidades, 12 rendas e o Mapa', async () => {
-  const token = await quizCompleto(`e1-${Date.now()}@ex.com`, 'EST', 'CRI')
+test('E1 V3 (rollback): percurso completo entrega 2 perfis, 3+3+3 habilidades, 12 rendas e o Mapa', async () => {
+  const token = await comV3(() => quizCompleto(`e1-${Date.now()}@ex.com`, 'EST', 'CRI'))
   const r = await (await get(`/api/quiz/result?token=${token}`)).json()
 
   assert.equal(r.status, 'ok')
@@ -545,6 +557,7 @@ test('E1: percurso completo entrega 2 perfis, 3+3+3 habilidades, 12 rendas e o M
   assert.equal(r.income.highlights.length, 4)
   assert.equal(r.income.additional.length, 8)
   assert.equal(r.map.botao, 'Quero conhecer o Mapa')
+  assert.equal(r.map.titulo, 'Mapa da Renda Extra')
   // Nada do resultado antigo aparece no novo.
   for (const antigo of ['strengths', 'applications', 'skills', 'characteristics', 'modifier']) {
     assert.ok(!(antigo in r) && !(antigo in r.combination), `não deveria ter ${antigo}`)
@@ -567,13 +580,43 @@ test('E1: percurso completo entrega 2 perfis, 3+3+3 habilidades, 12 rendas e o M
   assert.equal(snap.ids.primary_skill_ids.length, 3)
 })
 
-test('E1: Comandante + Pioneiro mostra as 10 rendas aprovadas', async () => {
-  const token = await quizCompleto(`cmdpio-${Date.now()}@ex.com`, 'CMD', 'PIO')
+test('E1 V3 (rollback): Comandante + Pioneiro mostra as 10 rendas aprovadas', async () => {
+  const token = await comV3(() => quizCompleto(`cmdpio-${Date.now()}@ex.com`, 'CMD', 'PIO'))
   const r = await (await get(`/api/quiz/result?token=${token}`)).json()
   assert.equal(r.primary.name, 'Comandante')
   assert.equal(r.secondary.name, 'Pioneiro')
   assert.equal(r.income.title, '10 formas de começar uma renda extra')
   assert.equal(r.income.highlights.length + r.income.additional.length, 10)
+})
+
+test('E1 V4 (padrão): 2+2+2 habilidades, 4 rendas com selos e o Mapa da Renda Extra', async () => {
+  const token = await quizCompleto(`e1v4-${Date.now()}@ex.com`, 'CMD', 'PIO')
+  const r = await (await get(`/api/quiz/result?token=${token}`)).json()
+  assert.equal(r.status, 'ok')
+  assert.equal(r.primary.name, 'Comandante')
+  assert.equal(r.primarySkills.length, 2)
+  assert.equal(r.secondarySkills.length, 2)
+  assert.equal(r.combinedSkills.length, 2)
+  assert.equal(r.income.title, '4 formas de começar uma renda extra')
+  assert.equal(r.income.highlights.length, 4)
+  assert.equal(r.income.additional.length, 0)
+  assert.ok(r.income.highlights.every((h) => h.title && h.delivery && Array.isArray(h.badges)))
+  assert.equal(r.map.titulo, 'Mapa da Renda Extra')
+  const out = JSON.stringify(r)
+  for (const proibido of ['profileScores', 'evidence', 'PAIR_', 'CS_', 'RE0', 'RE1', 'NV', 'VA0', 'PG0', 'HM_']) {
+    assert.ok(!out.includes(proibido), `não pode aparecer no resultado: ${proibido}`)
+  }
+  const row = await resultadoDe(token)
+  assert.equal(row.resultVersion, 'HM_FREE_E1_V4')
+  assert.equal(row.contentVersion, 'HM_CONTENT_E1_V4')
+  assert.equal(row.selectionVersion, 'HM_SELECTION_E1_V4')
+  const snap = JSON.parse(row.resultSnapshot)
+  const C4 = carregarConteudoE1('HM_CONTENT_E1_V4')
+  const rs = snap.ids.opportunity_ids.map((id) => C4.rendas.get(id))
+  assert.ok(rs.some((x) => x.profiles.includes('PIO')), 'pelo menos 1 do secundário')
+  // Reabrir devolve as mesmas 4.
+  const de_novo = await (await get(`/api/quiz/result?token=${token}`)).json()
+  assert.deepEqual(de_novo.income, r.income)
 })
 
 test('E1: reabrir pela aba ou pelo link do e-mail devolve exatamente a mesma entrega', async () => {

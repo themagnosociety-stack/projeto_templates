@@ -13,7 +13,7 @@ const esc = (s) =>
 const TEXTOS = {
   criar: {
     assunto: 'Seu Mapa está liberado: crie sua senha',
-    chamada: 'Seu pagamento foi confirmado e o acesso ao Mapa de Habilidades Monetizáveis está liberado por 12 meses.',
+    chamada: 'Seu pagamento foi confirmado e o acesso ao Mapa da Renda Extra está liberado por 12 meses.',
     passo: 'Para entrar, crie sua senha pelo botão abaixo. O link vale por 7 dias e só pode ser usado uma vez.',
     botao: 'Criar minha senha',
   },
@@ -25,7 +25,7 @@ const TEXTOS = {
   },
   liberado: {
     assunto: 'Seu acesso ao Mapa foi renovado',
-    chamada: 'Seu pagamento foi confirmado e o acesso ao Mapa de Habilidades Monetizáveis está liberado por 12 meses.',
+    chamada: 'Seu pagamento foi confirmado e o acesso ao Mapa da Renda Extra está liberado por 12 meses.',
     passo: 'Entre com o mesmo e-mail e a senha que você já criou.',
     botao: 'Entrar no meu caderno',
   },

@@ -480,7 +480,8 @@ app.post('/api/quiz/finalize', async (req, res, next) => {
     // --- resultado novo (E1): seleção fixa e snapshot gravados juntos ---
     if (conteudoE1) {
       const alvo = { dominant, secondary, pairId, combinationId }
-      const ids = selecionarE1(conteudoE1, alvo)
+      // A semente é o ID da sessão: o empate entre rendas varia de pessoa para pessoa.
+      const ids = selecionarE1(conteudoE1, alvo, session.sessionId)
       const snap = montarSnapshotE1(conteudoE1, resultVersion, alvo, ids)
 
       const registrado = await db.quizResult.create({

@@ -135,7 +135,7 @@ test('preço configurável e assinatura do aviso', () => {
 test('com as vendas fechadas (padrão), a lista de espera continua e a compra é recusada', async () => {
   const oferta = await (await pedir('GET', '/api/mapa/oferta')).json()
   assert.deepEqual(oferta, { vendas: false })
-  const r = await pedir('POST', '/api/mapa/checkout', { email: EMAIL })
+  const r = await pedir('POST', '/api/mapa/checkout', { email: EMAIL , computador: true })
   assert.equal(r.status, 403)
   assert.equal((await r.json()).code, 'VENDAS_FECHADAS')
   const health = await (await pedir('GET', '/api/health')).json()
@@ -149,7 +149,7 @@ test('compra: cria a preferência com o preço da variável', async () => {
   const oferta = await (await pedir('GET', '/api/mapa/oferta')).json()
   assert.deepEqual(oferta, { vendas: true, preco: 'R$ 47,00', meses: 12 })
 
-  const r = await pedir('POST', '/api/mapa/checkout', { email: EMAIL.toUpperCase(), firstName: 'Ana' })
+  const r = await pedir('POST', '/api/mapa/checkout', { email: EMAIL.toUpperCase(), firstName: 'Ana' , computador: true })
   assert.equal(r.status, 200)
   assert.match((await r.json()).url, /^https:\/\/mp\.test\/pagar\//)
   const p = mp.preferencias.at(-1)
@@ -163,7 +163,7 @@ test('compra: cria a preferência com o preço da variável', async () => {
   assert.equal(p.idempotencia, ref)
   assert.equal((await (await pedir('GET', `/api/mapa/compra/${ref}`)).json()).status, 'created')
 
-  const outraOrigem = await pedir('POST', '/api/mapa/checkout', { email: EMAIL }, null, { Origin: 'https://golpe.test' })
+  const outraOrigem = await pedir('POST', '/api/mapa/checkout', { email: EMAIL , computador: true }, null, { Origin: 'https://golpe.test' })
   assert.equal(outraOrigem.status, 403)
 })
 
@@ -179,7 +179,7 @@ test('aviso sem assinatura válida não libera nada', async () => {
 })
 
 test('pagamento com valor diferente fica para revisão, sem liberar', async () => {
-  const r0 = await pedir('POST', '/api/mapa/checkout', { email: `outro.${sufixo}@exemplo.test` })
+  const r0 = await pedir('POST', '/api/mapa/checkout', { email: `outro.${sufixo}@exemplo.test`, computador: true })
   assert.equal(r0.status, 200)
   const refOutro = mp.preferencias.at(-1).body.external_reference
   const id = '7100' + Date.now().toString().slice(-6)
@@ -217,7 +217,7 @@ test('aviso assinado e pagamento aprovado liberam 12 meses e mandam o link de cr
   assert.equal((await repetido.json()).resultado, 'ja_aplicado')
   assert.equal(emails.length, antes + 1)
 
-  const deNovo = await (await pedir('POST', '/api/mapa/checkout', { email: EMAIL })).json()
+  const deNovo = await (await pedir('POST', '/api/mapa/checkout', { email: EMAIL , computador: true })).json()
   assert.equal(deNovo.ja_tem_acesso, true)
 })
 
@@ -392,7 +392,7 @@ test('esqueci a senha: mesma resposta sempre; link de trocar só para quem tem a
 
 test('outra pessoa não abre o Mapa de ninguém', async () => {
   const email2 = `segunda.${sufixo}@exemplo.test`
-  await pedir('POST', '/api/mapa/checkout', { email: email2 })
+  await pedir('POST', '/api/mapa/checkout', { email: email2 , computador: true })
   const ref2 = mp.preferencias.at(-1).body.external_reference
   const id2 = '8200' + Date.now().toString().slice(-6)
   mp.pagamentos.set(id2, { id: Number(id2), status: 'approved', external_reference: ref2, transaction_amount: 47, currency_id: 'BRL' })
@@ -532,12 +532,13 @@ test('área administrativa: perfis, habilidades e rendas editáveis; rendas excl
     const perfis = await (await pedir('GET', '/api/admin/conteudo/perfis', undefined, c)).json()
     assert.equal(perfis.perfis.length, 7)
     assert.equal(perfis.habilidades.length, 97)
-    assert.equal(perfis.habilidades.filter((h) => h.no_quiz).length, 21)
+    // V4: 2 habilidades por perfil no quiz e a lista única de 101 rendas (sem curadoria por par).
+    assert.equal(perfis.habilidades.filter((h) => h.no_quiz).length, 14)
 
     const e1 = await (await pedir('GET', '/api/admin/conteudo/rendas?escopo=e1', undefined, c)).json()
-    assert.equal(e1.rendas.length, 48)
+    assert.equal(e1.rendas.length, 101)
     const re009 = e1.rendas.find((x) => x.id === 'RE009')
-    assert.ok(re009.uso.pares >= 1 && re009.uso.destaque >= 1)
+    assert.equal(re009.uso.pares, 0)
     const pago = await (await pedir('GET', '/api/admin/conteudo/rendas?escopo=pago', undefined, c)).json()
     assert.equal(pago.rendas.length, 84)
 

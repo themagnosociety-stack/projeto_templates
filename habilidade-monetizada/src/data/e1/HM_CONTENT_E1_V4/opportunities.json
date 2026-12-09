@@ -1,0 +1,1903 @@
+[
+ {
+  "opportunity_id": "RE004",
+  "title": "Planilhas simples sob encomenda",
+  "delivery": "Montar planilhas simples para quem precisa controlar gastos, pedidos ou estoque.",
+  "typical_request": "Preciso controlar encomendas, pagamentos e entregas.",
+  "public_condition": "",
+  "opportunity_family": "planilhas",
+  "profiles": [
+   "EST"
+  ],
+  "mobile": false,
+  "digital_product": false,
+  "badges": [
+   "computador"
+  ],
+  "marking": "livre",
+  "free_eligible": true,
+  "status": "active"
+ },
+ {
+  "opportunity_id": "RE006",
+  "title": "Planilha financeira pronta para vender",
+  "delivery": "Criar uma planilha de controle financeiro e vender o mesmo arquivo para muitas pessoas.",
+  "typical_request": "Quero uma planilha para acompanhar os gastos da reforma.",
+  "public_condition": "",
+  "opportunity_family": "planilhas",
+  "profiles": [
+   "EST"
+  ],
+  "mobile": false,
+  "digital_product": true,
+  "badges": [
+   "computador",
+   "produto_digital"
+  ],
+  "marking": "livre",
+  "free_eligible": true,
+  "status": "active"
+ },
+ {
+  "opportunity_id": "RE009",
+  "title": "Roteiro de viagem personalizado",
+  "delivery": "Planejar dia a dia a viagem de alguém, de acordo com o gosto e o orçamento.",
+  "typical_request": "Vou passar 7 dias em Buenos Aires; quero um roteiro organizado para aproveitar bem cada região.",
+  "public_condition": "",
+  "opportunity_family": "pesquisa_organização",
+  "profiles": [
+   "EST",
+   "PIO"
+  ],
+  "mobile": false,
+  "digital_product": false,
+  "badges": [
+   "computador"
+  ],
+  "marking": "livre",
+  "free_eligible": true,
+  "status": "active"
+ },
+ {
+  "opportunity_id": "RE012",
+  "title": "Revisão de textos",
+  "delivery": "Corrigir o português e deixar mais claros os textos de estudantes e profissionais.",
+  "typical_request": "Terminei meu artigo e quero revisar o português antes da entrega.",
+  "public_condition": "",
+  "opportunity_family": "documentos",
+  "profiles": [
+   "COM"
+  ],
+  "mobile": false,
+  "digital_product": false,
+  "badges": [
+   "computador"
+  ],
+  "marking": "livre",
+  "free_eligible": true,
+  "status": "active"
+ },
+ {
+  "opportunity_id": "RE021",
+  "title": "Criação e reformatação de apresentações",
+  "delivery": "Transformar o conteúdo de alguém em slides bonitos e fáceis de entender.",
+  "typical_request": "Já tenho o conteúdo do TCC, quero slides organizados e bonitos.",
+  "public_condition": "",
+  "opportunity_family": "design_documentos",
+  "profiles": [
+   "CRI",
+   "EST"
+  ],
+  "mobile": false,
+  "digital_product": false,
+  "badges": [
+   "computador"
+  ],
+  "marking": "aptidao",
+  "free_eligible": true,
+  "status": "active"
+ },
+ {
+  "opportunity_id": "RE024",
+  "title": "Convites digitais de aniversário",
+  "delivery": "Criar convites de aniversário personalizados para enviar pelo WhatsApp.",
+  "typical_request": "Quero um convite digital para a festa de 5 anos da minha filha.",
+  "public_condition": "",
+  "opportunity_family": "festas_design",
+  "profiles": [
+   "CRI"
+  ],
+  "mobile": true,
+  "digital_product": false,
+  "badges": [],
+  "marking": "livre",
+  "free_eligible": true,
+  "status": "active"
+ },
+ {
+  "opportunity_id": "RE025",
+  "title": "Logo básico para pequenos negócios",
+  "delivery": "Criar um logo simples para quem está começando um negócio.",
+  "typical_request": "Estou vendendo bolos e quero um logo simples para divulgação.",
+  "public_condition": "",
+  "opportunity_family": "design_identidade",
+  "profiles": [
+   "CRI"
+  ],
+  "mobile": true,
+  "digital_product": false,
+  "badges": [],
+  "marking": "livre",
+  "free_eligible": true,
+  "status": "active"
+ },
+ {
+  "opportunity_id": "RE028",
+  "title": "Tratamento de fotos de produtos",
+  "delivery": "Deixar as fotos de produtos mais bonitas, com luz, cor e fundo ajustados.",
+  "typical_request": "Tenho fotos de 20 produtos; quero padronizá-las para a loja.",
+  "public_condition": "",
+  "opportunity_family": "video_imagem",
+  "profiles": [
+   "CRI",
+   "REA"
+  ],
+  "mobile": true,
+  "digital_product": false,
+  "badges": [],
+  "marking": "livre",
+  "free_eligible": true,
+  "status": "active"
+ },
+ {
+  "opportunity_id": "RE029",
+  "title": "Capas para vídeos do YouTube",
+  "delivery": "Criar as imagens de capa que fazem as pessoas clicarem nos vídeos de um canal.",
+  "typical_request": "Gravei um vídeo; preciso de uma capa clara e atraente.",
+  "public_condition": "",
+  "opportunity_family": "video_imagem",
+  "profiles": [
+   "CRI"
+  ],
+  "mobile": true,
+  "digital_product": false,
+  "badges": [],
+  "marking": "livre",
+  "free_eligible": true,
+  "status": "active"
+ },
+ {
+  "opportunity_id": "RE030",
+  "title": "Refazer currículo",
+  "delivery": "Reorganizar o currículo de alguém para ficar claro e chamar a atenção de quem contrata.",
+  "typical_request": "Meu currículo está desatualizado; quero começar a mandar para vagas.",
+  "public_condition": "",
+  "opportunity_family": "documentos",
+  "profiles": [
+   "COM",
+   "EST"
+  ],
+  "mobile": true,
+  "digital_product": false,
+  "badges": [],
+  "marking": "livre",
+  "free_eligible": true,
+  "status": "active"
+ },
+ {
+  "opportunity_id": "RE031",
+  "title": "Cardápios digitais",
+  "delivery": "Montar cardápios bonitos para lanchonetes, docerias e restaurantes enviarem aos clientes.",
+  "typical_request": "Tenho produtos e preços; preciso de um cardápio fácil de mandar aos clientes.",
+  "public_condition": "",
+  "opportunity_family": "design_documentos",
+  "profiles": [
+   "CRI",
+   "EST"
+  ],
+  "mobile": true,
+  "digital_product": false,
+  "badges": [],
+  "marking": "livre",
+  "free_eligible": true,
+  "status": "active"
+ },
+ {
+  "opportunity_id": "RE032",
+  "title": "Edição de vídeos curtos",
+  "delivery": "Editar vídeos curtos para Reels e TikTok com cortes, textos e música.",
+  "typical_request": "Gravei três vídeos no celular; quero que fiquem prontos para postar.",
+  "public_condition": "",
+  "opportunity_family": "video_imagem",
+  "profiles": [
+   "CRI"
+  ],
+  "mobile": true,
+  "digital_product": false,
+  "badges": [],
+  "marking": "livre",
+  "free_eligible": true,
+  "status": "active"
+ },
+ {
+  "opportunity_id": "RE039",
+  "title": "Suporte de tecnologia por videochamada",
+  "delivery": "Ajudar quem tem dificuldade com celular, aplicativos e contas, por chamada de vídeo.",
+  "typical_request": "Não consigo configurar um aplicativo; dá para me orientar por chamada?",
+  "public_condition": "",
+  "opportunity_family": "tecnologia_suporte",
+  "profiles": [
+   "SOL",
+   "COM"
+  ],
+  "mobile": true,
+  "digital_product": false,
+  "badges": [],
+  "marking": "livre",
+  "free_eligible": true,
+  "status": "active"
+ },
+ {
+  "opportunity_id": "RE056",
+  "title": "Configuração do WhatsApp Business",
+  "delivery": "Configurar o WhatsApp Business de um negócio com perfil, catálogo e mensagens.",
+  "typical_request": "Quero deixar o WhatsApp Business do negócio organizado.",
+  "public_condition": "",
+  "opportunity_family": "presenca_digital",
+  "profiles": [
+   "EST",
+   "SOL"
+  ],
+  "mobile": true,
+  "digital_product": false,
+  "badges": [],
+  "marking": "livre",
+  "free_eligible": true,
+  "status": "active"
+ },
+ {
+  "opportunity_id": "RE062",
+  "title": "Aulas particulares",
+  "delivery": "Dar aulas online de um assunto que você domina, como uma matéria da escola.",
+  "typical_request": "Preciso de uma aula para aprender fórmulas básicas no Excel.",
+  "public_condition": "",
+  "opportunity_family": "ensino",
+  "profiles": [
+   "COM"
+  ],
+  "mobile": true,
+  "digital_product": false,
+  "badges": [],
+  "marking": "aptidao",
+  "free_eligible": true,
+  "status": "active"
+ },
+ {
+  "opportunity_id": "RE067",
+  "title": "Vídeos de demonstração para marcas (UGC)",
+  "delivery": "Gravar vídeos mostrando produtos de marcas, como uma cliente real que usa e recomenda.",
+  "typical_request": "Precisamos de três vídeos mostrando como usar o produto.",
+  "public_condition": "",
+  "opportunity_family": "video_imagem",
+  "profiles": [
+   "COM",
+   "PIO"
+  ],
+  "mobile": true,
+  "digital_product": false,
+  "badges": [],
+  "marking": "livre",
+  "free_eligible": true,
+  "status": "active"
+ },
+ {
+  "opportunity_id": "RE069",
+  "title": "Cadastro de produtos no Mercado Livre e na Shopee",
+  "delivery": "Cadastrar produtos de lojas com fotos, títulos e descrições que ajudam a vender.",
+  "typical_request": "Tenho 60 produtos para cadastrar na plataforma.",
+  "public_condition": "",
+  "opportunity_family": "operacao_digital",
+  "profiles": [
+   "REA",
+   "EST"
+  ],
+  "mobile": false,
+  "digital_product": false,
+  "badges": [
+   "computador"
+  ],
+  "marking": "livre",
+  "free_eligible": true,
+  "status": "active"
+ },
+ {
+  "opportunity_id": "RE077",
+  "title": "Perfil da empresa no Google Maps",
+  "delivery": "Colocar um negócio no Google Maps com horário, fotos e contato certos.",
+  "typical_request": "Meu negócio não aparece direito no Google.",
+  "public_condition": "",
+  "opportunity_family": "presenca_digital",
+  "profiles": [
+   "EST"
+  ],
+  "mobile": false,
+  "digital_product": false,
+  "badges": [
+   "computador"
+  ],
+  "marking": "livre",
+  "free_eligible": true,
+  "status": "active"
+ },
+ {
+  "opportunity_id": "RE078",
+  "title": "Formatação de trabalhos nas normas ABNT",
+  "delivery": "Formatar trabalhos de faculdade nas regras exigidas pela instituição.",
+  "typical_request": "O TCC está pronto; preciso formatá-lo antes da entrega.",
+  "public_condition": "",
+  "opportunity_family": "documentos",
+  "profiles": [
+   "EST",
+   "REA"
+  ],
+  "mobile": false,
+  "digital_product": false,
+  "badges": [
+   "computador"
+  ],
+  "marking": "livre",
+  "free_eligible": true,
+  "status": "active"
+ },
+ {
+  "opportunity_id": "RE079",
+  "title": "Correção de redações para ENEM e vestibular",
+  "delivery": "Corrigir redações de estudantes e mostrar o que melhorar para a prova.",
+  "typical_request": "Quero receber a correção da minha redação com os pontos que preciso melhorar.",
+  "public_condition": "",
+  "opportunity_family": "ensino",
+  "profiles": [
+   "COM"
+  ],
+  "mobile": false,
+  "digital_product": false,
+  "badges": [
+   "computador"
+  ],
+  "marking": "aptidao",
+  "free_eligible": true,
+  "status": "active"
+ },
+ {
+  "opportunity_id": "RE082",
+  "title": "Digitalização de documentos e recordações",
+  "delivery": "Transformar fotos, cartas e documentos em papel em arquivos digitais organizados.",
+  "typical_request": "Tenho o caderno de receitas da minha avó; queria um arquivo organizado.",
+  "public_condition": "",
+  "opportunity_family": "memoria",
+  "profiles": [
+   "EST",
+   "REA"
+  ],
+  "mobile": true,
+  "digital_product": false,
+  "badges": [],
+  "marking": "livre",
+  "free_eligible": true,
+  "status": "active"
+ },
+ {
+  "opportunity_id": "RE083",
+  "title": "Tradução de textos",
+  "delivery": "Traduzir textos simples para quem precisa, em um idioma que você domina.",
+  "typical_request": "Preciso traduzir meu currículo para inglês.",
+  "public_condition": "",
+  "opportunity_family": "documentos",
+  "profiles": [
+   "COM"
+  ],
+  "mobile": false,
+  "digital_product": false,
+  "badges": [
+   "computador"
+  ],
+  "marking": "pre_requisito",
+  "free_eligible": false,
+  "status": "active"
+ },
+ {
+  "opportunity_id": "RE084",
+  "title": "Diagramação de e-books e apostilas",
+  "delivery": "Organizar textos prontos em e-books e apostilas bonitos e fáceis de ler.",
+  "typical_request": "Meu e-book está no Word; quero um PDF organizado e bonito.",
+  "public_condition": "",
+  "opportunity_family": "design_documentos",
+  "profiles": [
+   "CRI",
+   "EST"
+  ],
+  "mobile": false,
+  "digital_product": false,
+  "badges": [
+   "computador"
+  ],
+  "marking": "aptidao",
+  "free_eligible": true,
+  "status": "active"
+ },
+ {
+  "opportunity_id": "RE087",
+  "title": "Kit digital personalizado para festas",
+  "delivery": "Criar convite, etiquetas e toppers combinando para a festa de alguém.",
+  "typical_request": "Quero um kit completo com o mesmo tema do convite.",
+  "public_condition": "",
+  "opportunity_family": "festas_design",
+  "profiles": [
+   "CRI"
+  ],
+  "mobile": true,
+  "digital_product": false,
+  "badges": [],
+  "marking": "livre",
+  "free_eligible": true,
+  "status": "active"
+ },
+ {
+  "opportunity_id": "RE088",
+  "title": "Vídeo de aniversário, casamento ou viagem",
+  "delivery": "Montar um vídeo emocionante com fotos e gravações de um momento especial.",
+  "typical_request": "Tenho fotos e vídeos da viagem e queria montar uma lembrança de alguns minutos.",
+  "public_condition": "",
+  "opportunity_family": "memoria",
+  "profiles": [
+   "CRI"
+  ],
+  "mobile": true,
+  "digital_product": false,
+  "badges": [],
+  "marking": "livre",
+  "free_eligible": true,
+  "status": "active"
+ },
+ {
+  "opportunity_id": "RE089",
+  "title": "Restauração de fotos antigas",
+  "delivery": "Recuperar fotos antigas manchadas ou rasgadas para a família guardar.",
+  "typical_request": "Esta foto dos meus avós está manchada; dá para recuperá-la?",
+  "public_condition": "",
+  "opportunity_family": "memoria",
+  "profiles": [
+   "SOL",
+   "CRI"
+  ],
+  "mobile": true,
+  "digital_product": false,
+  "badges": [],
+  "marking": "livre",
+  "free_eligible": true,
+  "status": "active"
+ },
+ {
+  "opportunity_id": "RE090",
+  "title": "Álbum digital de fotos",
+  "delivery": "Organizar as fotos de alguém em um álbum digital pronto para ver ou imprimir.",
+  "typical_request": "Tenho fotos do primeiro ano do meu filho; queria transformá-las em um álbum.",
+  "public_condition": "",
+  "opportunity_family": "memoria",
+  "profiles": [
+   "CRI",
+   "EST"
+  ],
+  "mobile": true,
+  "digital_product": false,
+  "badges": [],
+  "marking": "livre",
+  "free_eligible": true,
+  "status": "active"
+ },
+ {
+  "opportunity_id": "RE092",
+  "title": "Kit de festa imprimível para vender",
+  "delivery": "Criar kits de festa por tema e vender o mesmo arquivo para muitas pessoas.",
+  "typical_request": "Quero um kit pronto de dinossauros para imprimir.",
+  "public_condition": "",
+  "opportunity_family": "festas_design",
+  "profiles": [
+   "CRI"
+  ],
+  "mobile": true,
+  "digital_product": true,
+  "badges": [
+   "produto_digital"
+  ],
+  "marking": "livre",
+  "free_eligible": true,
+  "status": "active"
+ },
+ {
+  "opportunity_id": "RE096",
+  "title": "Assistente virtual para pequenos negócios",
+  "delivery": "Cuidar de tarefas do dia a dia de um pequeno negócio, trabalhando de casa.",
+  "typical_request": "Preciso de alguém por 10 horas este mês para organizar minha agenda e cobrar os retornos dos fornecedores.",
+  "public_condition": "",
+  "opportunity_family": "assistencia_administrativa",
+  "profiles": [
+   "REA",
+   "CMD"
+  ],
+  "mobile": false,
+  "digital_product": false,
+  "badges": [
+   "computador"
+  ],
+  "marking": "livre",
+  "free_eligible": true,
+  "status": "active"
+ },
+ {
+  "opportunity_id": "RE098",
+  "title": "Otimização de anúncios em marketplaces",
+  "delivery": "Melhorar anúncios que já estão no Mercado Livre ou na Shopee para venderem mais.",
+  "typical_request": "Meus anúncios têm visita, mas quase não vendem. Você revisa os 20 principais?",
+  "public_condition": "",
+  "opportunity_family": "marketplace",
+  "profiles": [
+   "SOL",
+   "PIO"
+  ],
+  "mobile": false,
+  "digital_product": false,
+  "badges": [
+   "computador"
+  ],
+  "marking": "livre",
+  "free_eligible": true,
+  "status": "active"
+ },
+ {
+  "opportunity_id": "RE109",
+  "title": "Pesquisa de potenciais clientes para empresas",
+  "delivery": "Pesquisar e organizar em lista empresas que podem virar clientes de quem contrata.",
+  "typical_request": "Preciso de uma lista de 100 clínicas odontológicas de Curitiba com site e telefone comercial.",
+  "public_condition": "",
+  "opportunity_family": "pesquisa_organização",
+  "profiles": [
+   "EST",
+   "PIO"
+  ],
+  "mobile": false,
+  "digital_product": false,
+  "badges": [
+   "computador"
+  ],
+  "marking": "livre",
+  "free_eligible": true,
+  "status": "active"
+ },
+ {
+  "opportunity_id": "RE101",
+  "title": "Atendimento por WhatsApp para lojas online",
+  "delivery": "Responder os clientes de uma loja online pelo WhatsApp em horários combinados.",
+  "typical_request": "Preciso de alguém para responder o WhatsApp da loja das 9h às 13h.",
+  "public_condition": "",
+  "opportunity_family": "atendimento_vendas",
+  "profiles": [
+   "COM",
+   "REA"
+  ],
+  "mobile": true,
+  "digital_product": false,
+  "badges": [],
+  "marking": "livre",
+  "free_eligible": true,
+  "status": "active"
+ },
+ {
+  "opportunity_id": "RE071",
+  "title": "Site de uma página para profissionais",
+  "delivery": "Criar uma página simples na internet para um profissional mostrar seus serviços.",
+  "typical_request": "Quero um site simples para mandar para os meus clientes.",
+  "public_condition": "",
+  "opportunity_family": "presenca_digital",
+  "profiles": [
+   "CRI"
+  ],
+  "mobile": false,
+  "digital_product": false,
+  "badges": [
+   "computador"
+  ],
+  "marking": "livre",
+  "free_eligible": true,
+  "status": "active"
+ },
+ {
+  "opportunity_id": "RE057",
+  "title": "Automações simples sem programar",
+  "delivery": "Fazer tarefas repetitivas de um negócio acontecerem sozinhas, sem programar.",
+  "typical_request": "Toda inscrição eu copio à mão para a planilha. Tem como automatizar?",
+  "public_condition": "",
+  "opportunity_family": "tecnologia_suporte",
+  "profiles": [
+   "SOL",
+   "PIO"
+  ],
+  "mobile": false,
+  "digital_product": false,
+  "badges": [
+   "computador"
+  ],
+  "marking": "so_pago",
+  "free_eligible": false,
+  "status": "active"
+ },
+ {
+  "opportunity_id": "RE072",
+  "title": "Modelos de posts no Canva para vender",
+  "delivery": "Criar modelos de posts no Canva e vender para outras pessoas editarem.",
+  "typical_request": "Procuro modelos de posts prontos para a minha loja de roupas.",
+  "public_condition": "",
+  "opportunity_family": "produtos_digitais",
+  "profiles": [
+   "CRI"
+  ],
+  "mobile": true,
+  "digital_product": true,
+  "badges": [
+   "produto_digital"
+  ],
+  "marking": "livre",
+  "free_eligible": true,
+  "status": "active"
+ },
+ {
+  "opportunity_id": "RE065",
+  "title": "E-book sobre um assunto que você domina",
+  "delivery": "Escrever um e-book curto ensinando algo que você sabe fazer bem.",
+  "typical_request": "Procuro um guia de Gramado com os lugares que valem a pena.",
+  "public_condition": "",
+  "opportunity_family": "produtos_digitais",
+  "profiles": [
+   "COM"
+  ],
+  "mobile": false,
+  "digital_product": true,
+  "badges": [
+   "computador",
+   "produto_digital"
+  ],
+  "marking": "livre",
+  "free_eligible": true,
+  "status": "active"
+ },
+ {
+  "opportunity_id": "RE064",
+  "title": "Minicurso gravado sobre um assunto que você domina",
+  "delivery": "Gravar um curso curto ensinando algo prático que você sabe fazer.",
+  "typical_request": "Procuro um curso rápido de bolo no pote para começar a vender.",
+  "public_condition": "",
+  "opportunity_family": "produtos_digitais",
+  "profiles": [
+   "COM"
+  ],
+  "mobile": false,
+  "digital_product": true,
+  "badges": [
+   "computador",
+   "produto_digital"
+  ],
+  "marking": "livre",
+  "free_eligible": true,
+  "status": "active"
+ },
+ {
+  "opportunity_id": "RE086",
+  "title": "Achadinhos como afiliada",
+  "delivery": "Indicar produtos de lojas como Shopee e Amazon nas redes e ganhar comissão por venda.",
+  "typical_request": "Achei um organizador de gaveta por R$ 19 que resolveu minha cozinha — link na bio.",
+  "public_condition": "",
+  "opportunity_family": "vendas_online",
+  "profiles": [
+   "PIO"
+  ],
+  "mobile": true,
+  "digital_product": false,
+  "badges": [],
+  "marking": "livre",
+  "free_eligible": true,
+  "status": "active"
+ },
+ {
+  "opportunity_id": "PG001",
+  "title": "Gestão de redes sociais para pequenos negócios",
+  "delivery": "Criar e publicar todo mês os posts do Instagram de um pequeno negócio.",
+  "typical_request": "Não tenho tempo de postar. Preciso de alguém que cuide do meu Instagram.",
+  "public_condition": "",
+  "opportunity_family": "redes_sociais",
+  "profiles": [
+   "CRI"
+  ],
+  "mobile": true,
+  "digital_product": false,
+  "badges": [],
+  "marking": "livre",
+  "free_eligible": true,
+  "status": "active"
+ },
+ {
+  "opportunity_id": "PG002",
+  "title": "Secretária de agenda por WhatsApp para autônomos",
+  "delivery": "Marcar, confirmar e remarcar horários de um profissional pelo WhatsApp dele.",
+  "typical_request": "Perco cliente porque não consigo responder o WhatsApp enquanto atendo.",
+  "public_condition": "",
+  "opportunity_family": "atendimento_vendas",
+  "profiles": [
+   "REA"
+  ],
+  "mobile": true,
+  "digital_product": false,
+  "badges": [],
+  "marking": "livre",
+  "free_eligible": true,
+  "status": "active"
+ },
+ {
+  "opportunity_id": "PG003",
+  "title": "Legendas e textos para posts",
+  "delivery": "Escrever as legendas dos posts de um negócio, no jeito de falar da marca.",
+  "typical_request": "Eu faço as artes, mas não sei o que escrever na legenda.",
+  "public_condition": "",
+  "opportunity_family": "redes_sociais",
+  "profiles": [
+   "COM"
+  ],
+  "mobile": true,
+  "digital_product": false,
+  "badges": [],
+  "marking": "livre",
+  "free_eligible": true,
+  "status": "active"
+ },
+ {
+  "opportunity_id": "PG004",
+  "title": "Gestão de grupos e comunidades online",
+  "delivery": "Cuidar de grupos de WhatsApp de cursos e marcas: avisos, regras e respostas.",
+  "typical_request": "Meu grupo de alunas tem 300 pessoas e eu não dou conta de responder.",
+  "public_condition": "",
+  "opportunity_family": "atendimento_vendas",
+  "profiles": [
+   "COM",
+   "CMD"
+  ],
+  "mobile": true,
+  "digital_product": false,
+  "badges": [],
+  "marking": "livre",
+  "free_eligible": true,
+  "status": "active"
+ },
+ {
+  "opportunity_id": "PG005",
+  "title": "Locução e narração de áudios",
+  "delivery": "Gravar narrações e mensagens com a sua voz para vídeos e empresas.",
+  "typical_request": "Preciso de uma voz feminina para narrar um vídeo de 2 minutos.",
+  "public_condition": "",
+  "opportunity_family": "video_imagem",
+  "profiles": [
+   "COM"
+  ],
+  "mobile": true,
+  "digital_product": false,
+  "badges": [],
+  "marking": "livre",
+  "free_eligible": true,
+  "status": "active"
+ },
+ {
+  "opportunity_id": "PG006",
+  "title": "Suporte a alunos de cursos online",
+  "delivery": "Ajudar alunos de cursos online com dúvidas de acesso e da plataforma.",
+  "typical_request": "Meus alunos mandam mensagem o dia todo e eu preciso de alguém no suporte.",
+  "public_condition": "",
+  "opportunity_family": "atendimento_vendas",
+  "profiles": [
+   "COM"
+  ],
+  "mobile": true,
+  "digital_product": false,
+  "badges": [],
+  "marking": "livre",
+  "free_eligible": true,
+  "status": "active"
+ },
+ {
+  "opportunity_id": "PG007",
+  "title": "Personal shopper online",
+  "delivery": "Escolher e comprar roupas e presentes para clientes, para quem já é consultora de imagem.",
+  "typical_request": "Preciso de um presente de até R$ 150 para minha sogra, entregue até sexta.",
+  "public_condition": "",
+  "opportunity_family": "pesquisa_organização",
+  "profiles": [
+   "EST",
+   "CRI"
+  ],
+  "mobile": false,
+  "digital_product": false,
+  "badges": [
+   "computador"
+  ],
+  "marking": "pre_requisito",
+  "free_eligible": false,
+  "status": "active"
+ },
+ {
+  "opportunity_id": "PG008",
+  "title": "Roteiros para vídeos curtos",
+  "delivery": "Escrever o que falar em Reels e TikTok para quem grava os vídeos.",
+  "typical_request": "Preciso de 8 roteiros de Reels por mês para o meu perfil.",
+  "public_condition": "",
+  "opportunity_family": "redes_sociais",
+  "profiles": [
+   "CRI",
+   "COM"
+  ],
+  "mobile": true,
+  "digital_product": false,
+  "badges": [],
+  "marking": "livre",
+  "free_eligible": true,
+  "status": "active"
+ },
+ {
+  "opportunity_id": "PG010",
+  "title": "Consultoria de estilo online",
+  "delivery": "Montar looks com as roupas da cliente por foto e videochamada, para quem já é consultora de estilo.",
+  "typical_request": "Tenho o armário cheio e sempre acho que não tenho roupa.",
+  "public_condition": "",
+  "opportunity_family": "personalizacao",
+  "profiles": [
+   "CRI"
+  ],
+  "mobile": false,
+  "digital_product": false,
+  "badges": [
+   "computador"
+  ],
+  "marking": "pre_requisito",
+  "free_eligible": false,
+  "status": "active"
+ },
+ {
+  "opportunity_id": "PG012",
+  "title": "Fechamento de vendas por WhatsApp (closer)",
+  "delivery": "Conversar com interessados e fechar vendas para um negócio, ganhando por venda fechada.",
+  "typical_request": "Tenho muitos interessados e ninguém para responder e fechar a venda.",
+  "public_condition": "",
+  "opportunity_family": "atendimento_vendas",
+  "profiles": [
+   "COM",
+   "CMD"
+  ],
+  "mobile": true,
+  "digital_product": false,
+  "badges": [],
+  "marking": "aptidao",
+  "free_eligible": true,
+  "status": "active"
+ },
+ {
+  "opportunity_id": "PG013",
+  "title": "Arrumação de perfil do Instagram para negócios",
+  "delivery": "Deixar o perfil de um negócio com cara profissional: bio, destaques, foto e link.",
+  "typical_request": "Meu Instagram está feio e ninguém entende o que eu vendo.",
+  "public_condition": "",
+  "opportunity_family": "redes_sociais",
+  "profiles": [
+   "CRI",
+   "EST"
+  ],
+  "mobile": true,
+  "digital_product": false,
+  "badges": [],
+  "marking": "livre",
+  "free_eligible": true,
+  "status": "active"
+ },
+ {
+  "opportunity_id": "PG015",
+  "title": "Recuperação de vendas e pós-venda por WhatsApp",
+  "delivery": "Falar com quem desistiu da compra ou já comprou, para a loja vender mais.",
+  "typical_request": "Muita gente coloca no carrinho e não finaliza. Preciso de alguém para chamar essas pessoas.",
+  "public_condition": "",
+  "opportunity_family": "atendimento_vendas",
+  "profiles": [
+   "COM",
+   "CMD"
+  ],
+  "mobile": true,
+  "digital_product": false,
+  "badges": [],
+  "marking": "livre",
+  "free_eligible": true,
+  "status": "active"
+ },
+ {
+  "opportunity_id": "PG017",
+  "title": "Edição de vídeos para YouTube",
+  "delivery": "Editar toda semana os vídeos longos de um canal do YouTube.",
+  "typical_request": "Gravo dois vídeos por semana e preciso de alguém para editar.",
+  "public_condition": "",
+  "opportunity_family": "video_imagem",
+  "profiles": [
+   "CRI"
+  ],
+  "mobile": false,
+  "digital_product": false,
+  "badges": [
+   "computador"
+  ],
+  "marking": "livre",
+  "free_eligible": true,
+  "status": "active"
+ },
+ {
+  "opportunity_id": "PG019",
+  "title": "Legendagem de vídeos",
+  "delivery": "Colocar legendas em vídeos de aulas, cursos e canais.",
+  "typical_request": "Preciso legendar 10 aulas de 15 minutos em português.",
+  "public_condition": "",
+  "opportunity_family": "texto_dados",
+  "profiles": [
+   "REA"
+  ],
+  "mobile": false,
+  "digital_product": false,
+  "badges": [
+   "computador"
+  ],
+  "marking": "livre",
+  "free_eligible": true,
+  "status": "active"
+ },
+ {
+  "opportunity_id": "PG020",
+  "title": "Anúncios pagos para negócios locais (tráfego pago)",
+  "delivery": "Criar e acompanhar anúncios no Instagram para negócios do bairro.",
+  "typical_request": "Quero anunciar para o meu bairro e não sei mexer no gerenciador de anúncios.",
+  "public_condition": "",
+  "opportunity_family": "marketing_digital",
+  "profiles": [
+   "PIO",
+   "SOL"
+  ],
+  "mobile": false,
+  "digital_product": false,
+  "badges": [
+   "computador"
+  ],
+  "marking": "so_pago",
+  "free_eligible": false,
+  "status": "active"
+ },
+ {
+  "opportunity_id": "PG021",
+  "title": "Controle financeiro para pequenos negócios",
+  "delivery": "Organizar todo mês as contas a pagar e a receber de um pequeno negócio.",
+  "typical_request": "Não sei quanto entra e quanto sai. Preciso de alguém para organizar.",
+  "public_condition": "",
+  "opportunity_family": "pesquisa_organização",
+  "profiles": [
+   "EST"
+  ],
+  "mobile": false,
+  "digital_product": false,
+  "badges": [
+   "computador"
+  ],
+  "marking": "livre",
+  "free_eligible": true,
+  "status": "active"
+ },
+ {
+  "opportunity_id": "PG022",
+  "title": "Edição de podcasts e áudios",
+  "delivery": "Limpar e montar episódios de podcast, tirando ruídos e erros.",
+  "typical_request": "Gravo um episódio por semana e preciso de alguém para editar.",
+  "public_condition": "",
+  "opportunity_family": "video_imagem",
+  "profiles": [
+   "CRI"
+  ],
+  "mobile": false,
+  "digital_product": false,
+  "badges": [
+   "computador"
+  ],
+  "marking": "livre",
+  "free_eligible": true,
+  "status": "active"
+ },
+ {
+  "opportunity_id": "PG023",
+  "title": "Otimização de perfil do LinkedIn",
+  "delivery": "Reescrever o LinkedIn de alguém para ser encontrado por recrutadores.",
+  "typical_request": "Meu LinkedIn não aparece para ninguém. Pode arrumar?",
+  "public_condition": "",
+  "opportunity_family": "texto_dados",
+  "profiles": [
+   "COM",
+   "EST"
+  ],
+  "mobile": false,
+  "digital_product": false,
+  "badges": [
+   "computador"
+  ],
+  "marking": "livre",
+  "free_eligible": true,
+  "status": "active"
+ },
+ {
+  "opportunity_id": "PG024",
+  "title": "Digitação e conversão de documentos",
+  "delivery": "Digitar ou passar documentos e PDFs para Word ou planilha.",
+  "typical_request": "Tenho um livro antigo em PDF escaneado e preciso dele em Word.",
+  "public_condition": "",
+  "opportunity_family": "texto_dados",
+  "profiles": [
+   "REA"
+  ],
+  "mobile": false,
+  "digital_product": false,
+  "badges": [
+   "computador"
+  ],
+  "marking": "livre",
+  "free_eligible": true,
+  "status": "active"
+ },
+ {
+  "opportunity_id": "PG025",
+  "title": "Redação de textos para blogs e sites",
+  "delivery": "Escrever artigos para blogs e sites de empresas.",
+  "typical_request": "Preciso de 4 artigos por mês para o blog da minha clínica.",
+  "public_condition": "",
+  "opportunity_family": "texto_dados",
+  "profiles": [
+   "COM",
+   "EST"
+  ],
+  "mobile": false,
+  "digital_product": false,
+  "badges": [
+   "computador"
+  ],
+  "marking": "livre",
+  "free_eligible": true,
+  "status": "active"
+ },
+ {
+  "opportunity_id": "PG026",
+  "title": "Atividades pedagógicas para vender",
+  "delivery": "Criar atividades em PDF para professores e famílias e vender pela internet.",
+  "typical_request": "Procuro atividades prontas de alfabetização para imprimir.",
+  "public_condition": "",
+  "opportunity_family": "produtos_digitais",
+  "profiles": [
+   "CRI",
+   "COM"
+  ],
+  "mobile": false,
+  "digital_product": true,
+  "badges": [
+   "computador",
+   "produto_digital"
+  ],
+  "marking": "livre",
+  "free_eligible": true,
+  "status": "active"
+ },
+ {
+  "opportunity_id": "PG027",
+  "title": "Conversação em outro idioma por videochamada",
+  "delivery": "Praticar conversação por vídeo com quem quer aprender um idioma que você domina.",
+  "typical_request": "Já estudei inglês, mas travo para falar. Quero praticar.",
+  "public_condition": "",
+  "opportunity_family": "ensino",
+  "profiles": [
+   "COM"
+  ],
+  "mobile": false,
+  "digital_product": false,
+  "badges": [
+   "computador"
+  ],
+  "marking": "pre_requisito",
+  "free_eligible": false,
+  "status": "active"
+ },
+ {
+  "opportunity_id": "VA01",
+  "title": "Kit de identidade visual",
+  "delivery": "Criar logo, cores e fontes de um negócio, tudo combinando num pacote só.",
+  "typical_request": "",
+  "public_condition": "",
+  "opportunity_family": "design_identidade",
+  "profiles": [
+   "CRI",
+   "EST"
+  ],
+  "mobile": false,
+  "digital_product": false,
+  "badges": [
+   "computador"
+  ],
+  "marking": "livre",
+  "free_eligible": true,
+  "status": "active"
+ },
+ {
+  "opportunity_id": "VA02",
+  "title": "Cartão de visita digital",
+  "delivery": "Criar um cartão com contatos e links para o negócio mandar pelo WhatsApp.",
+  "typical_request": "",
+  "public_condition": "",
+  "opportunity_family": "design_identidade",
+  "profiles": [
+   "CRI"
+  ],
+  "mobile": true,
+  "digital_product": false,
+  "badges": [],
+  "marking": "livre",
+  "free_eligible": true,
+  "status": "active"
+ },
+ {
+  "opportunity_id": "VA03",
+  "title": "Pacote mensal de posts",
+  "delivery": "Entregar todo mês um número fixo de posts prontos para um negócio.",
+  "typical_request": "",
+  "public_condition": "",
+  "opportunity_family": "redes_sociais",
+  "profiles": [
+   "CRI",
+   "COM"
+  ],
+  "mobile": true,
+  "digital_product": false,
+  "badges": [],
+  "marking": "livre",
+  "free_eligible": true,
+  "status": "active"
+ },
+ {
+  "opportunity_id": "VA05",
+  "title": "Capas de destaques do Instagram",
+  "delivery": "Criar os ícones dos destaques do Instagram de um negócio.",
+  "typical_request": "",
+  "public_condition": "",
+  "opportunity_family": "redes_sociais",
+  "profiles": [
+   "CRI"
+  ],
+  "mobile": true,
+  "digital_product": false,
+  "badges": [],
+  "marking": "livre",
+  "free_eligible": true,
+  "status": "active"
+ },
+ {
+  "opportunity_id": "VA06",
+  "title": "Calendário de conteúdo",
+  "delivery": "Planejar o que um negócio vai postar no mês, com temas e datas.",
+  "typical_request": "",
+  "public_condition": "",
+  "opportunity_family": "redes_sociais",
+  "profiles": [
+   "EST",
+   "COM"
+  ],
+  "mobile": false,
+  "digital_product": false,
+  "badges": [
+   "computador"
+  ],
+  "marking": "livre",
+  "free_eligible": true,
+  "status": "active"
+ },
+ {
+  "opportunity_id": "VA07",
+  "title": "Catálogo de produtos em PDF",
+  "delivery": "Montar um catálogo com fotos e preços para o negócio enviar aos clientes.",
+  "typical_request": "",
+  "public_condition": "",
+  "opportunity_family": "design_documentos",
+  "profiles": [
+   "CRI",
+   "REA"
+  ],
+  "mobile": true,
+  "digital_product": false,
+  "badges": [],
+  "marking": "livre",
+  "free_eligible": true,
+  "status": "active"
+ },
+ {
+  "opportunity_id": "VA08",
+  "title": "Tabela de preços para salões e serviços",
+  "delivery": "Criar a tabela de serviços e valores de salões, manicures e autônomos.",
+  "typical_request": "",
+  "public_condition": "",
+  "opportunity_family": "design_documentos",
+  "profiles": [
+   "CRI"
+  ],
+  "mobile": true,
+  "digital_product": false,
+  "badges": [],
+  "marking": "livre",
+  "free_eligible": true,
+  "status": "active"
+ },
+ {
+  "opportunity_id": "VA09",
+  "title": "Convite animado em vídeo",
+  "delivery": "Criar convites em vídeo curto para mandar pelo WhatsApp.",
+  "typical_request": "",
+  "public_condition": "",
+  "opportunity_family": "festas_design",
+  "profiles": [
+   "CRI"
+  ],
+  "mobile": true,
+  "digital_product": false,
+  "badges": [],
+  "marking": "livre",
+  "free_eligible": true,
+  "status": "active"
+ },
+ {
+  "opportunity_id": "VA10",
+  "title": "Vídeo-homenagem com recados",
+  "delivery": "Juntar recados em vídeo de amigos e família numa homenagem surpresa.",
+  "typical_request": "",
+  "public_condition": "",
+  "opportunity_family": "memoria",
+  "profiles": [
+   "CMD",
+   "CRI"
+  ],
+  "mobile": true,
+  "digital_product": false,
+  "badges": [],
+  "marking": "livre",
+  "free_eligible": true,
+  "status": "active"
+ },
+ {
+  "opportunity_id": "VA11",
+  "title": "Carta de apresentação",
+  "delivery": "Escrever o texto que acompanha o currículo de alguém em cada vaga.",
+  "typical_request": "",
+  "public_condition": "",
+  "opportunity_family": "documentos",
+  "profiles": [
+   "COM"
+  ],
+  "mobile": false,
+  "digital_product": false,
+  "badges": [
+   "computador"
+  ],
+  "marking": "livre",
+  "free_eligible": true,
+  "status": "active"
+ },
+ {
+  "opportunity_id": "VA12",
+  "title": "Guia de festa infantil (e-book)",
+  "delivery": "Criar um guia com ideias e checklist para festa infantil e vender a muitas pessoas.",
+  "typical_request": "",
+  "public_condition": "",
+  "opportunity_family": "produtos_digitais",
+  "profiles": [
+   "EST",
+   "CRI"
+  ],
+  "mobile": false,
+  "digital_product": true,
+  "badges": [
+   "computador",
+   "produto_digital"
+  ],
+  "marking": "livre",
+  "free_eligible": true,
+  "status": "active"
+ },
+ {
+  "opportunity_id": "VA14",
+  "title": "Cortes de lives e podcasts para Reels",
+  "delivery": "Transformar vídeos longos em vários vídeos curtos para Reels e TikTok.",
+  "typical_request": "",
+  "public_condition": "",
+  "opportunity_family": "video_imagem",
+  "profiles": [
+   "CRI",
+   "REA"
+  ],
+  "mobile": false,
+  "digital_product": false,
+  "badges": [
+   "computador"
+  ],
+  "marking": "livre",
+  "free_eligible": true,
+  "status": "active"
+ },
+ {
+  "opportunity_id": "VA15",
+  "title": "Atendimento pronto no WhatsApp Business",
+  "delivery": "Deixar prontas as mensagens automáticas e as respostas de um negócio no WhatsApp.",
+  "typical_request": "",
+  "public_condition": "",
+  "opportunity_family": "presenca_digital",
+  "profiles": [
+   "SOL",
+   "REA"
+  ],
+  "mobile": true,
+  "digital_product": false,
+  "badges": [],
+  "marking": "livre",
+  "free_eligible": true,
+  "status": "active"
+ },
+ {
+  "opportunity_id": "VA17",
+  "title": "Convite digital de chá de bebê e chá revelação",
+  "delivery": "Criar convites digitais personalizados para chá de bebê e chá revelação.",
+  "typical_request": "",
+  "public_condition": "",
+  "opportunity_family": "festas_design",
+  "profiles": [
+   "CRI"
+  ],
+  "mobile": true,
+  "digital_product": false,
+  "badges": [],
+  "marking": "livre",
+  "free_eligible": true,
+  "status": "active"
+ },
+ {
+  "opportunity_id": "VA18",
+  "title": "Convite digital de casamento",
+  "delivery": "Criar o save the date e o convite digital de casamento.",
+  "typical_request": "",
+  "public_condition": "",
+  "opportunity_family": "festas_design",
+  "profiles": [
+   "CRI"
+  ],
+  "mobile": true,
+  "digital_product": false,
+  "badges": [],
+  "marking": "livre",
+  "free_eligible": true,
+  "status": "active"
+ },
+ {
+  "opportunity_id": "VA19",
+  "title": "Afiliada do TikTok Shop",
+  "delivery": "Mostrar produtos em vídeos curtos no TikTok e ganhar comissão pelas vendas.",
+  "typical_request": "",
+  "public_condition": "",
+  "opportunity_family": "vendas_online",
+  "profiles": [
+   "PIO",
+   "CRI"
+  ],
+  "mobile": true,
+  "digital_product": false,
+  "badges": [],
+  "marking": "livre",
+  "free_eligible": true,
+  "status": "active"
+ },
+ {
+  "opportunity_id": "NV01",
+  "title": "Mentoria de estudos",
+  "delivery": "Ajudar estudantes a montar um plano de estudos e acompanhar se estão cumprindo.",
+  "typical_request": "",
+  "public_condition": "",
+  "opportunity_family": "ensino",
+  "profiles": [
+   "CMD",
+   "COM"
+  ],
+  "mobile": true,
+  "digital_product": false,
+  "badges": [],
+  "marking": "aptidao",
+  "free_eligible": true,
+  "status": "active"
+ },
+ {
+  "opportunity_id": "NV02",
+  "title": "Planner de casamento",
+  "delivery": "Criar um planner de casamento e vender para noivas organizarem tudo.",
+  "typical_request": "",
+  "public_condition": "",
+  "opportunity_family": "produtos_digitais",
+  "profiles": [
+   "CMD",
+   "EST"
+  ],
+  "mobile": false,
+  "digital_product": true,
+  "badges": [
+   "computador",
+   "produto_digital"
+  ],
+  "marking": "livre",
+  "free_eligible": true,
+  "status": "active"
+ },
+ {
+  "opportunity_id": "NV03",
+  "title": "Modelo de organização de tarefas para equipes",
+  "delivery": "Criar um modelo pronto para pequenas equipes organizarem tarefas e prazos.",
+  "typical_request": "",
+  "public_condition": "",
+  "opportunity_family": "produtos_digitais",
+  "profiles": [
+   "CMD",
+   "REA"
+  ],
+  "mobile": false,
+  "digital_product": true,
+  "badges": [
+   "computador",
+   "produto_digital"
+  ],
+  "marking": "livre",
+  "free_eligible": true,
+  "status": "active"
+ },
+ {
+  "opportunity_id": "NV05",
+  "title": "Comunicação de condomínio pequeno",
+  "delivery": "Criar os comunicados e o controle de pagamentos de um condomínio pequeno.",
+  "typical_request": "",
+  "public_condition": "",
+  "opportunity_family": "assistencia_administrativa",
+  "profiles": [
+   "CMD",
+   "COM"
+  ],
+  "mobile": false,
+  "digital_product": false,
+  "badges": [
+   "computador"
+  ],
+  "marking": "livre",
+  "free_eligible": true,
+  "status": "active"
+ },
+ {
+  "opportunity_id": "NV07",
+  "title": "Teste de sites e aplicativos",
+  "delivery": "Testar sites e aplicativos em plataformas que pagam e contar o que não funciona.",
+  "typical_request": "",
+  "public_condition": "",
+  "opportunity_family": "plataformas",
+  "profiles": [
+   "PIO",
+   "SOL"
+  ],
+  "mobile": false,
+  "digital_product": false,
+  "badges": [
+   "computador"
+  ],
+  "marking": "livre",
+  "free_eligible": true,
+  "status": "active"
+ },
+ {
+  "opportunity_id": "NV08",
+  "title": "Cliente oculto online",
+  "delivery": "Avaliar como empresas atendem pelo WhatsApp e pelo site, como se fosse cliente.",
+  "typical_request": "",
+  "public_condition": "",
+  "opportunity_family": "plataformas",
+  "profiles": [
+   "PIO",
+   "SOL"
+  ],
+  "mobile": true,
+  "digital_product": false,
+  "badges": [],
+  "marking": "livre",
+  "free_eligible": true,
+  "status": "active"
+ },
+ {
+  "opportunity_id": "NV11",
+  "title": "Vídeos feitos com IA para marcas",
+  "delivery": "Criar vídeos curtos para marcas usando ferramentas de inteligência artificial.",
+  "typical_request": "",
+  "public_condition": "",
+  "opportunity_family": "video_imagem",
+  "profiles": [
+   "PIO",
+   "CRI"
+  ],
+  "mobile": false,
+  "digital_product": false,
+  "badges": [
+   "computador"
+  ],
+  "marking": "aptidao",
+  "free_eligible": true,
+  "status": "active"
+ },
+ {
+  "opportunity_id": "NV12",
+  "title": "Assistente de IA para pequenos negócios",
+  "delivery": "Montar no ChatGPT um assistente que ajuda um negócio a responder clientes e criar textos.",
+  "typical_request": "",
+  "public_condition": "",
+  "opportunity_family": "tecnologia_suporte",
+  "profiles": [
+   "PIO",
+   "SOL"
+  ],
+  "mobile": false,
+  "digital_product": false,
+  "badges": [
+   "computador"
+  ],
+  "marking": "livre",
+  "free_eligible": true,
+  "status": "active"
+ },
+ {
+  "opportunity_id": "NV13",
+  "title": "Treinamento de IA",
+  "delivery": "Avaliar e corrigir respostas de inteligência artificial em plataformas que pagam por tarefa.",
+  "typical_request": "",
+  "public_condition": "",
+  "opportunity_family": "plataformas",
+  "profiles": [
+   "PIO",
+   "REA"
+  ],
+  "mobile": false,
+  "digital_product": false,
+  "badges": [
+   "computador"
+  ],
+  "marking": "aptidao",
+  "free_eligible": true,
+  "status": "active"
+ },
+ {
+  "opportunity_id": "NV14",
+  "title": "Diagnóstico de perfil do Instagram",
+  "delivery": "Analisar o Instagram de um negócio e entregar um relatório do que melhorar.",
+  "typical_request": "",
+  "public_condition": "",
+  "opportunity_family": "redes_sociais",
+  "profiles": [
+   "SOL",
+   "COM"
+  ],
+  "mobile": true,
+  "digital_product": false,
+  "badges": [],
+  "marking": "livre",
+  "free_eligible": true,
+  "status": "active"
+ },
+ {
+  "opportunity_id": "NV17",
+  "title": "Orientação para MEI iniciante",
+  "delivery": "Orientar quem está abrindo um MEI, para quem já é MEI há tempo.",
+  "typical_request": "",
+  "public_condition": "",
+  "opportunity_family": "assistencia_administrativa",
+  "profiles": [
+   "SOL",
+   "EST"
+  ],
+  "mobile": false,
+  "digital_product": false,
+  "badges": [
+   "computador"
+  ],
+  "marking": "pre_requisito",
+  "free_eligible": false,
+  "status": "active"
+ },
+ {
+  "opportunity_id": "NV18",
+  "title": "Ajuda com serviços do gov.br",
+  "delivery": "Ajudar pessoas a fazer agendamentos e pedidos no gov.br por chamada de vídeo.",
+  "typical_request": "",
+  "public_condition": "",
+  "opportunity_family": "tecnologia_suporte",
+  "profiles": [
+   "SOL",
+   "COM"
+  ],
+  "mobile": true,
+  "digital_product": false,
+  "badges": [],
+  "marking": "so_extra",
+  "free_eligible": true,
+  "status": "active"
+ },
+ {
+  "opportunity_id": "NV19",
+  "title": "Gestão do perfil no Google Meu Negócio",
+  "delivery": "Manter o perfil de um negócio no Google atualizado e responder as avaliações.",
+  "typical_request": "",
+  "public_condition": "",
+  "opportunity_family": "presenca_digital",
+  "profiles": [
+   "COM",
+   "SOL"
+  ],
+  "mobile": true,
+  "digital_product": false,
+  "badges": [],
+  "marking": "livre",
+  "free_eligible": true,
+  "status": "active"
+ },
+ {
+  "opportunity_id": "NV21",
+  "title": "Planilha de controle de encomendas",
+  "delivery": "Criar uma planilha de pedidos e prazos e vender para quem trabalha por encomenda.",
+  "typical_request": "",
+  "public_condition": "",
+  "opportunity_family": "produtos_digitais",
+  "profiles": [
+   "REA",
+   "EST"
+  ],
+  "mobile": false,
+  "digital_product": true,
+  "badges": [
+   "computador",
+   "produto_digital"
+  ],
+  "marking": "livre",
+  "free_eligible": true,
+  "status": "active"
+ },
+ {
+  "opportunity_id": "NV24",
+  "title": "Design de rótulos e embalagens",
+  "delivery": "Criar rótulos, etiquetas e tags para quem vende comida ou artesanato.",
+  "typical_request": "",
+  "public_condition": "",
+  "opportunity_family": "design_identidade",
+  "profiles": [
+   "CRI",
+   "REA"
+  ],
+  "mobile": false,
+  "digital_product": false,
+  "badges": [
+   "computador"
+  ],
+  "marking": "livre",
+  "free_eligible": true,
+  "status": "active"
+ },
+ {
+  "opportunity_id": "NV28",
+  "title": "Guia de rotina para diaristas e manicures",
+  "delivery": "Criar guias práticos de rotina de trabalho e vender para diaristas e manicures.",
+  "typical_request": "",
+  "public_condition": "",
+  "opportunity_family": "produtos_digitais",
+  "profiles": [
+   "CMD",
+   "REA"
+  ],
+  "mobile": false,
+  "digital_product": true,
+  "badges": [
+   "computador",
+   "produto_digital"
+  ],
+  "marking": "livre",
+  "free_eligible": true,
+  "status": "active"
+ },
+ {
+  "opportunity_id": "NV30",
+  "title": "Confirmação de presença automática para eventos",
+  "delivery": "Montar um formulário que confirma presença e organiza a lista de presentes sozinho.",
+  "typical_request": "",
+  "public_condition": "",
+  "opportunity_family": "festas_design",
+  "profiles": [
+   "CMD",
+   "SOL"
+  ],
+  "mobile": false,
+  "digital_product": false,
+  "badges": [
+   "computador"
+  ],
+  "marking": "livre",
+  "free_eligible": true,
+  "status": "active"
+ },
+ {
+  "opportunity_id": "NV37",
+  "title": "Roteiros prontos de viagem em grupo",
+  "delivery": "Criar roteiros com divisão de custos e checklist para viagens com amigas ou família.",
+  "typical_request": "",
+  "public_condition": "",
+  "opportunity_family": "produtos_digitais",
+  "profiles": [
+   "CMD",
+   "EST"
+  ],
+  "mobile": false,
+  "digital_product": true,
+  "badges": [
+   "computador",
+   "produto_digital"
+  ],
+  "marking": "livre",
+  "free_eligible": true,
+  "status": "active"
+ },
+ {
+  "opportunity_id": "NV39",
+  "title": "Abertura de loja online para iniciantes",
+  "delivery": "Montar a loja no Mercado Livre ou na Shopee de quem nunca vendeu pela internet.",
+  "typical_request": "",
+  "public_condition": "",
+  "opportunity_family": "marketplace",
+  "profiles": [
+   "PIO",
+   "SOL"
+  ],
+  "mobile": false,
+  "digital_product": false,
+  "badges": [
+   "computador"
+  ],
+  "marking": "aptidao",
+  "free_eligible": true,
+  "status": "active"
+ },
+ {
+  "opportunity_id": "NV40",
+  "title": "Ferramentas digitais para pequenos negócios",
+  "delivery": "Colocar para funcionar agendamento online, link de pagamento e cardápio por QR code.",
+  "typical_request": "",
+  "public_condition": "",
+  "opportunity_family": "tecnologia_suporte",
+  "profiles": [
+   "PIO",
+   "SOL"
+  ],
+  "mobile": false,
+  "digital_product": false,
+  "badges": [
+   "computador"
+  ],
+  "marking": "livre",
+  "free_eligible": true,
+  "status": "active"
+ },
+ {
+  "opportunity_id": "NV41",
+  "title": "Fotos de produto com IA",
+  "delivery": "Criar fotos de produtos em cenários montados com inteligência artificial.",
+  "typical_request": "",
+  "public_condition": "",
+  "opportunity_family": "video_imagem",
+  "profiles": [
+   "PIO",
+   "CRI"
+  ],
+  "mobile": false,
+  "digital_product": false,
+  "badges": [
+   "computador"
+  ],
+  "marking": "aptidao",
+  "free_eligible": true,
+  "status": "active"
+ },
+ {
+  "opportunity_id": "NV42",
+  "title": "Assessoria comercial para criadores de conteúdo",
+  "delivery": "Negociar publicidades com marcas para quem tem um perfil no Instagram ou no TikTok.",
+  "typical_request": "",
+  "public_condition": "",
+  "opportunity_family": "atendimento_vendas",
+  "profiles": [
+   "CMD",
+   "COM"
+  ],
+  "mobile": true,
+  "digital_product": false,
+  "badges": [],
+  "marking": "aptidao",
+  "free_eligible": true,
+  "status": "active"
+ },
+ {
+  "opportunity_id": "NV43",
+  "title": "Scripts de venda para WhatsApp",
+  "delivery": "Escrever mensagens prontas que levam o cliente da dúvida até o pagamento.",
+  "typical_request": "",
+  "public_condition": "",
+  "opportunity_family": "atendimento_vendas",
+  "profiles": [
+   "CMD",
+   "COM"
+  ],
+  "mobile": false,
+  "digital_product": false,
+  "badges": [
+   "computador"
+  ],
+  "marking": "livre",
+  "free_eligible": true,
+  "status": "active"
+ },
+ {
+  "opportunity_id": "NV44",
+  "title": "Planner de tarefas da casa",
+  "delivery": "Criar um quadro de tarefas para a família dividir a casa e vender para muitas pessoas.",
+  "typical_request": "",
+  "public_condition": "",
+  "opportunity_family": "produtos_digitais",
+  "profiles": [
+   "CMD",
+   "REA"
+  ],
+  "mobile": false,
+  "digital_product": true,
+  "badges": [
+   "computador",
+   "produto_digital"
+  ],
+  "marking": "livre",
+  "free_eligible": true,
+  "status": "active"
+ },
+ {
+  "opportunity_id": "NV45",
+  "title": "Venda de serviços digitais por comissão",
+  "delivery": "Vender serviços de outros profissionais, como sites e design, ganhando por contrato fechado.",
+  "typical_request": "",
+  "public_condition": "",
+  "opportunity_family": "atendimento_vendas",
+  "profiles": [
+   "CMD",
+   "COM"
+  ],
+  "mobile": true,
+  "digital_product": false,
+  "badges": [],
+  "marking": "aptidao",
+  "free_eligible": true,
+  "status": "active"
+ }
+]

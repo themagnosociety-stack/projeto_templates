@@ -220,6 +220,10 @@ export function criarCobranca(db, conta) {
       const email = normalizarEmail(req.body?.email)
       const firstName = String(req.body?.firstName || '').trim().slice(0, 120) || null
       if (!emailValido(email)) return res.status(400).json({ error: 'Informe um e-mail válido.', code: 'EMAIL' })
+      // O Mapa é para quem tem computador (briefing V4, Lote 3B): a pessoa confirma antes de pagar.
+      if (req.body?.computador !== true) {
+        return res.status(400).json({ error: 'Confirme que você tem um computador para continuar.', code: 'COMPUTADOR' })
+      }
 
       const ativa = await q(
         "SELECT id FROM paid_purchases WHERE email = ? AND status = 'approved' AND access_until > ? LIMIT 1",
@@ -255,7 +259,7 @@ export function criarCobranca(db, conta) {
           items: [
             {
               id: 'HM_MAPA',
-              title: 'Mapa de Habilidades Monetizáveis (12 meses de acesso)',
+              title: 'Mapa da Renda Extra (12 meses de acesso)',
               quantity: 1,
               unit_price: centavos / 100,
               currency_id: 'BRL',

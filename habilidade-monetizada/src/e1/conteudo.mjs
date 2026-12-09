@@ -27,10 +27,15 @@ export const RESULTADO_LEGADO = 'HM_FREE_LEGACY_V1'
 /** Versões do resultado novo e o conteúdo que cada uma usa. */
 export const VERSOES_E1 = {
   HM_FREE_E1_V3: 'HM_CONTENT_E1_V3',
+  // Lista única de rendas, 4 rendas por regra e habilidades 2+2+2 (Lotes 2 a 5, 09/12/2026).
+  HM_FREE_E1_V4: 'HM_CONTENT_E1_V4',
 }
 
-/** Versão usada quando a variável RESULT_VERSION não está definida. */
-export const RESULTADO_PADRAO = 'HM_FREE_E1_V3'
+/**
+ * Versão usada quando a variável RESULT_VERSION não está definida.
+ * Para voltar ao resultado anterior sem publicar código: RESULT_VERSION=HM_FREE_E1_V3.
+ */
+export const RESULTADO_PADRAO = 'HM_FREE_E1_V4'
 
 /**
  * Qual versão do resultado as sessões novas recebem.

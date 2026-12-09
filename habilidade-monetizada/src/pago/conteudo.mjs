@@ -1,5 +1,5 @@
 /**
- * Conteúdo do produto pago (Mapa de Habilidades Monetizáveis), versionado.
+ * Conteúdo do produto pago (Mapa da Renda Extra), versionado.
  *
  * Cada versão é uma pasta em src/data/pago/ gerada por
  * revisao/mapa_pago/exportar.py e que não muda depois de publicada: o

@@ -1,4 +1,4 @@
-/* Área de membros do Mapa de Habilidades Monetizáveis.
+/* Área de membros do Mapa da Renda Extra.
    Telas: entrar, esqueci a senha, criar senha, volta do pagamento, painel (quadro
    Perfis → Habilidades → Mapa), diagnóstico em cards na frente do painel, Mapa
    completo, plano de 30 dias e conta. Tudo vem do servidor (/api/conta e
@@ -352,7 +352,7 @@
 
   function colunaMapa(p) {
     var m = p.mapa_atual
-    var col = el('section', { class: 'coluna', 'aria-labelledby': 'c-3' }, cabecalho(3, 'Mapa de Habilidades Monetizáveis', m ? m.mapa.prioritarias.length : null, 'as rendas que mais combinam com você'))
+    var col = el('section', { class: 'coluna', 'aria-labelledby': 'c-3' }, cabecalho(3, 'Mapa da Renda Extra', m ? m.mapa.prioritarias.length : null, 'as rendas que mais combinam com você'))
     if (!m) {
       col.appendChild(el('div', 'vazio-mapa', [el('h3', { text: 'Seu Mapa aparece aqui' }), el('p', { text: 'Ele é montado com as respostas do diagnóstico.' })]))
       return col
@@ -664,7 +664,7 @@
       var s = m.mapa
       var nos = [
         el('span', { class: 'rotulo', text: 'Seu Mapa · feito em ' + dataBr(m.feito_em) }),
-        el('h1', { text: 'Mapa de Habilidades Monetizáveis' }),
+        el('h1', { text: 'Mapa da Renda Extra' }),
         el('div', 'acoes-topo so-tela', [botao('btn vazado', 'Salvar em PDF', function () { print() }), botao('btn vazado', 'Voltar ao painel', function () { ir('painel') })]),
       ]
       var nada = !s.prioritarias.length && !s.fortes.length

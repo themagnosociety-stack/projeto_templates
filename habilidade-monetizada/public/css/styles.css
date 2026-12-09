@@ -156,6 +156,8 @@ button { font: inherit; color: inherit; }
 .renda--destaque:nth-child(4n+4) { background: var(--salvia); }
 .renda__usa, .renda__pedido { font-size: 13px; }
 .renda__usa { background: rgba(255,255,255,.65); border-radius: 10px; padding: 6px 10px; }
+.renda__selos { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; }
+.renda__selo { font-size: 12px; font-weight: 600; color: #0d1036; background: rgba(255,255,255,.7); border-radius: 999px; padding: 3px 10px; }
 .renda__condicao { font-size: 13px; color: #3b4170; background: rgba(255,255,255,.55); border-radius: 10px; padding: 6px 10px; }
 .rendas__mais { margin-top: 6px; }
 .rendas--compactas { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
@@ -225,3 +227,7 @@ button { font: inherit; color: inherit; }
 .topo__acoes { display: flex; align-items: center; gap: 8px; }
 .topo__entrar { font: 700 13px var(--corpo); background: var(--tinta); color: var(--limao); border-radius: 99px; padding: 8px 16px; text-decoration: none; }
 .topo__entrar:hover { background: #222660; }
+
+/* Confirmação de computador na compra (Lote 3B) */
+.campo--check { display: flex; gap: 10px; align-items: flex-start; }
+.campo--check input { width: 20px; height: 20px; flex: none; margin: 2px 0 0; }

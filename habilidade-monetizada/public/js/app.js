@@ -271,6 +271,8 @@
     })
   }
 
+  var SELOS = { computador: '💻 Precisa de computador', produto_digital: '📦 Produto digital' }
+
   function el(tag, classe, conteudo) {
     var e = document.createElement(tag)
     if (classe) e.className = classe
@@ -339,6 +341,15 @@
     dest.innerHTML = ''
     r.income.highlights.forEach(function (h) {
       var c = el('article', 'renda renda--destaque')
+      // Selos da versão 4 (Lote 3A): computador e produto digital.
+      if (h.badges && h.badges.length) {
+        var selos = el('p', 'renda__selos')
+        h.badges.forEach(function (b) {
+          var t = SELOS[b]
+          if (t) selos.appendChild(el('span', 'renda__selo', t))
+        })
+        c.appendChild(selos)
+      }
       c.appendChild(el('h3', null, h.title))
       c.appendChild(el('p', null, h.delivery))
       if (h.skillNames && h.skillNames.length) {
@@ -353,12 +364,15 @@
         ped.appendChild(document.createTextNode('“' + h.typicalRequest + '”'))
         c.appendChild(ped)
       }
-      c.appendChild(el('p', 'renda__condicao', h.condition))
+      if (h.condition) c.appendChild(el('p', 'renda__condicao', h.condition))
       dest.appendChild(c)
     })
 
     var adic = $('e1-adicionais')
     adic.innerHTML = ''
+    // Na versão 4 o resultado tem só as 4 rendas: o título "Mais formas" some.
+    var mais = $('e1-mais-titulo')
+    if (mais) mais.classList.toggle('oculto', !r.income.additional.length)
     r.income.additional.forEach(function (a) {
       var c = el('article', 'renda renda--compacta')
       c.appendChild(el('h3', null, a.title))
@@ -413,6 +427,12 @@
     var corpo = { firstName: $('e1-compra-nome').value.trim(), email: $('e1-compra-email').value.trim() }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(corpo.email)) {
       erro.textContent = 'Informe um e-mail válido.'
+      erro.classList.remove('oculto')
+      return
+    }
+    corpo.computador = $('e1-compra-pc').checked
+    if (!corpo.computador) {
+      erro.textContent = 'Confirme que você tem um computador para continuar.'
       erro.classList.remove('oculto')
       return
     }
