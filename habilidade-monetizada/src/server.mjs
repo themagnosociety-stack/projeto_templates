@@ -537,7 +537,9 @@ app.post('/api/quiz/finalize', async (req, res, next) => {
     if (conteudoE1) {
       const alvo = { dominant, secondary, pairId, combinationId }
       // A semente é o ID da sessão: o empate entre rendas varia de pessoa para pessoa.
-      const ids = selecionarE1(conteudoE1, alvo, session.sessionId)
+      // Notas de cada frase (quiz de escala): escolhem as habilidades de perfil a partir da V7.
+      const notas = escala ? Object.fromEntries(answers.map((x) => [x.evidenceTag, Number(x.selectedOptionKey)])) : null
+      const ids = selecionarE1(conteudoE1, alvo, session.sessionId, notas)
       const snap = montarSnapshotE1(conteudoE1, resultVersion, alvo, ids)
 
       const registrado = await salvar({

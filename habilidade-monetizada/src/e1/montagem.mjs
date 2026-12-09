@@ -35,7 +35,9 @@ export const TEXTOS_E1 = {
 
 /** Seleção da versão 4: lista única de rendas escolhidas por regra (Lote 5). */
 export const SELECAO_V4 = 'HM_SELECTION_E1_V4'
-const ehV4 = (conteudo) => conteudo.selectionVersion === SELECAO_V4
+/** V5: igual à V4, com as habilidades de perfil escolhidas pelas respostas do quiz de escala. */
+export const SELECAO_V5 = 'HM_SELECTION_E1_V5'
+const ehV4 = (conteudo) => conteudo.selectionVersion === SELECAO_V4 || conteudo.selectionVersion === SELECAO_V5
 
 /** Texto de aviso das rendas na versão 4 (Lote 3B, como no briefing). */
 const RENDA_INTRO_V4 =
@@ -45,8 +47,25 @@ const RENDA_INTRO_V4 =
 /** Quantas habilidades aparecem por bloco: 3 até a V3, 2 na V4 (2+2+2). */
 const porBloco = (conteudo) => (ehV4(conteudo) ? 2 : 3)
 
+/**
+ * V5 (09/12/2026): cada frase do quiz de escala se liga a uma habilidade do
+ * perfil (facet_tag). Aparecem as 2 das frases com nota mais alta; no empate,
+ * vale a ordem da lista aprovada (facet_order). Sem as notas (quiz antigo ou
+ * resultado de exemplo), cai nas 2 fixas.
+ */
+function habilidadesPelasRespostas(conteudo, perfil, notas) {
+  if (conteudo.selectionVersion !== SELECAO_V5 || !notas) return null
+  const ligadas = conteudo.habilidades
+    .filter((s) => s.primary_profile === perfil && s.facet_tag && s.status === 'active')
+    .sort((a, b) => a.facet_order - b.facet_order)
+  if (ligadas.length !== 5 || !ligadas.every((s) => Number.isFinite(notas[s.facet_tag]))) return null
+  return [...ligadas].sort((a, b) => notas[b.facet_tag] - notas[a.facet_tag] || a.facet_order - b.facet_order).slice(0, 2)
+}
+
 /** As habilidades exibidas de um perfil, por free_order. */
-function habilidadesDoPerfil(conteudo, perfil) {
+function habilidadesDoPerfil(conteudo, perfil, notas) {
+  const pelas = habilidadesPelasRespostas(conteudo, perfil, notas)
+  if (pelas) return pelas
   const n = porBloco(conteudo)
   const lista = conteudo.habilidades
     .filter((s) => s.primary_profile === perfil && s.free_display && s.status === 'active')
@@ -160,7 +179,7 @@ function totalEsperado(curadoria) {
  * Escolhe os IDs do resultado. Lança erro de integridade se faltar qualquer
  * peça, em vez de completar com outra coisa (doc 09 §5).
  */
-export function selecionarE1(conteudo, { dominant, secondary, pairId, combinationId }, semente = combinationId) {
+export function selecionarE1(conteudo, { dominant, secondary, pairId, combinationId }, semente = combinationId, notas = null) {
   const direcao = conteudo.direcoes.get(combinationId)
   if (!direcao || direcao.pair_id !== pairId) {
     throw new IntegrityError(`sem interpretação E1 para ${combinationId}`)
@@ -172,8 +191,8 @@ export function selecionarE1(conteudo, { dominant, secondary, pairId, combinatio
   if (ehV4(conteudo)) {
     const rendas = rendasV4(conteudo, { dominant, secondary }, semente)
     return {
-      primary_skill_ids: habilidadesDoPerfil(conteudo, dominant).map((s) => s.skill_id),
-      secondary_skill_ids: habilidadesDoPerfil(conteudo, secondary).map((s) => s.skill_id),
+      primary_skill_ids: habilidadesDoPerfil(conteudo, dominant, notas).map((s) => s.skill_id),
+      secondary_skill_ids: habilidadesDoPerfil(conteudo, secondary, notas).map((s) => s.skill_id),
       combined_skill_ids: habilidadesDoPar(conteudo, pairId).map((s) => s.combined_skill_id),
       opportunity_ids: rendas,
       highlighted_opportunity_ids: rendas,

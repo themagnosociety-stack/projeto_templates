@@ -33,13 +33,15 @@ export const VERSOES_E1 = {
   HM_FREE_E1_V5: 'HM_CONTENT_E1_V5',
   // Igual à V4, com os produtos digitais no gratuito e o aviso de venda direta (decisão de 09/12, substitui a V5).
   HM_FREE_E1_V6: 'HM_CONTENT_E1_V6',
+  // Igual à V6, com as habilidades de perfil escolhidas pelas respostas (09/12/2026).
+  HM_FREE_E1_V7: 'HM_CONTENT_E1_V7',
 }
 
 /**
  * Versão usada quando a variável RESULT_VERSION não está definida.
  * Para voltar a um resultado anterior sem publicar código: RESULT_VERSION=HM_FREE_E1_V4 (ou V3).
  */
-export const RESULTADO_PADRAO = 'HM_FREE_E1_V6'
+export const RESULTADO_PADRAO = 'HM_FREE_E1_V7'
 
 /**
  * Qual versão do resultado as sessões novas recebem.

@@ -78,9 +78,12 @@ test('percurso completo: notas por perfil, principal e secundário, resultado V4
   assert.equal(r.secondary.name, 'Pioneiro')
   assert.equal(r.primarySkills.length, 2)
   assert.equal(r.income.highlights.length, 4)
+  // Habilidades pelas respostas: Comandante e Pioneiro com nota igual em todas as frases → as 2 primeiras da lista.
+  assert.deepEqual(r.primarySkills.map((x) => x.name), ['Delegação', 'Mobilização'])
+  assert.deepEqual(r.secondarySkills.map((x) => x.name), ['Experimentação', 'Navegação em incerteza'])
 
   const sessao = await db.quizSession.findFirst({ where: { quizVersion: 'HM_QUIZ_V3_SCALE' }, orderBy: { startedAt: 'desc' }, include: { result: true } })
-  assert.equal(sessao.result.resultVersion, 'HM_FREE_E1_V6')
+  assert.equal(sessao.result.resultVersion, 'HM_FREE_E1_V7')
   assert.equal(sessao.result.profileScores.CMD, 5)
   assert.equal(sessao.result.profileScores.SOL, 1)
 })

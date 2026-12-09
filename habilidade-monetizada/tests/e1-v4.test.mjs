@@ -132,3 +132,25 @@ test('V6 (padrão): produto digital no gratuito, sempre com o aviso de venda dir
   }
   assert.ok(viuProduto)
 })
+
+test('V7 (padrão): as 2 habilidades de cada perfil vêm das frases com nota mais alta', () => {
+  const C7 = carregarConteudoE1('HM_CONTENT_E1_V7')
+  const alvo = ALVOS.find((a) => a.dominant === 'EST' && a.secondary === 'CRI')
+  const nome = (id) => C7.habilidades.find((h) => h.skill_id === id).name
+  // Estrategista: nota máxima em antecipação e causalidade; Criador: refinamento e divisora.
+  const notas = {
+    EST_DIRECTION: 3, EST_PRIORITY: 4, EST_ANTICIPATION: 5, EST_CAUSALITY: 5, EST_DIVISORA: 2,
+    CRI_RECOMBINATION: 2, CRI_IDENTITY: 3, CRI_FORM: 3, CRI_REFINEMENT: 5, CRI_DIVISORA: 5,
+  }
+  const ids = selecionarE1(C7, alvo, 's', notas)
+  assert.deepEqual(ids.primary_skill_ids.map(nome), ['Antecipação de riscos', 'Análise de causas'])
+  assert.deepEqual(ids.secondary_skill_ids.map(nome), ['Refinamento', 'Criação de conceitos'])
+  // Tudo igual: vale a ordem da lista aprovada.
+  const iguais = Object.fromEntries(Object.keys(notas).map((k) => [k, 4]))
+  assert.deepEqual(selecionarE1(C7, alvo, 's', iguais).primary_skill_ids.map(nome), ['Direcionamento', 'Priorização'])
+  // Sem notas (resultado de exemplo): as 2 fixas do Lote 4.
+  assert.deepEqual(selecionarE1(C7, alvo, 's').primary_skill_ids.map(nome), ['Pesquisa', 'Organização de informações'])
+  // Toda habilidade que pode aparecer tem frase pública.
+  for (const h of C7.habilidades.filter((x) => x.facet_tag)) assert.ok(h.public_phrase, h.name)
+  assert.equal(C7.habilidades.filter((x) => x.facet_tag).length, 35)
+})
