@@ -35,7 +35,7 @@ import {
   carregarConteudoE1,
 } from './e1/conteudo.mjs'
 import { selecionarE1, montarSnapshotE1, snapshotEmpate } from './e1/montagem.mjs'
-import { QUIZ_ESCALA, ehEscala, calcularEscala } from './domain/escala.mjs'
+import { QUIZ_ESCALA, ehEscala, calcularEscala, desempatar, PERGUNTA_DESEMPATE } from './domain/escala.mjs'
 import { protegerResultado, protegerResultadosAntigos } from './e1/snapshot-legado.mjs'
 import { criarConta } from './pago/conta.mjs'
 import { criarCobranca, vendasAbertas, pendenciasDeVenda } from './pago/mercadopago.mjs'
@@ -404,12 +404,24 @@ app.get('/api/quiz/progress', async (req, res) => {
 
 app.post('/api/quiz/finalize', async (req, res, next) => {
   try {
-    const session = await sessionFromToken(req.body?.session_token)
+    // A aba do quiz usa session_token; quem volta pelo link do e-mail (para
+    // responder a pergunta de desempate) usa acesso.
+    const session = req.body?.acesso
+      ? await sessionFromAccessToken(req.body.acesso)
+      : await sessionFromToken(req.body?.session_token)
     if (!session) return res.status(401).json({ error: 'Sessão inválida ou expirada.' })
 
-    // Já finalizado: devolve o que existe, sem recalcular (§31).
+    // Escolhas da pergunta extra de desempate (índices das opções mostradas).
+    const escolhas = Array.isArray(req.body?.desempate) ? req.body.desempate.map(Number) : []
+
+    // Já finalizado: devolve o que existe, sem recalcular (§31). A exceção é o
+    // empate do quiz de escala, que agora se completa com a pergunta extra: o
+    // mesmo registro passa a ter o resultado (autorizado em 09/12/2026).
     const existing = await db.quizResult.findUnique({ where: { sessionId: session.id } })
-    if (existing) return res.json({ status: 'completed', already: true })
+    const substituir = existing && existing.technicalTie && ehEscala(session.quizVersion) ? existing.id : null
+    if (existing && !substituir) return res.json({ status: 'completed', already: true })
+    const salvar = (data) =>
+      substituir ? db.quizResult.update({ where: { id: substituir }, data }) : db.quizResult.create({ data })
 
     const answers = await db.quizAnswer.findMany({
       where: { sessionId: session.id },
@@ -440,10 +452,20 @@ app.post('/api/quiz/finalize', async (req, res, next) => {
 
     let scores, evidenceCounts, rank
     if (escala) {
-      // Notas de 1 a 5 por perfil e o detalhe do desempate (média, divisora, nº de 5, nº de 1 e 2).
+      // Empate que as notas não separam: uma pergunta extra de um clique, nunca "refaça o quiz".
+      let fechado
+      try {
+        fechado = desempatar(escala, escolhas)
+      } catch {
+        return res.status(400).json({ error: 'Escolha uma das frases.', code: 'DESEMPATE' })
+      }
+      if (fechado.pergunta) {
+        return res.json({ status: 'desempate', pergunta: PERGUNTA_DESEMPATE, opcoes: fechado.pergunta, escolhas })
+      }
+      // Notas de 1 a 5 por perfil, o detalhe do desempate e, se houve, a pergunta extra.
       scores = escala.scores
-      evidenceCounts = { escala: escala.detalhes }
-      rank = escala.rank
+      evidenceCounts = { escala: escala.detalhes, desempate: escala.disputa ? { ...escala.disputa, escolhas } : null }
+      rank = fechado.rank
     } else {
       scores = calculateProfileScores(answers)
       const total = Object.values(scores).reduce((a, b) => a + b, 0)
@@ -479,8 +501,7 @@ app.post('/api/quiz/finalize', async (req, res, next) => {
       const snap = conteudoE1
         ? snapshotEmpate(resultVersion, conteudoE1)
         : snapshotEmpate(RESULTADO_LEGADO, null)
-      const registrado = await db.quizResult.create({
-        data: {
+      const registrado = await salvar({
           sessionId: session.id,
           quizVersion: session.quizVersion,
           profileScores: scores,
@@ -491,7 +512,6 @@ app.post('/api/quiz/finalize', async (req, res, next) => {
           selectionVersion: snap.selection_version,
           resultSnapshot: JSON.stringify(snap),
           snapshotAt: new Date(),
-        },
       })
       await db.quizSession.update({
         where: { id: session.id },
@@ -518,8 +538,7 @@ app.post('/api/quiz/finalize', async (req, res, next) => {
       const ids = selecionarE1(conteudoE1, alvo, session.sessionId)
       const snap = montarSnapshotE1(conteudoE1, resultVersion, alvo, ids)
 
-      const registrado = await db.quizResult.create({
-        data: {
+      const registrado = await salvar({
           sessionId: session.id,
           quizVersion: session.quizVersion,
           profileScores: scores,
@@ -534,14 +553,14 @@ app.post('/api/quiz/finalize', async (req, res, next) => {
           selectionVersion: conteudoE1.selectionVersion,
           resultSnapshot: JSON.stringify(snap),
           snapshotAt: new Date(),
-        },
       })
       await db.quizSession.update({
         where: { id: session.id },
         data: { status: 'completed', completedAt: new Date() },
       })
       res.json({ status: 'completed' })
-      enviarResultadoPorEmail(session, registrado)
+      // Quem completou um empate antigo já recebeu o e-mail com o link, que agora mostra o resultado.
+      if (!substituir) enviarResultadoPorEmail(session, registrado)
       return
     }
 
@@ -633,7 +652,9 @@ app.get('/api/quiz/result', async (req, res, next) => {
     // o conteúdo ou a configuração de hoje. Resultados antigos sem snapshot
     // ganham um agora, montado exatamente como a tela antiga montava.
     const snap = await protegerResultado(db, result)
-    res.json({ ...snap.public, firstName })
+    // Empate do quiz de escala: a tela oferece a pergunta extra em vez de pedir para refazer.
+    const extra = result.technicalTie && ehEscala(session.quizVersion) ? { pode_desempatar: true } : {}
+    res.json({ ...snap.public, ...extra, firstName })
   } catch (err) {
     next(err)
   }

@@ -202,6 +202,7 @@
     })
 
     var ultima = numero === total
+    $('btn-voltar').classList.remove('oculto')
     $('btn-voltar').disabled = estado.indice === 0
     $('btn-avancar').disabled = !estado.respostas[q.question_id]
     $('btn-avancar').textContent = ultima ? 'Ver meu resultado' : 'Avançar'
@@ -268,24 +269,78 @@
 
   // -------------------------------------------------------------- resultado
 
-  function finalizar() {
+  /** Credencial da sessão: o token da aba ou o código do link do e-mail. */
+  function credencial() {
+    return estado.acesso ? { acesso: estado.acesso } : { session_token: estado.token }
+  }
+
+  function urlDoResultado() {
+    return estado.acesso
+      ? '/api/quiz/result?acesso=' + encodeURIComponent(estado.acesso)
+      : '/api/quiz/result?token=' + encodeURIComponent(estado.token)
+  }
+
+  /**
+   * Empate que as notas não separam: uma pergunta extra de um clique, no mesmo
+   * cartão do quiz. Cada clique manda as escolhas feitas até ali.
+   */
+  function mostrarDesempate(r) {
+    estado.desempate = r.escolhas || []
+    $('topo-tag').textContent = 'quase lá'
+    mostrarTela('tela-quiz')
+    $('contador').classList.add('oculto')
+    $('pct').classList.add('oculto')
+    $('barra').style.width = '100%'
+    var instrucao = $('instrucao')
+    texto(instrucao, 'Duas partes do seu jeito apareceram com a mesma força. Esta escolha decide qual vem primeiro.')
+    instrucao.classList.remove('oculto')
+    texto($('texto-pergunta'), r.pergunta)
+    texto($('dica'), 'Escolha uma')
+    var caixa = $('opcoes')
+    caixa.innerHTML = ''
+    caixa.classList.add('opcoes--escala')
+    r.opcoes.forEach(function (o) {
+      var botao = document.createElement('button')
+      botao.type = 'button'
+      botao.className = 'opcao opcao--escala'
+      var frase = document.createElement('span')
+      frase.textContent = o.texto
+      botao.appendChild(frase)
+      botao.addEventListener('click', function () {
+        finalizar(estado.desempate.concat([o.indice]))
+      })
+      caixa.appendChild(botao)
+    })
+    $('btn-voltar').classList.add('oculto')
+    $('btn-avancar').classList.add('oculto')
+  }
+
+  function finalizar(desempate) {
     carregando('Calculando seu resultado…')
 
-    post('/api/quiz/finalize', { session_token: estado.token })
+    var corpo = credencial()
+    if (desempate) corpo.desempate = desempate
+    post('/api/quiz/finalize', corpo)
       .then(function (r) {
+        if (r.status === 'desempate') {
+          mostrarDesempate(r)
+          return null
+        }
         if (r.status === 'technical_tie') {
           $('topo-tag').textContent = 'resultado'
           mostrarTela('tela-empate')
           return null
         }
-        return api('/api/quiz/result?token=' + encodeURIComponent(estado.token))
+        return api(urlDoResultado())
       })
       .then(function (resultado) {
         if (!resultado) return
         if (resultado.status === 'technical_tie') {
+          if (resultado.pode_desempatar) return finalizar([])
           mostrarTela('tela-empate')
           return
         }
+        $('btn-voltar').classList.remove('oculto')
         renderizarResultado(resultado)
       })
       .catch(function (e) {
@@ -660,6 +715,8 @@
 
     api('/api/quiz/result?acesso=' + encodeURIComponent(codigo))
       .then(function (resultado) {
+        // Empate antigo do quiz de escala: completa agora com a pergunta extra.
+        if (resultado.status === 'technical_tie' && resultado.pode_desempatar) return finalizar([])
         if (resultado.status === 'technical_tie') {
           $('topo-tag').textContent = 'resultado'
           mostrarTela('tela-empate')

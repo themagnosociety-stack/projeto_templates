@@ -107,3 +107,44 @@ test('não finaliza com frases em aberto', async () => {
   const corpo = await f.json()
   assert.equal(corpo.total, 35)
 })
+
+test('empate: a finalização pede uma escolha, nunca entrega empate; a escolha fecha o resultado', async () => {
+  // Só EST e CRI altos e iguais: empate no principal.
+  const { token } = await responder(`desempate-${Date.now()}@ex.com`, (p) => (p === 'EST' || p === 'CRI' ? 4 : p === 'REA' ? 3 : 2))
+  const f = await (await post('/api/quiz/finalize', { session_token: token })).json()
+  assert.equal(f.status, 'desempate')
+  assert.equal(f.opcoes.length, 2)
+  assert.ok(!JSON.stringify(f).includes('EST'))
+  const g = await (await post('/api/quiz/finalize', { session_token: token, desempate: [1] })).json()
+  assert.equal(g.status, 'completed')
+  const r = await (await get(`/api/quiz/result?token=${token}`)).json()
+  assert.equal(r.status, 'ok')
+  assert.equal(r.primary.name, 'Criador')
+  assert.equal(r.secondary.name, 'Estrategista')
+})
+
+test('empate antigo do quiz de escala: abre com a pergunta extra e o mesmo registro vira resultado', async () => {
+  const { token } = await responder(`antigo-${Date.now()}@ex.com`, (p) => (p === 'SOL' || p === 'PIO' ? 5 : p === 'COM' ? 3 : 2))
+  const sessao = await db.quizSession.findFirst({ where: { quizVersion: 'HM_QUIZ_V3_SCALE' }, orderBy: { startedAt: 'desc' } })
+  // Grava como os empates de antes desta mudança.
+  const antigo = await db.quizResult.create({
+    data: { sessionId: sessao.id, quizVersion: 'HM_QUIZ_V3_SCALE', profileScores: {}, evidenceCounts: {}, technicalTie: true, resultVersion: 'HM_FREE_E1_V6', contentVersion: 'HM_CONTENT_E1_V6', selectionVersion: 'HM_SELECTION_E1_V4', resultSnapshot: JSON.stringify({ public: { status: 'technical_tie' } }), snapshotAt: new Date() },
+  })
+  await db.quizSession.update({ where: { id: sessao.id }, data: { status: 'technical_tie' } })
+  const r0 = await (await get(`/api/quiz/result?token=${token}`)).json()
+  assert.equal(r0.status, 'technical_tie')
+  assert.equal(r0.pode_desempatar, true)
+  const f = await (await post('/api/quiz/finalize', { session_token: token })).json()
+  assert.equal(f.status, 'desempate')
+  const g = await (await post('/api/quiz/finalize', { session_token: token, desempate: [0] })).json()
+  assert.equal(g.status, 'completed')
+  const depois = await db.quizResult.findUnique({ where: { sessionId: sessao.id } })
+  assert.equal(depois.id, antigo.id, 'mesmo registro')
+  assert.equal(depois.technicalTie, false)
+  assert.ok(depois.dominantProfile && depois.secondaryProfile)
+  const r = await (await get(`/api/quiz/result?token=${token}`)).json()
+  assert.equal(r.status, 'ok')
+  // Depois de fechado, não muda mais.
+  const h = await (await post('/api/quiz/finalize', { session_token: token, desempate: [1] })).json()
+  assert.equal(h.already, true)
+})

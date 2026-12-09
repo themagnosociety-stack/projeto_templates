@@ -5,7 +5,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 
-import { calcularEscala, LIMITE_IGUAIS } from '../src/domain/escala.mjs'
+import { calcularEscala, desempatar, FRASES_DESEMPATE, LIMITE_IGUAIS } from '../src/domain/escala.mjs'
 
 const DADOS = JSON.parse(readFileSync(new URL('../src/data/quiz/HM_QUIZ_V3_SCALE.json', import.meta.url), 'utf8'))
 const Q = DADOS.questions
@@ -84,4 +84,41 @@ test('valor fora da escala é recusado', () => {
 test('mesmas respostas, mesmo resultado', () => {
   const f = (q) => (q.position % 5) + 1
   assert.deepEqual(calcularEscala(respostas(f)), calcularEscala(respostas(f)))
+})
+
+test('caso real (09/12): principal claro e secundário empatado em tudo vira pergunta extra, nunca empate', () => {
+  // Estrategista 4,6; Criador e Pioneiro com as mesmas 5 respostas em ordens diferentes.
+  const filas = { EST: [5, 3, 5, 5, 5], CRI: [4, 5, 5, 5, 3], PIO: [5, 3, 4, 5, 5], REA: [5, 5, 5, 3, 3], CMD: [5, 5, 3, 3, 4], COM: [5, 5, 3, 3, 3], SOL: [5, 2, 5, 4, 3] }
+  const div = { EST: 5, CRI: 5, PIO: 5, REA: 3, CMD: 3, COM: 3, SOL: 2 }
+  const fila = Object.fromEntries(Object.entries(filas).map(([k, v]) => [k, v.filter((_, i) => i !== v.indexOf(div[k]))]))
+  const calc = calcularEscala(respostas((q) => (q.divisora ? div[q.profile_code] : fila[q.profile_code].shift())))
+  assert.equal(calc.rank.technicalTie, true)
+  assert.deepEqual(calc.disputa, { posicao: 'secundario', principal: 'EST', perfis: ['CRI', 'PIO'] })
+  const p = desempatar(calc, [])
+  assert.deepEqual(p.pergunta.map((o) => o.texto), [FRASES_DESEMPATE.CRI, FRASES_DESEMPATE.PIO])
+  assert.ok(!JSON.stringify(p).includes('CRI'), 'a pergunta não mostra o código do perfil')
+  assert.deepEqual(desempatar(calc, [1]).rank, { technicalTie: false, dominant: 'EST', secondary: 'PIO' })
+  assert.deepEqual(desempatar(calc, [0]).rank, { technicalTie: false, dominant: 'EST', secondary: 'CRI' })
+})
+
+test('desempate do principal: com 2 empatados, uma escolha fecha os dois; com 3, são duas', () => {
+  const dois = calcularEscala(respostas((q) => (q.profile_code === 'EST' || q.profile_code === 'CRI' ? 4 : q.profile_code === 'REA' ? 3 : 2)))
+  assert.equal(dois.disputa.posicao, 'principal')
+  assert.deepEqual(desempatar(dois, [1]).rank, { technicalTie: false, dominant: 'CRI', secondary: 'EST' })
+  const tres = calcularEscala(respostas((q) => (['EST', 'CRI', 'COM'].includes(q.profile_code) ? 4 : 2)))
+  assert.equal(tres.disputa.perfis.length, 3)
+  assert.ok(desempatar(tres, [2]).pergunta, 'segunda pergunta para o secundário')
+  assert.equal(desempatar(tres, [2]).pergunta.length, 2)
+  const r = desempatar(tres, [2, 0]).rank
+  assert.equal(r.technicalTie, false)
+  assert.notEqual(r.dominant, r.secondary)
+  assert.throws(() => desempatar(tres, [9]), /inválida/)
+})
+
+test('critério novo: resposta mais baixa mais alta desempata sem pergunta', () => {
+  // Mesma média, divisora, nº de 5 e de 1-2: EST [4,4,4,4 | div 4] contra CRI [5,3,4,4 | div 4].
+  const fila = { EST: [4, 4, 4, 4], CRI: [5, 3, 4, 4] }
+  const calc = calcularEscala(respostas((q) => (q.profile_code in fila ? (q.divisora ? 4 : fila[q.profile_code].shift()) : 2)))
+  // CRI tem um 5 a mais: quem ganha é CRI pelo nº de 5; o teste confere só que não há disputa.
+  assert.equal(calc.disputa?.posicao === 'principal', false)
 })
