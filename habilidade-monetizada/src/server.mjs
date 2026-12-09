@@ -37,6 +37,8 @@ import {
 import { selecionarE1, montarSnapshotE1, snapshotEmpate } from './e1/montagem.mjs'
 import { QUIZ_ESCALA, ehEscala, calcularEscala, desempatar, PERGUNTA_DESEMPATE } from './domain/escala.mjs'
 import { protegerResultado, protegerResultadosAntigos } from './e1/snapshot-legado.mjs'
+import { codigoDoResultado, resultadoDoCodigo } from './e1/compartilhar.mjs'
+import { escreverPdf } from './e1/pdf.mjs'
 import { criarConta } from './pago/conta.mjs'
 import { criarCobranca, vendasAbertas, pendenciasDeVenda } from './pago/mercadopago.mjs'
 import { criarCaderno } from './pago/caderno.mjs'
@@ -654,6 +656,10 @@ app.get('/api/quiz/result', async (req, res, next) => {
     const snap = await protegerResultado(db, result)
     // Empate do quiz de escala: a tela oferece a pergunta extra em vez de pedir para refazer.
     const extra = result.technicalTie && ehEscala(session.quizVersion) ? { pode_desempatar: true } : {}
+    // Link pessoal (permanente) para guardar, compartilhar e baixar o PDF.
+    if (snap.public.status === 'ok' && snap.public.layout === 'e1') {
+      extra.link = '/resultado/' + (await codigoDoResultado(db, result.id, firstName))
+    }
     res.json({ ...snap.public, ...extra, firstName })
   } catch (err) {
     next(err)
@@ -789,6 +795,53 @@ app.get('/api/perfis', (_req, res, next) => {
   } catch (err) {
     next(err)
   }
+})
+
+// ---------------------------------------------------------------------------
+// Link pessoal do resultado (09/12/2026)
+// ---------------------------------------------------------------------------
+
+/** Resultado aberto pelo link pessoal: primeiro nome e resultado, nunca o e-mail. */
+async function resultadoCompartilhado(code) {
+  const result = await resultadoDoCodigo(db, code)
+  if (!result) return null
+  const snap = await protegerResultado(db, result)
+  if (snap.public.status !== 'ok' || snap.public.layout !== 'e1') return null
+  const session = await db.quizSession.findUnique({ where: { id: result.sessionId } })
+  const lead = session?.leadId ? await db.lead.findUnique({ where: { id: session.leadId } }) : null
+  return { pub: snap.public, firstName: lead?.firstName || '' }
+}
+
+app.get('/api/resultado/:code', async (req, res, next) => {
+  try {
+    const r = await resultadoCompartilhado(req.params.code)
+    if (!r) return res.status(404).json({ error: 'Resultado não encontrado.' })
+    res.set('X-Robots-Tag', 'noindex')
+    res.json({ ...r.pub, firstName: r.firstName, compartilhado: true, link: '/resultado/' + req.params.code })
+  } catch (err) {
+    next(err)
+  }
+})
+
+app.get('/api/resultado/:code/pdf', async (req, res, next) => {
+  try {
+    const r = await resultadoCompartilhado(req.params.code)
+    if (!r) return res.status(404).json({ error: 'Resultado não encontrado.' })
+    const site = (process.env.SITE_URL || `${req.protocol}://${req.get('host')}`).replace(/\/$/, '')
+    const nomeArquivo = `resultado-${req.params.code.split('-')[0]}.pdf`
+    res.set('Content-Type', 'application/pdf')
+    res.set('Content-Disposition', `attachment; filename="${nomeArquivo}"`)
+    res.set('X-Robots-Tag', 'noindex')
+    escreverPdf(r.pub, { nome: r.firstName, link: `${site}/resultado/${req.params.code}` }, res)
+  } catch (err) {
+    next(err)
+  }
+})
+
+/** A página do link pessoal é a mesma do quiz, que abre direto no resultado. */
+app.get('/resultado/:code', (req, res) => {
+  res.set('X-Robots-Tag', 'noindex')
+  res.sendFile(join(ROOT, 'public', 'quiz', 'index.html'))
 })
 
 app.use(express.static(join(ROOT, 'public')))

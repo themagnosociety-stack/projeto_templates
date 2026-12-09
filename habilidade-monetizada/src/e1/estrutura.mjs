@@ -75,6 +75,17 @@ export async function garantirEstruturaE1(db, log = console.log) {
     ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci
   `)
 
+  // Link pessoal de cada resultado (09/12/2026): permanente, com o primeiro nome.
+  await db.$executeRawUnsafe(`
+    CREATE TABLE IF NOT EXISTS result_shares (
+      code VARCHAR(64) NOT NULL,
+      quiz_result_id VARCHAR(191) NOT NULL,
+      created_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+      UNIQUE INDEX result_shares_result_key (quiz_result_id),
+      PRIMARY KEY (code)
+    ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci
+  `)
+
   if (criado.length) log(`estrutura E1 acrescentada: ${criado.join(', ')}.`)
   return criado
 }

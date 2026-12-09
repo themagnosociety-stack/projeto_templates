@@ -148,3 +148,49 @@ test('empate antigo do quiz de escala: abre com a pergunta extra e o mesmo regis
   const h = await (await post('/api/quiz/finalize', { session_token: token, desempate: [1] })).json()
   assert.equal(h.already, true)
 })
+
+test('link pessoal: permanente, com o primeiro nome, abre o resultado sem e-mail e baixa o PDF', async () => {
+  const email = `link-${Date.now()}@ex.com`
+  const nota = { CRI: 5, SOL: 4, EST: 3, PIO: 3, REA: 2, COM: 2, CMD: 1 }
+  const s = await (await post('/api/quiz/session', { firstName: 'José Maria', email })).json()
+  const qs = await (await get('/api/quiz/questions')).json()
+  const perfilDe = Object.fromEntries(
+    (await db.quizQuestion.findMany({ where: { quizVersion: qs.quiz_version }, include: { options: true } })).map((q) => [q.questionId, q.options[0].profileCode]),
+  )
+  for (const q of qs.questions) {
+    const o = q.options.find((x) => x.key === String(nota[perfilDe[q.question_id]]))
+    await post('/api/quiz/answer', { session_token: s.session_token, question_id: q.question_id, selected_option_id: o.option_id })
+  }
+  await post('/api/quiz/finalize', { session_token: s.session_token })
+  const dono = await (await get(`/api/quiz/result?token=${s.session_token}`)).json()
+  assert.match(dono.link, /^\/resultado\/jose-[a-z0-9]{6}$/)
+  // Abrir de novo devolve o mesmo link.
+  const de_novo = await (await get(`/api/quiz/result?token=${s.session_token}`)).json()
+  assert.equal(de_novo.link, dono.link)
+
+  const code = dono.link.split('/').pop()
+  const pub = await get('/api/resultado/' + code)
+  assert.equal(pub.headers.get('x-robots-tag'), 'noindex')
+  const r = await pub.json()
+  assert.equal(r.compartilhado, true)
+  assert.equal(r.firstName, 'José Maria')
+  assert.equal(r.primary.name, 'Criador')
+  assert.equal(r.secondary.name, 'Solucionador')
+  assert.ok(!JSON.stringify(r).includes(email), 'o link não mostra o e-mail')
+
+  const pagina = await get('/resultado/' + code)
+  assert.equal(pagina.status, 200)
+  assert.match(await pagina.text(), /tela-resultado-e1/)
+
+  const pdf = await get(`/api/resultado/${code}/pdf`)
+  assert.equal(pdf.status, 200)
+  assert.equal(pdf.headers.get('content-type'), 'application/pdf')
+  assert.match(pdf.headers.get('content-disposition'), /resultado-jose\.pdf/)
+  const bytes = Buffer.from(await pdf.arrayBuffer())
+  assert.equal(bytes.subarray(0, 5).toString(), '%PDF-')
+  assert.ok(bytes.length > 3000)
+
+  assert.equal((await get('/api/resultado/jose-xxxxxx')).status, 404)
+  assert.equal((await get('/api/resultado/qualquer')).status, 404)
+  assert.equal((await get('/api/resultado/jose-xxxxxx/pdf')).status, 404)
+})

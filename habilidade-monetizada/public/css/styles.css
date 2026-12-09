@@ -236,3 +236,12 @@ button { font: inherit; color: inherit; }
 .opcoes--escala { gap: 8px; }
 .opcao--escala { justify-content: center; text-align: center; font-weight: 600; padding: 14px; }
 .q-instrucao { margin: 0 0 4px; font-size: 14px; line-height: 1.45; color: #3b4170; background: var(--osso); border-radius: 12px; padding: 10px 12px; }
+
+/* Link pessoal e PDF do resultado */
+.res-link { background: #fff; border-radius: 20px; padding: 16px 18px; display: grid; gap: 10px; margin: 0 0 24px; }
+.res-link__topo { display: grid; gap: 4px; }
+.res-link__url { font-weight: 600; word-break: break-all; color: var(--tinta); }
+.res-link__botoes { display: flex; flex-wrap: wrap; gap: 8px; }
+.btn--mini { padding: 8px 14px; font-size: 14px; }
+.res-link__nota { font-size: 13px; color: #3b4170; margin: 0; }
+.link-meu-resultado { display: inline-block; margin-top: 12px; font-weight: 600; color: var(--tinta); }

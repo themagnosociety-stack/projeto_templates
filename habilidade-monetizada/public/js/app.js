@@ -413,10 +413,53 @@
     caixa.innerHTML = ILU[nome] ? '<svg viewBox="0 0 240 118">' + ILU[nome] + '</svg>' : ''
   }
 
+  var CHAVE_RESULTADO = 'hm_meu_resultado'
+
+  /**
+   * Caixa do link pessoal: copiar, compartilhar e baixar o PDF. Quem fez o
+   * quiz passa a ver o endereço do link na barra (dá para salvar ou voltar
+   * depois); quem abriu o link de outra pessoa vê o convite para fazer o seu.
+   */
+  function linkPessoal(r) {
+    var caixa = $('e1-link')
+    if (!r.link) { caixa.classList.add('oculto'); return }
+    var url = location.origin + r.link
+    caixa.classList.remove('oculto')
+    $('e1-link-url').textContent = url.replace(/^https?:\/\//, '')
+    $('e1-link-url').href = url
+    $('e1-pdf').href = '/api' + r.link + '/pdf'
+    $('e1-pdf').setAttribute('download', '')
+    var dono = !r.compartilhado
+    texto($('e1-link-rotulo'), dono ? 'Seu link pessoal' : 'Link deste resultado')
+    $('e1-link-nota').classList.toggle('oculto', !dono)
+    $('e1-fazer-meu').classList.toggle('oculto', dono)
+    if (dono) {
+      try { localStorage.setItem(CHAVE_RESULTADO, r.link) } catch (_) {}
+      if (location.pathname !== r.link) history.replaceState(null, '', r.link)
+    }
+    var compartilhar = $('e1-compartilhar')
+    compartilhar.classList.toggle('oculto', !navigator.share)
+    compartilhar.onclick = function () {
+      navigator.share({ title: 'Meu resultado · Habilidade Monetizada', text: 'Fiz o quiz da Habilidade Monetizada. Olha meu resultado:', url: url }).catch(function () {})
+    }
+    $('e1-copiar').onclick = function () {
+      var feito = function () {
+        $('e1-copiar').textContent = '✅ Link copiado'
+        setTimeout(function () { $('e1-copiar').textContent = '🔗 Copiar link' }, 2000)
+      }
+      if (navigator.clipboard) navigator.clipboard.writeText(url).then(feito).catch(function () { window.prompt('Copie o link:', url) })
+      else window.prompt('Copie o link:', url)
+    }
+  }
+
   function renderizarResultadoE1(r) {
     $('topo-tag').textContent = 'seu resultado'
 
-    texto($('e1-ola'), r.firstName ? r.firstName + ', aqui está o que suas respostas mostraram.' : 'Aqui está o que suas respostas mostraram.')
+    var perfis = 'os perfis ' + r.primary.name + ' e ' + r.secondary.name + '.'
+    texto($('e1-ola'), r.compartilhado
+      ? (r.firstName ? r.firstName + ' tirou ' : 'Este resultado tem ') + perfis
+      : (r.firstName ? 'Oi, ' + r.firstName + '! Você tirou ' : 'Você tirou ') + perfis)
+    linkPessoal(r)
     texto($('e1-principal'), r.primary.name)
     texto($('e1-principal-nome'), r.primary.name)
     ilustrar($('e1-ilu-principal'), r.primary.name)
@@ -747,8 +790,31 @@
   })()
 
   ;(function retomar() {
+    // Link pessoal: /resultado/jose-k7m2qa abre direto o resultado.
+    var m = window.location.pathname.match(/^\/resultado\/([a-z0-9]{1,24}-[a-z0-9]{6})\/?$/)
+    if (m) {
+      carregando('Abrindo o resultado…')
+      api('/api/resultado/' + m[1])
+        .then(function (r) {
+          // O próprio dono (mesmo navegador) continua vendo "Oi, você tirou...".
+          try { if (localStorage.getItem(CHAVE_RESULTADO) === r.link) r.compartilhado = false } catch (_) {}
+          renderizarResultado(r)
+        })
+        .catch(function () { falhar('Não encontramos este resultado. Confira se o link está completo.') })
+      return
+    }
+
     var acesso = new URLSearchParams(window.location.search).get('acesso')
     if (acesso && abrirPorLink(acesso)) return
+
+    // Quem já fez o quiz neste navegador vê um atalho para o próprio resultado.
+    try {
+      var ultimo = localStorage.getItem(CHAVE_RESULTADO)
+      if (ultimo && /^\/resultado\//.test(ultimo)) {
+        $('link-meu-resultado').href = ultimo
+        $('link-meu-resultado').classList.remove('oculto')
+      }
+    } catch (_) {}
 
     var salvo = null
     try {

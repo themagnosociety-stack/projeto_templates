@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500&display=swap">
-<link rel="stylesheet" href="/css/styles.css?v=20261209b">
+<link rel="stylesheet" href="/css/styles.css?v=20261209c">
 </head>
 <body>
 
@@ -53,6 +53,7 @@
             conseguir enxergá-lo com clareza.
           </p>
           <button class="btn btn--principal" id="btn-comecar">Fazer o quiz gratuito</button>
+          <a class="link-meu-resultado oculto" id="link-meu-resultado" href="#">Ver o meu último resultado →</a>
           <div class="hero__selos">
             <span>frases curtas</span>
             <span>leva poucos minutos</span>
@@ -171,6 +172,21 @@
         <p class="mono" id="e1-ola"></p>
         <h1>Seu perfil principal é <span class="grifo" id="e1-principal"></span></h1>
       </header>
+
+      <!-- Link pessoal (permanente) e PDF do resultado -->
+      <div class="res-link oculto" id="e1-link">
+        <div class="res-link__topo">
+          <span class="mono" id="e1-link-rotulo">Seu link pessoal</span>
+          <a class="res-link__url" id="e1-link-url" href="#"></a>
+        </div>
+        <div class="res-link__botoes">
+          <button type="button" class="btn btn--vazado btn--mini" id="e1-copiar">🔗 Copiar link</button>
+          <button type="button" class="btn btn--vazado btn--mini oculto" id="e1-compartilhar">📤 Compartilhar</button>
+          <a class="btn btn--principal btn--mini" id="e1-pdf" href="#">📄 Baixar em PDF</a>
+        </div>
+        <p class="res-link__nota" id="e1-link-nota">Guarde este link para voltar ao seu resultado quando quiser. Quem receber o link vê o seu resultado, mas não o seu e-mail.</p>
+        <a class="btn btn--principal oculto" id="e1-fazer-meu" href="/quiz/">Fazer o meu quiz gratuito</a>
+      </div>
 
       <div class="res-perfis">
         <article class="cartao-perfil p1">
@@ -386,6 +402,6 @@
   </div>
 </footer>
 
-<script src="/js/app.js?v=20261209c"></script>
+<script src="/js/app.js?v=20261209d"></script>
 </body>
 </html>
