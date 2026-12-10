@@ -5,11 +5,16 @@
  * primeiro nome: /resultado/jose-k7m2qa. Quem tem o link vê o resultado
  * (primeiro nome, perfis, habilidades e rendas), nunca o e-mail. O código
  * tem uma parte aleatória, então não dá para adivinhar o link de ninguém.
+ *
+ * Desde 10/12/2026 a parte aleatória tem 12 caracteres (60 bits). Os links de
+ * 6 caracteres criados antes continuam abrindo.
  */
 
 import crypto from 'node:crypto'
 
 const LETRAS = 'abcdefghijkmnpqrstuvwxyz23456789'
+/** Nome, hífen e a parte aleatória: 12 caracteres (ou 6, nos links antigos). */
+export const CODIGO = /^[a-z0-9]{1,24}-(?:[a-z0-9]{6}|[a-z0-9]{12})$/
 
 /** "José Maria" → "jose" (só o primeiro nome, sem acento). */
 export function slugDoNome(nome) {
@@ -23,7 +28,7 @@ export function slugDoNome(nome) {
   return s || 'resultado'
 }
 
-function aleatorio(n = 6) {
+function aleatorio(n = 12) {
   const b = crypto.randomBytes(n)
   let out = ''
   for (let i = 0; i < n; i++) out += LETRAS[b[i] % LETRAS.length]
@@ -51,7 +56,7 @@ export async function codigoDoResultado(db, resultId, nome) {
 
 /** O resultado de um código, ou null. */
 export async function resultadoDoCodigo(db, code) {
-  if (!/^[a-z0-9]{1,24}-[a-z0-9]{6}$/.test(String(code || ''))) return null
+  if (!CODIGO.test(String(code || ''))) return null
   const [l] = await db.$queryRawUnsafe('SELECT quiz_result_id AS id FROM result_shares WHERE code = ? LIMIT 1', code)
   return l ? db.quizResult.findUnique({ where: { id: l.id } }) : null
 }

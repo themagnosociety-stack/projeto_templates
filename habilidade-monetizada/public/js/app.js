@@ -791,7 +791,7 @@
 
   ;(function retomar() {
     // Link pessoal: /resultado/jose-k7m2qa abre direto o resultado.
-    var m = window.location.pathname.match(/^\/resultado\/([a-z0-9]{1,24}-[a-z0-9]{6})\/?$/)
+    var m = window.location.pathname.match(/^\/resultado\/([a-z0-9]{1,24}-(?:[a-z0-9]{6}|[a-z0-9]{12}))\/?$/)
     if (m) {
       carregando('Abrindo o resultado…')
       api('/api/resultado/' + m[1])

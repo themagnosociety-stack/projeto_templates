@@ -7,7 +7,7 @@ import assert from 'node:assert/strict'
 
 process.env.NODE_ENV = 'test'
 delete process.env.QUIZ_VERSION // o padrão é o quiz de escala
-const { app, db } = await import('../src/server.mjs')
+const { app, db, limitesDoLink } = await import('../src/server.mjs')
 const { prepararBanco } = await import('../src/setup.mjs')
 
 let server
@@ -166,7 +166,7 @@ test('link pessoal: permanente, com o primeiro nome, abre o resultado sem e-mail
   }
   await post('/api/quiz/finalize', { session_token: s.session_token })
   const dono = await (await get(`/api/quiz/result?token=${s.session_token}`)).json()
-  assert.match(dono.link, /^\/resultado\/jose-[a-z0-9]{6}$/)
+  assert.match(dono.link, /^\/resultado\/jose-[a-z0-9]{12}$/)
   // Abrir de novo devolve o mesmo link.
   const de_novo = await (await get(`/api/quiz/result?token=${s.session_token}`)).json()
   assert.equal(de_novo.link, dono.link)
@@ -196,4 +196,27 @@ test('link pessoal: permanente, com o primeiro nome, abre o resultado sem e-mail
   assert.equal((await get('/api/resultado/jose-xxxxxx')).status, 404)
   assert.equal((await get('/api/resultado/qualquer')).status, 404)
   assert.equal((await get('/api/resultado/jose-xxxxxx/pdf')).status, 404)
+
+  // Links de 6 caracteres criados antes de 10/12/2026 continuam abrindo.
+  const antigo = 'jose-' + code.slice(-6)
+  await db.$executeRawUnsafe('UPDATE result_shares SET code = ? WHERE code = ?', antigo, code)
+  const velho = await get('/api/resultado/' + antigo)
+  assert.equal(velho.status, 200)
+  assert.equal((await velho.json()).firstName, 'José Maria')
+  await db.$executeRawUnsafe('UPDATE result_shares SET code = ? WHERE code = ?', code, antigo)
+  limitesDoLink.erros.zerar()
+})
+
+test('link pessoal: quem erra 20 códigos seguidos é barrado por 15 minutos', async () => {
+  limitesDoLink.erros.zerar()
+  for (let i = 0; i < 20; i++) {
+    assert.equal((await get(`/api/resultado/ana-${String(i).padStart(12, 'x')}`)).status, 404)
+  }
+  const barrado = await get('/api/resultado/ana-xxxxxxxxxxxx')
+  assert.equal(barrado.status, 429)
+  assert.equal((await barrado.json()).code, 'LIMITE')
+  assert.equal((await get('/api/resultado/ana-xxxxxxxxxxxx/pdf')).status, 429)
+  limitesDoLink.erros.zerar()
+  assert.equal((await get('/api/resultado/ana-xxxxxxxxxxxx')).status, 404)
+  limitesDoLink.erros.zerar()
 })

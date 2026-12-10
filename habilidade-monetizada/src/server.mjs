@@ -39,6 +39,7 @@ import { QUIZ_ESCALA, ehEscala, calcularEscala, desempatar, PERGUNTA_DESEMPATE }
 import { protegerResultado, protegerResultadosAntigos } from './e1/snapshot-legado.mjs'
 import { codigoDoResultado, resultadoDoCodigo } from './e1/compartilhar.mjs'
 import { escreverPdf } from './e1/pdf.mjs'
+import { criarLimite } from './limite.mjs'
 import { criarConta } from './pago/conta.mjs'
 import { criarCobranca, vendasAbertas, pendenciasDeVenda } from './pago/mercadopago.mjs'
 import { criarCaderno } from './pago/caderno.mjs'
@@ -814,10 +815,35 @@ async function resultadoCompartilhado(code) {
   return { pub: snap.public, firstName: lead?.firstName || '' }
 }
 
+/**
+ * Limites do link pessoal, por IP, numa janela de 15 minutos: 20 códigos
+ * errados barram o IP (ninguém sai testando links até achar um), e 30 PDFs
+ * no máximo (cada PDF dá trabalho ao servidor).
+ */
+const QUINZE_MIN = 15 * 60 * 1000
+const limitesDoLink = {
+  erros: criarLimite({ maximo: 20, janelaMs: QUINZE_MIN }),
+  pdfs: criarLimite({ maximo: 30, janelaMs: QUINZE_MIN }),
+}
+function barrarLink(req, res, { pdf = false } = {}) {
+  const ip = String(req.ip || '')
+  if (limitesDoLink.erros.estourou(ip) || (pdf && limitesDoLink.pdfs.estourou(ip))) {
+    res.set('Retry-After', '900')
+    res.status(429).json({ error: 'Muitos pedidos seguidos. Espere 15 minutos e tente de novo.', code: 'LIMITE' })
+    return true
+  }
+  return false
+}
+function naoEncontrado(req, res) {
+  limitesDoLink.erros.anotar(String(req.ip || ''))
+  res.status(404).json({ error: 'Resultado não encontrado.' })
+}
+
 app.get('/api/resultado/:code', async (req, res, next) => {
   try {
+    if (barrarLink(req, res)) return
     const r = await resultadoCompartilhado(req.params.code)
-    if (!r) return res.status(404).json({ error: 'Resultado não encontrado.' })
+    if (!r) return naoEncontrado(req, res)
     res.set('X-Robots-Tag', 'noindex')
     res.json({ ...r.pub, firstName: r.firstName, compartilhado: true, link: '/resultado/' + req.params.code })
   } catch (err) {
@@ -827,8 +853,10 @@ app.get('/api/resultado/:code', async (req, res, next) => {
 
 app.get('/api/resultado/:code/pdf', async (req, res, next) => {
   try {
+    if (barrarLink(req, res, { pdf: true })) return
     const r = await resultadoCompartilhado(req.params.code)
-    if (!r) return res.status(404).json({ error: 'Resultado não encontrado.' })
+    if (!r) return naoEncontrado(req, res)
+    limitesDoLink.pdfs.anotar(String(req.ip || ''))
     const site = (process.env.SITE_URL || `${req.protocol}://${req.get('host')}`).replace(/\/$/, '')
     const nomeArquivo = `resultado-${req.params.code.split('-')[0]}.pdf`
     res.set('Content-Type', 'application/pdf')
@@ -916,4 +944,4 @@ if (process.env.NODE_ENV !== 'test') {
   })
 }
 
-export { app, db }
+export { app, db, limitesDoLink }
