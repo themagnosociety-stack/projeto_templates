@@ -7,7 +7,8 @@ import assert from 'node:assert/strict'
 
 process.env.NODE_ENV = 'test'
 delete process.env.QUIZ_VERSION // o padrão é o quiz de escala
-const { app, db, limitesDoLink } = await import('../src/server.mjs')
+const { app, db, limitesDoLink, limites } = await import('../src/server.mjs')
+const { limitesCheckout } = await import('../src/pago/mercadopago.mjs')
 const { prepararBanco } = await import('../src/setup.mjs')
 
 let server
@@ -219,4 +220,76 @@ test('link pessoal: quem erra 20 códigos seguidos é barrado por 15 minutos', a
   limitesDoLink.erros.zerar()
   assert.equal((await get('/api/resultado/ana-xxxxxxxxxxxx')).status, 404)
   limitesDoLink.erros.zerar()
+})
+
+test('limites: começar o quiz, lista de espera e checkout respondem 429 com mensagem amigável (T03)', async () => {
+  for (const l of [...Object.values(limites), ...Object.values(limitesCheckout)]) l.zerar()
+  const msg = 'Muitas tentativas seguidas. Tente de novo em alguns minutos.'
+
+  // Mesmo e-mail: 5 quizzes por hora; o 6º é barrado; outro e-mail segue normal.
+  const email = `limite-${Date.now()}@ex.com`
+  for (let i = 0; i < 5; i++) assert.equal((await post('/api/quiz/session', { firstName: 'Bia', email })).status, 200)
+  const barrado = await post('/api/quiz/session', { firstName: 'Bia', email: email.toUpperCase() })
+  assert.equal(barrado.status, 429)
+  assert.deepEqual(await barrado.json(), { error: msg, code: 'LIMITE' })
+  assert.equal((await post('/api/quiz/session', { firstName: 'Caio', email: 'outro-' + email })).status, 200)
+
+  // Por IP, com folga: 60 começos em 15 minutos (sem e-mail); o 61º é barrado.
+  limites.quizIp.zerar()
+  for (let i = 0; i < 60; i++) assert.equal((await post('/api/quiz/session', {})).status, 200)
+  assert.equal((await post('/api/quiz/session', {})).status, 429)
+  limites.quizIp.zerar()
+
+  // Lista de espera: 20 pedidos por IP em 15 minutos.
+  for (let i = 0; i < 20; i++) assert.notEqual((await post('/api/mapa/interesse', {})).status, 429)
+  const espera = await post('/api/mapa/interesse', {})
+  assert.equal(espera.status, 429)
+  assert.equal((await espera.json()).error, msg)
+
+  // Checkout: o limite vem antes de qualquer chamada ao Mercado Pago. Uma compra
+  // normal (algumas tentativas seguidas do mesmo celular) nunca é barrada.
+  const abrir = (e) => post('/api/mapa/checkout', { email: e, firstName: 'Bia', computador: true })
+  const abertas = process.env.VENDAS_MAPA
+  process.env.VENDAS_MAPA = 'abertas'
+  try {
+    for (let i = 0; i < 5; i++) assert.notEqual((await abrir('compra-' + email)).status, 429)
+    limitesCheckout.ip.zerar()
+    for (let i = 0; i < 10; i++) await abrir('compra2-' + email)
+    assert.equal((await abrir('compra2-' + email)).status, 429, 'o 11º checkout do mesmo e-mail na hora é barrado')
+  } finally {
+    if (abertas === undefined) delete process.env.VENDAS_MAPA
+    else process.env.VENDAS_MAPA = abertas
+    for (const l of [...Object.values(limites), ...Object.values(limitesCheckout)]) l.zerar()
+  }
+})
+
+test('banco fora do ar: a resposta diz só "serviço indisponível" e o detalhe fica no log (T04)', async () => {
+  const { spawn } = await import('node:child_process')
+  const porta = 39000 + Math.floor(Math.random() * 1000)
+  const env = { ...process.env, NODE_ENV: 'production', PORT: String(porta), DATABASE_URL: 'mysql://usuario_secreto:senha_secreta@127.0.0.1:1/banco_secreto' }
+  const filho = spawn(process.execPath, ['src/server.mjs'], { env, cwd: new URL('..', import.meta.url).pathname })
+  let log = ''
+  filho.stdout.on('data', (d) => (log += d))
+  filho.stderr.on('data', (d) => (log += d))
+  try {
+    let saude = null
+    for (let i = 0; i < 100 && !saude; i++) {
+      await new Promise((r) => setTimeout(r, 100))
+      saude = await fetch(`http://127.0.0.1:${porta}/api/health`).catch(() => null)
+    }
+    assert.ok(saude, 'o servidor sobe mesmo sem banco')
+    assert.equal(saude.status, 503)
+    const corpo = await saude.text()
+    const api = await fetch(`http://127.0.0.1:${porta}/api/quiz/questions`)
+    assert.equal(api.status, 503)
+    const corpoApi = await api.text()
+    for (const t of [corpo, corpoApi]) {
+      assert.match(t, /Serviço indisponível/)
+      for (const segredo of ['usuario_secreto', 'banco_secreto', '127.0.0.1', 'DATABASE_URL', 'mysql://']) assert.ok(!t.includes(segredo), `a resposta não mostra ${segredo}`)
+    }
+    for (let i = 0; i < 50 && !/indisponível \(tentativa/.test(log); i++) await new Promise((r) => setTimeout(r, 100))
+    assert.match(log, /Banco de dados indisponível \(tentativa 1\)/, 'o motivo vai para o log')
+  } finally {
+    filho.kill()
+  }
 })

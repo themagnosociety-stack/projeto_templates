@@ -18,6 +18,12 @@ const { setResendEndpoint } = await import('../src/email.mjs')
 const { setMercadoPagoBase, precoEmCentavos, assinaturaValida } = await import('../src/pago/mercadopago.mjs')
 const { montarMapa } = await import('../src/pago/mapa.mjs')
 const { garantirContaAdmin, EMAIL_ADMIN } = await import('../src/pago/cortesia.mjs')
+/** A conta de administração já existe de rodadas anteriores: põe a senha de teste direto no banco. */
+async function garantirAdmin(db, log, hash) {
+  const id = await garantirContaAdmin(db, log, hash)
+  if (id && hash) await db.user.update({ where: { id }, data: { passwordHash: hash } })
+  return id
+}
 const { gerarHashSenha } = await import('../src/pago/seguranca.mjs')
 
 const SEGREDO = 'segredo-de-teste'
@@ -417,8 +423,8 @@ test('conta da administradora: entra como se tivesse comprado; dá para desligar
   // as rodadas anteriores de teste deixam tentativas erradas do mesmo IP
   await db.$executeRawUnsafe('DELETE FROM paid_login_attempts')
   const hash = await gerarHashSenha('senha da admin de teste')
-  assert.ok(await garantirContaAdmin(db, () => {}, hash))
-  await garantirContaAdmin(db, () => {}, hash) // rodar de novo não duplica
+  assert.ok(await garantirAdmin(db, () => {}, hash))
+  await garantirAdmin(db, () => {}, hash) // rodar de novo não duplica
   const [{ n }] = await db.$queryRawUnsafe("SELECT COUNT(*) AS n FROM paid_purchases WHERE email = ? AND provider = 'cortesia' AND status = 'approved'", EMAIL_ADMIN)
   assert.equal(Number(n), 1)
   const r = await pedir('POST', '/api/conta/entrar', { email: EMAIL_ADMIN, senha: 'senha da admin de teste' })
@@ -430,15 +436,29 @@ test('conta da administradora: entra como se tivesse comprado; dá para desligar
   assert.equal(p.gratuito.principal.nome, 'Criador')
   assert.equal(p.gratuito.habilidades.principal.length + p.gratuito.habilidades.secundario.length + p.gratuito.habilidades.combinacao.length, 9)
   assert.equal(p.mapa_atual, null)
-  await garantirContaAdmin(db, () => {}, hash)
+  await garantirAdmin(db, () => {}, hash)
   const [{ nr }] = await db.$queryRawUnsafe('SELECT COUNT(*) AS nr FROM quiz_results qr JOIN quiz_sessions s ON s.id = qr.session_id JOIN leads l ON l.id = s.lead_id WHERE l.email = ?', EMAIL_ADMIN)
   assert.equal(Number(nr), 1)
   process.env.MAPA_ADMIN = 'desligado'
-  await garantirContaAdmin(db, () => {}, hash)
+  await garantirAdmin(db, () => {}, hash)
   assert.equal((await pedir('GET', '/api/caderno/painel', undefined, c)).status, 403)
   delete process.env.MAPA_ADMIN
-  await garantirContaAdmin(db, () => {}, hash)
+  await garantirAdmin(db, () => {}, hash)
   assert.equal((await pedir('GET', '/api/caderno/painel', undefined, c)).status, 200)
+})
+
+test('conta da administradora: a senha não fica no código e não é regravada quando o servidor sobe', async () => {
+  const fonte = await import('node:fs').then((fs) => fs.readFileSync(new URL('../src/pago/cortesia.mjs', import.meta.url), 'utf8'))
+  assert.doesNotMatch(fonte, /scrypt\$16384\$8\$1\$[A-Za-z0-9+/=]{20,}/, 'nenhum hash de senha no código')
+  await db.$executeRawUnsafe('DELETE FROM paid_login_attempts')
+  const nova = await gerarHashSenha('senha trocada pela admin')
+  await garantirAdmin(db, () => {}, nova)
+  // O servidor sobe de novo, com outra senha inicial configurada: a senha trocada continua valendo.
+  await garantirContaAdmin(db, () => {}, await gerarHashSenha('senha inicial qualquer'))
+  await garantirContaAdmin(db, () => {}, null)
+  assert.equal((await pedir('POST', '/api/conta/entrar', { email: EMAIL_ADMIN, senha: 'senha trocada pela admin' })).status, 200)
+  assert.equal((await pedir('POST', '/api/conta/entrar', { email: EMAIL_ADMIN, senha: 'senha inicial qualquer' })).status, 401)
+  await db.$executeRawUnsafe('DELETE FROM paid_login_attempts')
 })
 
 test('área administrativa: só a conta de administração entra; números, lista, vendas e ações sobre uma pessoa', async () => {
@@ -449,7 +469,7 @@ test('área administrativa: só a conta de administração entra; números, list
   assert.equal((await pedir('GET', '/api/admin/eu', undefined, cookieDe(comum))).status, 403)
 
   const hash = await gerarHashSenha('senha da admin de teste')
-  await garantirContaAdmin(db, () => {}, hash)
+  await garantirAdmin(db, () => {}, hash)
   const r = await pedir('POST', '/api/conta/entrar', { email: EMAIL_ADMIN, senha: 'senha da admin de teste' })
   const c = cookieDe(r)
   assert.equal((await pedir('GET', '/api/admin/eu', undefined, c)).status, 200)
@@ -522,7 +542,7 @@ test('área administrativa: perfis, habilidades e rendas editáveis; rendas excl
   await limpar()
   await db.$executeRawUnsafe('DELETE FROM paid_login_attempts')
   const hash = await gerarHashSenha('senha da admin de teste')
-  await garantirContaAdmin(db, () => {}, hash)
+  await garantirAdmin(db, () => {}, hash)
   const c = cookieDe(await pedir('POST', '/api/conta/entrar', { email: EMAIL_ADMIN, senha: 'senha da admin de teste' }))
   const comum = cookieDe(await pedir('POST', '/api/conta/entrar', { email: `segunda.${sufixo}@exemplo.test`, senha: 'segunda pessoa' }))
   assert.equal((await pedir('GET', '/api/admin/conteudo/perfis', undefined, comum)).status, 403)
@@ -610,7 +630,7 @@ test('área administrativa: perfis, habilidades e rendas editáveis; rendas excl
 test('área administrativa: leads do quiz com as respostas de cada um e planilha', async () => {
   await db.$executeRawUnsafe('DELETE FROM paid_login_attempts')
   const hash = await gerarHashSenha('senha da admin de teste')
-  await garantirContaAdmin(db, () => {}, hash)
+  await garantirAdmin(db, () => {}, hash)
   const c = cookieDe(await pedir('POST', '/api/conta/entrar', { email: EMAIL_ADMIN, senha: 'senha da admin de teste' }))
   assert.equal((await pedir('GET', '/api/admin/leads')).status, 401)
 
@@ -682,7 +702,7 @@ test('área administrativa: perguntas do quiz e da calibragem editáveis', async
   await limpar()
   await db.$executeRawUnsafe('DELETE FROM paid_login_attempts')
   const hash = await gerarHashSenha('senha da admin de teste')
-  await garantirContaAdmin(db, () => {}, hash)
+  await garantirAdmin(db, () => {}, hash)
   const c = cookieDe(await pedir('POST', '/api/conta/entrar', { email: EMAIL_ADMIN, senha: 'senha da admin de teste' }))
   try {
     const d = await (await pedir('GET', '/api/admin/conteudo/perguntas', undefined, c)).json()

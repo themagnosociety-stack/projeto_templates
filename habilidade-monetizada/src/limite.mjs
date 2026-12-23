@@ -40,3 +40,20 @@ export function criarLimite({ maximo, janelaMs }) {
     },
   }
 }
+
+export const MENSAGEM_LIMITE = 'Muitas tentativas seguidas. Tente de novo em alguns minutos.'
+
+/**
+ * Confere e conta um pedido em cada limite dado ([limite, chave]). Se algum já
+ * estourou, responde 429 com a mensagem amigável e devolve true (o pedido para).
+ */
+export function barrarPorLimite(res, pares) {
+  const validos = pares.filter(([, chave]) => chave)
+  if (validos.some(([l, chave]) => l.estourou(chave))) {
+    res.set('Retry-After', '600')
+    res.status(429).json({ error: MENSAGEM_LIMITE, code: 'LIMITE' })
+    return true
+  }
+  for (const [l, chave] of validos) l.anotar(chave)
+  return false
+}

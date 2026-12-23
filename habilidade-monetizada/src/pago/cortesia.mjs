@@ -3,7 +3,12 @@
  * o Mapa, para ver e testar as telas por dentro.
  *
  * - Login: admin@habilidademonetizada.com (só para entrar; não é caixa de e-mail).
- * - A senha não está aqui: só o hash dela (scrypt), o mesmo formato de todas as senhas.
+ * - A senha não fica no código (desde 23/12/2026). O servidor cria a conta só se
+ *   ela não existir e nunca mexe na senha de uma conta que já existe: trocar a
+ *   senha pelo link de trocar senha (área administrativa > pessoa) vale para sempre.
+ * - Instalação nova: a senha inicial vem de ADMIN_SENHA_HASH no painel da
+ *   Hostinger (a senha já embaralhada, no formato scrypt$..., nunca a senha em
+ *   si). Sem a variável, a conta nasce sem senha.
  * - Acesso de cortesia de 12 meses, registrado como compra "cortesia", valor zero,
  *   sem passar pelo Mercado Pago. Renova sozinho quando o servidor sobe.
  * - Para desligar: MAPA_ADMIN=desligado no painel da Hostinger (e reiniciar).
@@ -26,9 +31,14 @@ const ZERAR_ANTES = new Date('2026-11-28T19:47:32Z')
 const EXEMPLO = { nome: 'Ana', dominant: 'CRI', secondary: 'COM', pairId: 'PAIR_CRI_COM', combinationId: 'CRI_COM' }
 
 export const EMAIL_ADMIN = 'admin@habilidademonetizada.com'
-const HASH_ADMIN = 'scrypt$16384$8$1$0sgHPqkZmrX/GvOJob+FaA==$1nCVhrkz0V+Lr2y1B62MEp5tfTAVref82CogVKgZ+bsE2OWuQQ68znUe5UJz6EFaddcZMafVam73DKy5TvCP9g=='
 
-export async function garantirContaAdmin(db, log = console.log, hash = HASH_ADMIN) {
+/** Senha inicial (embaralhada) para uma instalação nova; ignorada se não estiver no formato scrypt. */
+const hashInicial = () => {
+  const h = String(process.env.ADMIN_SENHA_HASH || '').trim()
+  return /^scrypt\$\d+\$\d+\$\d+\$[A-Za-z0-9+/=]+\$[A-Za-z0-9+/=]+$/.test(h) ? h : null
+}
+
+export async function garantirContaAdmin(db, log = console.log, hash = hashInicial()) {
   const q = (sql, ...a) => db.$queryRawUnsafe(sql, ...a)
   const x = (sql, ...a) => db.$executeRawUnsafe(sql, ...a)
   const agora = new Date()
@@ -40,10 +50,10 @@ export async function garantirContaAdmin(db, log = console.log, hash = HASH_ADMI
   }
 
   let user = await db.user.findUnique({ where: { email: EMAIL_ADMIN } })
+  // Só cria. A senha de uma conta que já existe nunca é tocada aqui.
   if (!user) {
-    user = await db.user.create({ data: { email: EMAIL_ADMIN, passwordHash: hash, name: 'Administradora', emailVerifiedAt: agora } })
-  } else if (user.passwordHash !== hash) {
-    user = await db.user.update({ where: { id: user.id }, data: { passwordHash: hash } })
+    user = await db.user.create({ data: { email: EMAIL_ADMIN, passwordHash: hash || null, name: 'Administradora', emailVerifiedAt: agora } })
+    if (!hash) log('conta da administradora criada sem senha: defina ADMIN_SENHA_HASH ou gere um link de senha.')
   }
 
   const ativa = await q(

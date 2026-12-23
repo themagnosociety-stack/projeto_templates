@@ -23,6 +23,13 @@ import { Router } from 'express'
 
 import { novoId, origemPermitida } from './seguranca.mjs'
 import { normalizarEmail, emailValido } from './conta.mjs'
+import { criarLimite, barrarPorLimite } from '../limite.mjs'
+
+/** Limites do checkout (T03): por IP bem folgado (celular divide IP), por e-mail mais curto. */
+export const limitesCheckout = {
+  ip: criarLimite({ maximo: 30, janelaMs: 15 * 60 * 1000 }),
+  email: criarLimite({ maximo: 10, janelaMs: 60 * 60 * 1000 }),
+}
 
 const API_PADRAO = 'https://api.mercadopago.com'
 let api = API_PADRAO
@@ -212,6 +219,9 @@ export function criarCobranca(db, conta) {
       if (!vendasAbertas()) {
         return res.status(403).json({ error: 'As vendas do Mapa ainda não começaram.', code: 'VENDAS_FECHADAS' })
       }
+      // Limites antes de qualquer outra coisa (T03).
+      const emailPedido = normalizarEmail(req.body?.email)
+      if (barrarPorLimite(res, [[limitesCheckout.ip, String(req.ip || '')], [limitesCheckout.email, emailValido(emailPedido) ? emailPedido : null]])) return
       const faltam = pendenciasDeVenda()
       if (faltam.length) {
         console.error('[mercadopago] vendas abertas, mas falta configurar:', faltam.join(', '))

@@ -39,7 +39,7 @@ import { QUIZ_ESCALA, ehEscala, calcularEscala, desempatar, PERGUNTA_DESEMPATE }
 import { protegerResultado, protegerResultadosAntigos } from './e1/snapshot-legado.mjs'
 import { codigoDoResultado, resultadoDoCodigo } from './e1/compartilhar.mjs'
 import { escreverPdf } from './e1/pdf.mjs'
-import { criarLimite } from './limite.mjs'
+import { criarLimite, barrarPorLimite } from './limite.mjs'
 import { criarConta } from './pago/conta.mjs'
 import { criarCobranca, vendasAbertas, pendenciasDeVenda } from './pago/mercadopago.mjs'
 import { criarCaderno } from './pago/caderno.mjs'
@@ -111,14 +111,13 @@ const banco = {
   tentativas: 0,
 }
 
-/** Enquanto o banco não estiver pronto, a API responde de forma clara. */
+const INDISPONIVEL = 'Serviço indisponível. Tente de novo em alguns minutos.'
+
+/** Enquanto o banco não estiver pronto, a API responde de forma clara, sem detalhes internos. */
 app.use('/api', (req, res, next) => {
   if (banco.pronto || req.path === '/health') return next()
-  res.status(503).json({
-    error: 'O banco de dados ainda não está configurado.',
-    code: 'DB_NOT_READY',
-    detalhe: banco.erro,
-  })
+  // O detalhe do erro fica só no log: pode trazer usuário e endereço do banco.
+  res.status(503).json({ error: INDISPONIVEL, code: 'DB_NOT_READY' })
 })
 
 
@@ -179,6 +178,15 @@ async function enviarResultadoPorEmail(session, result) {
     if (!lead?.email) return
 
     const chave = `quiz_result:${session.id}`
+
+    // Limite por destinatário: o resultado continua na tela, só o e-mail não sai.
+    const recentes = await db.communicationLog.count({
+      where: { recipient: lead.email, communicationType: 'quiz_result', createdAt: { gt: new Date(Date.now() - 60 * 60 * 1000) } },
+    })
+    if (recentes >= EMAILS_RESULTADO_POR_HORA) {
+      console.warn('[e-mail] limite de e-mails de resultado por hora atingido; este não foi enviado.')
+      return
+    }
 
     let registro
     try {
@@ -253,10 +261,26 @@ async function enviarResultadoPorEmail(session, result) {
 // Início do quiz
 // ---------------------------------------------------------------------------
 
+/**
+ * Limites contra abuso (T03, 23/12/2026). Por IP com folga, porque na internet
+ * de celular muita gente sai pelo mesmo IP; por e-mail para ninguém trocar de IP
+ * e encher a caixa de alguém. Contagem em memória (zera quando o servidor reinicia).
+ */
+const MIN = 60 * 1000
+const limites = {
+  quizIp: criarLimite({ maximo: 60, janelaMs: 15 * MIN }),
+  quizEmail: criarLimite({ maximo: 5, janelaMs: 60 * MIN }),
+  esperaIp: criarLimite({ maximo: 20, janelaMs: 15 * MIN }),
+}
+/** No máximo 3 e-mails de resultado por hora para o mesmo endereço (contados no banco). */
+const EMAILS_RESULTADO_POR_HORA = 3
+const emailDoPedido = (v) => String(v || '').toLowerCase().trim() || null
+
 /** §15 — Começar o quiz não exige login. */
 app.post('/api/quiz/session', async (req, res) => {
   const token = newToken()
   const { firstName, email } = req.body || {}
+  if (barrarPorLimite(res, [[limites.quizIp, String(req.ip || '')], [limites.quizEmail, email && firstName ? emailDoPedido(email) : null]])) return
 
   let leadId = null
   if (email && firstName) {
@@ -682,6 +706,7 @@ const EMAIL_OK = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
  */
 app.post('/api/mapa/interesse', async (req, res, next) => {
   try {
+    if (barrarPorLimite(res, [[limites.esperaIp, String(req.ip || '')]])) return
     const { session_token, acesso } = req.body || {}
     const session = acesso
       ? await sessionFromAccessToken(acesso)
@@ -732,22 +757,13 @@ app.get('/api/quiz/config', (_req, res) => {
 // ---------------------------------------------------------------------------
 
 /**
- * Diagnóstico. Responde mesmo com o banco fora do ar, dizendo exatamente o
- * que está faltando — é a primeira página a abrir depois de instalar.
+ * Diagnóstico. Responde mesmo com o banco fora do ar. O motivo da falha vai
+ * para o log da aplicação, não para a resposta (T04, 23/12/2026).
  */
 app.get('/api/health', async (_req, res) => {
   if (!banco.pronto) {
-    return res.status(503).json({
-      ok: false,
-      quiz_version: QUIZ_VERSION,
-      profiles: 0,
-      problema: 'banco de dados não configurado',
-      detalhe: banco.erro,
-      tem_database_url: Boolean(process.env.DATABASE_URL),
-      como_resolver:
-        'Defina a variável DATABASE_URL no painel, no formato ' +
-        'mysql://usuario:senha@localhost:3306/nome_do_banco, e reinicie a aplicação.',
-    })
+    // Diagnóstico completo só no log da aplicação (tentarPrepararBanco), nunca na resposta.
+    return res.status(503).json({ ok: false, problema: INDISPONIVEL })
   }
   const profiles = await db.profile.count()
   // Só nomes de variáveis que faltam, nunca valores.
@@ -944,4 +960,4 @@ if (process.env.NODE_ENV !== 'test') {
   })
 }
 
-export { app, db, limitesDoLink }
+export { app, db, limitesDoLink, limites }

@@ -306,6 +306,45 @@ async function esperarRegistro(email, tentativas = 60) {
   return null
 }
 
+test('no máximo 3 e-mails de resultado por hora para o mesmo endereço (T03)', async () => {
+  const recebidos = []
+  const falso = createServer((req, res) => {
+    let corpo = ''
+    req.on('data', (c) => (corpo += c))
+    req.on('end', () => {
+      recebidos.push(JSON.parse(corpo))
+      res.writeHead(200, { 'Content-Type': 'application/json' })
+      res.end(JSON.stringify({ id: 'msg_' + recebidos.length }))
+    })
+  })
+  await new Promise((r) => falso.listen(0, r))
+  const { setResendEndpoint } = await import('../src/email.mjs')
+  setResendEndpoint(`http://127.0.0.1:${falso.address().port}/emails`)
+  process.env.RESEND_API_KEY = 'chave_de_teste'
+  process.env.EMAIL_FROM_ADDRESS = 'acesso@mail.exemplo.com'
+  process.env.SITE_URL = 'https://exemplo.com'
+  try {
+    const email = `limite-envio-${Date.now()}@ex.com`
+    // Um quiz por vez, cada um esperando o seu envio terminar.
+    for (let i = 0; i < 4; i++) {
+      await quizCompleto(email)
+      for (let t = 0; t < 60; t++) {
+        const pend = await db.communicationLog.count({ where: { recipient: email, status: 'pending' } })
+        if (!pend) break
+        await new Promise((r) => setTimeout(r, 50))
+      }
+      await new Promise((r) => setTimeout(r, 150))
+    }
+    assert.equal(await db.communicationLog.count({ where: { recipient: email } }), 3, 'o quarto não chega a ser registrado')
+    assert.equal(recebidos.filter((e) => e.to[0] === email).length, 3, 'só 3 e-mails saem')
+  } finally {
+    delete process.env.RESEND_API_KEY
+    delete process.env.EMAIL_FROM_ADDRESS
+    setResendEndpoint(null)
+    falso.close()
+  }
+})
+
 test('sem chave configurada, o quiz funciona e nada é enviado', async () => {
   assert.equal(process.env.RESEND_API_KEY, undefined, 'o teste roda com o envio desligado')
 
