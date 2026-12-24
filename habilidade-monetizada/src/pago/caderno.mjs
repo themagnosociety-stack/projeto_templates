@@ -319,12 +319,43 @@ export function criarCaderno(db, conta) {
         agora,
         agora,
       )
-      await x('UPDATE paid_diagnostics SET active_plan = ?, updated_at = ? WHERE id = ?', c.id, agora, d.id)
+      // T07: marcar tarefas não troca mais a renda principal; ela só muda quando a pessoa escolhe.
       res.json({ ok: true, feitas: JSON.parse(lista), total })
     } catch (err) {
       next(err)
     }
   })
 
+  /**
+   * Escolhe a renda principal entre as 7 do Mapa (T07). Guarda no campo de plano
+   * em andamento (active_plan), que já existia: nada muda na estrutura do banco.
+   * O progresso de todas as rendas continua como estava.
+   */
+  r.put('/mapa/:id/principal', async (req, res, next) => {
+    try {
+      const d = await diagnosticoDe(req.conta.user.id, req.params.id)
+      if (!d || d.status !== 'done') return res.status(404).json({ error: 'Mapa não encontrado.' })
+      const snap = JSON.parse(d.map_snapshot)
+      const sete = seteDoMapa(snap)
+      const renda = String(req.body?.renda || '')
+      if (!sete.some((c) => c.id === renda)) return res.status(400).json({ error: 'Escolha uma das rendas do seu Mapa.', code: 'RENDA' })
+      await x('UPDATE paid_diagnostics SET active_plan = ?, updated_at = ? WHERE id = ?', renda, new Date(), d.id)
+      res.json({ ok: true, principal: renda })
+    } catch (err) {
+      next(err)
+    }
+  })
+
   return { router: r }
+}
+
+/**
+ * As 7 rendas do Mapa no formato da T07: as 3 primeiras prioritárias e, depois,
+ * as fortes, até 7. Mapas novos já vêm assim (3 + 4); os antigos (5 + 5 + 11 + 3)
+ * passam a ser lidos do mesmo jeito.
+ */
+export function seteDoMapa(snap) {
+  const base = (snap.prioritarias || []).slice(0, 3)
+  const ids = new Set(base.map((c) => c.id))
+  return base.concat((snap.fortes || []).filter((c) => !ids.has(c.id))).slice(0, 7)
 }

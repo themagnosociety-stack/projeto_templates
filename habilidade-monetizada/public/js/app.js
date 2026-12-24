@@ -480,56 +480,34 @@
     habilidades($('e1-hab-secundario'), r.secondarySkills)
     habilidades($('e1-hab-combinacao'), r.combinedSkills)
 
-    texto($('e1-renda-titulo'), r.income.title)
-    texto($('e1-renda-intro'), r.income.intro)
-
-    var dest = $('e1-destaques')
-    dest.innerHTML = ''
-    r.income.highlights.forEach(function (h) {
-      var c = el('article', 'renda renda--destaque')
-      // Selos da versão 4 (Lote 3A): computador e produto digital.
-      if (h.badges && h.badges.length) {
-        var selos = el('p', 'renda__selos')
-        h.badges.forEach(function (b) {
-          var t = SELOS[b]
-          if (t) selos.appendChild(el('span', 'renda__selo', t))
-        })
-        c.appendChild(selos)
-      }
-      c.appendChild(el('h3', null, h.title))
-      c.appendChild(el('p', null, h.delivery))
-      if (h.skillNames && h.skillNames.length) {
-        var usa = el('p', 'renda__usa')
-        usa.appendChild(el('strong', null, 'Usa: '))
-        usa.appendChild(document.createTextNode(h.skillNames.join(' · ')))
-        c.appendChild(usa)
-      }
-      if (h.typicalRequest) {
-        var ped = el('p', 'renda__pedido')
-        ped.appendChild(el('strong', null, 'Pedido típico: '))
-        ped.appendChild(document.createTextNode('“' + h.typicalRequest + '”'))
-        c.appendChild(ped)
-      }
-      if (h.condition) c.appendChild(el('p', 'renda__condicao', h.condition))
-      dest.appendChild(c)
+    // T06: no lugar das rendas, o bloco do Mapa com três cartões de cadeado.
+    var bl = r.bloqueio
+    texto($('e1-mapa-titulo'), bl.titulo)
+    texto($('e1-mapa-texto'), bl.texto)
+    var cad = $('e1-cadeados')
+    cad.innerHTML = ''
+    bl.cartoes.forEach(function (t) {
+      var c = el('div', 'cadeado')
+      c.appendChild(el('span', 'cadeado__icone', '🔒'))
+      c.appendChild(el('strong', null, t))
+      c.appendChild(el('span', 'cadeado__borrado', 'Renda que combina com você'))
+      cad.appendChild(c)
     })
-
-    var adic = $('e1-adicionais')
-    adic.innerHTML = ''
-    // Na versão 4 o resultado tem só as 4 rendas: o título "Mais formas" some.
-    var mais = $('e1-mais-titulo')
-    if (mais) mais.classList.toggle('oculto', !r.income.additional.length)
-    r.income.additional.forEach(function (a) {
-      var c = el('article', 'renda renda--compacta')
-      c.appendChild(el('h3', null, a.title))
-      c.appendChild(el('p', null, a.delivery))
-      if (a.condition) c.appendChild(el('p', 'renda__condicao', a.condition))
-      adic.appendChild(c)
-    })
-
-    texto($('e1-mapa-titulo'), r.map.titulo)
-    paragrafos($('e1-mapa-texto'), r.map.paragrafos)
-    texto($('e1-btn-mapa'), r.map.botao)
+    listaDe($('e1-recebe'), bl.recebe)
+    texto($('e1-btn-mapa'), bl.botao)
+    // Preço logo abaixo do botão, só com as vendas abertas (vem do MAPA_PRECO).
+    var preco = $('e1-mapa-preco')
+    preco.classList.add('oculto')
+    fetch('/api/mapa/oferta')
+      .then(function (x) { return x.ok ? x.json() : { vendas: false } })
+      .catch(function () { return { vendas: false } })
+      .then(function (o) {
+        if (!o.vendas) return
+        preco.textContent = o.preco.replace(/,00$/, '') + ', pagamento único'
+        preco.classList.remove('oculto')
+      })
+    // Quem abriu o link de outra pessoa vê o convite para fazer o próprio quiz, não a compra.
+    $('e1-mapa').classList.toggle('oculto', Boolean(r.compartilhado))
 
     estado.identificada = Boolean(r.firstName)
     estado.primeiroNome = r.firstName || ''

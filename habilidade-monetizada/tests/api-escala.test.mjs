@@ -78,7 +78,7 @@ test('percurso completo: notas por perfil, principal e secundário, resultado V4
   assert.equal(r.primary.name, 'Comandante')
   assert.equal(r.secondary.name, 'Pioneiro')
   assert.equal(r.primarySkills.length, 2)
-  assert.equal(r.income.highlights.length, 4)
+  assert.ok(!('income' in r) && r.bloqueio, 'T06: rendas com cadeado')
   // Habilidades pelas respostas: Comandante e Pioneiro com nota igual em todas as frases → as 2 primeiras da lista.
   assert.deepEqual(r.primarySkills.map((x) => x.name), ['Delegação', 'Mobilização'])
   assert.deepEqual(r.secondarySkills.map((x) => x.name), ['Experimentação', 'Navegação em incerteza'])

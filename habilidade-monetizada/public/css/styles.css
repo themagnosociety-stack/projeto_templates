@@ -245,3 +245,14 @@ button { font: inherit; color: inherit; }
 .btn--mini { padding: 8px 14px; font-size: 14px; }
 .res-link__nota { font-size: 13px; color: #3b4170; margin: 0; }
 .link-meu-resultado { display: inline-block; margin-top: 12px; font-weight: 600; color: var(--tinta); }
+
+/* T06 · resultado gratuito com cadeado: três cartões borrados, sem nome de renda */
+.cta-final > .cadeados { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 6px 0 4px; }
+.cadeado { position: relative; background: #fff; border: 2px solid var(--tinta); border-radius: 16px; padding: 14px 14px 16px; display: grid; gap: 6px; overflow: hidden; }
+.cadeado strong { font-size: .95rem; line-height: 1.25; }
+.cadeado__icone { font-size: 1.3rem; line-height: 1; }
+.cadeado__borrado { filter: blur(5px); user-select: none; color: var(--tinta); opacity: .7; font-size: .9rem; }
+.cadeados__rotulo { margin-top: 6px; }
+.recebe { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; max-width: 60ch; }
+.cta-final__preco { font-weight: 700; margin-top: -4px; }
+@media (max-width: 640px) { .cta-final > .cadeados { grid-template-columns: 1fr; } }

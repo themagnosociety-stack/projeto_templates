@@ -189,11 +189,46 @@
   function rendaDoMapa(m, id) {
     return m.mapa.prioritarias.concat(m.mapa.fortes).filter(function (c) { return c.id === id })[0]
   }
+  /**
+   * As 7 rendas do Mapa (T07): as 3 primeiras prioritárias e depois as fortes, até 7.
+   * Mapas novos já vêm 3 + 4; os antigos (até 24 rendas) são lidos do mesmo jeito.
+   */
+  function seteDoMapa(m) {
+    var base = m.mapa.prioritarias.slice(0, 3), ids = base.map(function (c) { return c.id })
+    return base.concat(m.mapa.fortes.filter(function (c) { return ids.indexOf(c.id) < 0 })).slice(0, 7)
+  }
+  /** A renda principal: a que a pessoa escolheu, ou a nº 1 do Mapa. */
+  function principalDoMapa(m) {
+    var sete = seteDoMapa(m)
+    return sete.filter(function (c) { return c.id === m.plano_ativo })[0] || sete[0] || null
+  }
+  /** Primeira tarefa ainda não feita do plano de uma renda. */
+  function proximoPasso(m, c) { return proximas(m, c, 1)[0] || null }
   /** Marca ou desmarca tarefas de um plano e atualiza o que está na memória. */
   function salvarProgresso(m, rendaId, feitas) {
     m.progresso[rendaId] = feitas.slice().sort(function (a, b) { return a - b })
-    m.plano_ativo = rendaId
     return api('PUT', '/api/caderno/mapa/' + m.id + '/plano/' + rendaId, { feitas: m.progresso[rendaId] })
+  }
+  /** Escolhe outra das 7 como principal (o progresso de todas continua guardado). */
+  function escolherPrincipal(m, rendaId) {
+    m.plano_ativo = rendaId
+    estado.selecionada = rendaId
+    return api('PUT', '/api/caderno/mapa/' + m.id + '/principal', { renda: rendaId })
+  }
+
+  /**
+   * Bloco "Comece com a ajuda da IA" (T07). O texto do prompt e a montagem dele são da T14:
+   * até lá, o bloco existe na tela, mas fica escondido.
+   */
+  var MOSTRAR_IA = false
+  function blocoIA() {
+    var b = el('section', { class: 'bloco-int bloco-ia', id: 'bloco-ia' }, [
+      el('h2', { text: 'Comece com a ajuda da IA' }),
+      el('p', { text: 'Copie o prompt e cole no ChatGPT. Ele vira um guia para você colocar a sua renda em prática, passo a passo.' }),
+      botao('btn', 'Copiar prompt', function () {}, { disabled: 'disabled' }),
+    ])
+    if (!MOSTRAR_IA) b.hidden = true
+    return b
   }
 
   // ---------------------------------------------------------------- ilustrações dos perfis (traço)
@@ -256,14 +291,16 @@
 
     // faixa: plano em andamento + incentivo
     var faixa = el('section', { class: 'faixa', 'aria-label': 'Seu plano de 30 dias' })
-    var ativo = m && (rendaDoMapa(m, m.plano_ativo) || m.mapa.prioritarias[0] || m.mapa.fortes[0])
+    var ativo = m && principalDoMapa(m)
     if (ativo) {
-      var f = (m.progresso[ativo.id] || []).length, t = total(ativo)
+      // T07: o Mapa abre na renda principal, com o próximo passo à vista.
+      var f = (m.progresso[ativo.id] || []).length, t = total(ativo), passo = proximoPasso(m, ativo)
       faixa.appendChild(el('div', 'agora', [
-        el('span', { class: 'rotulo', text: m.plano_ativo ? 'Plano de 30 dias em andamento' : 'Sugestão para começar' }),
+        el('span', { class: 'rotulo', text: 'Sua renda para começar' }),
         el('h2', { text: ativo.titulo }),
+        el('p', { class: 'proximo-passo' }, [el('strong', { text: 'Seu próximo passo: ' }), passo ? passo.texto : 'você concluiu todas as tarefas deste plano.']),
         el('div', 'progresso', [barra(f, t), el('span', { text: f + ' de ' + t + ' tarefas' })]),
-        botao('btn', m.plano_ativo ? 'Continuar meu plano' : 'Começar este plano', function () { ir('plano/' + m.id + '/' + ativo.id) }),
+        botao('btn', f ? 'Continuar meu plano' : 'Começar meu plano', function () { ir('plano/' + m.id + '/' + ativo.id) }),
       ]))
     } else {
       faixa.appendChild(el('div', 'agora', [el('span', { class: 'rotulo', text: 'Plano de 30 dias' }), el('h2', { text: 'Seu plano aparece aqui' }), el('p', { class: 'mao', text: 'Depois do diagnóstico, você escolhe uma renda e começa.' })]))
@@ -352,12 +389,12 @@
 
   function colunaMapa(p) {
     var m = p.mapa_atual
-    var col = el('section', { class: 'coluna', 'aria-labelledby': 'c-3' }, cabecalho(3, 'Mapa da Renda Extra', m ? m.mapa.prioritarias.length : null, 'as rendas que mais combinam com você'))
+    var col = el('section', { class: 'coluna', 'aria-labelledby': 'c-3' }, cabecalho(3, 'Mapa da Renda Extra', m ? seteDoMapa(m).length : null, 'as rendas que mais combinam com você'))
     if (!m) {
       col.appendChild(el('div', 'vazio-mapa', [el('h3', { text: 'Seu Mapa aparece aqui' }), el('p', { text: 'Ele é montado com as respostas do diagnóstico.' })]))
       return col
     }
-    var lista = m.mapa.prioritarias.length ? m.mapa.prioritarias : m.mapa.fortes
+    var lista = seteDoMapa(m), principal = principalDoMapa(m)
     if (!lista.length) {
       col.appendChild(el('div', 'vazio-mapa', [
         el('h3', { text: 'Nenhuma renda combinou desta vez' }),
@@ -367,14 +404,15 @@
       return col
     }
     if (!estado.selecionada || !lista.some(function (c) { return c.id === estado.selecionada })) {
-      estado.selecionada = (rendaDoMapa(m, m.plano_ativo) && m.plano_ativo) || (lista[0] && lista[0].id)
+      estado.selecionada = principal && principal.id
     }
     var alvo = el('div', { class: 'grupo', id: 'rendas' })
     var ordem = lista.filter(function (c) { return c.id === estado.selecionada }).concat(lista.filter(function (c) { return c.id !== estado.selecionada }))
     ordem.forEach(function (c) {
       var cor = CORES[lista.indexOf(c) % CORES.length]
       var f = (m.progresso[c.id] || []).length, t = total(c), andamento = f > 0
-      var estadoEl = el('span', { class: 'estado' + (andamento ? ' andamento' : ''), text: andamento ? 'Em andamento' : 'Para testar' })
+      var ehPrincipal = principal && c.id === principal.id
+      var estadoEl = el('span', { class: 'estado' + (andamento ? ' andamento' : ''), text: ehPrincipal ? 'Sua renda para começar' : andamento ? 'Em andamento' : 'Outra opção' })
       if (c.id !== estado.selecionada) {
         var b = el('button', { type: 'button', class: 'renda-fechada', style: 'background:' + cor, 'aria-label': c.titulo + ', ' + (andamento ? 'em andamento' : 'para testar') + '. Abrir' }, [el('div', 'meio', [estadoEl, el('h3', { text: c.titulo })]), anel(f, t, 38)])
         b.onclick = function () { estado.selecionada = c.id; redesenharMapa() }
@@ -388,6 +426,10 @@
         el('p', { text: c.entrega }),
         c.motivos[0] ? el('p', { class: 'mao porque', text: c.motivos[0] }) : null,
         botao('btn', 'Ver o plano completo', function () { ir('plano/' + m.id + '/' + c.id) }),
+        ehPrincipal ? null : botao('link', 'Escolher como principal', function () {
+          escolherPrincipal(m, c.id).catch(tratarErro)
+          redesenharTudo()
+        }),
       ])
       var px = proximas(m, c, 3)
       var subs = el('div', 'proximas', [el('span', { class: 'rotulo', text: px.length ? (andamento ? 'Próximas etapas' : 'Para começar') : 'Plano concluído' })])
@@ -402,12 +444,7 @@
       alvo.appendChild(el('div', 'selecionado', [card, subs]))
     })
     col.appendChild(alvo)
-    var resto = el('article', 'card', [el('span', { class: 'rotulo', text: 'Também combinam com você' })])
-    var fortes = m.mapa.prioritarias.length ? m.mapa.fortes : []
-    if (fortes.length) resto.appendChild(el('ul', 'lista-mais', fortes.map(function (c) { return el('li', { text: c.titulo }) })))
-    if (m.mapa.adicionais.length) resto.appendChild(el('p', { class: 'mao', text: '+ ' + m.mapa.adicionais.length + ' para guardar para depois', style: 'font-size:14px' }))
-    resto.appendChild(botao('link', 'Ver o Mapa completo', function () { ir('mapa') }))
-    col.appendChild(resto)
+    col.appendChild(el('article', 'card', [botao('link', 'Ver o Mapa completo', function () { ir('mapa') })]))
     return col
   }
 
@@ -667,22 +704,41 @@
         el('h1', { text: 'Mapa da Renda Extra' }),
         el('div', 'acoes-topo so-tela', [botao('btn vazado', 'Salvar em PDF', function () { print() }), botao('btn vazado', 'Voltar ao painel', function () { ir('painel') })]),
       ]
-      var nada = !s.prioritarias.length && !s.fortes.length
+      var sete = seteDoMapa(m), principal = principalDoMapa(m)
+      var nada = !sete.length
       if (s.aviso && !nada) nos.push(el('p', { class: 'recado', text: s.aviso }))
       function cartao(c, comPlano) {
+        var f = (m.progresso[c.id] || []).length, t = total(c)
         return el('article', 'renda-mapa', [
           el('h3', { text: c.titulo }), el('p', { text: c.entrega }),
           c.motivos && c.motivos.length ? el('p', { class: 'mao porque', text: 'Por que está aqui: ' + c.motivos.join('; ') }) : null,
           c.pedido ? el('p', { text: 'Pedido típico: “' + c.pedido + '”' }) : null,
           c.condicao ? el('p', { class: 'cond', text: c.condicao }) : null,
           c.avisos && c.avisos.length ? el('p', { class: 'avisos', text: c.avisos.join(' · ') }) : null,
+          el('div', 'progresso', [barra(f, t), el('span', { text: f + ' de ' + t + ' tarefas', style: 'font-size:14px;color:var(--suave)' })]),
           comPlano ? botao('btn so-tela', 'Ver o plano de 30 dias', function () { ir('plano/' + m.id + '/' + c.id) }) : null,
         ])
       }
-      if (s.prioritarias.length) { nos.push(el('h2', { text: 'As que mais combinam com você agora' })); s.prioritarias.forEach(function (c) { nos.push(cartao(c, true)) }) }
-      if (s.fortes.length) { nos.push(el('h2', { text: 'Também combinam com você' })); s.fortes.forEach(function (c) { nos.push(cartao(c, true)) }) }
-      if (s.adicionais.length) nos.push(el('div', 'bloco-int', [el('h2', { text: 'Para guardar para depois' }), el('ul', 'lista-simples', s.adicionais.map(function (c) { return el('li', { text: c.titulo + (c.avisos.length ? ' — ' + c.avisos.join('; ') : '') }) }))]))
-      if (s.bonus.length) nos.push(el('div', 'bloco-int', [el('h2', { text: 'Se você também puder atender presencialmente' }), el('ul', 'lista-simples', s.bonus.map(function (c) { return el('li', { text: c.titulo }) }))]))
+      // T07: a renda principal primeiro, com o próximo passo; as outras 6 fechadas abaixo.
+      if (principal) {
+        var passo = proximoPasso(m, principal)
+        nos.push(el('h2', { text: 'Sua renda para começar: ' + principal.titulo }))
+        nos.push(el('p', { class: 'recado proximo-passo' }, [el('strong', { text: 'Seu próximo passo: ' }), passo ? passo.texto : 'você concluiu todas as tarefas deste plano.']))
+        nos.push(cartao(principal, true))
+      }
+      var outras = sete.filter(function (c) { return !principal || c.id !== principal.id })
+      if (outras.length) {
+        nos.push(el('h2', { text: 'Outras opções para você' }))
+        outras.forEach(function (c) {
+          var d = el('details', 'renda-outra', [el('summary', { text: c.titulo })])
+          d.appendChild(cartao(c, true))
+          d.appendChild(botao('btn vazado so-tela', 'Escolher como principal', function () {
+            escolherPrincipal(m, c.id).then(function () { telaMapa(m.id) }).catch(tratarErro)
+          }))
+          nos.push(d)
+        })
+      }
+      if (!nada) nos.push(blocoIA())
       if (nada) nos.push(mapaVazio())
       pagina('mapa', nos)
     }).catch(tratarErro)
@@ -691,7 +747,7 @@
   function telaPlano(id, renda) {
     carregarMapa(id).then(function (m) {
       if (!m) return ir('painel')
-      var c = rendaDoMapa(m, renda || m.plano_ativo) || m.mapa.prioritarias[0] || m.mapa.fortes[0]
+      var c = (renda && rendaDoMapa(m, renda)) || principalDoMapa(m)
       if (!c) return ir('mapa')
       var feitas = (m.progresso[c.id] || []).slice(), t = total(c)
       var nos = [

@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500&display=swap">
-<link rel="stylesheet" href="/css/styles.css?v=20261209c">
+<link rel="stylesheet" href="/css/styles.css?v=20261224a">
 </head>
 <body>
 
@@ -220,18 +220,15 @@
         </div>
       </section>
 
-      <section class="res-bloco">
-        <h2 id="e1-renda-titulo"></h2>
-        <p class="bloco__intro" id="e1-renda-intro"></p>
-        <div class="rendas" id="e1-destaques"></div>
-        <p class="mono rendas__mais" id="e1-mais-titulo">Mais formas de renda extra</p>
-        <div class="rendas rendas--compactas" id="e1-adicionais"></div>
-      </section>
-
+      <!-- T06: as rendas ficam com cadeado; o Mapa pago mostra quais são. -->
       <div class="cta-final" id="e1-mapa">
         <h2 id="e1-mapa-titulo"></h2>
-        <div id="e1-mapa-texto"></div>
+        <p id="e1-mapa-texto"></p>
+        <div class="cadeados" id="e1-cadeados"></div>
+        <p class="mono cadeados__rotulo">O que você recebe</p>
+        <ul class="recebe" id="e1-recebe"></ul>
         <button type="button" class="btn btn--limao" id="e1-btn-mapa"></button>
+        <p class="cta-final__preco oculto" id="e1-mapa-preco"></p>
 
         <!-- Compra do Mapa: só aparece quando as vendas estão abertas (VENDAS_MAPA=abertas). -->
         <div class="mapa-interesse oculto" id="e1-compra">
@@ -402,6 +399,6 @@
   </div>
 </footer>
 
-<script src="/js/app.js?v=20261210a"></script>
+<script src="/js/app.js?v=20261224a"></script>
 </body>
 </html>

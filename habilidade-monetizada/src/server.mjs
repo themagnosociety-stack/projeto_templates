@@ -39,6 +39,7 @@ import { QUIZ_ESCALA, ehEscala, calcularEscala, desempatar, PERGUNTA_DESEMPATE }
 import { protegerResultado, protegerResultadosAntigos } from './e1/snapshot-legado.mjs'
 import { codigoDoResultado, resultadoDoCodigo } from './e1/compartilhar.mjs'
 import { escreverPdf } from './e1/pdf.mjs'
+import { cortarGratuito } from './e1/corte.mjs'
 import { criarLimite, barrarPorLimite } from './limite.mjs'
 import { criarConta } from './pago/conta.mjs'
 import { criarCobranca, vendasAbertas, pendenciasDeVenda } from './pago/mercadopago.mjs'
@@ -687,7 +688,8 @@ app.get('/api/quiz/result', async (req, res, next) => {
     if (snap.public.status === 'ok' && snap.public.layout === 'e1') {
       extra.link = '/resultado/' + (await codigoDoResultado(db, result.id, firstName))
     }
-    res.json({ ...snap.public, ...extra, firstName })
+    // T06: rendas guardadas para o Mapa pago (o snapshot continua inteiro no banco).
+    res.json({ ...cortarGratuito(snap.public), ...extra, firstName })
   } catch (err) {
     next(err)
   }
@@ -828,7 +830,7 @@ async function resultadoCompartilhado(code) {
   if (snap.public.status !== 'ok' || snap.public.layout !== 'e1') return null
   const session = await db.quizSession.findUnique({ where: { id: result.sessionId } })
   const lead = session?.leadId ? await db.lead.findUnique({ where: { id: session.leadId } }) : null
-  return { pub: snap.public, firstName: lead?.firstName || '' }
+  return { pub: cortarGratuito(snap.public), firstName: lead?.firstName || '' }
 }
 
 /**
@@ -878,7 +880,7 @@ app.get('/api/resultado/:code/pdf', async (req, res, next) => {
     res.set('Content-Type', 'application/pdf')
     res.set('Content-Disposition', `attachment; filename="${nomeArquivo}"`)
     res.set('X-Robots-Tag', 'noindex')
-    escreverPdf(r.pub, { nome: r.firstName, link: `${site}/resultado/${req.params.code}` }, res)
+    escreverPdf(r.pub, { nome: r.firstName, link: `${site}/resultado/${req.params.code}`, comprar: `${site}/comprar-mapa/` }, res)
   } catch (err) {
     next(err)
   }

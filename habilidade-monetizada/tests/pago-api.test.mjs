@@ -313,9 +313,13 @@ test('diagnóstico: rascunho a cada página, conclusão confere tudo, Mapa conge
   const m = await (await pedir('GET', `/api/caderno/mapa/${diagId}`, undefined, cookie)).json()
   const esperado = montarMapa(RESP_ANA, [])
   assert.deepEqual(m.mapa.prioritarias.map((c) => c.id), esperado.prioritarias.map((c) => c.id))
-  assert.equal(m.mapa.prioritarias.length, 5)
-  assert.ok(m.mapa.prioritarias.every((c) => c.plano && c.plano.etapas.length === 5))
-  assert.ok(m.mapa.adicionais.every((c) => !c.plano))
+  // T07: 3 mais indicadas + 4 que também funcionam, todas com plano; sem adicionais nem presenciais.
+  assert.equal(m.mapa.prioritarias.length, 3)
+  assert.equal(m.mapa.fortes.length, 4)
+  assert.deepEqual(m.mapa.fortes.map((c) => c.id), esperado.fortes.map((c) => c.id))
+  assert.ok([...m.mapa.prioritarias, ...m.mapa.fortes].every((c) => c.plano && c.plano.etapas.length === 5))
+  assert.deepEqual(m.mapa.adicionais, [])
+  assert.deepEqual(m.mapa.bonus, [])
   assert.ok(m.mapa.prioritarias[0].titulo && m.mapa.prioritarias[0].condicao)
   assert.doesNotMatch(JSON.stringify(m), /demand_evidence|pontos/)
 
@@ -343,10 +347,33 @@ test('progresso do plano fica salvo e aparece no painel', async () => {
 
   const de = await (await pedir('GET', `/api/caderno/mapa/${diagId}`, undefined, cookie)).json()
   assert.deepEqual(de.progresso[renda.id], [0, 2])
-  const painel = await (await pedir('GET', '/api/caderno/painel', undefined, cookie)).json()
-  assert.equal(painel.mapas[0].plano_ativo.id, renda.id)
-  assert.equal(painel.mapas[0].plano_ativo.feitas, 2)
+  // T07: marcar tarefas não escolhe a renda principal sozinho.
+  let painel = await (await pedir('GET', '/api/caderno/painel', undefined, cookie)).json()
+  assert.equal(painel.mapas[0].plano_ativo, null)
   assert.equal(painel.mapas[0].primeira, renda.titulo)
+
+  // Escolher outra das 7 como principal: o progresso de todas continua guardado.
+  const outraOpcao = m.mapa.fortes[1]
+  await pedir('PUT', `/api/caderno/mapa/${diagId}/plano/${outraOpcao.id}`, { feitas: [1] }, cookie)
+  const escolha = await pedir('PUT', `/api/caderno/mapa/${diagId}/principal`, { renda: outraOpcao.id }, cookie)
+  assert.equal(escolha.status, 200)
+  painel = await (await pedir('GET', '/api/caderno/painel', undefined, cookie)).json()
+  assert.equal(painel.mapas[0].plano_ativo.id, outraOpcao.id)
+  assert.equal(painel.mapas[0].plano_ativo.feitas, 1)
+  assert.equal(painel.mapa_atual.plano_ativo, outraOpcao.id)
+  assert.deepEqual(painel.mapa_atual.progresso[renda.id], [0, 2])
+  assert.deepEqual(painel.mapa_atual.progresso[outraOpcao.id], [1])
+  assert.equal((await pedir('PUT', `/api/caderno/mapa/${diagId}/principal`, { renda: 'RE999' }, cookie)).status, 400)
+  // Volta a nº 1 como principal, para os próximos testes.
+  assert.equal((await pedir('PUT', `/api/caderno/mapa/${diagId}/principal`, { renda: renda.id }, cookie)).status, 200)
+})
+
+test('Mapa antigo (até 24 rendas) continua abrindo e escolhe a principal entre as 7 primeiras (T07)', async () => {
+  const { seteDoMapa } = await import('../src/pago/caderno.mjs')
+  const r = (id) => ({ id })
+  const antigo = { prioritarias: ['A', 'B', 'C', 'D', 'E'].map(r), fortes: ['F', 'G', 'H', 'I', 'J'].map(r), adicionais: [r('K')], bonus: [r('L')] }
+  assert.deepEqual(seteDoMapa(antigo).map((c) => c.id), ['A', 'B', 'C', 'F', 'G', 'H', 'I'])
+  assert.deepEqual(seteDoMapa({ prioritarias: [r('A')], fortes: [r('F')] }).map((c) => c.id), ['A', 'F'])
 })
 
 test('refazer o diagnóstico guarda o Mapa anterior', async () => {

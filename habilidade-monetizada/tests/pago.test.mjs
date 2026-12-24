@@ -19,21 +19,48 @@ import { saudacao, NOMES, FORMAS } from '../src/pago/tratamento.mjs'
 const AQUI = dirname(fileURLToPath(import.meta.url))
 const REF = JSON.parse(readFileSync(join(AQUI, 'fixtures', 'pago_referencia.json'), 'utf8'))
 
-test('Mapa igual ao da regra aprovada em todos os casos de referência', () => {
+/**
+ * T07 (23/12/2026): o Mapa passou de até 24 rendas para 3 + 4. A pontuação, os
+ * motivos e os avisos continuam os da regra aprovada (casos de referência); só o
+ * corte mudou. Por isso os casos conferem: as 3 principais são as 3 primeiras da
+ * regra (prioritárias e, se faltarem, as fortes), as 4 seguintes saem das que
+ * combinavam, e cada renda traz os mesmos pontos, motivos e avisos de antes.
+ */
+test('Mapa 3 + 4 a partir da regra aprovada em todos os casos de referência', () => {
   assert.ok(REF.casos.length >= 60)
+  let completos = 0
   for (const c of REF.casos) {
     const m = montarMapa(c.respostas, c.perfis)
-    for (const camada of ['prioritarias', 'fortes', 'adicionais', 'bonus']) {
-      assert.deepEqual(m[camada].map((x) => x.id), c.mapa[camada], `${c.nome} · ${camada}`)
-      for (const x of m[camada]) {
-        assert.deepEqual(x.motivos, c.itens[x.id].motivos, `${c.nome} · ${x.id} · motivos`)
-        assert.deepEqual(x.avisos, c.itens[x.id].avisos, `${c.nome} · ${x.id} · avisos`)
-        if (camada !== 'bonus') assert.equal(x.pontos, c.pontos[x.id], `${c.nome} · ${x.id} · pontos`)
-      }
+    const velho = c.mapa
+    const esperadas3 = [...velho.prioritarias, ...velho.fortes].slice(0, 3)
+    assert.deepEqual(m.prioritarias.map((x) => x.id), esperadas3, `${c.nome} · as 3 principais`)
+    const combinavam = [...velho.prioritarias, ...velho.fortes].filter((id) => !esperadas3.includes(id))
+    if (combinavam.length >= 4) {
+      assert.equal(m.fortes.length, 4, `${c.nome} · 4 outras`)
+      for (const x of m.fortes) assert.ok(combinavam.includes(x.id), `${c.nome} · ${x.id} estava entre as que combinavam`)
+    } else {
+      // A referência antiga parava em 5 fortes: as que vinham depois dela também entram agora.
+      for (const id of combinavam) assert.ok(m.fortes.some((x) => x.id === id), `${c.nome} · ${id} continua no Mapa`)
+      assert.ok(m.fortes.length <= 4, `${c.nome} · no máximo 4 outras`)
+      for (const x of m.fortes) assert.ok(!(x.id in c.fora), `${c.nome} · ${x.id} não estava fora`)
     }
+    assert.deepEqual(m.adicionais, [], `${c.nome} · sem adicionais`)
+    assert.deepEqual(m.bonus, [], `${c.nome} · sem presenciais`)
+    for (const x of [...m.prioritarias, ...m.fortes]) {
+      if (!c.itens[x.id]) continue
+      assert.deepEqual(x.motivos, c.itens[x.id].motivos, `${c.nome} · ${x.id} · motivos`)
+      assert.deepEqual(x.avisos, c.itens[x.id].avisos, `${c.nome} · ${x.id} · avisos`)
+      assert.equal(x.pontos, c.pontos[x.id], `${c.nome} · ${x.id} · pontos`)
+    }
+    // Nunca menos rendas do que a regra antiga mostrava (até o teto de 7).
+    const antes = velho.prioritarias.length + velho.fortes.length + velho.adicionais.length
+    assert.ok(m.prioritarias.length + m.fortes.length >= Math.min(7, antes), `${c.nome} · ${m.prioritarias.length + m.fortes.length} rendas, antes ${antes}`)
+    if (m.prioritarias.length + m.fortes.length === 7) completos++
     assert.deepEqual(m.fora, c.fora, `${c.nome} · fora`)
     assert.equal(m.aviso_topo, c.aviso_topo, `${c.nome} · aviso`)
   }
+  // As duas pessoas-exemplo e os sorteios com respostas suficientes chegam às 7.
+  assert.ok(completos >= 25, `${completos} de ${REF.casos.length} casos com as 7 rendas`)
 })
 
 test('planos iguais aos da regra aprovada', () => {
@@ -45,6 +72,7 @@ test('planos iguais aos da regra aprovada', () => {
   for (const c of REF.casos.filter((c) => c.planos)) {
     const m = montarMapa(c.respostas, c.perfis)
     for (const x of [...m.prioritarias, ...m.fortes]) {
+      if (!c.planos[x.id]) continue // renda que antes ficava entre as adicionais (sem plano na referência)
       const perfil = { horas: c.respostas.horas, a_vontade: c.respostas.a_vontade, ja_faz: x.ja_faz, aprender: x.aprender }
       assert.deepEqual(montarPlano(x.id, perfil), c.planos[x.id], `${c.nome} · ${x.id}`)
       n++

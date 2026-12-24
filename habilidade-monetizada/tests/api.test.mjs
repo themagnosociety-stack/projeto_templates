@@ -595,11 +595,16 @@ test('E1 V3 (rollback): percurso completo entrega 2 perfis, 3+3+3 habilidades, 1
   assert.equal(r.primarySkills.length, 3)
   assert.equal(r.secondarySkills.length, 3)
   assert.equal(r.combinedSkills.length, 3)
-  assert.equal(r.income.title, '12 formas de começar uma renda extra')
-  assert.equal(r.income.highlights.length, 4)
-  assert.equal(r.income.additional.length, 8)
-  assert.equal(r.map.botao, 'Quero conhecer o Mapa')
-  assert.equal(r.map.titulo, 'Mapa da Renda Extra')
+  // T06: as rendas não saem mais no resultado gratuito; no lugar delas, o bloco do Mapa com cadeado.
+  assert.ok(!('income' in r) && !('map' in r), 'sem rendas no gratuito')
+  assert.equal(r.bloqueio.titulo, 'Agora falta descobrir por onde começar')
+  assert.equal(r.bloqueio.cartoes.length, 3)
+  assert.equal(r.bloqueio.botao, 'Desbloquear meu Mapa')
+  // As rendas continuam gravadas no snapshot.
+  const gravado = JSON.parse((await resultadoDe(token)).resultSnapshot).public
+  assert.equal(gravado.income.title, '12 formas de começar uma renda extra')
+  assert.equal(gravado.income.highlights.length, 4)
+  assert.equal(gravado.income.additional.length, 8)
   // Nada do resultado antigo aparece no novo.
   for (const antigo of ['strengths', 'applications', 'skills', 'characteristics', 'modifier']) {
     assert.ok(!(antigo in r) && !(antigo in r.combination), `não deveria ter ${antigo}`)
@@ -627,8 +632,10 @@ test('E1 V3 (rollback): Comandante + Pioneiro mostra as 10 rendas aprovadas', as
   const r = await (await get(`/api/quiz/result?token=${token}`)).json()
   assert.equal(r.primary.name, 'Comandante')
   assert.equal(r.secondary.name, 'Pioneiro')
-  assert.equal(r.income.title, '10 formas de começar uma renda extra')
-  assert.equal(r.income.highlights.length + r.income.additional.length, 10)
+  assert.ok(!('income' in r))
+  const gravado = JSON.parse((await resultadoDe(token)).resultSnapshot).public
+  assert.equal(gravado.income.title, '10 formas de começar uma renda extra')
+  assert.equal(gravado.income.highlights.length + gravado.income.additional.length, 10)
 })
 
 test('E1 V4 (padrão): 2+2+2 habilidades, 4 rendas com selos e o Mapa da Renda Extra', async () => {
@@ -639,11 +646,11 @@ test('E1 V4 (padrão): 2+2+2 habilidades, 4 rendas com selos e o Mapa da Renda E
   assert.equal(r.primarySkills.length, 2)
   assert.equal(r.secondarySkills.length, 2)
   assert.equal(r.combinedSkills.length, 2)
-  assert.equal(r.income.title, '4 formas de começar uma renda extra')
-  assert.equal(r.income.highlights.length, 4)
-  assert.equal(r.income.additional.length, 0)
-  assert.ok(r.income.highlights.every((h) => h.title && h.delivery && Array.isArray(h.badges)))
-  assert.equal(r.map.titulo, 'Mapa da Renda Extra')
+  // T06: as rendas não saem mais no resultado gratuito; no lugar delas, o bloco do Mapa com cadeado.
+  assert.ok(!('income' in r) && !('map' in r), 'sem rendas no gratuito')
+  assert.equal(r.bloqueio.titulo, 'Agora falta descobrir por onde começar')
+  assert.equal(r.bloqueio.cartoes.length, 3)
+  assert.equal(r.bloqueio.botao, 'Desbloquear meu Mapa')
   const out = JSON.stringify(r)
   for (const proibido of ['profileScores', 'evidence', 'PAIR_', 'CS_', 'RE0', 'RE1', 'NV', 'VA0', 'PG0', 'HM_']) {
     assert.ok(!out.includes(proibido), `não pode aparecer no resultado: ${proibido}`)
@@ -653,12 +660,15 @@ test('E1 V4 (padrão): 2+2+2 habilidades, 4 rendas com selos e o Mapa da Renda E
   assert.equal(row.contentVersion, 'HM_CONTENT_E1_V7')
   assert.equal(row.selectionVersion, 'HM_SELECTION_E1_V5')
   const snap = JSON.parse(row.resultSnapshot)
+  assert.equal(snap.public.income.title, '4 formas de começar uma renda extra')
+  assert.equal(snap.public.income.highlights.length, 4)
+  assert.ok(snap.public.income.highlights.every((h) => h.title && h.delivery && Array.isArray(h.badges)))
   const C4 = carregarConteudoE1('HM_CONTENT_E1_V7')
   const rs = snap.ids.opportunity_ids.map((id) => C4.rendas.get(id))
   assert.ok(rs.some((x) => x.profiles.includes('PIO')), 'pelo menos 1 do secundário')
   // Reabrir devolve as mesmas 4.
   const de_novo = await (await get(`/api/quiz/result?token=${token}`)).json()
-  assert.deepEqual(de_novo.income, r.income)
+  assert.deepEqual(de_novo, r)
 })
 
 test('E1: reabrir pela aba ou pelo link do e-mail devolve exatamente a mesma entrega', async () => {

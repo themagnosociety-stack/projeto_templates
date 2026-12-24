@@ -132,26 +132,35 @@ export function montarMapa(resp, perfis = [], versao = VERSAO_MAPA) {
   online.sort((a, b) => b.pontos - a.pontos || b.sinais - a.sinais || porId(a, b))
   bonus.sort((a, b) => b.pontos - a.pontos || porId(a, b))
 
-  // ---------------- camadas
+  // ---------------- camadas (T07, 23/12/2026: 3 mais indicadas + 4 que também funcionam)
+  // As 3 principais saem das "aptas" (até max_familia_prioritarias por família). Se não houver
+  // 3 aptas, completam com as melhores que também combinam; as 4 seguintes vêm das que combinam
+  // e, se faltar, das que tiveram algum sinal. Sem candidatas suficientes, o Mapa mostra as que há.
+  const PRINCIPAIS = 3
+  const OUTRAS = 4
+  const combina = (x) => x.sinais >= 1 && !x._comissao && !x._cansa && !x._maisHoras
   const prioritarias = []
-  const fortes = []
-  const adicionais = []
   const fam = {}
   for (const x of online) {
     const apta =
       (x._facil || x.ja_faz) && x.sinais >= 2 && !x._comissao && !x.aprender.length && !x._cansa && !x._maisHoras
-    if (prioritarias.length < 5 && apta && (fam[x.familia] || 0) < C.regra.max_familia_prioritarias) {
+    if (prioritarias.length < PRINCIPAIS && apta && (fam[x.familia] || 0) < C.regra.max_familia_prioritarias) {
       prioritarias.push(x)
       fam[x.familia] = (fam[x.familia] || 0) + 1
     }
   }
-  let resto = online.filter((x) => !prioritarias.includes(x))
-  for (const x of resto) {
-    if (fortes.length < 5 && x.sinais >= 1 && !x._comissao && !x._cansa && !x._maisHoras) fortes.push(x)
+  for (const x of online) {
+    if (prioritarias.length >= PRINCIPAIS) break
+    if (!prioritarias.includes(x) && combina(x)) prioritarias.push(x)
   }
-  resto = resto.filter((x) => !fortes.includes(x))
-  for (const x of resto) {
-    if (adicionais.length < 11 && x.sinais >= 1 && x.pontos > 0) adicionais.push(x)
+  const fortes = []
+  for (const x of online) {
+    if (fortes.length >= OUTRAS) break
+    if (!prioritarias.includes(x) && combina(x)) fortes.push(x)
+  }
+  for (const x of online) {
+    if (fortes.length >= OUTRAS) break
+    if (!prioritarias.includes(x) && !fortes.includes(x) && x.sinais >= 1 && x.pontos > 0) fortes.push(x)
   }
 
   const limpar = (x) => ({
@@ -166,8 +175,9 @@ export function montarMapa(resp, perfis = [], versao = VERSAO_MAPA) {
     versao,
     prioritarias: prioritarias.map(limpar),
     fortes: fortes.map(limpar),
-    adicionais: adicionais.map(limpar),
-    bonus: bonus.filter((x) => x.sinais >= 1 && x.pontos > 0).slice(0, 3).map(limpar),
+    // Saíram na T07 (adicionais e presenciais); os campos ficam vazios para os Mapas antigos e novos lerem igual.
+    adicionais: [],
+    bonus: [],
     fora,
     aviso_topo: vontade.has('oferecer') ? null : AVISO_PROSPECTAR,
   }

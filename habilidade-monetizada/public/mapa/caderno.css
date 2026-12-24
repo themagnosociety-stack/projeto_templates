@@ -375,3 +375,11 @@ p { margin: 0; }
 .mapa-vazio h2 { font-size: 1.4rem; }
 .mapa-vazio p, .mapa-vazio ul { margin: 0; }
 .vazio-mapa .btn { justify-self: start; margin-top: 6px; }
+
+/* T07 · Mapa 3 + 4: próximo passo da renda principal e as outras opções fechadas */
+.proximo-passo { margin: 4px 0 8px; line-height: 1.45; }
+.renda-outra { border: 2px solid var(--tinta, #0d1036); border-radius: 16px; padding: 12px 16px; margin: 10px 0; background: #fff; }
+.renda-outra > summary { cursor: pointer; font-weight: 700; list-style-position: inside; }
+.renda-outra[open] > summary { margin-bottom: 8px; }
+.renda-outra .renda-mapa { border: 0; padding: 0; margin: 0 0 10px; box-shadow: none; }
+.bloco-ia[hidden] { display: none !important; }
