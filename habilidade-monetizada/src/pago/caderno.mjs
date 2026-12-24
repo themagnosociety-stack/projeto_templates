@@ -23,29 +23,34 @@ import { carregarConteudoE1, VERSOES_E1, RESULTADO_PADRAO } from '../e1/conteudo
 const PERFIS = new Set(['EST', 'CRI', 'COM', 'REA', 'SOL', 'CMD', 'PIO'])
 const ID_OK = /^[0-9a-f-]{36}$/
 
-export function criarCaderno(db, conta) {
+export function criarCaderno(db, conta, { novaSessaoDoQuiz = null, sessionFromToken = async () => null, ORIGEM_MAPA = 'mapa_pago' } = {}) {
   const q = (sql, ...args) => db.$queryRawUnsafe(sql, ...args)
   const x = (sql, ...args) => db.$executeRawUnsafe(sql, ...args)
 
-  /** Os dois perfis do quiz gratuito mais recente com o mesmo e-mail (só desempatam). */
-  async function perfisDoQuiz(email) {
-    return (await resultadoGratuito(email))?.codigos || []
+  /** Os dois perfis do quiz ligado à compra da pessoa (T01). */
+  async function perfisDoQuiz(user) {
+    return (await resultadoGratuito(user))?.codigos || []
   }
 
   /**
-   * Perfis, combinação e as 9 habilidades do quiz gratuito mais recente feito
-   * com o mesmo e-mail, do jeito que a pessoa viu no resultado (snapshot).
-   * Resultado antigo (sem snapshot E1) traz só os perfis. Sem quiz: null.
+   * Perfis, combinação e habilidades do quiz ligado à compra da pessoa, do jeito
+   * que ela viu no resultado (snapshot). Resultado antigo (sem snapshot E1) traz só
+   * os perfis. Sem quiz ligado: null, e a entrevista pede o quiz antes (T13).
+   *
+   * T01 (24/12/2026): o quiz vem só da compra (sessão do quiz no mesmo navegador
+   * ou link do e-mail) ou da cortesia dada no admin; nunca de "qualquer quiz com o
+   * mesmo e-mail", que qualquer pessoa poderia ter feito.
    */
-  async function resultadoGratuito(email) {
+  async function resultadoGratuito(user) {
     const linhas = await q(
       `SELECT r.dominant_profile AS a, r.secondary_profile AS b, r.result_snapshot AS snap
-         FROM quiz_results r
-         JOIN quiz_sessions s ON s.id = r.session_id
-         JOIN leads l ON l.id = s.lead_id
-        WHERE l.email = ? AND r.technical_tie = 0 AND r.dominant_profile IS NOT NULL
-        ORDER BY r.calculated_at DESC LIMIT 1`,
-      email,
+         FROM paid_purchases p
+         JOIN quiz_results r ON r.id = p.quiz_result_id
+        WHERE (p.user_id = ? OR p.email = ?) AND p.status = 'approved'
+          AND r.technical_tie = 0 AND r.dominant_profile IS NOT NULL
+        ORDER BY p.paid_at DESC LIMIT 1`,
+      user.id,
+      user.email,
     )
     const p = linhas[0]
     if (!p || !PERFIS.has(p.a) || !PERFIS.has(p.b)) return null
@@ -153,7 +158,7 @@ export function criarCaderno(db, conta) {
         })
       }
       // Cumprimento com o perfil do quiz gratuito, alternando entre o principal e o secundário a cada entrada.
-      const gratuito = await resultadoGratuito(user.email)
+      const gratuito = await resultadoGratuito(user)
       const perfis = gratuito?.codigos || []
       const forma = await conta.formaDe(user.id)
       const vez = Number.parseInt(req.query.vez, 10)
@@ -256,7 +261,7 @@ export function criarCaderno(db, conta) {
       const bruto = req.body?.respostas ?? JSON.parse(d.answers || '{}')
       const v = validarRespostas(bruto, { versao: d.content_version })
       if (!v.ok) return res.status(400).json({ error: 'Falta responder uma pergunta.', code: 'INCOMPLETO', campo: v.campo })
-      const perfis = await perfisDoQuiz(user.email)
+      const perfis = await perfisDoQuiz(user)
       const snap = montarSnapshot(v.respostas, perfis, d.content_version)
       const agora = new Date()
       const mudou = await x(
@@ -321,6 +326,49 @@ export function criarCaderno(db, conta) {
       )
       // T07: marcar tarefas não troca mais a renda principal; ela só muda quando a pessoa escolhe.
       res.json({ ok: true, feitas: JSON.parse(lista), total })
+    } catch (err) {
+      next(err)
+    }
+  })
+
+  // ---------------------------------------------------------------- quiz dentro do Mapa (T13, "sem quiz, sem par")
+
+  /** Começa o quiz para quem entrou no Mapa sem quiz ligado. As perguntas e respostas usam a API do quiz. */
+  r.post('/quiz/iniciar', async (req, res, next) => {
+    try {
+      if (!novaSessaoDoQuiz) return res.status(503).json({ error: 'Indisponível agora.' })
+      const { user } = req.conta
+      const lead = await db.lead.upsert({ where: { email: user.email }, create: { email: user.email, firstName: user.name || null }, update: {} })
+      const { token } = await novaSessaoDoQuiz({ leadId: lead.id, utmSource: ORIGEM_MAPA })
+      res.json({ session_token: token })
+    } catch (err) {
+      next(err)
+    }
+  })
+
+  /** Liga o quiz respondido dentro do Mapa à compra da pessoa. Só aceita uma sessão dela. */
+  r.post('/quiz/ligar', async (req, res, next) => {
+    try {
+      const { user } = req.conta
+      const sessao = await sessionFromToken(String(req.body?.session_token || ''))
+      const lead = sessao?.leadId ? await db.lead.findUnique({ where: { id: sessao.leadId } }) : null
+      if (!sessao || !lead || lead.email !== user.email || sessao.utmSource !== ORIGEM_MAPA) {
+        return res.status(400).json({ error: 'Não encontramos o seu quiz. Responda de novo, por favor.', code: 'QUIZ' })
+      }
+      const resultado = await db.quizResult.findUnique({ where: { sessionId: sessao.id } })
+      if (!resultado || resultado.technicalTie || !resultado.dominantProfile) {
+        return res.status(409).json({ error: 'O quiz ainda não terminou.', code: 'QUIZ_ABERTO' })
+      }
+      await x(
+        `UPDATE paid_purchases SET quiz_result_id = ?, updated_at = ?
+          WHERE (user_id = ? OR email = ?) AND status = 'approved' AND access_until > ?`,
+        resultado.id,
+        new Date(),
+        user.id,
+        user.email,
+        new Date(),
+      )
+      res.json({ ok: true, gratuito: await resultadoGratuito(user) })
     } catch (err) {
       next(err)
     }

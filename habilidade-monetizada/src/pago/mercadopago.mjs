@@ -124,7 +124,7 @@ function nossoStatus(mp) {
   return 'pending' // pending, in_process, authorized, in_mediation
 }
 
-export function criarCobranca(db, conta) {
+export function criarCobranca(db, conta, { sessionFromToken = async () => null, sessionFromAccessToken = async () => null } = {}) {
   const q = (sql, ...args) => db.$queryRawUnsafe(sql, ...args)
   const x = (sql, ...args) => db.$executeRawUnsafe(sql, ...args)
 
@@ -203,6 +203,26 @@ export function criarCobranca(db, conta) {
     return 'approved'
   }
 
+  /**
+   * T01: qual quiz é da pessoa que compra. Vale só o que prova que o quiz é dela:
+   * a sessão do quiz aberta naquele navegador ou o link do e-mail do resultado.
+   * Um quiz feito por outra pessoa com o mesmo e-mail nunca entra.
+   */
+  async function quizDaCompra(corpo) {
+    try {
+      const sessao = corpo?.quiz_acesso
+        ? await sessionFromAccessToken(String(corpo.quiz_acesso))
+        : corpo?.quiz_token
+          ? await sessionFromToken(String(corpo.quiz_token))
+          : null
+      if (!sessao) return null
+      const r = await db.quizResult.findUnique({ where: { sessionId: sessao.id } })
+      return r && !r.technicalTie && r.dominantProfile ? r.id : null
+    } catch {
+      return null
+    }
+  }
+
   const r = Router()
 
   /** O que a tela do resultado gratuito precisa saber para mostrar o botão de compra. */
@@ -243,17 +263,19 @@ export function criarCobranca(db, conta) {
       if (ativa.length) return res.json({ ja_tem_acesso: true, entrar: '/mapa/#entrar' })
 
       const lead = await db.lead.findUnique({ where: { email } }).catch(() => null)
+      const quizResultId = await quizDaCompra(req.body)
       const centavos = precoEmCentavos()
       const ref = crypto.randomBytes(16).toString('hex')
       const id = novoId()
       const agora = new Date()
       await x(
-        `INSERT INTO paid_purchases (id, email, first_name, lead_id, external_reference, status, amount_cents, currency, created_at, updated_at)
-         VALUES (?, ?, ?, ?, ?, 'created', ?, 'BRL', ?, ?)`,
+        `INSERT INTO paid_purchases (id, email, first_name, lead_id, quiz_result_id, external_reference, status, amount_cents, currency, created_at, updated_at)
+         VALUES (?, ?, ?, ?, ?, ?, 'created', ?, 'BRL', ?, ?)`,
         id,
         email,
         firstName || lead?.firstName || null,
         lead?.id || null,
+        quizResultId,
         ref,
         centavos,
         agora,

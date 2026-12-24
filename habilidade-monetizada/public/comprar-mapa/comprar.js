@@ -45,6 +45,13 @@
       e.preventDefault()
       erro.hidden = true
       var corpo = { firstName: nome.value.trim(), email: email.value.trim(), computador: pc.checked }
+      // T01: quem chega do resultado do quiz leva junto a prova de que o quiz é dela
+      // (sessão do quiz nesta aba ou link do e-mail), para o Mapa usar esse quiz.
+      try {
+        var acesso = sessionStorage.getItem('hm_quiz_acesso'), sessao = sessionStorage.getItem('hm_session_token')
+        if (acesso) corpo.quiz_acesso = acesso
+        else if (sessao) corpo.quiz_token = sessao
+      } catch (_) {}
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(corpo.email)) { erro.textContent = 'Informe um e-mail válido.'; erro.hidden = false; email.focus(); return }
       botao.disabled = true; botao.textContent = 'Abrindo o pagamento…'
       fetch('/api/mapa/checkout', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corpo) })

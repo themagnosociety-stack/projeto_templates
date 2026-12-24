@@ -766,3 +766,125 @@ test('área administrativa: perguntas do quiz e da calibragem editáveis', async
   }
   assert.notEqual(carregarConteudoPago().diagnostico.opcoes['1'], 'Organizar coisas')
 })
+
+// ------------------------------------------------------------------ T01 e T13 ("sem quiz, sem par")
+
+/** Responde o quiz de escala inteiro com uma nota por perfil e fecha (escolhe a 1ª frase se houver desempate). */
+async function fazerQuiz(email, nome, nota, token) {
+  if (!token) token = (await (await pedir('POST', '/api/quiz/session', email ? { firstName: nome, email } : {})).json()).session_token
+  const qs = await (await pedir('GET', '/api/quiz/questions')).json()
+  const perfilDe = Object.fromEntries(
+    (await db.quizQuestion.findMany({ where: { quizVersion: qs.quiz_version }, include: { options: true } })).map((q) => [q.questionId, q.options[0].profileCode]),
+  )
+  for (const q of qs.questions) {
+    const o = q.options.find((x) => x.key === String(nota[perfilDe[q.question_id]]))
+    await pedir('POST', '/api/quiz/answer', { session_token: token, question_id: q.question_id, selected_option_id: o.option_id })
+  }
+  let escolhas = []
+  for (let i = 0; i < 4; i++) {
+    const f = await (await pedir('POST', '/api/quiz/finalize', { session_token: token, desempate: escolhas })).json()
+    if (f.status !== 'desempate') break
+    escolhas = f.escolhas.concat([f.opcoes[0].indice])
+  }
+  return token
+}
+const NOTA_CRI_COM = { CRI: 5, COM: 4, EST: 3, PIO: 3, REA: 2, SOL: 2, CMD: 1 }
+const NOTA_CMD_SOL = { CMD: 5, SOL: 4, EST: 3, PIO: 3, REA: 2, COM: 2, CRI: 1 }
+
+/** Compra aprovada (Mercado Pago simulado) e senha criada; devolve o cookie da conta. */
+async function comprar(email, extra = {}) {
+  const r = await pedir('POST', '/api/mapa/checkout', { email, firstName: 'Bia', computador: true, ...extra })
+  assert.equal(r.status, 200)
+  const refC = mp.preferencias.at(-1).body.external_reference
+  const id = '9' + String(Date.now()).slice(-8) + Math.floor(Math.random() * 10)
+  mp.pagamentos.set(id, { id: Number(id), status: 'approved', external_reference: refC, transaction_amount: 47, currency_id: 'BRL' })
+  await avisoAssinado(id)
+  const s = await pedir('POST', '/api/conta/senha', { token: linkDoEmail(emails.at(-1)), senha: 'senha de teste t01' })
+  assert.equal(s.status, 200)
+  return { cookie: cookieDe(s), ref: refC }
+}
+
+test('T01: o Mapa usa só o quiz provado na compra; um quiz com o e-mail da pessoa feito por outra não muda nome nem Mapa', async () => {
+  process.env.VENDAS_MAPA = 'abertas'
+  try {
+    const emailT = `t01.${sufixo}@exemplo.test`
+    const meu = await fazerQuiz(emailT, 'Bia', NOTA_CRI_COM)
+    const { cookie: c, ref: refT } = await comprar(emailT, { quiz_token: meu })
+    const [compra] = await db.$queryRawUnsafe('SELECT quiz_result_id FROM paid_purchases WHERE external_reference = ?', refT)
+    assert.ok(compra.quiz_result_id, 'a compra guarda o quiz da pessoa')
+
+    // Outra pessoa faz o quiz com o mesmo e-mail e outro nome.
+    await fazerQuiz(emailT, 'Intruso', NOTA_CMD_SOL)
+    assert.equal((await db.lead.findUnique({ where: { email: emailT } })).firstName, 'Bia', 'o nome não muda')
+
+    const painel = await (await pedir('GET', '/api/caderno/painel', undefined, c)).json()
+    assert.deepEqual(painel.perfis, ['CRI', 'COM'], 'quem compra logo depois do quiz entra com o próprio par')
+    assert.equal(painel.gratuito.principal.code, 'CRI')
+
+    // O Mapa sai com o par do quiz da compra, não com o do intruso.
+    const d = await (await pedir('POST', '/api/caderno/diagnostico', {}, c, { Origin: base })).json()
+    assert.equal((await pedir('POST', `/api/caderno/diagnostico/${d.id}/concluir`, { respostas: RESP_ANA }, c)).status, 200)
+    const [diag] = await db.$queryRawUnsafe('SELECT profiles FROM paid_diagnostics WHERE id = ?', d.id)
+    assert.equal(diag.profiles, 'CRI+COM')
+
+    // Uma sessão de quiz qualquer (de outra pessoa) não serve de prova na compra.
+    const emailU = `t01b.${sufixo}@exemplo.test`
+    await pedir('POST', '/api/mapa/checkout', { email: emailU, computador: true, quiz_token: 'f'.repeat(64) })
+    const [semProva] = await db.$queryRawUnsafe('SELECT quiz_result_id FROM paid_purchases WHERE email = ? ORDER BY created_at DESC LIMIT 1', emailU)
+    assert.equal(semProva.quiz_result_id, null)
+  } finally {
+    delete process.env.VENDAS_MAPA
+  }
+})
+
+test('T13 "sem quiz, sem par": quem compra sem quiz responde o quiz dentro do Mapa e recebe o par', async () => {
+  process.env.VENDAS_MAPA = 'abertas'
+  try {
+    const emailS = `t13.${sufixo}@exemplo.test`
+    // Um quiz antigo com o mesmo e-mail, sem prova na compra, é ignorado.
+    await fazerQuiz(emailS, 'Caio', NOTA_CMD_SOL)
+    const { cookie: c } = await comprar(emailS)
+    let painel = await (await pedir('GET', '/api/caderno/painel', undefined, c)).json()
+    assert.equal(painel.gratuito, null, 'sem quiz ligado, o Mapa pede o quiz')
+
+    const ini = await (await pedir('POST', '/api/caderno/quiz/iniciar', {}, c)).json()
+    assert.ok(ini.session_token)
+    // Antes de terminar, não liga.
+    assert.equal((await pedir('POST', '/api/caderno/quiz/ligar', { session_token: ini.session_token }, c)).status, 409)
+    await fazerQuiz(null, null, NOTA_CRI_COM, ini.session_token)
+    const lig = await (await pedir('POST', '/api/caderno/quiz/ligar', { session_token: ini.session_token }, c)).json()
+    assert.deepEqual(lig.gratuito.codigos, ['CRI', 'COM'])
+    painel = await (await pedir('GET', '/api/caderno/painel', undefined, c)).json()
+    assert.deepEqual(painel.perfis, ['CRI', 'COM'])
+
+    // A sessão de quiz de outra pessoa não liga na conta.
+    const alheio = await fazerQuiz(`alheio.${sufixo}@exemplo.test`, 'Outra', NOTA_CMD_SOL)
+    assert.equal((await pedir('POST', '/api/caderno/quiz/ligar', { session_token: alheio }, c)).status, 400)
+  } finally {
+    delete process.env.VENDAS_MAPA
+  }
+})
+
+test('T01: cortesia dada no admin liga ao quiz mais recente do e-mail; sem quiz, fica para o quiz dentro do Mapa', async () => {
+  await db.$executeRawUnsafe('DELETE FROM paid_login_attempts')
+  const { ligarCortesiasAoQuiz } = await import('../src/pago/cortesia.mjs')
+  const hash = await gerarHashSenha('senha da admin de teste')
+  await garantirAdmin(db, () => {}, hash)
+  const adm = cookieDe(await pedir('POST', '/api/conta/entrar', { email: EMAIL_ADMIN, senha: 'senha da admin de teste' }))
+
+  const comQuiz = `cort.${sufixo}@exemplo.test`
+  await fazerQuiz(comQuiz, 'Dora', NOTA_CRI_COM)
+  assert.equal((await pedir('POST', '/api/admin/pessoa/cortesia', { email: comQuiz }, adm)).status, 200)
+  const [c1] = await db.$queryRawUnsafe("SELECT quiz_result_id FROM paid_purchases WHERE email = ? AND provider = 'cortesia'", comQuiz)
+  assert.ok(c1.quiz_result_id)
+
+  const semQuiz = `cort2.${sufixo}@exemplo.test`
+  await pedir('POST', '/api/admin/pessoa/cortesia', { email: semQuiz }, adm)
+  const [c2] = await db.$queryRawUnsafe("SELECT quiz_result_id FROM paid_purchases WHERE email = ? AND provider = 'cortesia'", semQuiz)
+  assert.equal(c2.quiz_result_id, null)
+  // Se a pessoa fizer o quiz depois, a cortesia passa a usar esse quiz quando o servidor sobe.
+  await fazerQuiz(semQuiz, 'Eva', NOTA_CMD_SOL)
+  assert.ok((await ligarCortesiasAoQuiz(db, () => {})) >= 1)
+  const [c3] = await db.$queryRawUnsafe("SELECT quiz_result_id FROM paid_purchases WHERE email = ? AND provider = 'cortesia'", semQuiz)
+  assert.ok(c3.quiz_result_id)
+})

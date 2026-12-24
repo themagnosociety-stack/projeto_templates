@@ -555,6 +555,9 @@
       return
     }
     corpo.computador = $('e1-compra-pc').checked
+    // T01: a prova de que este quiz é da pessoa (sessão do quiz ou link do e-mail).
+    if (estado.acesso) corpo.quiz_acesso = estado.acesso
+    else if (estado.token) corpo.quiz_token = estado.token
     if (!corpo.computador) {
       erro.textContent = 'Confirme que você tem um computador para continuar.'
       erro.classList.remove('oculto')
@@ -729,6 +732,8 @@
    */
   function abrirPorLink(codigo) {
     estado.acesso = codigo
+    // T01: o link do e-mail prova que o quiz é desta pessoa; a página de compra manda junto.
+    try { if (codigo !== 'expirado') sessionStorage.setItem('hm_quiz_acesso', codigo) } catch (_) {}
     if (codigo === 'expirado') {
       falhar('Este link expirou. Refaça o quiz para gerar um resultado novo.')
       return true

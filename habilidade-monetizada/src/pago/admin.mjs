@@ -14,7 +14,7 @@ import crypto from 'node:crypto'
 
 import { novoId, origemPermitida } from './seguranca.mjs'
 import { normalizarEmail, emailValido } from './conta.mjs'
-import { EMAIL_ADMIN } from './cortesia.mjs'
+import { EMAIL_ADMIN, quizMaisRecenteDoEmail } from './cortesia.mjs'
 import { envioLigado } from '../email.mjs'
 import { pacoteE1, VERSOES_E1, RESULTADO_PADRAO } from '../e1/conteudo.mjs'
 import { pacotePago } from './conteudo.mjs'
@@ -484,10 +484,13 @@ export function criarAdmin(db, conta) {
       const agora = new Date()
       const ate = new Date(agora)
       ate.setMonth(ate.getMonth() + MESES_CORTESIA)
+      // Cortesia dada pela equipe: liga o Mapa ao quiz mais recente daquele e-mail, se houver (T01).
+      // Sem quiz, a pessoa responde o quiz no começo da entrevista do Mapa (T13).
+      const quizResultId = await quizMaisRecenteDoEmail(db, email)
       await x(
-        `INSERT INTO paid_purchases (id, email, first_name, user_id, provider, external_reference, status, amount_cents, currency, paid_at, access_until, created_at, updated_at)
-         VALUES (?, ?, ?, ?, 'cortesia', ?, 'approved', 0, 'BRL', ?, ?, ?, ?)`,
-        novoId(), email, nome, user.id, 'cortesia-' + novoId(), agora, ate, agora, agora,
+        `INSERT INTO paid_purchases (id, email, first_name, user_id, quiz_result_id, provider, external_reference, status, amount_cents, currency, paid_at, access_until, created_at, updated_at)
+         VALUES (?, ?, ?, ?, ?, 'cortesia', ?, 'approved', 0, 'BRL', ?, ?, ?, ?)`,
+        novoId(), email, nome, user.id, quizResultId, 'cortesia-' + novoId(), agora, ate, agora, agora,
       )
       const link = user.passwordHash ? null : await conta.enviarLinkSenha(user, 'criar', nome)
       res.json({ ok: true, link: link?.link || null, email_enviado: Boolean(link?.enviado), ficha: await fichaDe(email) })

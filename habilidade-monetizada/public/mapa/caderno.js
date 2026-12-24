@@ -514,7 +514,121 @@
   }
 
   /** refazer=true: pelo menu "Refazer" (ou para continuar um diagnóstico novo); false: primeiro acesso. */
+  // ---------------------------------------------------------------- quiz dentro do Mapa (T13, "sem quiz, sem par")
+  // Quem entra no Mapa sem quiz ligado à compra responde as frases do quiz antes da
+  // entrevista. O par sai dali e fica ligado à compra (T01): o Mapa usa sempre esse quiz.
+
+  var QZ = {}
+  var CHAVE_QUIZ = 'hm_mapa_quiz'
+  /** Abre a entrevista; antes, o quiz, se a pessoa ainda não tem um ligado. */
   function abrirDiag(refazer) {
+    carregarPainel(false).then(function (p) {
+      if (p && !p.gratuito) return quizAntes(function () { abrirDiagDireto(refazer) }, false)
+      abrirDiagDireto(refazer)
+    }).catch(tratarErro)
+  }
+  function abrirCamada() {
+    $('app').classList.add('fraco'); $('barra-app').classList.add('fraco'); $('app').setAttribute('aria-hidden', 'true')
+    $('diag').hidden = false
+  }
+  function quizAntes(depois, deNovo) {
+    QZ.depois = depois
+    abrirCamada()
+    var salvo = null
+    try { salvo = localStorage.getItem(CHAVE_QUIZ) } catch (e) { salvo = null }
+    var token = salvo ? Promise.resolve(salvo) : api('POST', '/api/caderno/quiz/iniciar', {}).then(function (r) {
+      try { localStorage.setItem(CHAVE_QUIZ, r.session_token) } catch (e) { /* sem armazenamento: segue na memória */ }
+      return r.session_token
+    })
+    Promise.all([token, api('GET', '/api/quiz/questions')]).then(function (x) {
+      QZ.token = x[0]
+      QZ.perguntas = x[1].questions
+      return api('GET', '/api/quiz/progress?token=' + encodeURIComponent(QZ.token)).catch(function () { return null })
+    }).then(function (pr) {
+      if (!pr) {
+        // Sessão vencida (mais de 24 horas): começa outra, uma vez só.
+        try { localStorage.removeItem(CHAVE_QUIZ) } catch (e) { /* nada */ }
+        if (deNovo) throw new Error('Não foi possível abrir o quiz agora. Tente de novo.')
+        return quizAntes(depois, true)
+      }
+      QZ.resp = pr.answers || {}
+      if (pr.status === 'completed' || pr.status === 'technical_tie') return terminarQuiz([])
+      var feitas = QZ.perguntas.filter(function (q) { return QZ.resp[q.question_id] }).length
+      QZ.i = feitas ? Math.min(feitas, QZ.perguntas.length - 1) : -1
+      desenharQuiz()
+    }).catch(tratarErro)
+  }
+  function desenharQuiz() {
+    var C = cartaoNovo()
+    if (QZ.i < 0) {
+      var corpo = el('div', 'q-corpo intro')
+      corpo.insertAdjacentHTML('beforeend', ILU_INTRO)
+      corpo.appendChild(el('h2', { id: 'q-titulo', text: 'Antes da entrevista, conte um pouco do seu jeito' }))
+      corpo.appendChild(el('p', { class: 'ajuda', text: 'Para montar o seu Mapa, usamos os seus dois perfis. Responda estas frases pensando em como você é hoje. Não existe resposta certa ou errada. Depois vem a entrevista.' }))
+      C.appendChild(corpo)
+      var b = botao('q-seguir', 'Começar', function () { QZ.i = 0; desenharQuiz() })
+      C.appendChild(el('div', 'q-pe', [b]))
+      b.focus()
+      return
+    }
+    var q = QZ.perguntas[QZ.i]
+    // Barra de progresso sem contagem, como no quiz gratuito.
+    C.appendChild(el('div', 'q-topo', [barra(QZ.i, QZ.perguntas.length)]))
+    var corpoQ = el('div', 'q-corpo')
+    corpoQ.appendChild(el('h2', { id: 'q-titulo', text: q.text }))
+    var lista = el('div', { class: 'alts', role: 'radiogroup', 'aria-labelledby': 'q-titulo' })
+    q.options.forEach(function (o) {
+      var marcado = QZ.resp[q.question_id] === o.option_id
+      var b = el('button', { type: 'button', class: 'alt', role: 'radio', 'aria-checked': String(marcado) }, [el('span', 'marca-alt'), el('span', { text: o.text })])
+      b.onclick = function () {
+        lista.querySelectorAll('button').forEach(function (x) { x.disabled = true })
+        api('POST', '/api/quiz/answer', { session_token: QZ.token, question_id: q.question_id, selected_option_id: o.option_id }).then(function () {
+          QZ.resp[q.question_id] = o.option_id
+          if (QZ.i < QZ.perguntas.length - 1) { QZ.i++; desenharQuiz() } else terminarQuiz([])
+        }).catch(tratarErro)
+      }
+      lista.appendChild(b)
+    })
+    corpoQ.appendChild(lista)
+    C.appendChild(corpoQ)
+    var pe = el('div', 'q-pe', [el('span', { class: 'aviso', role: 'alert' })])
+    if (QZ.i > 0) pe.appendChild(botao('q-voltar', 'Voltar', function () { QZ.i--; desenharQuiz() }))
+    C.appendChild(pe)
+  }
+  /** Fecha o quiz (com a pergunta extra, se der empate) e liga o resultado à compra. */
+  function terminarQuiz(escolhas) {
+    api('POST', '/api/quiz/finalize', { session_token: QZ.token, desempate: escolhas }).then(function (r) {
+      if (r.status === 'desempate') return desenharDesempate(r)
+      return api('POST', '/api/caderno/quiz/ligar', { session_token: QZ.token }).then(function () {
+        try { localStorage.removeItem(CHAVE_QUIZ) } catch (e) { /* nada */ }
+        estado.painel = null
+        return carregarPainel(true).then(function () { QZ.depois() })
+      })
+    }).catch(function (err) {
+      if (err.code === 'RESPOSTAS_IGUAIS') {
+        var C = cartaoNovo()
+        C.appendChild(el('div', 'q-corpo', [el('h2', { id: 'q-titulo', text: 'Parece que as respostas ficaram todas iguais' }), el('p', { class: 'ajuda', text: 'Responda de novo, olhando cada frase. Suas respostas anteriores ficam marcadas.' })]))
+        C.appendChild(el('div', 'q-pe', [botao('q-seguir', 'Responder de novo', function () { QZ.i = 0; desenharQuiz() })]))
+        return
+      }
+      tratarErro(err)
+    })
+  }
+  function desenharDesempate(r) {
+    var C = cartaoNovo()
+    var corpo = el('div', 'q-corpo', [
+      el('p', { class: 'ajuda', text: 'Duas partes do seu jeito apareceram com a mesma força. Esta escolha decide qual vem primeiro.' }),
+      el('h2', { id: 'q-titulo', text: r.pergunta }),
+    ])
+    var lista = el('div', { class: 'alts', role: 'radiogroup', 'aria-labelledby': 'q-titulo' })
+    r.opcoes.forEach(function (o) {
+      lista.appendChild(el('button', { type: 'button', class: 'alt', role: 'radio', 'aria-checked': 'false', onclick: function () { terminarQuiz((r.escolhas || []).concat([o.indice])) } }, [el('span', 'marca-alt'), el('span', { text: o.texto })]))
+    })
+    corpo.appendChild(lista)
+    C.appendChild(corpo)
+  }
+
+  function abrirDiagDireto(refazer) {
     var perguntas = estado.perguntas ? Promise.resolve(estado.perguntas) : api('GET', '/api/caderno/diagnostico/perguntas')
     perguntas.then(function (G) {
       estado.perguntas = G

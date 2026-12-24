@@ -32,6 +32,44 @@ const EXEMPLO = { nome: 'Ana', dominant: 'CRI', secondary: 'COM', pairId: 'PAIR_
 
 export const EMAIL_ADMIN = 'admin@habilidademonetizada.com'
 
+/**
+ * O quiz mais recente (com resultado, sem empate) feito com um e-mail. Usado só
+ * nas cortesias dadas pela equipe na área administrativa (T01, decisão de
+ * 24/12/2026): ali é uma pessoa da equipe confirmando quem é a pessoa.
+ */
+export async function quizMaisRecenteDoEmail(db, email) {
+  const [l] = await db.$queryRawUnsafe(
+    `SELECT r.id FROM quiz_results r
+       JOIN quiz_sessions s ON s.id = r.session_id
+       JOIN leads l ON l.id = s.lead_id
+      WHERE l.email = ? AND r.technical_tie = 0 AND r.dominant_profile IS NOT NULL
+      ORDER BY r.calculated_at DESC LIMIT 1`,
+    email,
+  )
+  return l?.id || null
+}
+
+/**
+ * Cortesias que ainda não têm quiz ligado passam a usar o quiz mais recente do
+ * e-mail, se houver. Sem quiz com aquele e-mail, nada muda e a entrevista do
+ * Mapa pede o quiz antes (T13). Roda quando o servidor sobe; não mexe em compras
+ * pelo Mercado Pago, que só usam o quiz provado na compra.
+ */
+export async function ligarCortesiasAoQuiz(db, log = console.log) {
+  const pendentes = await db.$queryRawUnsafe(
+    "SELECT id, email FROM paid_purchases WHERE provider = 'cortesia' AND status = 'approved' AND quiz_result_id IS NULL",
+  )
+  let n = 0
+  for (const p of pendentes) {
+    const rid = await quizMaisRecenteDoEmail(db, p.email)
+    if (!rid) continue
+    await db.$executeRawUnsafe('UPDATE paid_purchases SET quiz_result_id = ?, updated_at = ? WHERE id = ? AND quiz_result_id IS NULL', rid, new Date(), p.id)
+    n++
+  }
+  if (n) log(`${n} cortesia(s) ligada(s) ao quiz do mesmo e-mail.`)
+  return n
+}
+
 /** Senha inicial (embaralhada) para uma instalação nova; ignorada se não estiver no formato scrypt. */
 const hashInicial = () => {
   const h = String(process.env.ADMIN_SENHA_HASH || '').trim()
@@ -71,6 +109,8 @@ export async function garantirContaAdmin(db, log = console.log, hash = hashInici
     )
   }
   await dadosDeExemplo(db, user)
+  // A cortesia da administradora usa o resultado de exemplo da Ana (T01).
+  await ligarCortesiasAoQuiz(db, () => {})
   log('conta da administradora pronta.')
   return user.id
 }

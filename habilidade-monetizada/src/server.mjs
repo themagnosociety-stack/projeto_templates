@@ -44,7 +44,7 @@ import { criarLimite, barrarPorLimite } from './limite.mjs'
 import { criarConta } from './pago/conta.mjs'
 import { criarCobranca, vendasAbertas, pendenciasDeVenda } from './pago/mercadopago.mjs'
 import { criarCaderno } from './pago/caderno.mjs'
-import { garantirContaAdmin } from './pago/cortesia.mjs'
+import { garantirContaAdmin, ligarCortesiasAoQuiz } from './pago/cortesia.mjs'
 import { criarAdmin } from './pago/admin.mjs'
 import { carregarEdicoes, vigiarEdicoes, textosDe } from './edicoes.mjs'
 
@@ -123,6 +123,8 @@ app.use('/api', (req, res, next) => {
 
 
 const sha = (s) => crypto.createHash('sha256').update(s).digest('hex')
+/** Marca das sessões do quiz respondido dentro do Mapa pago (T13). */
+const ORIGEM_MAPA = 'mapa_pago'
 const newToken = () => crypto.randomBytes(32).toString('hex')
 
 /** Recupera a sessão pelo token, conferindo validade. */
@@ -174,6 +176,8 @@ async function sessionFromAccessToken(token) {
 async function enviarResultadoPorEmail(session, result) {
   try {
     if (!envioLigado() || !session.leadId) return
+    // Quiz feito dentro do Mapa pago (T13): a pessoa já vê o resultado lá, sem e-mail.
+    if (session.utmSource === ORIGEM_MAPA) return
 
     const lead = await db.lead.findUnique({ where: { id: session.leadId } })
     if (!lead?.email) return
@@ -279,20 +283,32 @@ const emailDoPedido = (v) => String(v || '').toLowerCase().trim() || null
 
 /** §15 — Começar o quiz não exige login. */
 app.post('/api/quiz/session', async (req, res) => {
-  const token = newToken()
   const { firstName, email } = req.body || {}
   if (barrarPorLimite(res, [[limites.quizIp, String(req.ip || '')], [limites.quizEmail, email && firstName ? emailDoPedido(email) : null]])) return
 
   let leadId = null
   if (email && firstName) {
-    const lead = await db.lead.upsert({
-      where: { email: String(email).toLowerCase().trim() },
-      create: { email: String(email).toLowerCase().trim(), firstName: String(firstName).trim() },
-      update: { firstName: String(firstName).trim() },
-    })
+    // T01: o e-mail não é confirmado aqui, então um quiz novo nunca troca o nome
+    // de quem já existe. O nome só entra quando o contato é novo (ou estava sem nome).
+    const endereco = String(email).toLowerCase().trim()
+    const nome = String(firstName).trim().slice(0, 120)
+    let lead = await db.lead.upsert({ where: { email: endereco }, create: { email: endereco, firstName: nome }, update: {} })
+    if (!lead.firstName && nome) lead = await db.lead.update({ where: { id: lead.id }, data: { firstName: nome } })
     leadId = lead.id
   }
 
+  const { token, session } = await novaSessaoDoQuiz({
+    leadId,
+    utmSource: req.body?.utm_source || null,
+    utmMedium: req.body?.utm_medium || null,
+    utmCampaign: req.body?.utm_campaign || null,
+  })
+  res.json({ session_token: token, total_questions: await totalDe(QUIZ_VERSION), started_at: session.startedAt })
+})
+
+/** Cria uma sessão do quiz e devolve o token (usada pelo quiz gratuito e pelo quiz dentro do Mapa, T13). */
+async function novaSessaoDoQuiz({ leadId = null, utmSource = null, utmMedium = null, utmCampaign = null } = {}) {
+  const token = newToken()
   const session = await db.quizSession.create({
     data: {
       sessionId: crypto.randomUUID(),
@@ -301,14 +317,13 @@ app.post('/api/quiz/session', async (req, res) => {
       sessionTokenHash: sha(token),
       sessionTokenExpiresAt: new Date(Date.now() + 24 * 60 * 60 * 1000),
       leadId,
-      utmSource: req.body?.utm_source || null,
-      utmMedium: req.body?.utm_medium || null,
-      utmCampaign: req.body?.utm_campaign || null,
+      utmSource,
+      utmMedium,
+      utmCampaign,
     },
   })
-
-  res.json({ session_token: token, total_questions: await totalDe(QUIZ_VERSION), started_at: session.startedAt })
-})
+  return { token, session }
+}
 
 // ---------------------------------------------------------------------------
 // Perguntas
@@ -741,8 +756,8 @@ app.post('/api/mapa/interesse', async (req, res, next) => {
 
 const conta = criarConta(db)
 app.use('/api/conta', conta.router)
-app.use('/api', criarCobranca(db, conta).router)
-app.use('/api/caderno', criarCaderno(db, conta).router)
+app.use('/api', criarCobranca(db, conta, { sessionFromToken, sessionFromAccessToken }).router)
+app.use('/api/caderno', criarCaderno(db, conta, { novaSessaoDoQuiz, sessionFromToken, ORIGEM_MAPA }).router)
 app.use('/api/admin', criarAdmin(db, conta).router)
 
 /** O que a tela inicial precisa saber da configuração (sem nada interno). */
@@ -926,7 +941,11 @@ async function tentarPrepararBanco() {
     banco.erro = null
     console.log('banco pronto.')
     // Conta da administradora na área de membros (src/pago/cortesia.mjs).
-    garantirContaAdmin(db).catch((err) => console.error('falha na conta da administradora:', err.message))
+    garantirContaAdmin(db)
+      .catch((err) => console.error('falha na conta da administradora:', err.message))
+      // Cortesias antigas sem quiz ligado passam a usar o quiz mais recente do e-mail (T01).
+      .then(() => ligarCortesiasAoQuiz(db))
+      .catch((err) => console.error('falha ao ligar cortesias ao quiz:', err.message))
     // Congela o texto dos resultados antigos. Roda depois de liberar a API:
     // um resultado aberto antes de ser protegido é protegido na própria abertura.
     protegerResultadosAntigos(db).catch((err) =>
