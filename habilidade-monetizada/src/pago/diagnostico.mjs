@@ -5,7 +5,8 @@
  * Nada que venha do navegador entra na regra sem passar por aqui.
  */
 
-import { carregarConteudoPago, VERSAO_MAPA } from './conteudo.mjs'
+import { carregarConteudoPago, VERSAO_MAPA, VERSAO_MAPA_V1 } from './conteudo.mjs'
+import { validarRespostasV2 } from './diagnostico2.mjs'
 
 const LISTAS = ['pedem', 'facil', 'cansa', 'sabe_usar', 'ja_recebeu', 'a_vontade']
 const UNICAS = ['horas', 'horario_fixo', 'investimento', 'aparelho', 'formato']
@@ -17,6 +18,7 @@ export const CAMPOS = [...LISTAS, ...UNICAS]
  * @returns {{ok: true, respostas} | {ok: false, campo}}
  */
 export function validarRespostas(bruto, { parcial = false, versao = VERSAO_MAPA } = {}) {
+  if (versao !== VERSAO_MAPA_V1) return validarRespostasV2(bruto, { parcial, versao })
   const D = carregarConteudoPago(versao).diagnostico
   if (!bruto || typeof bruto !== 'object' || Array.isArray(bruto)) return { ok: false, campo: 'respostas' }
 

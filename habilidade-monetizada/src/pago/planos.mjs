@@ -7,7 +7,8 @@
  * cobra para quem já fez por dinheiro).
  */
 
-import { carregarConteudoPago, VERSAO_MAPA } from './conteudo.mjs'
+import { carregarConteudoPago, VERSAO_MAPA, VERSAO_MAPA_V1 } from './conteudo.mjs'
+import { montarPlanoV2 } from './planos2.mjs'
 
 /** Primeira letra minúscula, menos em siglas (as duas primeiras letras maiúsculas, como "TikTok" não é, "ENEM" é). */
 function minuscula(s) {
@@ -22,6 +23,7 @@ function minuscula(s) {
  * @param perfil { horas, a_vontade, ja_faz, aprender }
  */
 export function montarPlano(id, perfil = {}, versao = VERSAO_MAPA) {
+  if (versao !== VERSAO_MAPA_V1) return montarPlanoV2(id, perfil, versao)
   const C = carregarConteudoPago(versao)
   const r = C.rendas.get(id)
   const f = C.planos.fichas[id]

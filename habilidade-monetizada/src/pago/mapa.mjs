@@ -11,7 +11,8 @@
  *    como bônus. Sem completar artificialmente.
  */
 
-import { carregarConteudoPago, VERSAO_MAPA } from './conteudo.mjs'
+import { carregarConteudoPago, VERSAO_MAPA, VERSAO_MAPA_V1 } from './conteudo.mjs'
+import { montarMapaV2 } from './mapa2.mjs'
 
 const AVISO_PROSPECTAR =
   'Quase todas estas rendas pedem que você ofereça seu trabalho para quem ainda não conhece. ' +
@@ -28,6 +29,7 @@ const porId = (a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0)
  * @param perfis [principal, secundário] do quiz gratuito, ou [] se não houver
  */
 export function montarMapa(resp, perfis = [], versao = VERSAO_MAPA) {
+  if (versao !== VERSAO_MAPA_V1) return montarMapaV2(resp, perfis, versao)
   const C = carregarConteudoPago(versao)
   const { pesos: P, horas: HORAS, investimento: INVEST, opcoes_curtas: CURTAS } = C.regra
   const Q4 = C.diagnostico.q4

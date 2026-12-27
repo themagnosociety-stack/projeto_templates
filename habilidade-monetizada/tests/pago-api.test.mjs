@@ -116,9 +116,14 @@ function avisoAssinado(id, { segredo = SEGREDO, requestId = 'req-' + id } = {}) 
 
 const linkDoEmail = (e) => e.text.match(/https:\/\/exemplo\.test\/mapa\/#senha\/([0-9a-f]{64})/)?.[1]
 
+// Entrevista nova (T13, HM_MAPA_V2).
 const RESP_ANA = {
-  pedem: [9, 10, 1], facil: [9, 10, 12, 5], cansa: [18, 4], sabe_usar: [1, 11], ja_recebeu: [1],
-  horas: 'até 5', horario_fixo: false, investimento: 'nenhum', aparelho: 'celular', a_vontade: ['mensagem'], formato: 'avulso',
+  situacao: 'A',
+  faz_criar: ['canva', 'personalizado', 'videos'], faz_escrever: ['legendas'], faz_falar: ['atender'], faz_organizar: ['organizar', 'planejar'],
+  faz_pessoas: ['grupo'], faz_tecnologia: [], faz_internet: ['achados'], faz_ia: [],
+  ja_dinheiro: ['canva'], pedem: ['canva', 'personalizado'], cansa: ['organizar'],
+  experiencia: ['comercio'], formacao: 'nao', temas: ['festas', 'comida'], rede: ['familias', 'negocios'], objetivo: '300a1000',
+  horas: 'até 5', horario_fixo: false, investimento: 'nenhum', aparelho: 'celular', a_vontade: ['oferecer'], formato: 'avulso',
 }
 
 // ------------------------------------------------------------------ testes
@@ -284,8 +289,11 @@ test('diagnóstico: rascunho a cada página, conclusão confere tudo, Mapa conge
   assert.deepEqual(p0.mapas, [])
 
   const perguntas = await (await pedir('GET', '/api/caderno/diagnostico/perguntas', undefined, cookie)).json()
-  assert.equal(Object.keys(perguntas.opcoes).length, 20)
-  assert.equal(Object.keys(perguntas.q4).length, 27)
+  assert.equal(perguntas.versao, 'HM_MAPA_V2')
+  assert.equal(perguntas.situacao.length, 3)
+  assert.equal(perguntas.areas.length, 8)
+  assert.ok(perguntas.abertura.startsWith('Antes de começar'))
+  assert.equal(perguntas.textos.situacao.titulo, 'O que você busca agora?')
 
   const novo = await pedir('POST', '/api/caderno/diagnostico', {}, cookie)
   assert.equal(novo.status, 201)
@@ -293,12 +301,12 @@ test('diagnóstico: rascunho a cada página, conclusão confere tudo, Mapa conge
   const retomado = await (await pedir('POST', '/api/caderno/diagnostico', {}, cookie)).json()
   assert.deepEqual(retomado, { id: diagId, retomado: true, tem_mapa: false })
 
-  const parcial = await pedir('PUT', `/api/caderno/diagnostico/${diagId}`, { respostas: { pedem: [9, 10] }, pagina: 1 }, cookie)
+  const parcial = await pedir('PUT', `/api/caderno/diagnostico/${diagId}`, { respostas: { faz_criar: ['canva', 'fotos'] }, pagina: 1 }, cookie)
   assert.equal(parcial.status, 200)
-  const ruim = await pedir('PUT', `/api/caderno/diagnostico/${diagId}`, { respostas: { pedem: [99] }, pagina: 1 }, cookie)
+  const ruim = await pedir('PUT', `/api/caderno/diagnostico/${diagId}`, { respostas: { faz_criar: ['voar'] }, pagina: 1 }, cookie)
   assert.equal(ruim.status, 400)
   const salvo = await (await pedir('GET', `/api/caderno/diagnostico/${diagId}`, undefined, cookie)).json()
-  assert.deepEqual(salvo.respostas, { pedem: [9, 10] })
+  assert.deepEqual(salvo.respostas, { faz_criar: ['canva', 'fotos'] })
   assert.equal(salvo.pagina, 1)
   assert.equal((await (await pedir('GET', '/api/caderno/painel', undefined, cookie)).json()).rascunho.id, diagId)
 
@@ -321,7 +329,14 @@ test('diagnóstico: rascunho a cada página, conclusão confere tudo, Mapa conge
   assert.deepEqual(m.mapa.adicionais, [])
   assert.deepEqual(m.mapa.bonus, [])
   assert.ok(m.mapa.prioritarias[0].titulo && m.mapa.prioritarias[0].condicao)
-  assert.doesNotMatch(JSON.stringify(m), /demand_evidence|pontos/)
+  assert.doesNotMatch(JSON.stringify(m), /demand_evidence|"pontos"/)
+  // V2 (T12, T14, T16): preço da aba, prompt da IA e planos com tempo e "pronto quando".
+  const n1 = m.mapa.prioritarias[0]
+  assert.ok('preco' in n1 && n1.ia && n1.prompt)
+  assert.doesNotMatch(n1.prompt, /Ana|@/)
+  assert.ok(n1.plano.etapas[0].tarefas.every((t) => t.tempo && t.pronto))
+  assert.ok(m.mapa.instrucao_prompt)
+  assert.deepEqual(m.contadores, {})
 
   // o painel traz o Mapa atual inteiro; sem quiz gratuito com este e-mail, sem perfis
   const painel = await (await pedir('GET', '/api/caderno/painel', undefined, cookie)).json()
@@ -368,6 +383,46 @@ test('progresso do plano fica salvo e aparece no painel', async () => {
   assert.equal((await pedir('PUT', `/api/caderno/mapa/${diagId}/principal`, { renda: renda.id }, cookie)).status, 200)
 })
 
+test('contador da etapa 4 (T16) fica salvo por plano e não entra no progresso', async () => {
+  const m = await (await pedir('GET', `/api/caderno/mapa/${diagId}`, undefined, cookie)).json()
+  const renda = m.mapa.prioritarias[0]
+  assert.equal((await pedir('PUT', `/api/caderno/mapa/${diagId}/contador/${renda.id}`, { enviadas: -1, respostas: 0 }, cookie)).status, 400)
+  assert.equal((await pedir('PUT', `/api/caderno/mapa/${diagId}/contador/RE999`, { enviadas: 1, respostas: 0 }, cookie)).status, 404)
+  const ok = await pedir('PUT', `/api/caderno/mapa/${diagId}/contador/${renda.id}`, { enviadas: 12, respostas: 3 }, cookie)
+  assert.equal(ok.status, 200)
+  const de = await (await pedir('GET', `/api/caderno/mapa/${diagId}`, undefined, cookie)).json()
+  assert.deepEqual(de.contadores[renda.id], { enviadas: 12, respostas: 3 })
+  assert.ok(!Object.keys(de.progresso).some((k) => k.includes(':')))
+})
+
+test('rascunho da entrevista antiga recomeça na entrevista nova; Mapa antigo continua abrindo', async () => {
+  const user = (await db.$queryRawUnsafe('SELECT user_id FROM paid_diagnostics WHERE id = ?', diagId))[0].user_id
+  await db.$executeRawUnsafe("DELETE FROM paid_diagnostics WHERE id IN ('00000000-0000-4000-8000-0000000000a1', '00000000-0000-4000-8000-0000000000b2')")
+  await db.$executeRawUnsafe("DELETE FROM paid_diagnostics WHERE user_id = ? AND status = 'draft'", user)
+  const agora = new Date()
+  await db.$executeRawUnsafe(
+    `INSERT INTO paid_diagnostics (id, user_id, status, answers, page, content_version, created_at, updated_at)
+     VALUES ('00000000-0000-4000-8000-0000000000a1', ?, 'draft', '{"pedem":[1]}', 3, 'HM_MAPA_V1', ?, ?)`, user, agora, agora)
+  const r = await (await pedir('POST', '/api/caderno/diagnostico', {}, cookie)).json()
+  assert.equal(r.id, '00000000-0000-4000-8000-0000000000a1')
+  const d = await (await pedir('GET', '/api/caderno/diagnostico/00000000-0000-4000-8000-0000000000a1', undefined, cookie)).json()
+  assert.deepEqual(d.respostas, {})
+  assert.equal(d.pagina, 0)
+  const linha = (await db.$queryRawUnsafe('SELECT content_version FROM paid_diagnostics WHERE id = ?', '00000000-0000-4000-8000-0000000000a1'))[0]
+  assert.equal(linha.content_version, 'HM_MAPA_V2')
+  await db.$executeRawUnsafe("DELETE FROM paid_diagnostics WHERE id = '00000000-0000-4000-8000-0000000000a1'")
+  // Um Mapa feito na V1 reabre pelo próprio snapshot, com os planos de texto simples.
+  await db.$executeRawUnsafe(
+    `INSERT INTO paid_diagnostics (id, user_id, status, answers, page, content_version, map_snapshot, completed_at, created_at, updated_at)
+     VALUES ('00000000-0000-4000-8000-0000000000b2', ?, 'done', '{}', 0, 'HM_MAPA_V1', ?, ?, ?, ?)`,
+    user, JSON.stringify({ versao: 'HM_MAPA_V1', aviso: null, prioritarias: [{ id: 'RE004', titulo: 'Planilhas', plano: { etapas: [{ nome: 'Preparar', dias: '1–5', tarefas: ['Uma tarefa'] }] } }], fortes: [], adicionais: [], bonus: [] }),
+    agora, agora, agora)
+  const v1 = await (await pedir('GET', '/api/caderno/mapa/00000000-0000-4000-8000-0000000000b2', undefined, cookie)).json()
+  assert.equal(v1.mapa.versao, 'HM_MAPA_V1')
+  assert.equal(v1.mapa.prioritarias[0].plano.etapas[0].tarefas[0], 'Uma tarefa')
+  await db.$executeRawUnsafe("DELETE FROM paid_diagnostics WHERE id = '00000000-0000-4000-8000-0000000000b2'")
+})
+
 test('Mapa antigo (até 24 rendas) continua abrindo e escolhe a principal entre as 7 primeiras (T07)', async () => {
   const { seteDoMapa } = await import('../src/pago/caderno.mjs')
   const r = (id) => ({ id })
@@ -379,7 +434,7 @@ test('Mapa antigo (até 24 rendas) continua abrindo e escolhe a principal entre 
 test('refazer o diagnóstico guarda o Mapa anterior', async () => {
   const novo = await (await pedir('POST', '/api/caderno/diagnostico', {}, cookie)).json()
   assert.notEqual(novo.id, diagId)
-  const resp = { ...RESP_ANA, aparelho: 'computador', horas: 'mais de 10' }
+  const resp = { ...RESP_ANA, aparelho: 'celular_computador', horas: '10 a 20' }
   const fim = await pedir('POST', `/api/caderno/diagnostico/${novo.id}/concluir`, { respostas: resp }, cookie)
   assert.equal(fim.status, 200)
   const painel = await (await pedir('GET', '/api/caderno/painel', undefined, cookie)).json()
@@ -587,7 +642,7 @@ test('área administrativa: perfis, habilidades e rendas editáveis; rendas excl
     const re009 = e1.rendas.find((x) => x.id === 'RE009')
     assert.equal(re009.uso.pares, 0)
     const pago = await (await pedir('GET', '/api/admin/conteudo/rendas?escopo=pago', undefined, c)).json()
-    assert.equal(pago.rendas.length, 84)
+    assert.equal(pago.rendas.length, 87)
 
     // validação
     assert.equal((await pedir('PUT', '/api/admin/conteudo/e1/renda/RE009', { title: '   ' }, c)).status, 400)
@@ -642,7 +697,7 @@ test('área administrativa: perfis, habilidades e rendas editáveis; rendas excl
     await pedir('POST', '/api/admin/conteudo/pago/renda/' + idPago + '/excluir', {}, c)
     assert.ok(!carregarConteudoPago().biblioteca.some((x) => x.opportunity_id === idPago))
     assert.ok(carregarConteudoPago().rendas.has(idPago))
-    assert.equal(carregarConteudoPago().biblioteca.length, 83)
+    assert.equal(carregarConteudoPago().biblioteca.length, 86)
     // o gratuito não é afetado pelo pago
     assert.ok(selecionarE1(carregarConteudoE1('HM_CONTENT_E1_V3'), alvo).opportunity_ids.length === antes.opportunity_ids.length)
 
@@ -651,7 +706,7 @@ test('área administrativa: perfis, habilidades e rendas editáveis; rendas excl
   } finally {
     await limpar()
   }
-  assert.equal(carregarConteudoPago().biblioteca.length, 84)
+  assert.equal(carregarConteudoPago().biblioteca.length, 87)
 })
 
 test('área administrativa: leads do quiz com as respostas de cada um e planilha', async () => {
@@ -736,8 +791,8 @@ test('área administrativa: perguntas do quiz e da calibragem editáveis', async
     // Quiz de escala (padrão): 35 frases, cada uma com as 5 respostas da escala.
     assert.equal(d.quiz.length, 35)
     assert.ok(d.quiz.every((p) => p.opcoes.length === 5 && p.opcoes.every((o) => o.perfil)))
-    assert.equal(d.diagnostico.length, 11)
-    assert.equal(d.diagnostico.find((p) => p.id === 'facil').mesmas_opcoes_de, 'pedem')
+    assert.equal(d.diagnostico.length, 26)
+    assert.equal(d.diagnostico.find((p) => p.id === 'faz_criar').opcoes.length, 6)
 
     // quiz gratuito: a pergunta e a alternativa novas aparecem para quem vai responder
     const p1 = d.quiz[0], o1 = p1.opcoes[0]
@@ -750,21 +805,21 @@ test('área administrativa: perguntas do quiz e da calibragem editáveis', async
     assert.equal((await pedir('PUT', '/api/admin/conteudo/quiz/pergunta/NAO', { text: 'x' }, c)).status, 404)
 
     // calibragem: enunciado, ajuda vazia e alternativa
-    assert.equal((await pedir('PUT', '/api/admin/conteudo/pago/diag_pergunta/facil', { titulo: 'O que sai fácil para você?', ajuda: '' }, c)).status, 200)
-    assert.equal((await pedir('PUT', '/api/admin/conteudo/pago/diag_pergunta/facil', { titulo: '' }, c)).status, 400)
-    assert.equal((await pedir('PUT', '/api/admin/conteudo/pago/diag_opcao/opcoes:1', { texto: 'Organizar coisas' }, c)).status, 200)
+    assert.equal((await pedir('PUT', '/api/admin/conteudo/pago/diag_pergunta/pedem', { titulo: 'O que te pedem?', ajuda: '' }, c)).status, 200)
+    assert.equal((await pedir('PUT', '/api/admin/conteudo/pago/diag_pergunta/pedem', { titulo: '' }, c)).status, 400)
+    assert.equal((await pedir('PUT', '/api/admin/conteudo/pago/diag_opcao/faz_bem_criar:canva', { texto: 'Artes no Canva ou parecido' }, c)).status, 200)
     assert.equal((await pedir('PUT', '/api/admin/conteudo/pago/diag_opcao/blocos_q4:0', { texto: 'x' }, c)).status, 404)
-    assert.equal(carregarConteudoPago().diagnostico.opcoes['1'], 'Organizar coisas')
+    assert.equal(carregarConteudoPago().diagnostico.faz_bem_criar[0][1], 'Artes no Canva ou parecido')
     const horas = carregarConteudoPago().diagnostico.horas[0][0]
     assert.equal((await pedir('PUT', '/api/admin/conteudo/pago/diag_opcao/' + encodeURIComponent('horas:' + horas), { texto: 'Pouco tempo' }, c)).status, 200)
     assert.equal(carregarConteudoPago().diagnostico.horas[0][1], 'Pouco tempo')
     assert.equal(carregarConteudoPago().diagnostico.horas[0][0], horas, 'a chave da resposta não muda')
     const de = await (await pedir('GET', '/api/admin/conteudo/perguntas', undefined, c)).json()
-    assert.equal(de.diagnostico.find((p) => p.id === 'facil').textos.titulo, 'O que sai fácil para você?')
+    assert.equal(de.diagnostico.find((p) => p.id === 'pedem').textos.titulo, 'O que te pedem?')
   } finally {
     await limpar()
   }
-  assert.notEqual(carregarConteudoPago().diagnostico.opcoes['1'], 'Organizar coisas')
+  assert.notEqual(carregarConteudoPago().diagnostico.faz_bem_criar[0][1], 'Artes no Canva ou parecido')
 })
 
 // ------------------------------------------------------------------ T01 e T13 ("sem quiz, sem par")

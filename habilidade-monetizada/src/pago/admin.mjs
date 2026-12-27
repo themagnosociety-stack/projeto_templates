@@ -674,8 +674,8 @@ export function criarAdmin(db, conta) {
       const D = pacotePago().diagnostico
       const vistas = new Set()
       const diagnostico = PERGUNTAS_DIAG.map((p, i) => {
-        const repetida = vistas.has(p.fonte)
-        vistas.add(p.fonte)
+        const repetida = Boolean(p.fonte) && vistas.has(p.fonte)
+        if (p.fonte) vistas.add(p.fonte)
         return {
           id: p.campo,
           n: i + 1,

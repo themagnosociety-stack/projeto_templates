@@ -10,7 +10,8 @@
 
 import { Router } from 'express'
 
-import { carregarConteudoPago, VERSAO_MAPA } from './conteudo.mjs'
+import { carregarConteudoPago, VERSAO_MAPA, VERSAO_MAPA_V1 } from './conteudo.mjs'
+import { promptAB, promptC, INSTRUCAO_PROMPT } from './planos2.mjs'
 import { PERGUNTAS_DIAG } from './diag-textos.mjs'
 import { textosDe } from '../edicoes.mjs'
 import { validarRespostas } from './diagnostico.mjs'
@@ -21,16 +22,12 @@ import { saudacao } from './tratamento.mjs'
 import { carregarConteudoE1, VERSOES_E1, RESULTADO_PADRAO } from '../e1/conteudo.mjs'
 
 const PERFIS = new Set(['EST', 'CRI', 'COM', 'REA', 'SOL', 'CMD', 'PIO'])
+const SUFIXO_CONTADOR = ':c'
 const ID_OK = /^[0-9a-f-]{36}$/
 
 export function criarCaderno(db, conta, { novaSessaoDoQuiz = null, sessionFromToken = async () => null, ORIGEM_MAPA = 'mapa_pago' } = {}) {
   const q = (sql, ...args) => db.$queryRawUnsafe(sql, ...args)
   const x = (sql, ...args) => db.$executeRawUnsafe(sql, ...args)
-
-  /** Os dois perfis do quiz ligado à compra da pessoa (T01). */
-  async function perfisDoQuiz(user) {
-    return (await resultadoGratuito(user))?.codigos || []
-  }
 
   /**
    * Perfis, combinação e habilidades do quiz ligado à compra da pessoa, do jeito
@@ -83,11 +80,23 @@ export function criarCaderno(db, conta, { novaSessaoDoQuiz = null, sessionFromTo
 
   async function progressoDe(diagId) {
     const linhas = await q('SELECT opportunity_id, done FROM paid_plan_progress WHERE diagnostic_id = ?', diagId)
-    return Object.fromEntries(linhas.map((l) => [l.opportunity_id, JSON.parse(l.done)]))
+    return Object.fromEntries(linhas.filter((l) => !l.opportunity_id.endsWith(SUFIXO_CONTADOR)).map((l) => [l.opportunity_id, JSON.parse(l.done)]))
+  }
+
+  /**
+   * Contador da etapa 4 de cada plano (T16): mensagens enviadas e respostas recebidas.
+   * Fica na mesma tabela do progresso, numa linha com o ID da renda mais ":c";
+   * nada muda na estrutura do banco.
+   */
+  async function contadoresDe(diagId) {
+    const linhas = await q('SELECT opportunity_id, done FROM paid_plan_progress WHERE diagnostic_id = ?', diagId)
+    return Object.fromEntries(
+      linhas.filter((l) => l.opportunity_id.endsWith(SUFIXO_CONTADOR)).map((l) => [l.opportunity_id.slice(0, -SUFIXO_CONTADOR.length), JSON.parse(l.done)]),
+    )
   }
 
   /** Cartão de uma renda, com os textos de exibição congelados junto. */
-  function cartao(item, resp, C, comPlano) {
+  function cartao(item, resp, C, comPlano, extra = {}) {
     const r = C.rendas.get(item.id)
     const c = {
       id: item.id,
@@ -97,6 +106,15 @@ export function criarCaderno(db, conta, { novaSessaoDoQuiz = null, sessionFromTo
       condicao: r.public_condition,
       motivos: item.motivos,
       avisos: item.avisos,
+    }
+    if (C.versao !== VERSAO_MAPA_V1) {
+      const f = C.planos.fichas[item.id]
+      c.preco = f.faixa || null
+      c.so_celular = r.so_celular
+      c.ia = f.ia
+      if (comPlano) {
+        c.prompt = promptAB({ ...extra, ja_faz: item.ja_faz, renda: item.id }, C.versao)
+      }
     }
     if (comPlano) {
       c.plano = montarPlano(
@@ -108,17 +126,35 @@ export function criarCaderno(db, conta, { novaSessaoDoQuiz = null, sessionFromTo
     return c
   }
 
-  function montarSnapshot(resp, perfis, versao) {
+  /**
+   * Monta e congela o Mapa. Na V2 vão junto a profissão do par, a situação e o
+   * prompt da IA de cada renda (T14), com os nomes dos perfis e nunca dados de contato.
+   */
+  function montarSnapshot(resp, gratuito, versao) {
     const C = carregarConteudoPago(versao)
+    const perfis = gratuito?.codigos || []
     const m = montarMapa(resp, perfis, versao)
-    return {
+    const extra = {
+      perfis: gratuito ? [gratuito.principal.nome, gratuito.secundario.nome] : [],
+      horas: resp.horas,
+      aparelho: resp.aparelho,
+      situacao: resp.situacao,
+    }
+    const snap = {
       versao,
       aviso: m.aviso_topo,
-      prioritarias: m.prioritarias.map((i) => cartao(i, resp, C, true)),
-      fortes: m.fortes.map((i) => cartao(i, resp, C, true)),
+      prioritarias: m.prioritarias.map((i) => cartao(i, resp, C, true, extra)),
+      fortes: m.fortes.map((i) => cartao(i, resp, C, true, extra)),
       adicionais: m.adicionais.map((i) => cartao(i, resp, C, false)),
       bonus: m.bonus.map((i) => cartao(i, resp, C, false)),
     }
+    if (versao !== VERSAO_MAPA_V1) {
+      snap.profissao = m.profissao
+      snap.situacao = m.situacao
+      snap.instrucao_prompt = INSTRUCAO_PROMPT
+      if (resp.situacao === 'C') snap.prompt_c = promptC({ ...extra, oque_faz: resp.oque_faz, para_quem: resp.para_quem })
+    }
+    return snap
   }
 
   const r = Router()
@@ -182,7 +218,14 @@ export function criarCaderno(db, conta, { novaSessaoDoQuiz = null, sessionFromTo
   /** O Mapa mais recente inteiro, para o quadro do painel. */
   async function mapaAtual(l) {
     if (!l) return null
-    return { id: l.id, feito_em: l.completed_at, plano_ativo: l.active_plan, mapa: JSON.parse(l.map_snapshot), progresso: await progressoDe(l.id) }
+    return {
+      id: l.id,
+      feito_em: l.completed_at,
+      plano_ativo: l.active_plan,
+      mapa: JSON.parse(l.map_snapshot),
+      progresso: await progressoDe(l.id),
+      contadores: await contadoresDe(l.id),
+    }
   }
 
   /** As perguntas e alternativas do diagnóstico (versão atual). */
@@ -190,7 +233,7 @@ export function criarCaderno(db, conta, { novaSessaoDoQuiz = null, sessionFromTo
     const C = carregarConteudoPago(VERSAO_MAPA)
     // Enunciados (com as edições da área administrativa); a tela usa os seus se faltar algum.
     const textos = Object.fromEntries(PERGUNTAS_DIAG.map((p) => [p.campo, textosDe('pago', 'diag_pergunta', p.campo, { titulo: p.titulo, ajuda: p.ajuda })]))
-    res.json({ versao: C.versao, ...C.diagnostico, textos })
+    res.json({ versao: C.versao, ...C.diagnostico, textos, abertura: C.diagnostico.textos?.abertura || null })
   })
 
   /** Começa um diagnóstico (ou devolve o rascunho em andamento). */
@@ -200,8 +243,19 @@ export function criarCaderno(db, conta, { novaSessaoDoQuiz = null, sessionFromTo
       // Quem ainda não tem Mapa está no primeiro acesso: a tela mostra as boas-vindas e não oferece o painel.
       const feitos = await q("SELECT COUNT(*) AS n FROM paid_diagnostics WHERE user_id = ? AND status = 'done'", user.id)
       const temMapa = Number(feitos[0].n) > 0
-      const aberto = await q("SELECT id FROM paid_diagnostics WHERE user_id = ? AND status = 'draft' LIMIT 1", user.id)
-      if (aberto.length) return res.json({ id: aberto[0].id, retomado: true, tem_mapa: temMapa })
+      const aberto = await q("SELECT id, content_version FROM paid_diagnostics WHERE user_id = ? AND status = 'draft' LIMIT 1", user.id)
+      if (aberto.length) {
+        // Rascunho da entrevista antiga: as perguntas mudaram (T13), então ele recomeça na versão nova.
+        if (aberto[0].content_version !== VERSAO_MAPA) {
+          await x(
+            "UPDATE paid_diagnostics SET answers = '{}', page = 0, content_version = ?, updated_at = ? WHERE id = ? AND status = 'draft'",
+            VERSAO_MAPA,
+            new Date(),
+            aberto[0].id,
+          )
+        }
+        return res.json({ id: aberto[0].id, retomado: true, tem_mapa: temMapa })
+      }
       const id = novoId()
       const agora = new Date()
       await x(
@@ -261,8 +315,9 @@ export function criarCaderno(db, conta, { novaSessaoDoQuiz = null, sessionFromTo
       const bruto = req.body?.respostas ?? JSON.parse(d.answers || '{}')
       const v = validarRespostas(bruto, { versao: d.content_version })
       if (!v.ok) return res.status(400).json({ error: 'Falta responder uma pergunta.', code: 'INCOMPLETO', campo: v.campo })
-      const perfis = await perfisDoQuiz(user)
-      const snap = montarSnapshot(v.respostas, perfis, d.content_version)
+      const gratuito = await resultadoGratuito(user)
+      const perfis = gratuito?.codigos || []
+      const snap = montarSnapshot(v.respostas, gratuito, d.content_version)
       const agora = new Date()
       const mudou = await x(
         `UPDATE paid_diagnostics SET status = 'done', answers = ?, profiles = ?, map_snapshot = ?, completed_at = ?, updated_at = ?
@@ -292,6 +347,7 @@ export function criarCaderno(db, conta, { novaSessaoDoQuiz = null, sessionFromTo
         plano_ativo: d.active_plan,
         mapa: JSON.parse(d.map_snapshot),
         progresso: await progressoDe(d.id),
+        contadores: await contadoresDe(d.id),
       })
     } catch (err) {
       next(err)
@@ -326,6 +382,37 @@ export function criarCaderno(db, conta, { novaSessaoDoQuiz = null, sessionFromTo
       )
       // T07: marcar tarefas não troca mais a renda principal; ela só muda quando a pessoa escolhe.
       res.json({ ok: true, feitas: JSON.parse(lista), total })
+    } catch (err) {
+      next(err)
+    }
+  })
+
+  /** Guarda o contador da etapa 4 de um plano (T16): mensagens enviadas e respostas recebidas. */
+  r.put('/mapa/:id/contador/:renda', async (req, res, next) => {
+    try {
+      const d = await diagnosticoDe(req.conta.user.id, req.params.id)
+      if (!d || d.status !== 'done') return res.status(404).json({ error: 'Mapa não encontrado.' })
+      const snap = JSON.parse(d.map_snapshot)
+      const c = [...snap.prioritarias, ...snap.fortes].find((c) => c.id === req.params.renda)
+      if (!c) return res.status(404).json({ error: 'Plano não encontrado.' })
+      const n = (v) => (Number.isInteger(v) && v >= 0 && v <= 999 ? v : null)
+      const enviadas = n(req.body?.enviadas)
+      const respostas = n(req.body?.respostas)
+      if (enviadas === null || respostas === null) return res.status(400).json({ error: 'Contador inválido.', code: 'CONTADOR' })
+      const agora = new Date()
+      const valor = JSON.stringify({ enviadas, respostas })
+      await x(
+        `INSERT INTO paid_plan_progress (id, diagnostic_id, opportunity_id, done, created_at, updated_at)
+         VALUES (?, ?, ?, ?, ?, ?)
+         ON DUPLICATE KEY UPDATE done = VALUES(done), updated_at = VALUES(updated_at)`,
+        novoId(),
+        d.id,
+        c.id + SUFIXO_CONTADOR,
+        valor,
+        agora,
+        agora,
+      )
+      res.json({ ok: true, enviadas, respostas })
     } catch (err) {
       next(err)
     }

@@ -79,8 +79,10 @@ for fid, f in FICHAS.items():
     d["caminhos"] = [{"par": a[0], "profissao": a[1], "posicao": a[4] + 1, "papel": a[5]} for a in onde_aparece.get(fid, [])]
     saida[fid] = d
 
-json.dump({"modelos_novos": {"plataforma": MODELO_PLATAFORMA}, "profissoes": [{"par": p[0], "profissao": p[1], "so_celular": p[2], "forca": p[3], "caminho": [c[0] for c in p[4]]} for p in PROFISSOES],
+if __name__ == "__main__":
+  json.dump({"modelos_novos": {"plataforma": MODELO_PLATAFORMA}, "profissoes": [{"par": p[0], "profissao": p[1], "so_celular": p[2], "forca": p[3], "caminho": [c[0] for c in p[4]]} for p in PROFISSOES],
            "fichas": saida}, open(sys.argv[1], "w"), ensure_ascii=False, indent=1)
 
-print(len(FICHAS), "fichas;", len(problemas), "problemas")
-for p in problemas: print(" -", p)
+if __name__ == "__main__":
+    print(len(FICHAS), "fichas;", len(problemas), "problemas")
+    for p in problemas: print(" -", p)

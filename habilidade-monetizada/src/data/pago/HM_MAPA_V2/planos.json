@@ -1,0 +1,2841 @@
+{
+ "etapas": [
+  [
+   "Preparar",
+   "1–5"
+  ],
+  [
+   "Montar a oferta",
+   "6–10"
+  ],
+  [
+   "Provar que sabe",
+   "11–15"
+  ],
+  [
+   "Mostrar para o mundo",
+   "16–23"
+  ],
+  [
+   "Primeira validação",
+   "24–30"
+  ]
+ ],
+ "avaliacao": [
+  "Alguém se interessou?",
+  "Quanto tempo levou cada entrega (ou cada peça)?",
+  "Você gostou de fazer?",
+  "Pediram de novo ou indicaram você?"
+ ],
+ "saidas": [
+  "Continuar, com metas para o próximo mês",
+  "Ajustar (público, pacote ou preço) e repetir",
+  "Trocar por outra renda do seu Mapa"
+ ],
+ "modelos": {
+  "servico_avulso": {
+   "nome": "Serviço avulso",
+   "etapas": [
+    [
+     {
+      "t": "Veja 10 pessoas que já oferecem este serviço e anote o que você gostou e quanto cobram.",
+      "tempo": "40 min",
+      "pronto": "você tiver 10 nomes anotados, com o preço de cada um.",
+      "min": 40,
+      "p": true
+     },
+     {
+      "t": "Escolha por onde começar: {comecar}.",
+      "tempo": "10 min",
+      "pronto": "a escolha estiver anotada.",
+      "min": 10,
+      "p": true
+     },
+     {
+      "t": "Defina o que você não faz neste teste: {limite}.",
+      "tempo": "5 min",
+      "pronto": "a lista estiver anotada.",
+      "min": 5,
+      "p": true
+     }
+    ],
+    [
+     {
+      "t": "Defina o pacote: {pacote}.",
+      "tempo": "10 min",
+      "pronto": "o pacote estiver escrito em uma frase.",
+      "min": 10,
+      "p": true
+     },
+     {
+      "t": "Defina o seu preço. {preco}",
+      "tempo": "20 min",
+      "pronto": "você tiver o preço do pacote e o do pacote menor.",
+      "min": 20,
+      "p": true
+     },
+     {
+      "t": "Escreva a lista do que o cliente precisa te mandar para você começar: {manda}.",
+      "tempo": "15 min",
+      "pronto": "a lista estiver salva para copiar e colar.",
+      "min": 15,
+      "p": true
+     },
+     {
+      "t": "Salve o combinado: “Combinado: {pacote}. Valor: {seu preço}, metade agora no Pix para reservar e metade na entrega. Prazo: {prazo} depois que eu receber as informações. Inclui {ajustes}; pedido extra é orçado à parte. Pode confirmar com um ok?”",
+      "tempo": "10 min",
+      "pronto": "o combinado estiver salvo para copiar e colar.",
+      "min": 10,
+      "p": true
+     }
+    ],
+    [
+     {
+      "t": "Crie {amostras}.",
+      "tempo": "2 a 4 horas",
+      "pronto": "as amostras estiverem numa pasta com link que você consegue mandar pelo WhatsApp.",
+      "min": 120,
+      "p": true
+     },
+     {
+      "t": "Junte as amostras num lugar fácil de mostrar: destaque do Instagram, álbum do WhatsApp ou uma pasta com link.",
+      "tempo": "20 min",
+      "pronto": "o lugar estiver pronto para mostrar.",
+      "min": 20,
+      "p": false
+     }
+    ],
+    [
+     {
+      "t": "Dias 16 e 17: mande a mensagem pronta para {rodada} pessoas, começando pelas que você já conhece.",
+      "tempo": "30 a 45 min",
+      "pronto": "o contador mostrar {rodada} mensagens enviadas.",
+      "min": 40,
+      "p": true
+     },
+     {
+      "t": "Dia 18: publique as amostras em {onde}.",
+      "tempo": "30 min",
+      "pronto": "as amostras estiverem publicadas.",
+      "min": 30,
+      "p": true
+     },
+     {
+      "t": "Dias 19 e 20: mande para mais {rodada} pessoas, agora de fora do seu círculo ({publico}).",
+      "tempo": "30 a 45 min",
+      "pronto": "o contador mostrar {total} mensagens.",
+      "min": 40,
+      "p": true
+     },
+     {
+      "t": "Dia 21: mande a mensagem 2 para quem não respondeu na rodada 1.",
+      "tempo": "20 min",
+      "pronto": "todos sem resposta tiverem recebido a mensagem 2.",
+      "min": 20,
+      "p": true
+     },
+     {
+      "t": "Dia 22: responda todo mundo usando as respostas prontas.",
+      "tempo": "30 min",
+      "pronto": "ninguém estiver sem resposta.",
+      "min": 30,
+      "p": true
+     },
+     {
+      "t": "Dia 23: mande a mensagem 2 da rodada 2 e confira a regra do plano B.",
+      "tempo": "20 min",
+      "pronto": "você tiver lido a regra do plano B.",
+      "min": 20,
+      "p": true
+     }
+    ],
+    [
+     {
+      "t": "Faça a primeira entrega. Se ainda não houver venda, faça uma pelo preço de amigo, em troca de um depoimento.",
+      "tempo": "varia",
+      "pronto": "o cliente tiver recebido a entrega.",
+      "min": 120,
+      "p": true
+     },
+     {
+      "t": "Anote quanto tempo levou e o que o cliente achou.",
+      "tempo": "10 min",
+      "pronto": "o tempo e o comentário estiverem anotados.",
+      "min": 10,
+      "p": true
+     }
+    ]
+   ]
+  },
+  "clientes_fixos": {
+   "nome": "Clientes fixos por mês",
+   "etapas": [
+    [
+     {
+      "t": "Veja 10 pessoas que já oferecem este serviço e anote o que entregam por mês e quanto cobram.",
+      "tempo": "40 min",
+      "pronto": "você tiver 10 nomes anotados, com o que entregam e o preço.",
+      "min": 40,
+      "p": true
+     },
+     {
+      "t": "Escolha por onde começar: {comecar}.",
+      "tempo": "10 min",
+      "pronto": "a escolha estiver anotada.",
+      "min": 10,
+      "p": true
+     },
+     {
+      "t": "Defina o que você não faz neste teste: {limite}.",
+      "tempo": "5 min",
+      "pronto": "a lista estiver anotada.",
+      "min": 5,
+      "p": true
+     }
+    ],
+    [
+     {
+      "t": "Defina o pacote mensal: {pacote}.",
+      "tempo": "15 min",
+      "pronto": "o pacote estiver escrito em uma frase.",
+      "min": 15,
+      "p": true
+     },
+     {
+      "t": "Defina o seu preço. {preco}",
+      "tempo": "20 min",
+      "pronto": "você tiver o preço do pacote e o do pacote menor.",
+      "min": 20,
+      "p": true
+     },
+     {
+      "t": "Escreva um combinado simples: o que está incluído, o horário de resposta e como você recebe: “O pagamento é mensal e adiantado, todo dia {dia}, no Pix. O primeiro mês começa quando o pagamento cair.”",
+      "tempo": "20 min",
+      "pronto": "o combinado estiver salvo para copiar e colar.",
+      "min": 20,
+      "p": true
+     }
+    ],
+    [
+     {
+      "t": "Crie {amostras}.",
+      "tempo": "2 a 3 horas",
+      "pronto": "as amostras estiverem numa pasta com link.",
+      "min": 120,
+      "p": true
+     },
+     {
+      "t": "Prepare um resumo de uma página explicando o pacote, para mandar a quem se interessar.",
+      "tempo": "30 min",
+      "pronto": "o resumo estiver pronto para mandar pelo WhatsApp.",
+      "min": 30,
+      "p": false
+     }
+    ],
+    [
+     {
+      "t": "Dias 16 e 17: mande a mensagem pronta para {rodada} pessoas, começando pelas que você já conhece.",
+      "tempo": "30 a 45 min",
+      "pronto": "o contador mostrar {rodada} mensagens enviadas.",
+      "min": 40,
+      "p": true
+     },
+     {
+      "t": "Dia 18: publique as amostras em {onde}.",
+      "tempo": "30 min",
+      "pronto": "as amostras estiverem publicadas.",
+      "min": 30,
+      "p": true
+     },
+     {
+      "t": "Dias 19 e 20: mande para mais {rodada} pessoas, agora de fora do seu círculo ({publico}).",
+      "tempo": "30 a 45 min",
+      "pronto": "o contador mostrar {total} mensagens.",
+      "min": 40,
+      "p": true
+     },
+     {
+      "t": "Dia 21: mande a mensagem 2 para quem não respondeu na rodada 1.",
+      "tempo": "20 min",
+      "pronto": "todos sem resposta tiverem recebido a mensagem 2.",
+      "min": 20,
+      "p": true
+     },
+     {
+      "t": "Dia 22: responda todo mundo usando as respostas prontas.",
+      "tempo": "30 min",
+      "pronto": "ninguém estiver sem resposta.",
+      "min": 30,
+      "p": true
+     },
+     {
+      "t": "Dia 23: mande a mensagem 2 da rodada 2 e confira a regra do plano B.",
+      "tempo": "20 min",
+      "pronto": "você tiver lido a regra do plano B.",
+      "min": 20,
+      "p": true
+     }
+    ],
+    [
+     {
+      "t": "Comece com o primeiro cliente, mesmo que seja em teste.",
+      "tempo": "varia",
+      "pronto": "você tiver feito a primeira semana de trabalho.",
+      "min": 120,
+      "p": true
+     },
+     {
+      "t": "No fim da primeira semana, pergunte ao cliente o que está bom e o que ajustar.",
+      "tempo": "15 min",
+      "pronto": "os ajustes estiverem anotados.",
+      "min": 15,
+      "p": true
+     },
+     {
+      "t": "Anote quantas horas por semana o cliente toma de verdade.",
+      "tempo": "10 min",
+      "pronto": "as horas estiverem anotadas.",
+      "min": 10,
+      "p": true
+     }
+    ]
+   ]
+  },
+  "produto_digital": {
+   "nome": "Produto pronto para vender",
+   "etapas": [
+    [
+     {
+      "t": "Veja 10 produtos parecidos à venda e anote o formato, o preço e o que os compradores comentam.",
+      "tempo": "40 min",
+      "pronto": "você tiver 10 produtos anotados, com o preço de cada um.",
+      "min": 40,
+      "p": true
+     },
+     {
+      "t": "Escolha o tema do primeiro produto: {comecar}.",
+      "tempo": "10 min",
+      "pronto": "o tema estiver escolhido.",
+      "min": 10,
+      "p": true
+     },
+     {
+      "t": "Defina o que você não faz neste teste: {limite}.",
+      "tempo": "5 min",
+      "pronto": "a lista estiver anotada.",
+      "min": 5,
+      "p": true
+     }
+    ],
+    [
+     {
+      "t": "Defina o produto mínimo: {pacote}.",
+      "tempo": "15 min",
+      "pronto": "o produto estiver descrito em uma frase.",
+      "min": 15,
+      "p": true
+     },
+     {
+      "t": "Defina o seu preço. {preco}",
+      "tempo": "20 min",
+      "pronto": "você tiver o preço do pacote e o do pacote menor.",
+      "min": 20,
+      "p": true
+     },
+     {
+      "t": "Escolha como vai receber: se for vender só para conhecidos no começo, Pix e envio do arquivo pelo WhatsApp bastam. Se for vender para quem não conhece você, use uma plataforma de venda de produto digital (como Hotmart ou Kiwify), que recebe o pagamento e entrega o arquivo sozinha. Confira a taxa por venda antes de definir o preço.",
+      "tempo": "20 min",
+      "pronto": "você souber como vai receber e entregar.",
+      "min": 20,
+      "p": true
+     }
+    ],
+    [
+     {
+      "t": "Crie {amostras}.",
+      "tempo": "3 a 6 horas",
+      "pronto": "o produto estiver pronto num arquivo ou link.",
+      "min": 240,
+      "p": true
+     },
+     {
+      "t": "Peça para 3 conhecidos usarem e dizerem o que não ficou claro.",
+      "tempo": "varia",
+      "pronto": "você tiver a opinião dos 3.",
+      "min": 30,
+      "p": false
+     }
+    ],
+    [
+     {
+      "t": "Dias 16 e 17: mande a mensagem pronta para {rodada} pessoas, começando pelas que você já conhece.",
+      "tempo": "30 a 45 min",
+      "pronto": "o contador mostrar {rodada} mensagens enviadas.",
+      "min": 40,
+      "p": true
+     },
+     {
+      "t": "Dia 18: publique o produto e uma amostra gratuita em {onde}.",
+      "tempo": "30 min",
+      "pronto": "as amostras estiverem publicadas.",
+      "min": 30,
+      "p": true
+     },
+     {
+      "t": "Dias 19 e 20: mande para mais {rodada} pessoas, agora de fora do seu círculo ({publico}).",
+      "tempo": "30 a 45 min",
+      "pronto": "o contador mostrar {total} mensagens.",
+      "min": 40,
+      "p": true
+     },
+     {
+      "t": "Dia 21: mande a mensagem 2 para quem não respondeu na rodada 1.",
+      "tempo": "20 min",
+      "pronto": "todos sem resposta tiverem recebido a mensagem 2.",
+      "min": 20,
+      "p": true
+     },
+     {
+      "t": "Dia 22: responda todo mundo usando as respostas prontas.",
+      "tempo": "30 min",
+      "pronto": "ninguém estiver sem resposta.",
+      "min": 30,
+      "p": true
+     },
+     {
+      "t": "Dia 23: mande a mensagem 2 da rodada 2 e confira a regra do plano B.",
+      "tempo": "20 min",
+      "pronto": "você tiver lido a regra do plano B.",
+      "min": 20,
+      "p": true
+     }
+    ],
+    [
+     {
+      "t": "Registre quantas pessoas viram, perguntaram e compraram.",
+      "tempo": "15 min",
+      "pronto": "os três números estiverem anotados.",
+      "min": 15,
+      "p": true
+     },
+     {
+      "t": "Ajuste a descrição ou o preço com o que você ouviu.",
+      "tempo": "30 min",
+      "pronto": "a descrição nova estiver publicada.",
+      "min": 30,
+      "p": true
+     }
+    ]
+   ]
+  },
+  "comissao": {
+   "nome": "Comissão ou afiliado",
+   "etapas": [
+    [
+     {
+      "t": "Entenda exatamente como e quando você recebe, e desconfie de quem pede pagamento para você começar.",
+      "tempo": "30 min",
+      "pronto": "você souber o prazo de pagamento da comissão.",
+      "min": 30,
+      "p": true
+     },
+     {
+      "t": "Escolha por onde começar: {comecar}.",
+      "tempo": "10 min",
+      "pronto": "a escolha estiver anotada.",
+      "min": 10,
+      "p": true
+     },
+     {
+      "t": "Defina o que você não faz neste teste: {limite}.",
+      "tempo": "5 min",
+      "pronto": "a lista estiver anotada.",
+      "min": 5,
+      "p": true
+     }
+    ],
+    [
+     {
+      "t": "Defina como vai trabalhar: {pacote}.",
+      "tempo": "10 min",
+      "pronto": "estiver escrito em uma frase.",
+      "min": 10,
+      "p": true
+     },
+     {
+      "t": "Veja quanto se ganha por venda nas regras do programa ou da empresa e anote.",
+      "tempo": "20 min",
+      "pronto": "a comissão estiver anotada.",
+      "min": 20,
+      "p": true
+     },
+     {
+      "t": "Anote a data em que a empresa promete pagar cada comissão, para conferir depois se o valor caiu certo.",
+      "tempo": "10 min",
+      "pronto": "as datas estiverem anotadas.",
+      "min": 10,
+      "p": true
+     },
+     {
+      "t": "Combine por escrito as regras de comissão (ou leia as regras do programa) e avise quem compra que o link é de afiliada.",
+      "tempo": "15 min",
+      "pronto": "as regras estiverem salvas e o aviso publicado.",
+      "min": 15,
+      "p": true
+     }
+    ],
+    [
+     {
+      "t": "Confira se a empresa é confiável: CNPJ ativo (consulta gratuita no site da Receita Federal), reclamações no Reclame Aqui e se ela paga comissão sem cobrar nada para você entrar.",
+      "tempo": "30 min",
+      "pronto": "os três itens estiverem conferidos.",
+      "min": 30,
+      "p": true
+     },
+     {
+      "t": "Experimente o produto ou serviço antes de indicar, para falar dele com verdade.",
+      "tempo": "varia",
+      "pronto": "você souber dizer do que gostou e para quem ele serve.",
+      "min": 30,
+      "p": true
+     },
+     {
+      "t": "Prepare {amostras}.",
+      "tempo": "1 a 2 horas",
+      "pronto": "estiverem salvas para publicar.",
+      "min": 90,
+      "p": true
+     },
+     {
+      "t": "Escreva respostas para as três perguntas mais comuns de quem compra: preço, prazo e troca.",
+      "tempo": "20 min",
+      "pronto": "as respostas estiverem salvas para copiar e colar.",
+      "min": 20,
+      "p": true
+     }
+    ],
+    [
+     {
+      "t": "Dias 16 e 17: mande a mensagem pronta para {rodada} pessoas, começando pelas que você já conhece.",
+      "tempo": "30 a 45 min",
+      "pronto": "o contador mostrar {rodada} mensagens enviadas.",
+      "min": 40,
+      "p": true
+     },
+     {
+      "t": "Dia 18: publique as amostras em {onde}.",
+      "tempo": "30 min",
+      "pronto": "as amostras estiverem publicadas.",
+      "min": 30,
+      "p": true
+     },
+     {
+      "t": "Dias 19 e 20: mande para mais {rodada} pessoas, agora de fora do seu círculo ({publico}).",
+      "tempo": "30 a 45 min",
+      "pronto": "o contador mostrar {total} mensagens.",
+      "min": 40,
+      "p": true
+     },
+     {
+      "t": "Dia 21: mande a mensagem 2 para quem não respondeu na rodada 1.",
+      "tempo": "20 min",
+      "pronto": "todos sem resposta tiverem recebido a mensagem 2.",
+      "min": 20,
+      "p": true
+     },
+     {
+      "t": "Dia 22: responda todo mundo usando as respostas prontas.",
+      "tempo": "30 min",
+      "pronto": "ninguém estiver sem resposta.",
+      "min": 30,
+      "p": true
+     },
+     {
+      "t": "Dia 23: mande a mensagem 2 da rodada 2 e confira a regra do plano B.",
+      "tempo": "20 min",
+      "pronto": "você tiver lido a regra do plano B.",
+      "min": 20,
+      "p": true
+     }
+    ],
+    [
+     {
+      "t": "Registre quantas pessoas você abordou, quantas responderam e quantas compraram.",
+      "tempo": "15 min",
+      "pronto": "os três números estiverem anotados.",
+      "min": 15,
+      "p": true
+     },
+     {
+      "t": "Confira se as comissões caíram nas datas anotadas na etapa 2.",
+      "tempo": "10 min",
+      "pronto": "cada data estiver conferida.",
+      "min": 10,
+      "p": true
+     },
+     {
+      "t": "Calcule quantas horas você trabalhou no mês.",
+      "tempo": "10 min",
+      "pronto": "o total de horas estiver anotado.",
+      "min": 10,
+      "p": true
+     }
+    ]
+   ]
+  },
+  "ensino_consultoria": {
+   "nome": "Ensino ou consultoria por videochamada",
+   "etapas": [
+    [
+     {
+      "t": "Veja 10 pessoas que já oferecem isso e anote o formato, a duração e o preço.",
+      "tempo": "40 min",
+      "pronto": "você tiver 10 nomes anotados, com o formato e o preço.",
+      "min": 40,
+      "p": true
+     },
+     {
+      "t": "Escolha por onde começar: {comecar}.",
+      "tempo": "10 min",
+      "pronto": "a escolha estiver anotada.",
+      "min": 10,
+      "p": true
+     },
+     {
+      "t": "Defina o que você não faz neste teste: {limite}.",
+      "tempo": "5 min",
+      "pronto": "a lista estiver anotada.",
+      "min": 5,
+      "p": true
+     }
+    ],
+    [
+     {
+      "t": "Defina o formato: {pacote}.",
+      "tempo": "10 min",
+      "pronto": "o formato estiver escrito em uma frase.",
+      "min": 10,
+      "p": true
+     },
+     {
+      "t": "Defina o seu preço. {preco}",
+      "tempo": "20 min",
+      "pronto": "você tiver o preço do pacote e o do pacote menor.",
+      "min": 20,
+      "p": true
+     },
+     {
+      "t": "Monte um roteiro simples do primeiro encontro.",
+      "tempo": "30 min",
+      "pronto": "o roteiro estiver salvo.",
+      "min": 30,
+      "p": true
+     },
+     {
+      "t": "Salve o combinado: “Combinado: {pacote}. Valor: {seu preço}, metade agora no Pix para reservar e metade na entrega. Prazo: {prazo} depois que eu receber as informações. Inclui {ajustes}; pedido extra é orçado à parte. Pode confirmar com um ok?”",
+      "tempo": "10 min",
+      "pronto": "o combinado estiver salvo para copiar e colar.",
+      "min": 10,
+      "p": true
+     }
+    ],
+    [
+     {
+      "t": "Faça {amostras}.",
+      "tempo": "2 a 3 horas",
+      "pronto": "os encontros de teste estiverem feitos.",
+      "min": 120,
+      "p": true
+     },
+     {
+      "t": "Peça um depoimento curto para quem participou.",
+      "tempo": "10 min",
+      "pronto": "o depoimento estiver salvo.",
+      "min": 10,
+      "p": false
+     }
+    ],
+    [
+     {
+      "t": "Dias 16 e 17: mande a mensagem pronta para {rodada} pessoas, começando pelas que você já conhece.",
+      "tempo": "30 a 45 min",
+      "pronto": "o contador mostrar {rodada} mensagens enviadas.",
+      "min": 40,
+      "p": true
+     },
+     {
+      "t": "Dia 18: publique as amostras em {onde}.",
+      "tempo": "30 min",
+      "pronto": "as amostras estiverem publicadas.",
+      "min": 30,
+      "p": true
+     },
+     {
+      "t": "Dias 19 e 20: mande para mais {rodada} pessoas, agora de fora do seu círculo ({publico}).",
+      "tempo": "30 a 45 min",
+      "pronto": "o contador mostrar {total} mensagens.",
+      "min": 40,
+      "p": true
+     },
+     {
+      "t": "Dia 21: mande a mensagem 2 para quem não respondeu na rodada 1.",
+      "tempo": "20 min",
+      "pronto": "todos sem resposta tiverem recebido a mensagem 2.",
+      "min": 20,
+      "p": true
+     },
+     {
+      "t": "Dia 22: responda todo mundo usando as respostas prontas.",
+      "tempo": "30 min",
+      "pronto": "ninguém estiver sem resposta.",
+      "min": 30,
+      "p": true
+     },
+     {
+      "t": "Dia 23: mande a mensagem 2 da rodada 2 e confira a regra do plano B.",
+      "tempo": "20 min",
+      "pronto": "você tiver lido a regra do plano B.",
+      "min": 20,
+      "p": true
+     }
+    ],
+    [
+     {
+      "t": "Faça o primeiro atendimento pago.",
+      "tempo": "1 hora",
+      "pronto": "o atendimento estiver feito.",
+      "min": 60,
+      "p": true
+     },
+     {
+      "t": "Anote o que funcionou e o que mudaria no roteiro.",
+      "tempo": "15 min",
+      "pronto": "as anotações estiverem salvas.",
+      "min": 15,
+      "p": true
+     }
+    ]
+   ]
+  },
+  "plataforma": {
+   "nome": "Plataforma (tarefas pagas por uma plataforma)",
+   "etapas": [
+    [
+     {
+      "t": "Entenda exatamente como e quando cada plataforma paga, e desconfie de quem pede pagamento para você começar.",
+      "tempo": "30 min",
+      "pronto": "você souber a forma e o prazo de pagamento de cada plataforma.",
+      "min": 30,
+      "p": true
+     },
+     {
+      "t": "Escolha por onde começar: {comecar}.",
+      "tempo": "20 min",
+      "pronto": "você tiver 2 ou 3 plataformas escolhidas.",
+      "min": 30,
+      "p": true
+     },
+     {
+      "t": "Defina o que você não faz: {limite}",
+      "tempo": "5 min",
+      "pronto": "a lista estiver anotada.",
+      "min": 30,
+      "p": true
+     },
+     {
+      "t": "Aprenda o básico de {ferramenta}. Reserve de 1 a 2 horas: leia o tutorial de cada plataforma.",
+      "tempo": "1 a 2 horas",
+      "pronto": "você souber como uma tarefa é feita e aprovada.",
+      "min": 90,
+      "p": true
+     }
+    ],
+    [
+     {
+      "t": "Crie a conta em cada plataforma com os seus dados verdadeiros e complete o perfil.",
+      "tempo": "1 hora",
+      "pronto": "os perfis estiverem 100% preenchidos.",
+      "min": 60,
+      "p": true
+     },
+     {
+      "t": "Configure como vai receber (conta no seu nome) e anote a data prevista de cada pagamento.",
+      "tempo": "20 min",
+      "pronto": "as datas estiverem anotadas.",
+      "min": 30,
+      "p": true
+     },
+     {
+      "t": "Escolha um horário fixo do dia para olhar se há tarefas novas.",
+      "tempo": "10 min",
+      "pronto": "o horário estiver na sua agenda.",
+      "min": 30,
+      "p": true
+     }
+    ],
+    [
+     {
+      "t": "Faça {amostras}.",
+      "tempo": "1 a 2 horas",
+      "pronto": "os testes de prática estiverem concluídos.",
+      "min": 90,
+      "p": true
+     },
+     {
+      "t": "Faça os testes de qualificação que aparecerem, com calma e seguindo as regras de cada plataforma.",
+      "tempo": "varia",
+      "pronto": "você tiver feito todos os testes disponíveis.",
+      "min": 30,
+      "p": true
+     }
+    ],
+    [
+     {
+      "t": "Todo dia, no horário escolhido, confira as tarefas disponíveis e faça as que aparecerem.",
+      "tempo": "30 min a 1 hora por dia",
+      "pronto": "o contador mostrar as tarefas feitas na semana.",
+      "min": 180,
+      "p": true
+     },
+     {
+      "t": "Anote cada tarefa feita, aprovada e recusada, e o motivo da recusa.",
+      "tempo": "10 min por dia",
+      "pronto": "a planilha estiver em dia.",
+      "min": 180,
+      "p": true
+     },
+     {
+      "t": "Dia 23: se nenhuma tarefa apareceu até hoje, isso não quer dizer que você não serve para esse trabalho. Cadastre-se em mais uma plataforma e refaça os testes de qualificação que ficaram pendentes.",
+      "tempo": "1 hora",
+      "pronto": "você tiver feito o cadastro novo ou confirmado que já há tarefas chegando.",
+      "min": 60,
+      "p": true
+     }
+    ],
+    [
+     {
+      "t": "Confira se o primeiro pagamento caiu na data anotada na etapa 2.",
+      "tempo": "10 min",
+      "pronto": "cada data estiver conferida.",
+      "min": 30,
+      "p": true
+     },
+     {
+      "t": "Calcule quantas horas você trabalhou no mês.",
+      "tempo": "10 min",
+      "pronto": "o total de horas estiver anotado.",
+      "min": 30,
+      "p": true
+     }
+    ]
+   ],
+   "nomes_etapas": [
+    [
+     "Preparar",
+     "1–5"
+    ],
+    [
+     "Montar o perfil",
+     "6–10"
+    ],
+    [
+     "Provar que sabe",
+     "11–15"
+    ],
+    [
+     "Fazer as primeiras tarefas",
+     "16–23"
+    ],
+    [
+     "Primeira validação",
+     "24–30"
+    ]
+   ],
+   "contador": "tarefas feitas e tarefas aprovadas",
+   "avaliacao": [
+    "Apareceram tarefas?",
+    "Quanto tempo levou cada tarefa?",
+    "Você gostou de fazer?",
+    "O pagamento caiu na data?"
+   ]
+  }
+ },
+ "fichas": {
+  "RE025": {
+   "comecar": "um tipo de negócio, como confeitaria, salão ou loja de roupas",
+   "amostras": "2 logos para negócios inventados (uma confeitaria e um salão), cada um com cores e fonte",
+   "pacote": "2 opções de logo, 1 rodada de ajuste e os arquivos em PNG para Instagram e WhatsApp",
+   "pacote_menor": "1 opção de logo, sem rodada de ajuste, arquivo em PNG, por R$ 50",
+   "prazo": "5 dias úteis",
+   "manda": "Nome do negócio, o que vende, 2 ou 3 marcas de que gosta e as cores que prefere ou evita",
+   "ajustes": "1",
+   "ferramenta": "Canva",
+   "ia": "A IA sugere conceitos, cores e fontes a partir do que o cliente mandou, e você monta o logo final no Canva, para o arquivo ser seu e editável.",
+   "preco": "R$ 50 a 150",
+   "faixa": "R$ 50 a 150",
+   "confianca_baixa": false,
+   "publico": "conhecidos que estão começando um negócio; depois, negócios do bairro que ainda não têm marca",
+   "mensagem": "Oi, {nome}! Estou criando logos simples para quem está começando um negócio. São 2 opções, 1 ajuste e os arquivos prontos para Instagram e WhatsApp. Se o seu ainda não tem marca, posso fazer a sua?",
+   "respostas": {
+    "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre o logo. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
+    "quanto_custa": "As 2 opções de logo sai por {seu preço}. 5 dias úteis. Quer ver um exemplo parecido com o que você precisa?",
+    "vou_pensar": "Claro, fica à vontade! Se ajudar a decidir, te mando mais um exemplo do meu trabalho. Posso te chamar na semana que vem para saber o que você achou?",
+    "esta_caro": "Entendo. Posso fazer uma versão menor: 1 opção de logo, sem rodada de ajuste, arquivo em PNG, por R$ 50. Assim você conhece o meu trabalho e, se gostar, seguimos com o pacote completo."
+   },
+   "obs": ""
+  },
+  "HM20": {
+   "comecar": "um tipo de loja, como roupas, cosméticos ou papelaria",
+   "amostras": "um roteiro de mensagens de pós-venda para uma loja inventada (compra confirmada, enviado, chegou, pedido de avaliação) e uma planilha simples de controle de pedidos",
+   "pacote": "Até 100 pedidos por mês: mensagens de envio, rastreio e entrega, respostas no horário combinado, pedido de avaliação e um resumo no fim do mês",
+   "pacote_menor": "só aviso de envio e rastreio, até 50 pedidos por mês, por R$ 250 por mês",
+   "prazo": "Começa 3 dias depois de receber o acesso",
+   "manda": "Acesso ao WhatsApp Business da loja (ou um número só para o pós-venda), a lista de pedidos e as regras de troca e de prazo",
+   "ajustes": "Não se aplica (serviço mensal)",
+   "ferramenta": "WhatsApp Business (etiquetas e respostas rápidas) e Planilhas Google",
+   "ia": "A IA escreve os rascunhos das mensagens de cada situação (atraso, troca, avaliação) no tom da loja e monta o resumo do mês, sem nunca receber nome, telefone ou endereço dos clientes da loja.",
+   "preco": "R$ 400 a 1.000 por mês",
+   "faixa": "R$ 400 a 1.000 por mês",
+   "confianca_baixa": false,
+   "publico": "lojas pequenas que vendem pelo Instagram, pela Shopee ou por site, em que a dona atende tudo sozinha",
+   "mensagem": "Oi, {nome}! Ajudo lojas pequenas no pós-venda: aviso de envio, rastreio, dúvidas de troca e pedido de avaliação pelo WhatsApp. Assim você fica livre para vender. Posso te mostrar como funcionaria na sua loja?",
+   "respostas": {
+    "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre o pós-venda da sua loja. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
+    "quanto_custa": "O pós-venda de até 100 pedidos por mês sai por {seu preço}. Começa 3 dias depois de receber o acesso. Quer ver um exemplo parecido com o que você precisa?",
+    "vou_pensar": "Claro, fica à vontade! Se ajudar a decidir, te mando o roteiro de mensagens que eu usaria na sua loja. Posso te chamar na semana que vem para saber o que você achou?",
+    "esta_caro": "Entendo. Posso fazer uma versão menor: só aviso de envio e rastreio, até 50 pedidos por mês, por R$ 250 por mês. Assim você conhece o meu trabalho e, se gostar, seguimos com o pacote completo."
+   },
+   "obs": ""
+  },
+  "RE086": {
+   "comecar": "um nicho que você já compra e entende, como casa e cozinha, beleza ou papelaria",
+   "amostras": "5 posts de achados prontos para o nicho escolhido, com foto, preço, por que vale a pena e o link",
+   "pacote": "1 nicho (por exemplo, casa e cozinha), 1 canal e 5 achados por semana, cada um com foto, preço, por que vale a pena e o link",
+   "pacote_menor": "Não se aplica",
+   "prazo": "Não se aplica",
+   "manda": "Não se aplica",
+   "ajustes": "Não se aplica",
+   "ferramenta": "Programa de afiliados da Shopee e do Mercado Livre (como gerar o link)",
+   "ia": "A IA resume as avaliações dos compradores e escreve legendas curtas, mas nunca diz que você testou o que não testou: o preço e o link você confere na loja antes de postar.",
+   "preco": "Não cobra de ninguém: comissão de 2 a 15% na Shopee, até 16% no Mercado Livre e de 3 a 15% na Amazon (conferir ao publicar)",
+   "faixa": "Não cobra de ninguém: comissão de 2 a 15% na Shopee, até 16% no Mercado Livre e de 3 a 15% na Amazon (conferir ao publicar)",
+   "confianca_baixa": false,
+   "publico": "amigos e família num grupo de WhatsApp criado por você; depois, quem chegar por indicação",
+   "mensagem": "Oi, {nome}! Criei um grupo no WhatsApp para mandar achados bons e baratos de casa e cozinha, com produtos bem avaliados. No máximo 1 por dia, sem spam. Quer que eu te adicione?",
+   "respostas": {
+    "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre o grupo de achados. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação."
+   },
+   "obs": "Quem precisa de renda fixa recebe junto um serviço pago por trabalho do mesmo caminho (conclusão 5 do teste de mesa)."
+  },
+  "HM01": {
+   "comecar": "um tipo de negócio, como confeitaria, salão ou loja de roupas",
+   "amostras": "1 kit completo para um negócio inventado (por exemplo, uma doceria), mostrado em 3 imagens de antes e depois",
+   "pacote": "logo com 2 variações, paleta de 4 cores, 2 fontes, 1 página de uso e 3 modelos editáveis no Canva (post, story e capa de destaque), com 1 rodada de ajuste",
+   "pacote_menor": "paleta de cores, 2 fontes e 1 modelo de post no Canva, sem rodada de ajuste, por R$ 65",
+   "prazo": "7 dias úteis",
+   "manda": "Logo atual (se tiver), o que vende, para quem vende e 3 perfis de que gosta",
+   "ajustes": "1",
+   "ferramenta": "Canva (kit de marca e modelos)",
+   "ia": "A IA sugere paletas e combinações de fontes a partir do que o cliente vende e de quem compra, e você escolhe e monta o kit no Canva.",
+   "preco": "R$ 65 a 350",
+   "faixa": "R$ 65 a 350",
+   "confianca_baixa": false,
+   "publico": "pequenos negócios que já vendem e querem parecer mais profissionais, como confeitarias, salões e lojas de roupa",
+   "mensagem": "Oi, {nome}! Estou montando kits de identidade para pequenos negócios: cores, fontes e modelos de post no Canva, para tudo sair com a mesma cara. Quer ver um exemplo de antes e depois?",
+   "respostas": {
+    "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre o kit de identidade. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
+    "quanto_custa": "O kit com logo, cores, fontes e 3 modelos no Canva sai por {seu preço}. 7 dias úteis. Quer ver um exemplo parecido com o que você precisa?",
+    "vou_pensar": "Claro, fica à vontade! Se ajudar a decidir, te mando o antes e depois de um kit. Posso te chamar na semana que vem para saber o que você achou?",
+    "esta_caro": "Entendo. Posso fazer uma versão menor: paleta de cores, 2 fontes e 1 modelo de post no Canva, sem rodada de ajuste, por R$ 65. Assim você conhece o meu trabalho e, se gostar, seguimos com o pacote completo."
+   },
+   "obs": ""
+  },
+  "PG013": {
+   "comecar": "um tipo de negócio, como salão, confeitaria ou loja de roupas",
+   "amostras": "o antes e depois de 2 perfis de negócios inventados, em prints lado a lado",
+   "pacote": "nome e bio reescritos, link com contatos, até 5 destaques com capas e 3 posts fixados com texto pronto, com 1 rodada de ajuste",
+   "pacote_menor": "bio, link com contatos e capas para 3 destaques, por R$ 80",
+   "prazo": "5 dias úteis",
+   "manda": "Acesso ou print do perfil atual, o que vende, preços e formas de contato",
+   "ajustes": "1",
+   "ferramenta": "Canva (capas de destaque) e Instagram (configurações do perfil comercial)",
+   "ia": "A IA sugere versões da bio e dos textos fixados a partir do que o negócio vende, e você escolhe e ajusta com o dono do perfil.",
+   "preco": "R$ 80 a 250",
+   "faixa": "R$ 80 a 250",
+   "confianca_baixa": false,
+   "publico": "pequenos negócios e profissionais autônomos com perfil bagunçado ou parado",
+   "mensagem": "Oi, {nome}! Estou arrumando perfis do Instagram de pequenos negócios: bio clara, link de contato, destaques com capas e posts fixados. Quer que eu te mostre o que mudaria no seu?",
+   "respostas": {
+    "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre o seu perfil do Instagram. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
+    "quanto_custa": "A arrumação do perfil, com bio, destaques e 3 posts fixados sai por {seu preço}. 5 dias úteis. Quer ver um exemplo parecido com o que você precisa?",
+    "vou_pensar": "Claro, fica à vontade! Se ajudar a decidir, te mando um antes e depois de perfil. Posso te chamar na semana que vem para saber o que você achou?",
+    "esta_caro": "Entendo. Posso fazer uma versão menor: bio, link com contatos e capas para 3 destaques, por R$ 80. Assim você conhece o meu trabalho e, se gostar, seguimos com o pacote completo."
+   },
+   "obs": "Capas de destaque são complemento desta renda, não renda sozinha."
+  },
+  "RE031": {
+   "comecar": "um tipo de negócio, como confeitaria, lanchonete ou salão",
+   "amostras": "2 modelos para negócios inventados (um cardápio de confeitaria e uma tabela de salão)",
+   "pacote": "1 cardápio, tabela ou catálogo de até 2 páginas, em imagem e em PDF, com 1 rodada de ajuste",
+   "pacote_menor": "tabela de 1 página só em imagem, sem rodada de ajuste, por R$ 50",
+   "prazo": "3 dias úteis",
+   "manda": "Lista de produtos ou serviços com preços, logo e fotos (se tiver)",
+   "ajustes": "1",
+   "ferramenta": "Canva",
+   "ia": "A IA organiza a lista de produtos em grupos e sugere nomes e descrições curtas, e você monta o visual no Canva.",
+   "preco": "R$ 50 a 150",
+   "faixa": "R$ 50 a 150",
+   "confianca_baixa": false,
+   "publico": "confeitarias, lanchonetes, salões, manicures e lojas pequenas que vendem pelo WhatsApp",
+   "mensagem": "Oi, {nome}! Estou fazendo cardápios e tabelas de preços bonitos para mandar no WhatsApp e postar no Instagram, em imagem e em PDF. Se a sua ainda é digitada, posso fazer uma para você?",
+   "respostas": {
+    "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre o cardápio ou tabela de preços. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
+    "quanto_custa": "A tabela de até 2 páginas, em imagem e PDF sai por {seu preço}. 3 dias úteis. Quer ver um exemplo parecido com o que você precisa?",
+    "vou_pensar": "Claro, fica à vontade! Se ajudar a decidir, te mando mais um modelo pronto. Posso te chamar na semana que vem para saber o que você achou?",
+    "esta_caro": "Entendo. Posso fazer uma versão menor: tabela de 1 página só em imagem, sem rodada de ajuste, por R$ 50. Assim você conhece o meu trabalho e, se gostar, seguimos com o pacote completo."
+   },
+   "obs": ""
+  },
+  "HM02": {
+   "comecar": "um tipo de negócio que você conhece bem, como confeitaria, salão ou loja de roupas",
+   "amostras": "1 posicionamento completo para um negócio inventado, com o plano de 30 dias",
+   "pacote": "1 conversa de 1 hora por videochamada, um documento de até 3 páginas com público, diferencial e mensagem principal, e um plano de 30 dias com 1 ação por semana",
+   "pacote_menor": "o documento de público, diferencial e mensagem, sem o plano de 30 dias, por R$ 150",
+   "prazo": "7 dias úteis depois da conversa",
+   "manda": "Respostas a um questionário curto (o que vende, para quem, preços e concorrentes) e o link das redes",
+   "ajustes": "1",
+   "ferramenta": "Google Docs e um roteiro de perguntas para a conversa",
+   "ia": "A IA organiza as respostas do questionário e sugere versões da mensagem principal, e você decide com o cliente qual combina com o negócio.",
+   "preco": "R$ 150 a 300 (no mercado, até R$ 450)",
+   "faixa": "R$ 150 a 300 (no mercado, até R$ 450)",
+   "confianca_baixa": false,
+   "publico": "pequenos negócios e autônomos que já vendem, mas não sabem explicar por que comprar deles",
+   "mensagem": "Oi, {nome}! Ajudo pequenos negócios a dizer com clareza para quem vendem e por que comprar deles, com um plano de 30 dias para a comunicação. Quer saber como funciona?",
+   "respostas": {
+    "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre o posicionamento do seu negócio. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
+    "quanto_custa": "O posicionamento com plano de 30 dias sai por {seu preço}. 7 dias úteis depois da conversa. Quer ver um exemplo parecido com o que você precisa?",
+    "vou_pensar": "Claro, fica à vontade! Se ajudar a decidir, te mando um exemplo de posicionamento pronto. Posso te chamar na semana que vem para saber o que você achou?",
+    "esta_caro": "Entendo. Posso fazer uma versão menor: o documento de público, diferencial e mensagem, sem o plano de 30 dias, por R$ 150. Assim você conhece o meu trabalho e, se gostar, seguimos com o pacote completo."
+   },
+   "obs": "Aparece também no caminho Estrategista + Comunicador. Só celular: Sim num caminho e Dá no outro; ficou Dá."
+  },
+  "HM03": {
+   "comecar": "um nicho que você conhece bem, como manicures, confeiteiras ou personal trainers",
+   "amostras": "o checklist pronto e 3 prints mostrando como ele é por dentro",
+   "pacote": "1 checklist de 10 a 20 itens para 1 nicho, com exemplos de bio e de mensagem, vendido como link para baixar",
+   "pacote_menor": "Não se aplica: produto pronto tem preço único",
+   "prazo": "Não se aplica",
+   "manda": "Não se aplica",
+   "ajustes": "Não se aplica",
+   "ferramenta": "Canva (PDF) e um link de pagamento (Pix ou plataforma de produto digital)",
+   "ia": "A IA ajuda a listar os itens e a escrever os exemplos, e você testa cada item num perfil de verdade antes de vender.",
+   "preco": "R$ 47 a 77",
+   "faixa": "R$ 47 a 77",
+   "confianca_baixa": false,
+   "publico": "profissionais de um nicho que ainda não podem contratar um serviço, como manicures, confeiteiras ou personal trainers",
+   "mensagem": "Oi, {nome}! Fiz um checklist para {nicho} arrumarem o Instagram e o WhatsApp em uma tarde: bio, destaques, posts fixados e respostas prontas. Quer ver como ele é por dentro?",
+   "respostas": {
+    "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre o checklist. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
+    "vou_pensar": "Claro, fica à vontade! Se ajudar a decidir, te mando 3 prints de como o checklist é por dentro. Posso te chamar na semana que vem para saber o que você achou?"
+   },
+   "obs": "Produto pronto barato só é indicado para vender sem anúncio. Aparece também no caminho Estrategista + Comunicador."
+  },
+  "PG023": {
+   "comecar": "uma área que você conhece, como administrativo, vendas ou saúde",
+   "amostras": "2 perfis de profissionais inventados, com o antes e depois do título e do resumo",
+   "pacote": "título, resumo, até 4 experiências e lista de competências reescritos, com 1 rodada de ajuste; currículo e carta de apresentação como complemento, cobrados à parte",
+   "pacote_menor": "título e resumo reescritos, por R$ 100",
+   "prazo": "5 dias úteis",
+   "manda": "Link do perfil, currículo atual e o tipo de vaga ou de cliente que procura",
+   "ajustes": "1",
+   "ferramenta": "LinkedIn (editar perfil) e Google Docs",
+   "ia": "A IA sugere versões do título e do resumo a partir do currículo, e você confere cada informação com o cliente, sem inventar experiência.",
+   "preco": "R$ 100 a 300",
+   "faixa": "R$ 100 a 300",
+   "confianca_baixa": false,
+   "publico": "profissionais em busca de emprego ou de mudança de área, e autônomos que vendem para empresas",
+   "mensagem": "Oi, {nome}! Estou reescrevendo perfis do LinkedIn para quem procura emprego ou quer mudar de área: título, resumo e experiências claros. Quer que eu te diga o que mudaria no seu?",
+   "respostas": {
+    "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre o seu LinkedIn. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
+    "quanto_custa": "O perfil do LinkedIn reescrito sai por {seu preço}. 5 dias úteis. Quer ver um exemplo parecido com o que você precisa?",
+    "vou_pensar": "Claro, fica à vontade! Se ajudar a decidir, te mando um antes e depois de perfil. Posso te chamar na semana que vem para saber o que você achou?",
+    "esta_caro": "Entendo. Posso fazer uma versão menor: título e resumo reescritos, por R$ 100. Assim você conhece o meu trabalho e, se gostar, seguimos com o pacote completo."
+   },
+   "obs": "Exige marcar “escrever bem” na entrevista do Mapa."
+  },
+  "PG025": {
+   "comecar": "um tipo de negócio que você entende, como estética, pet ou moda",
+   "amostras": "2 artigos para negócios inventados (uma clínica de estética e uma loja de roupas)",
+   "pacote": "2 artigos de até 1.000 palavras, com título, subtítulos e sugestão de imagem, com 1 rodada de ajuste em cada",
+   "pacote_menor": "2 artigos de até 600 palavras, sem rodada de ajuste, por R$ 60",
+   "prazo": "7 dias úteis para os 2 textos",
+   "manda": "Assuntos que os clientes mais perguntam, site e tom de voz do negócio",
+   "ajustes": "1 por texto",
+   "ferramenta": "Google Docs e a busca do Google (perguntas relacionadas)",
+   "ia": "A IA ajuda a montar o roteiro e o primeiro rascunho, e você reescreve no tom do negócio e confere cada informação antes de entregar.",
+   "preco": "R$ 30 a 80 por texto, pedido mínimo de 2 textos",
+   "faixa": "R$ 30 a 80 por texto, pedido mínimo de 2 textos",
+   "confianca_baixa": false,
+   "publico": "negócios com site ou blog, como clínicas, escritórios, lojas online e prestadores de serviço",
+   "mensagem": "Oi, {nome}! Escrevo artigos para blogs de pequenos negócios, respondendo as dúvidas que os clientes procuram no Google. O pedido mínimo é de 2 textos. Quer ver um exemplo?",
+   "respostas": {
+    "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre os artigos para o seu blog. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
+    "quanto_custa": "Os 2 artigos de até 1.000 palavras sai por {seu preço}. 7 dias úteis para os 2 textos. Quer ver um exemplo parecido com o que você precisa?",
+    "vou_pensar": "Claro, fica à vontade! Se ajudar a decidir, te mando um artigo de exemplo. Posso te chamar na semana que vem para saber o que você achou?",
+    "esta_caro": "Entendo. Posso fazer uma versão menor: 2 artigos de até 600 palavras, sem rodada de ajuste, por R$ 60. Assim você conhece o meu trabalho e, se gostar, seguimos com o pacote completo."
+   },
+   "obs": "Exige marcar “escrever bem” na entrevista do Mapa."
+  },
+  "RE004": {
+   "comecar": "um tipo de controle só, como encomendas, estoque ou mensalidades",
+   "amostras": "2 planilhas de exemplo com dados inventados, uma de encomendas e uma de controle de gastos",
+   "pacote": "1 planilha com até 3 abas, fórmulas testadas, um vídeo curto explicando o uso e 1 rodada de ajuste",
+   "pacote_menor": "1 planilha de 1 aba, sem vídeo, por R$ 50",
+   "prazo": "5 dias úteis",
+   "manda": "O que quer controlar, como anota hoje (foto do caderno ou da planilha) e exemplos de dados",
+   "ajustes": "1",
+   "ferramenta": "Planilhas Google ou Excel (fórmulas SOMA, SE e PROCV)",
+   "ia": "A IA sugere a estrutura das abas e explica fórmulas, e você testa cada cálculo com dados de exemplo antes de entregar.",
+   "preco": "R$ 50 a 300",
+   "faixa": "R$ 50 a 300",
+   "confianca_baixa": false,
+   "publico": "pequenos negócios que ainda anotam tudo no caderno ou no WhatsApp",
+   "mensagem": "Oi, {nome}! Estou montando planilhas simples para controlar encomendas, estoque ou gastos. Se você ainda anota tudo no caderno, posso te mostrar um exemplo?",
+   "respostas": {
+    "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre a planilha de controle. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
+    "quanto_custa": "A planilha de até 3 abas, com vídeo explicando sai por {seu preço}. 5 dias úteis. Quer ver um exemplo parecido com o que você precisa?",
+    "vou_pensar": "Claro, fica à vontade! Se ajudar a decidir, te mando uma planilha de exemplo. Posso te chamar na semana que vem para saber o que você achou?",
+    "esta_caro": "Entendo. Posso fazer uma versão menor: 1 planilha de 1 aba, sem vídeo, por R$ 50. Assim você conhece o meu trabalho e, se gostar, seguimos com o pacote completo."
+   },
+   "obs": ""
+  },
+  "PG021": {
+   "comecar": "um tipo de cliente, como pequenos negócios de serviço ou famílias",
+   "amostras": "1 planilha mensal com dados inventados e 1 resumo de uma página de um negócio inventado",
+   "pacote": "lançamentos do mês numa planilha, separação entre negócio e pessoal, lista de contas a vencer e 1 resumo mensal de uma página",
+   "pacote_menor": "só o resumo mensal a partir dos extratos que o cliente manda, por R$ 150 por mês",
+   "prazo": "Resumo entregue até o dia 5 de cada mês",
+   "manda": "Extratos do mês (sem senha do banco), comprovantes e a lista de contas fixas",
+   "ajustes": "Não se aplica (serviço mensal)",
+   "ferramenta": "Planilhas Google (tabela dinâmica e gráficos simples)",
+   "ia": "A IA ajuda a classificar os lançamentos e a escrever o resumo em linguagem simples, sem nunca receber senha, número de cartão ou documento do cliente.",
+   "preco": "R$ 300 a 800 por mês",
+   "faixa": "R$ 300 a 800 por mês",
+   "confianca_baixa": false,
+   "publico": "pequenos negócios e autônomos (ou famílias) que misturam as contas e não sabem quanto sobra",
+   "mensagem": "Oi, {nome}! Ajudo pequenos negócios a organizar as contas todo mês: separo o que é do negócio e o que é pessoal e mando um resumo simples. Quer ver como fica um resumo?",
+   "respostas": {
+    "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre a organização financeira. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
+    "quanto_custa": "A organização financeira do mês, com resumo sai por {seu preço}. Resumo entregue até o dia 5 de cada mês. Quer ver um exemplo parecido com o que você precisa?",
+    "vou_pensar": "Claro, fica à vontade! Se ajudar a decidir, te mando um resumo de exemplo. Posso te chamar na semana que vem para saber o que você achou?",
+    "esta_caro": "Entendo. Posso fazer uma versão menor: só o resumo mensal a partir dos extratos que o cliente manda, por R$ 150 por mês. Assim você conhece o meu trabalho e, se gostar, seguimos com o pacote completo."
+   },
+   "obs": "Nunca pedir a senha do banco do cliente."
+  },
+  "HM04": {
+   "comecar": "um nicho que você conhece, como confeiteiras, social medias ou estudantes",
+   "amostras": "o quadro pronto com dados inventados e 3 prints mostrando como ele funciona",
+   "pacote": "1 quadro pronto para 1 nicho, com instruções em vídeo curto, vendido como link para copiar",
+   "pacote_menor": "Não se aplica: produto pronto tem preço único",
+   "prazo": "Não se aplica",
+   "manda": "Não se aplica",
+   "ajustes": "Não se aplica",
+   "ferramenta": "Planilhas Google, Notion ou Trello (modelos) e um link de pagamento",
+   "ia": "A IA sugere as colunas e as etapas do quadro para o nicho, e você testa o quadro na sua própria rotina antes de vender.",
+   "preco": "a pesquisar",
+   "faixa": null,
+   "confianca_baixa": false,
+   "publico": "autônomos e pequenos negócios de um nicho, como confeiteiras, social medias ou estudantes",
+   "mensagem": "Oi, {nome}! Montei um quadro pronto para {nicho} organizarem as tarefas da semana sem esquecer nada. É só copiar e usar. Quer ver como ele funciona?",
+   "respostas": {
+    "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre o quadro de organização. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
+    "vou_pensar": "Claro, fica à vontade! Se ajudar a decidir, te mando 3 prints de como o quadro funciona. Posso te chamar na semana que vem para saber o que você achou?"
+   },
+   "obs": "Produto pronto barato só é indicado para vender sem anúncio."
+  },
+  "HM05": {
+   "comecar": "um destino que você conhece bem, como uma cidade de praia perto de você ou uma capital",
+   "amostras": "o roteiro pronto e 3 páginas de amostra gratuita",
+   "pacote": "1 roteiro de 3 a 5 dias para 1 destino, em PDF, com mapa dos passeios e lista de custos para preencher",
+   "pacote_menor": "Não se aplica: produto pronto tem preço único",
+   "prazo": "Não se aplica",
+   "manda": "Não se aplica",
+   "ajustes": "Não se aplica",
+   "ferramenta": "Canva (PDF) e Google Maps (listas salvas)",
+   "ia": "A IA ajuda a organizar os dias e a revisar o texto, e você confere horários, endereços e preços nos sites oficiais antes de vender.",
+   "preco": "R$ 15 a 40",
+   "faixa": "R$ 15 a 40",
+   "confianca_baixa": false,
+   "publico": "quem vai viajar para um destino que você conhece bem e quer economizar tempo de pesquisa",
+   "mensagem": "Oi, {nome}! Fiz um roteiro pronto de {destino}, com dias, passeios, onde comer e como se locomover. Se você ou alguém que conhece vai para lá, posso te mandar 3 páginas de amostra?",
+   "respostas": {
+    "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre o roteiro de viagem. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
+    "vou_pensar": "Claro, fica à vontade! Se ajudar a decidir, te mando 3 páginas de amostra do roteiro. Posso te chamar na semana que vem para saber o que você achou?"
+   },
+   "obs": "Produto pronto barato só é indicado para vender sem anúncio."
+  },
+  "RE009": {
+   "comecar": "um tipo de viagem, como fim de semana perto de casa ou férias em família",
+   "amostras": "2 roteiros para viagens inventadas (um fim de semana e uma semana em família)",
+   "pacote": "roteiro de até 7 dias em PDF, com mapa dos passeios e estimativa de custos, com 1 rodada de ajuste",
+   "pacote_menor": "roteiro de até 3 dias, sem estimativa de custos, por R$ 50",
+   "prazo": "5 dias úteis",
+   "manda": "Destino, datas, quem vai, orçamento aproximado e o que gosta de fazer",
+   "ajustes": "1",
+   "ferramenta": "Google Maps (listas salvas) e Canva (PDF)",
+   "ia": "A IA ajuda a montar a primeira versão do dia a dia, e você confere horários, endereços e preços nos sites oficiais.",
+   "preco": "R$ 50 a 150",
+   "faixa": "R$ 50 a 150",
+   "confianca_baixa": false,
+   "publico": "famílias, casais e amigas que vão viajar e não têm tempo de pesquisar",
+   "mensagem": "Oi, {nome}! Estou montando roteiros de viagem sob medida: dia a dia, passeios, onde comer e quanto deve custar. Se você vai viajar, posso montar o seu?",
+   "respostas": {
+    "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre o roteiro da sua viagem. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
+    "quanto_custa": "O roteiro de até 7 dias sai por {seu preço}. 5 dias úteis. Quer ver um exemplo parecido com o que você precisa?",
+    "vou_pensar": "Claro, fica à vontade! Se ajudar a decidir, te mando um roteiro de exemplo. Posso te chamar na semana que vem para saber o que você achou?",
+    "esta_caro": "Entendo. Posso fazer uma versão menor: roteiro de até 3 dias, sem estimativa de custos, por R$ 50. Assim você conhece o meu trabalho e, se gostar, seguimos com o pacote completo."
+   },
+   "obs": ""
+  },
+  "HM06": {
+   "comecar": "um tipo de grupo, como amigas, família grande ou turma da igreja",
+   "amostras": "1 planejamento completo para um grupo inventado de 8 pessoas",
+   "pacote": "roteiro de até 5 dias, planilha de divisão de custos, lista do que cada um leva e 3 mensagens prontas para o grupo, com 1 rodada de ajuste",
+   "pacote_menor": "roteiro de até 3 dias e planilha de divisão de custos, sem as mensagens",
+   "prazo": "7 dias úteis",
+   "manda": "Destino, datas, número de pessoas, orçamento por pessoa e o que o grupo quer fazer",
+   "ajustes": "1",
+   "ferramenta": "Planilhas Google (divisão de custos) e Google Maps",
+   "ia": "A IA ajuda a organizar o roteiro e a escrever as mensagens para o grupo, e você confere preços e horários nos sites oficiais.",
+   "preco": "a pesquisar",
+   "faixa": null,
+   "confianca_baixa": false,
+   "publico": "grupos de amigas, famílias grandes, igrejas e turmas que viajam juntas",
+   "mensagem": "Oi, {nome}! Planejo viagens em grupo: roteiro, divisão das contas numa planilha e mensagens prontas para o grupo. Se vocês vão viajar juntos, posso te mostrar um exemplo?",
+   "respostas": {
+    "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre o planejamento da viagem em grupo. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
+    "quanto_custa": "O planejamento da viagem em grupo sai por {seu preço}. 7 dias úteis. Quer ver um exemplo parecido com o que você precisa?",
+    "vou_pensar": "Claro, fica à vontade! Se ajudar a decidir, te mando um planejamento de exemplo. Posso te chamar na semana que vem para saber o que você achou?",
+    "esta_caro": "Entendo. Posso fazer uma versão menor: roteiro de até 3 dias e planilha de divisão de custos, sem as mensagens, por {preço do pacote menor}. Assim você conhece o meu trabalho e, se gostar, seguimos com o pacote completo."
+   },
+   "obs": ""
+  },
+  "RE056": {
+   "comecar": "um tipo de negócio, como salão, confeitaria ou loja de roupas",
+   "amostras": "prints de um WhatsApp Business configurado para um negócio inventado (perfil, catálogo, respostas rápidas)",
+   "pacote": "perfil completo, catálogo com até 20 itens, saudação, ausência, 10 respostas rápidas e etiquetas, com um vídeo curto explicando o uso",
+   "pacote_menor": "perfil, saudação, ausência e 5 respostas rápidas, sem catálogo, por R$ 80",
+   "prazo": "3 dias úteis",
+   "manda": "Logo, horário de atendimento, lista de produtos com preços e as perguntas que mais recebe",
+   "ajustes": "1",
+   "ferramenta": "WhatsApp Business (catálogo, respostas rápidas e etiquetas)",
+   "ia": "A IA ajuda a escrever a saudação e as respostas rápidas no tom do negócio, e você configura tudo junto com o dono do número.",
+   "preco": "R$ 80 a 300",
+   "faixa": "R$ 80 a 300",
+   "confianca_baixa": false,
+   "publico": "pequenos negócios e autônomos que vendem pelo WhatsApp, como salões, confeitarias e lojas",
+   "mensagem": "Oi, {nome}! Configuro o WhatsApp Business de pequenos negócios: catálogo, saudação, respostas rápidas e etiquetas para não perder cliente. Quer que eu te mostre como fica?",
+   "respostas": {
+    "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre o WhatsApp Business. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
+    "quanto_custa": "A configuração completa do WhatsApp Business sai por {seu preço}. 3 dias úteis. Quer ver um exemplo parecido com o que você precisa?",
+    "vou_pensar": "Claro, fica à vontade! Se ajudar a decidir, te mando os prints de um WhatsApp configurado. Posso te chamar na semana que vem para saber o que você achou?",
+    "esta_caro": "Entendo. Posso fazer uma versão menor: perfil, saudação, ausência e 5 respostas rápidas, sem catálogo, por R$ 80. Assim você conhece o meu trabalho e, se gostar, seguimos com o pacote completo."
+   },
+   "obs": ""
+  },
+  "RE077": {
+   "comecar": "um tipo de negócio do bairro, como salões, oficinas ou lanchonetes",
+   "amostras": "o antes e depois de um perfil de negócio inventado, em prints",
+   "pacote": "perfil criado ou revisado, com dados, horário, até 10 fotos, serviços, link para o WhatsApp e mensagem pronta para pedir avaliação",
+   "pacote_menor": "revisão de dados, horário e link para o WhatsApp num perfil que já existe, por R$ 100",
+   "prazo": "5 dias úteis (a verificação do Google pode levar mais)",
+   "manda": "Endereço ou área de atendimento, horário, fotos, serviços e acesso ao e-mail do negócio",
+   "ajustes": "1",
+   "ferramenta": "Perfil da Empresa no Google",
+   "ia": "A IA ajuda a escrever a descrição e a lista de serviços com as palavras que os clientes buscam, e você confere os dados com o dono.",
+   "preco": "R$ 100 a 300",
+   "faixa": "R$ 100 a 300",
+   "confianca_baixa": false,
+   "publico": "negócios com endereço ou área de atendimento, como salões, oficinas, clínicas e lanchonetes",
+   "mensagem": "Oi, {nome}! Procurei seu negócio no Google e o perfil está incompleto. Arrumo perfis do Google com horário, fotos, serviços e link para o WhatsApp. Quer que eu te mostre o que mudaria?",
+   "respostas": {
+    "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre o perfil do seu negócio no Google. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
+    "quanto_custa": "O perfil no Google completo sai por {seu preço}. 5 dias úteis (a verificação do Google pode levar mais). Quer ver um exemplo parecido com o que você precisa?",
+    "vou_pensar": "Claro, fica à vontade! Se ajudar a decidir, te mando um antes e depois de perfil. Posso te chamar na semana que vem para saber o que você achou?",
+    "esta_caro": "Entendo. Posso fazer uma versão menor: revisão de dados, horário e link para o WhatsApp num perfil que já existe, por R$ 100. Assim você conhece o meu trabalho e, se gostar, seguimos com o pacote completo."
+   },
+   "obs": ""
+  },
+  "HM07": {
+   "comecar": "um tipo de cliente, como profissionais liberais ou pequenos negócios que já têm site",
+   "amostras": "um passo a passo com prints de um domínio e e-mail configurados para um negócio inventado",
+   "pacote": "domínio registrado no nome do cliente, 1 caixa de e-mail configurada, assinatura de e-mail e um vídeo curto mostrando como usar no celular",
+   "pacote_menor": "só o registro do domínio no nome do cliente, com instruções",
+   "prazo": "5 dias úteis",
+   "manda": "Nome desejado (com 2 opções), CPF ou CNPJ para o registro e o cartão ou Pix para pagar o domínio e o e-mail",
+   "ajustes": "Não se aplica",
+   "ferramenta": "Registro.br e um serviço de e-mail profissional (como Google Workspace ou Zoho)",
+   "ia": "A IA ajuda a escrever o passo a passo e a assinatura de e-mail, e você faz a configuração seguindo a ajuda oficial de cada serviço.",
+   "preco": "a pesquisar",
+   "faixa": null,
+   "confianca_baixa": true,
+   "publico": "profissionais e pequenos negócios que querem parecer mais sérios com empresas e clientes",
+   "mensagem": "Oi, {nome}! Configuro domínio e e-mail profissional, como contato@seunegocio.com.br, tudo no seu nome. Assim você passa mais confiança para os clientes. Quer saber como funciona?",
+   "respostas": {
+    "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre o e-mail profissional. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
+    "quanto_custa": "O domínio e o e-mail profissional configurados sai por {seu preço}. 5 dias úteis. Quer ver um exemplo parecido com o que você precisa?",
+    "vou_pensar": "Claro, fica à vontade! Se ajudar a decidir, te mando o passo a passo de uma configuração. Posso te chamar na semana que vem para saber o que você achou?",
+    "esta_caro": "Entendo. Posso fazer uma versão menor: só o registro do domínio no nome do cliente, com instruções, por {preço do pacote menor}. Assim você conhece o meu trabalho e, se gostar, seguimos com o pacote completo."
+   },
+   "obs": "Aparece também em Criador + Solucionador. Só celular: Sim num caminho e Não no outro; ficou Não (a configuração pede computador)."
+  },
+  "HM08": {
+   "comecar": "um tipo de negócio, como salões, clínicas ou restaurantes",
+   "amostras": "3 respostas a avaliações inventadas (uma boa, uma média e uma ruim) e 2 publicações de exemplo",
+   "pacote": "respostas a todas as avaliações em até 2 dias, 4 publicações por mês, fotos e horário atualizados e 1 resumo mensal",
+   "pacote_menor": "só as respostas às avaliações, por R$ 150 por mês",
+   "prazo": "Começa 3 dias depois de receber o acesso",
+   "manda": "Acesso de gerente ao perfil, fotos novas e as novidades do mês",
+   "ajustes": "Não se aplica (serviço mensal)",
+   "ferramenta": "Perfil da Empresa no Google (avaliações e publicações)",
+   "ia": "A IA escreve rascunhos de respostas às avaliações e das publicações, e você ajusta e combina com o dono as respostas às reclamações.",
+   "preco": "R$ 150 a 400 por mês",
+   "faixa": "R$ 150 a 400 por mês",
+   "confianca_baixa": false,
+   "publico": "negócios do bairro que já têm o perfil no Google, como salões, clínicas, oficinas e restaurantes",
+   "mensagem": "Oi, {nome}! Vi que seu negócio tem avaliações sem resposta no Google. Cuido do perfil todo mês: respondo avaliações, posto novidades e atualizo fotos. Quer que eu te mostre como seria?",
+   "respostas": {
+    "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre a manutenção do seu perfil no Google. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
+    "quanto_custa": "A manutenção mensal do perfil no Google sai por {seu preço}. Começa 3 dias depois de receber o acesso. Quer ver um exemplo parecido com o que você precisa?",
+    "vou_pensar": "Claro, fica à vontade! Se ajudar a decidir, te mando as respostas de exemplo que eu daria. Posso te chamar na semana que vem para saber o que você achou?",
+    "esta_caro": "Entendo. Posso fazer uma versão menor: só as respostas às avaliações, por R$ 150 por mês. Assim você conhece o meu trabalho e, se gostar, seguimos com o pacote completo."
+   },
+   "obs": ""
+  },
+  "HM09": {
+   "comecar": "um bairro ou uma rua com várias lojas pequenas",
+   "amostras": "1 sorteio completo para lojas inventadas (regras, arte e texto do post)",
+   "pacote": "1 sorteio com até 6 lojas: regras escritas, arte do post, texto em conjunto, acompanhamento e anúncio do resultado",
+   "pacote_menor": "sorteio com 3 lojas, com regras e arte, sem acompanhamento",
+   "prazo": "Sorteio no ar em 10 dias",
+   "manda": "Produto ou serviço que cada loja dá no prêmio, logo e @ do Instagram",
+   "ajustes": "1 na arte",
+   "ferramenta": "Canva (arte) e Instagram (post em colaboração)",
+   "ia": "A IA ajuda a escrever as regras e o texto do post, e você confere as regras do Instagram para sorteios antes de publicar.",
+   "preco": "a pesquisar (R$ 50 a 150 por loja, estimado)",
+   "faixa": null,
+   "confianca_baixa": true,
+   "publico": "lojas e prestadores de serviço do mesmo bairro, com públicos parecidos (por exemplo, salão, loja de roupa e confeitaria)",
+   "mensagem": "Oi, {nome}! Organizo sorteios entre lojas do bairro: cada loja entra com um produto e todas aparecem juntas no Instagram. Eu cuido das regras e da arte. Quer participar do próximo?",
+   "respostas": {
+    "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre o sorteio entre lojas. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
+    "quanto_custa": "A organização do sorteio, por loja sai por {seu preço}. Sorteio no ar em 10 dias. Quer ver um exemplo parecido com o que você precisa?",
+    "vou_pensar": "Claro, fica à vontade! Se ajudar a decidir, te mando um sorteio de exemplo. Posso te chamar na semana que vem para saber o que você achou?",
+    "esta_caro": "Entendo. Posso fazer uma versão menor: sorteio com 3 lojas, com regras e arte, sem acompanhamento, por {preço do pacote menor}. Assim você conhece o meu trabalho e, se gostar, seguimos com o pacote completo."
+   },
+   "obs": "Aparece também em Criador + Comandante e em Pioneiro + Comandante. Só celular: Dá num caminho e Sim nos outros; ficou Dá."
+  },
+  "HM10": {
+   "comecar": "um tipo de freelancer, como editor de vídeo, designer ou social media",
+   "amostras": "1 descrição de vaga e 1 quadro de comparação de 3 freelancers inventados",
+   "pacote": "descrição da vaga, divulgação em 3 lugares, triagem dos interessados e 3 indicados com portfólio e preço",
+   "pacote_menor": "descrição da vaga e divulgação, sem triagem",
+   "prazo": "10 dias úteis",
+   "manda": "O que precisa, prazo, orçamento e exemplos do que gosta",
+   "ajustes": "Não se aplica",
+   "ferramenta": "Planilhas Google (quadro de comparação) e LinkedIn",
+   "ia": "A IA ajuda a escrever a descrição da vaga e a organizar as respostas, e você olha cada portfólio e conversa com os indicados.",
+   "preco": "a pesquisar (R$ 150 a 500 por vaga, estimado)",
+   "faixa": null,
+   "confianca_baixa": true,
+   "publico": "pequenos negócios e criadores de conteúdo que precisam de ajuda e não têm tempo de procurar",
+   "mensagem": "Oi, {nome}! Ajudo pequenos negócios a encontrar freelancers: escrevo a vaga, divulgo, faço a triagem e te mando 3 indicados com portfólio. Precisa de alguém agora?",
+   "respostas": {
+    "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre a seleção de freelancers. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
+    "quanto_custa": "A seleção com 3 indicados sai por {seu preço}. 10 dias úteis. Quer ver um exemplo parecido com o que você precisa?",
+    "vou_pensar": "Claro, fica à vontade! Se ajudar a decidir, te mando um quadro de comparação de exemplo. Posso te chamar na semana que vem para saber o que você achou?",
+    "esta_caro": "Entendo. Posso fazer uma versão menor: descrição da vaga e divulgação, sem triagem, por {preço do pacote menor}. Assim você conhece o meu trabalho e, se gostar, seguimos com o pacote completo."
+   },
+   "obs": "Aparece também em Realizador + Comandante. Só celular: Dá num caminho e Sim no outro; ficou Dá."
+  },
+  "HM11": {
+   "comecar": "um tipo de marca, como cosméticos, moda ou cursos online",
+   "amostras": "1 regulamento de programa e 1 planilha de números com dados inventados",
+   "pacote": "regras do programa, convite de novos afiliados, 1 kit de divulgação por mês, contato semanal com os afiliados e planilha de números",
+   "pacote_menor": "regras do programa, kit de divulgação e planilha de números, sem o contato semanal",
+   "prazo": "Começa 5 dias depois de receber o acesso",
+   "manda": "Acesso à plataforma de afiliados, regras atuais, comissões e materiais da marca",
+   "ajustes": "Não se aplica (serviço mensal)",
+   "ferramenta": "Planilhas Google e a plataforma de afiliados da marca (Hotmart, Kiwify ou Shopee)",
+   "ia": "A IA ajuda a escrever as regras, os convites e os textos do kit de divulgação, e você combina as comissões e metas com a marca.",
+   "preco": "a pesquisar (2 a 10% sobre as vendas dos afiliados, mais um fixo opcional de R$ 500 a 1.500, estimado)",
+   "faixa": null,
+   "confianca_baixa": true,
+   "publico": "marcas pequenas e infoprodutores com programa de afiliados ou de indicação parado",
+   "mensagem": "Oi, {nome}! Cuido de programas de afiliados de marcas pequenas: regras, convite de afiliados, materiais de divulgação e números numa planilha. Quer que eu te mostre como funciona?",
+   "respostas": {
+    "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre o seu programa de afiliados. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
+    "quanto_custa": "A gestão mensal do programa de afiliados sai por {seu preço}. Começa 5 dias depois de receber o acesso. Quer ver um exemplo parecido com o que você precisa?",
+    "vou_pensar": "Claro, fica à vontade! Se ajudar a decidir, te mando um regulamento de exemplo. Posso te chamar na semana que vem para saber o que você achou?",
+    "esta_caro": "Entendo. Posso fazer uma versão menor: regras do programa, kit de divulgação e planilha de números, sem o contato semanal, por {preço do pacote menor}. Assim você conhece o meu trabalho e, se gostar, seguimos com o pacote completo."
+   },
+   "obs": "Aparece também em Pioneiro + Comandante (como gestora de afiliados). Só celular: Dá num caminho e Sim no outro; ficou Dá."
+  },
+  "RE032": {
+   "comecar": "um tipo de cliente, como salões, confeitarias ou profissionais de saúde",
+   "amostras": "3 vídeos editados a partir de gravações suas ou de banco de vídeos gratuito",
+   "pacote": "3 vídeos de até 60 segundos, com cortes, legendas na tela, música e capa, com 1 rodada de ajuste em cada",
+   "pacote_menor": "1 vídeo de até 60 segundos, sem capa, por R$ 50",
+   "prazo": "3 dias úteis",
+   "manda": "Os vídeos gravados, o @ do perfil e 2 vídeos de outros perfis de que gosta",
+   "ajustes": "1 por vídeo",
+   "ferramenta": "CapCut",
+   "ia": "A IA gera as legendas automáticas e sugere os melhores trechos, e você revisa cada palavra e decide o corte final.",
+   "preco": "R$ 50 a 150",
+   "faixa": "R$ 50 a 150",
+   "confianca_baixa": false,
+   "publico": "pequenos negócios, profissionais e criadores que gravam, mas não editam",
+   "mensagem": "Oi, {nome}! Estou editando vídeos curtos para Reels e TikTok: cortes, legendas, música e capa. Você grava no celular e eu deixo pronto para postar. Quer ver um antes e depois?",
+   "respostas": {
+    "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre a edição dos seus vídeos. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
+    "quanto_custa": "Os 3 vídeos editados sai por {seu preço}. 3 dias úteis. Quer ver um exemplo parecido com o que você precisa?",
+    "vou_pensar": "Claro, fica à vontade! Se ajudar a decidir, te mando um antes e depois de vídeo. Posso te chamar na semana que vem para saber o que você achou?",
+    "esta_caro": "Entendo. Posso fazer uma versão menor: 1 vídeo de até 60 segundos, sem capa, por R$ 50. Assim você conhece o meu trabalho e, se gostar, seguimos com o pacote completo."
+   },
+   "obs": "Capas de YouTube são complemento desta renda."
+  },
+  "PG008": {
+   "comecar": "um tipo de negócio, como confeitarias, salões ou profissionais de saúde",
+   "amostras": "4 roteiros para um negócio inventado (por exemplo, uma confeitaria)",
+   "pacote": "8 roteiros de vídeos de até 60 segundos, com gancho, cenas e chamada final, com 1 rodada de ajuste",
+   "pacote_menor": "4 roteiros, sem rodada de ajuste",
+   "prazo": "5 dias úteis",
+   "manda": "O que vende, para quem, as perguntas que mais recebe e o @ do perfil",
+   "ajustes": "1",
+   "ferramenta": "Google Docs e os vídeos em alta do nicho (para estudar ganchos)",
+   "ia": "A IA sugere ideias e ganchos a partir das perguntas dos clientes, e você escolhe e reescreve no jeito de falar do cliente.",
+   "preco": "a pesquisar",
+   "faixa": null,
+   "confianca_baixa": false,
+   "publico": "pequenos negócios e profissionais que querem fazer vídeos e não sabem o que dizer",
+   "mensagem": "Oi, {nome}! Escrevo roteiros de vídeos curtos para pequenos negócios: o gancho, o que falar em cada cena e a chamada final. Você só aperta gravar. Quer ver um exemplo?",
+   "respostas": {
+    "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre os roteiros de vídeo. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
+    "quanto_custa": "Os 8 roteiros de vídeos curtos sai por {seu preço}. 5 dias úteis. Quer ver um exemplo parecido com o que você precisa?",
+    "vou_pensar": "Claro, fica à vontade! Se ajudar a decidir, te mando um roteiro de exemplo. Posso te chamar na semana que vem para saber o que você achou?",
+    "esta_caro": "Entendo. Posso fazer uma versão menor: 4 roteiros, sem rodada de ajuste, por {preço do pacote menor}. Assim você conhece o meu trabalho e, se gostar, seguimos com o pacote completo."
+   },
+   "obs": "Exige marcar “escrever bem” na entrevista do Mapa. Gravação de vídeos é complemento, nunca renda sozinha."
+  },
+  "PG001": {
+   "comecar": "um tipo de negócio, como confeitarias, salões ou lojas de roupa",
+   "amostras": "6 posts para um negócio inventado, com arte, legenda e calendário",
+   "pacote": "12 posts por mês com arte e legenda, calendário mensal e 1 rodada de ajuste por lote",
+   "pacote_menor": "8 posts por mês com arte e legenda, sem calendário, por R$ 300 por mês",
+   "prazo": "Calendário e posts entregues até o dia 25 do mês anterior",
+   "manda": "Logo, fotos dos produtos, preços, datas importantes do mês e o acesso ao Canva da marca (se tiver)",
+   "ajustes": "1 por lote",
+   "ferramenta": "Canva e Meta Business Suite (agendar posts)",
+   "ia": "A IA sugere ideias e rascunhos de legenda para o mês, e você monta as artes e ajusta os textos no tom do negócio.",
+   "preco": "R$ 500 a 1.000 por mês",
+   "faixa": "R$ 500 a 1.000 por mês",
+   "confianca_baixa": false,
+   "publico": "pequenos negócios que já vendem e postam pouco ou de qualquer jeito",
+   "mensagem": "Oi, {nome}! Faço posts mensais para pequenos negócios: arte, legenda e calendário prontos. Você aprova e eu deixo agendado. Quer ver como ficaria um mês do seu perfil?",
+   "respostas": {
+    "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre os posts do seu perfil. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
+    "quanto_custa": "O pacote de 12 posts por mês sai por {seu preço}. Calendário e posts entregues até o dia 25 do mês anterior. Quer ver um exemplo parecido com o que você precisa?",
+    "vou_pensar": "Claro, fica à vontade! Se ajudar a decidir, te mando um mês de posts de exemplo. Posso te chamar na semana que vem para saber o que você achou?",
+    "esta_caro": "Entendo. Posso fazer uma versão menor: 8 posts por mês com arte e legenda, sem calendário, por R$ 300 por mês. Assim você conhece o meu trabalho e, se gostar, seguimos com o pacote completo."
+   },
+   "obs": "Calendário de conteúdo é complemento desta renda."
+  },
+  "HM12": {
+   "comecar": "um tipo de criador, como professores, terapeutas ou podcasts de negócios",
+   "amostras": "4 cortes de um vídeo longo de uso livre (por exemplo, uma palestra com licença aberta)",
+   "pacote": "8 cortes de até 60 segundos por episódio ou live, com legenda e título, com 1 rodada de ajuste",
+   "pacote_menor": "4 cortes por episódio, sem título",
+   "prazo": "3 dias úteis depois de receber o arquivo",
+   "manda": "Link ou arquivo do episódio ou da live e os temas que quer destacar",
+   "ajustes": "1 por lote",
+   "ferramenta": "CapCut",
+   "ia": "A IA transcreve o episódio e sugere os trechos mais fortes, e você assiste, escolhe e revisa as legendas.",
+   "preco": "a pesquisar",
+   "faixa": null,
+   "confianca_baixa": false,
+   "publico": "quem tem podcast, faz lives ou dá aulas online: professores, terapeutas, consultores e criadores",
+   "mensagem": "Oi, {nome}! Vi que você faz lives. Transformo lives e podcasts em vídeos curtos com legenda para Reels e TikTok, para o conteúdo continuar rendendo. Quer ver um exemplo?",
+   "respostas": {
+    "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre os cortes das suas lives. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
+    "quanto_custa": "Os 8 cortes por episódio sai por {seu preço}. 3 dias úteis depois de receber o arquivo. Quer ver um exemplo parecido com o que você precisa?",
+    "vou_pensar": "Claro, fica à vontade! Se ajudar a decidir, te mando um corte de exemplo. Posso te chamar na semana que vem para saber o que você achou?",
+    "esta_caro": "Entendo. Posso fazer uma versão menor: 4 cortes por episódio, sem título, por {preço do pacote menor}. Assim você conhece o meu trabalho e, se gostar, seguimos com o pacote completo."
+   },
+   "obs": ""
+  },
+  "PG026": {
+   "comecar": "uma série e um tema, como alfabetização no 1º ano ou tabuada no 3º ano",
+   "amostras": "o pacote pronto e 2 atividades de amostra gratuita",
+   "pacote": "1 pacote de 10 a 20 atividades para 1 série e 1 tema, em PDF, com gabarito, vendido como link para baixar",
+   "pacote_menor": "Não se aplica: produto pronto tem preço único",
+   "prazo": "Não se aplica",
+   "manda": "Não se aplica",
+   "ajustes": "Não se aplica",
+   "ferramenta": "Canva (PDF) e um link de pagamento",
+   "ia": "A IA sugere enunciados e variações de exercícios, e você confere cada resposta e o nível da série antes de vender.",
+   "preco": "a pesquisar",
+   "faixa": null,
+   "confianca_baixa": false,
+   "publico": "professoras, mães e pais que procuram atividades prontas para uma série e um tema",
+   "mensagem": "Oi, {nome}! Fiz um pacote de atividades de {tema} para o {série}, prontas para imprimir e com gabarito. Quer que eu te mande 2 atividades de amostra?",
+   "respostas": {
+    "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre as atividades pedagógicas. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
+    "vou_pensar": "Claro, fica à vontade! Se ajudar a decidir, te mando 2 atividades de amostra. Posso te chamar na semana que vem para saber o que você achou?"
+   },
+   "obs": "Produto pronto barato só é indicado para vender sem anúncio."
+  },
+  "RE028": {
+   "comecar": "um tipo de produto, como roupas, cosméticos ou acessórios",
+   "amostras": "o antes e depois de 5 fotos de produtos seus (de casa mesmo), em fundo branco",
+   "pacote": "10 fotos tratadas com fundo branco ou neutro, luz e cor corrigidas, em 2 tamanhos (loja e Instagram)",
+   "pacote_menor": "5 fotos com fundo branco, em 1 tamanho, por R$ 50",
+   "prazo": "3 dias úteis",
+   "manda": "As fotos originais e onde vai usar (loja, marketplace ou Instagram)",
+   "ajustes": "1",
+   "ferramenta": "Canva (remover fundo) ou Photoroom e Lightroom Mobile",
+   "ia": "A IA remove o fundo e corrige a luz, e você confere se a cor e o formato do produto continuam iguais aos reais.",
+   "preco": "R$ 10 a 15 por foto (pedido mínimo de R$ 50)",
+   "faixa": "R$ 10 a 15 por foto (pedido mínimo de R$ 50)",
+   "confianca_baixa": false,
+   "publico": "lojas pequenas que vendem pelo Instagram, Shopee, Mercado Livre ou site",
+   "mensagem": "Oi, {nome}! Trato fotos de produto para lojas online: fundo limpo, luz certa e tamanho para loja e Instagram. Posso tratar uma foto sua de graça para você ver a diferença?",
+   "respostas": {
+    "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre o tratamento das fotos. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
+    "quanto_custa": "As 10 fotos tratadas sai por {seu preço}. 3 dias úteis. Quer ver um exemplo parecido com o que você precisa?",
+    "vou_pensar": "Claro, fica à vontade! Se ajudar a decidir, te mando mais um antes e depois. Posso te chamar na semana que vem para saber o que você achou?",
+    "esta_caro": "Entendo. Posso fazer uma versão menor: 5 fotos com fundo branco, em 1 tamanho, por R$ 50. Assim você conhece o meu trabalho e, se gostar, seguimos com o pacote completo."
+   },
+   "obs": ""
+  },
+  "HM13": {
+   "comecar": "um tipo de produto, como doces, velas ou cosméticos naturais",
+   "amostras": "rótulos para 2 produtos inventados (uma geleia e uma vela), em imagem simulando a embalagem",
+   "pacote": "arte de 1 rótulo em até 3 versões (sabores ou cores), no tamanho certo para impressão, com 1 rodada de ajuste",
+   "pacote_menor": "arte de 1 rótulo em 1 versão, sem ajuste, por R$ 50",
+   "prazo": "5 dias úteis",
+   "manda": "Logo, nome do produto, informações que precisam aparecer, tamanho da embalagem e onde vai imprimir",
+   "ajustes": "1",
+   "ferramenta": "Canva (tamanho personalizado e PDF para impressão)",
+   "ia": "A IA sugere estilos e textos curtos para o rótulo, e você confere com o cliente as informações obrigatórias do produto.",
+   "preco": "R$ 50 a 150",
+   "faixa": "R$ 50 a 150",
+   "confianca_baixa": false,
+   "publico": "quem vende produtos feitos em casa ou marcas pequenas: doces, cosméticos naturais, velas e artesanato",
+   "mensagem": "Oi, {nome}! Crio rótulos e etiquetas para produtos feitos em casa e marcas pequenas, prontos para a gráfica ou para imprimir em casa. Quer ver como ficaria no seu produto?",
+   "respostas": {
+    "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre os rótulos do seu produto. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
+    "quanto_custa": "O rótulo em até 3 versões sai por {seu preço}. 5 dias úteis. Quer ver um exemplo parecido com o que você precisa?",
+    "vou_pensar": "Claro, fica à vontade! Se ajudar a decidir, te mando mais um exemplo de rótulo. Posso te chamar na semana que vem para saber o que você achou?",
+    "esta_caro": "Entendo. Posso fazer uma versão menor: arte de 1 rótulo em 1 versão, sem ajuste, por R$ 50. Assim você conhece o meu trabalho e, se gostar, seguimos com o pacote completo."
+   },
+   "obs": "Informações obrigatórias (validade, ingredientes, tabela nutricional) vêm do cliente; você não define."
+  },
+  "HM14": {
+   "comecar": "um tipo de produto, como cosméticos, velas ou acessórios",
+   "amostras": "o antes e depois de 3 produtos seus em cenários criados com IA",
+   "pacote": "6 fotos em 3 cenários diferentes, a partir de fotos simples do produto, com 1 rodada de ajuste",
+   "pacote_menor": "3 fotos em 1 cenário, sem ajuste, por R$ 50",
+   "prazo": "3 dias úteis",
+   "manda": "Fotos simples do produto (de frente, com boa luz) e o estilo de cenário que quer",
+   "ajustes": "1",
+   "ferramenta": "Uma ferramenta de foto de produto com IA (como Photoroom ou Canva) e Canva para os ajustes",
+   "ia": "A IA cria o cenário em volta do produto, e você confere se o produto continua igual ao real antes de entregar.",
+   "preco": "R$ 50 a 150",
+   "faixa": "R$ 50 a 150",
+   "confianca_baixa": false,
+   "publico": "lojas pequenas e marcas que vendem online e têm só fotos simples dos produtos",
+   "mensagem": "Oi, {nome}! Faço fotos de produto com IA: você me manda uma foto simples e eu devolvo em cenários bonitos, sem mudar o produto. Posso fazer uma de teste com o seu?",
+   "respostas": {
+    "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre as fotos de produto com IA. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
+    "quanto_custa": "As 6 fotos em 3 cenários sai por {seu preço}. 3 dias úteis. Quer ver um exemplo parecido com o que você precisa?",
+    "vou_pensar": "Claro, fica à vontade! Se ajudar a decidir, te mando mais um antes e depois. Posso te chamar na semana que vem para saber o que você achou?",
+    "esta_caro": "Entendo. Posso fazer uma versão menor: 3 fotos em 1 cenário, sem ajuste, por R$ 50. Assim você conhece o meu trabalho e, se gostar, seguimos com o pacote completo."
+   },
+   "obs": "Avisar o cliente de que o cenário foi criado com IA e que o produto não pode ser alterado na foto."
+  },
+  "HM15": {
+   "comecar": "um tipo de produto, como cosméticos, moda ou casa",
+   "amostras": "3 vídeos de produtos seus feitos com IA",
+   "pacote": "3 vídeos de até 20 segundos, com movimento, texto, música e chamada, com 1 rodada de ajuste em cada",
+   "pacote_menor": "1 vídeo de até 15 segundos, sem ajuste, por R$ 80",
+   "prazo": "5 dias úteis",
+   "manda": "Fotos boas do produto, preço, diferencial e o @ do perfil",
+   "ajustes": "1 por vídeo",
+   "ferramenta": "CapCut e uma ferramenta de vídeo com IA a partir de imagem",
+   "ia": "A IA anima as fotos e sugere textos curtos, e você confere se o produto aparece igual ao real e se nada promete o que ele não faz.",
+   "preco": "R$ 80 a 300",
+   "faixa": "R$ 80 a 300",
+   "confianca_baixa": false,
+   "publico": "lojas pequenas e marcas que vendem online e não gravam vídeos",
+   "mensagem": "Oi, {nome}! Faço vídeos curtos de produto com IA a partir das suas fotos: movimento, texto, música e chamada para comprar. Quer ver um exemplo com um produto parecido com o seu?",
+   "respostas": {
+    "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre os vídeos dos seus produtos. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
+    "quanto_custa": "Os 3 vídeos de até 20 segundos sai por {seu preço}. 5 dias úteis. Quer ver um exemplo parecido com o que você precisa?",
+    "vou_pensar": "Claro, fica à vontade! Se ajudar a decidir, te mando mais um vídeo de exemplo. Posso te chamar na semana que vem para saber o que você achou?",
+    "esta_caro": "Entendo. Posso fazer uma versão menor: 1 vídeo de até 15 segundos, sem ajuste, por R$ 80. Assim você conhece o meu trabalho e, se gostar, seguimos com o pacote completo."
+   },
+   "obs": ""
+  },
+  "HM16": {
+   "comecar": "um nicho que você usa e entende, como casa, beleza ou papelaria",
+   "amostras": "5 vídeos curtos prontos para postar, mostrando produtos do nicho",
+   "pacote": "1 nicho, 1 perfil e 3 vídeos por semana, cada um mostrando 1 produto com o link de afiliada",
+   "pacote_menor": "Não se aplica",
+   "prazo": "Não se aplica",
+   "manda": "Não se aplica",
+   "ajustes": "Não se aplica",
+   "ferramenta": "TikTok Shop para afiliados (como entrar e gerar o link) e CapCut",
+   "ia": "A IA ajuda a pensar ganchos e a resumir as avaliações dos compradores, mas o que você fala do produto tem de ser verdade.",
+   "preco": "Não cobra de ninguém: comissão de 5 a 30% por venda, conforme o produto (conferir ao publicar)",
+   "faixa": "Não cobra de ninguém: comissão de 5 a 30% por venda, conforme o produto (conferir ao publicar)",
+   "confianca_baixa": false,
+   "publico": "quem assiste vídeos no TikTok; começando por um nicho que você usa e entende",
+   "mensagem": "Oi, {nome}! Comecei um perfil no TikTok mostrando achados de {nicho} que eu uso de verdade. Se você gosta desse tipo de dica, me segue lá?",
+   "respostas": {
+    "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre o meu perfil de achados. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação."
+   },
+   "obs": "Aparece também em Comunicador + Pioneiro e em Pioneiro + Comandante. Quem precisa de renda fixa recebe junto um serviço pago por trabalho do mesmo caminho."
+  },
+  "HM17": {
+   "comecar": "um tipo de profissional, como manicures, personal trainers ou terapeutas",
+   "amostras": "2 cartões digitais para profissionais inventados (uma manicure e um personal trainer)",
+   "pacote": "1 página de link com foto, até 6 botões, lista de serviços, QR code em imagem e 1 rodada de ajuste",
+   "pacote_menor": "página com até 4 botões, sem lista de serviços, por R$ 50",
+   "prazo": "3 dias úteis",
+   "manda": "Foto, logo (se tiver), lista de serviços, links e cores preferidas",
+   "ajustes": "1",
+   "ferramenta": "Uma ferramenta de link na bio (como Linktree ou Canva Sites)",
+   "ia": "A IA ajuda a escrever a apresentação curta e a lista de serviços, e você monta a página e testa cada botão.",
+   "preco": "R$ 50 a 100",
+   "faixa": "R$ 50 a 100",
+   "confianca_baixa": false,
+   "publico": "profissionais autônomos: manicures, personal trainers, terapeutas, corretores e prestadores de serviço",
+   "mensagem": "Oi, {nome}! Faço cartões de visita digitais: um link só com seus serviços, WhatsApp, Instagram, localização e QR code. Fica ótimo na bio. Quer ver um exemplo?",
+   "respostas": {
+    "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre o cartão de visita digital. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
+    "quanto_custa": "O cartão digital com até 6 botões e QR code sai por {seu preço}. 3 dias úteis. Quer ver um exemplo parecido com o que você precisa?",
+    "vou_pensar": "Claro, fica à vontade! Se ajudar a decidir, te mando mais um cartão de exemplo. Posso te chamar na semana que vem para saber o que você achou?",
+    "esta_caro": "Entendo. Posso fazer uma versão menor: página com até 4 botões, sem lista de serviços, por R$ 50. Assim você conhece o meu trabalho e, se gostar, seguimos com o pacote completo."
+   },
+   "obs": ""
+  },
+  "RE071": {
+   "comecar": "um tipo de profissional, como psicólogas, nutricionistas ou salões",
+   "amostras": "2 sites de exemplo para profissionais inventados",
+   "pacote": "site de uma página com até 6 seções, botão para o WhatsApp, publicado no endereço gratuito da ferramenta, com 1 rodada de ajuste",
+   "pacote_menor": "site de uma página com 3 seções (apresentação, serviços e contato), sem ajuste, por R$ 100",
+   "prazo": "7 dias úteis",
+   "manda": "Textos (ou respostas a um questionário), fotos, logo, serviços e depoimentos",
+   "ajustes": "1",
+   "ferramenta": "Uma ferramenta de site sem programar (como Canva Sites, Carrd ou Google Sites)",
+   "ia": "A IA ajuda a escrever os textos de cada seção a partir do questionário, e você monta o site e confere cada informação com o cliente.",
+   "preco": "R$ 100 a 500",
+   "faixa": "R$ 100 a 500",
+   "confianca_baixa": false,
+   "publico": "profissionais liberais e pequenos negócios: psicólogas, nutricionistas, advogados, salões e prestadores de serviço",
+   "mensagem": "Oi, {nome}! Faço sites simples de uma página para profissionais: apresentação, serviços, depoimentos e botão para o WhatsApp, tudo funcionando no celular. Quer ver um exemplo?",
+   "respostas": {
+    "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre o seu site. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
+    "quanto_custa": "O site de uma página com até 6 seções sai por {seu preço}. 7 dias úteis. Quer ver um exemplo parecido com o que você precisa?",
+    "vou_pensar": "Claro, fica à vontade! Se ajudar a decidir, te mando um site de exemplo. Posso te chamar na semana que vem para saber o que você achou?",
+    "esta_caro": "Entendo. Posso fazer uma versão menor: site de uma página com 3 seções (apresentação, serviços e contato), sem ajuste, por R$ 100. Assim você conhece o meu trabalho e, se gostar, seguimos com o pacote completo."
+   },
+   "obs": ""
+  },
+  "HM18": {
+   "comecar": "um tipo de produto, como cosméticos, moda ou casa",
+   "amostras": "1 roteiro de UGC, 1 planilha de acompanhamento e 1 lista de 5 criadoras com portfólio (com autorização delas)",
+   "pacote": "5 vídeos UGC de criadoras diferentes, com roteiro, acompanhamento de prazo, revisão e entrega numa pasta",
+   "pacote_menor": "2 vídeos de criadoras diferentes, com roteiro e revisão, pelo valor dos vídeos mais 20% de coordenação (a partir de R$ 240)",
+   "prazo": "10 dias úteis",
+   "manda": "O produto (enviado às criadoras), o objetivo dos vídeos, o que pode e o que não pode ser dito",
+   "ajustes": "1 por vídeo",
+   "ferramenta": "Planilhas Google (acompanhamento) e Google Drive (entrega dos vídeos)",
+   "ia": "A IA ajuda a escrever o roteiro e as mensagens para as criadoras, e você assiste cada vídeo antes de entregar à marca.",
+   "preco": "A marca paga os vídeos (R$ 100 a 250 cada) mais 20 a 40% pela coordenação",
+   "faixa": "A marca paga os vídeos (R$ 100 a 250 cada) mais 20 a 40% pela coordenação",
+   "confianca_baixa": false,
+   "publico": "marcas pequenas e lojas online que precisam de vários vídeos por mês",
+   "mensagem": "Oi, {nome}! Coordeno criadoras de vídeos UGC para marcas: escolho as criadoras, passo o roteiro, cobro os prazos e entrego os vídeos revisados. Quer saber como funciona?",
+   "respostas": {
+    "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre os vídeos UGC da sua marca. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
+    "quanto_custa": "Os 5 vídeos UGC coordenados sai por {seu preço}. 10 dias úteis. Quer ver um exemplo parecido com o que você precisa?",
+    "vou_pensar": "Claro, fica à vontade! Se ajudar a decidir, te mando um roteiro e uma planilha de exemplo. Posso te chamar na semana que vem para saber o que você achou?",
+    "esta_caro": "Entendo. Posso fazer uma versão menor: 2 vídeos de criadoras diferentes, com roteiro e revisão, pelo valor dos vídeos mais 20% de coordenação (a partir de R$ 240). Assim você conhece o meu trabalho e, se gostar, seguimos com o pacote completo."
+   },
+   "obs": ""
+  },
+  "HM19": {
+   "comecar": "uma cidade ou um nicho, como moda local, beleza ou gastronomia",
+   "amostras": "1 plano de campanha para uma marca inventada, com 5 perfis escolhidos e o modelo de relatório",
+   "pacote": "campanha com até 5 microinfluenciadoras: seleção, negociação, briefing, acompanhamento das postagens e relatório final",
+   "pacote_menor": "campanha com 2 microinfluenciadoras, sem relatório, por R$ 500",
+   "prazo": "Campanha no ar em até 20 dias",
+   "manda": "Objetivo, produto, verba para os cachês ou permutas e o que pode e não pode ser dito",
+   "ajustes": "Não se aplica",
+   "ferramenta": "Planilhas Google (acompanhamento) e Instagram (busca de perfis e estatísticas)",
+   "ia": "A IA ajuda a escrever o briefing, as mensagens de convite e o relatório, e você confere os números de cada perfil antes de indicar.",
+   "preco": "R$ 500 a 1.500 de gestão por campanha, sem os cachês",
+   "faixa": "R$ 500 a 1.500 de gestão por campanha, sem os cachês",
+   "confianca_baixa": false,
+   "publico": "marcas e lojas pequenas que querem aparecer para um público local ou de nicho",
+   "mensagem": "Oi, {nome}! Organizo campanhas com microinfluenciadoras para marcas pequenas: escolho os perfis, negocio, acompanho as postagens e te mando o relatório. Quer saber como seria a sua?",
+   "respostas": {
+    "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre a campanha com influenciadoras. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
+    "quanto_custa": "A gestão da campanha com até 5 microinfluenciadoras sai por {seu preço}. Campanha no ar em até 20 dias. Quer ver um exemplo parecido com o que você precisa?",
+    "vou_pensar": "Claro, fica à vontade! Se ajudar a decidir, te mando um plano de campanha de exemplo. Posso te chamar na semana que vem para saber o que você achou?",
+    "esta_caro": "Entendo. Posso fazer uma versão menor: campanha com 2 microinfluenciadoras, sem relatório, por R$ 500. Assim você conhece o meu trabalho e, se gostar, seguimos com o pacote completo."
+   },
+   "obs": "Postagem paga precisa ter a identificação de publicidade."
+  },
+  "RE101": {
+   "comecar": "um tipo de loja, como roupas, cosméticos ou papelaria",
+   "amostras": "um conjunto de 15 respostas prontas para uma loja inventada e um modelo de resumo semanal",
+   "pacote": "atendimento de segunda a sexta em meio período (4 horas por dia, em horário combinado), com respostas prontas aprovadas pela loja e um resumo semanal",
+   "pacote_menor": "atendimento de 2 horas por dia, por R$ 400 por mês",
+   "prazo": "Começa 5 dias depois de receber o acesso e as respostas aprovadas",
+   "manda": "Acesso ao WhatsApp Business (ou um número só para o atendimento), catálogo, preços, prazos e regras de troca",
+   "ajustes": "Não se aplica (serviço mensal)",
+   "ferramenta": "WhatsApp Business (respostas rápidas, etiquetas e catálogo)",
+   "ia": "A IA ajuda a escrever e melhorar as respostas prontas, sem nunca receber nome, telefone ou endereço dos clientes da loja.",
+   "preco": "R$ 800 a 1.500 por mês, em meio período",
+   "faixa": "R$ 800 a 1.500 por mês, em meio período",
+   "confianca_baixa": false,
+   "publico": "lojas online e negócios que recebem muitas mensagens e perdem venda por demora",
+   "mensagem": "Oi, {nome}! Atendo o WhatsApp de lojas online em meio período: tiro dúvidas, passo preço e prazo e ajudo a fechar o pedido. Assim nenhuma mensagem fica sem resposta. Posso te explicar como funciona?",
+   "respostas": {
+    "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre o atendimento do seu WhatsApp. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
+    "quanto_custa": "O atendimento em meio período sai por {seu preço}. Começa 5 dias depois de receber o acesso e as respostas aprovadas. Quer ver um exemplo parecido com o que você precisa?",
+    "vou_pensar": "Claro, fica à vontade! Se ajudar a decidir, te mando as respostas prontas que eu usaria na sua loja. Posso te chamar na semana que vem para saber o que você achou?",
+    "esta_caro": "Entendo. Posso fazer uma versão menor: atendimento de 2 horas por dia, por R$ 400 por mês. Assim você conhece o meu trabalho e, se gostar, seguimos com o pacote completo."
+   },
+   "obs": "Preço só mensal (aprovado na aba)."
+  },
+  "PG015": {
+   "comecar": "um tipo de loja, como roupas, cosméticos ou cursos online",
+   "amostras": "um roteiro de 3 mensagens de recuperação para uma loja inventada e uma planilha de acompanhamento",
+   "pacote": "contato com carrinhos abandonados, orçamentos sem resposta e Pix não pagos, 5 dias por semana, com planilha de quem foi contatado e quanto foi recuperado",
+   "pacote_menor": "só os orçamentos sem resposta, 3 dias por semana",
+   "prazo": "Começa 5 dias depois de receber o acesso",
+   "manda": "Acesso ao WhatsApp da loja ou à plataforma, lista de pedidos em aberto, regras de desconto e prazos",
+   "ajustes": "Não se aplica (serviço mensal)",
+   "ferramenta": "WhatsApp Business (etiquetas) e Planilhas Google",
+   "ia": "A IA ajuda a escrever mensagens educadas para cada situação, sem nunca receber nome, telefone ou endereço dos clientes da loja.",
+   "preco": "a pesquisar (fixo de R$ 400 a 1.000 por mês ou 5 a 15% do recuperado, estimado)",
+   "faixa": null,
+   "confianca_baixa": true,
+   "publico": "lojas online e negócios que recebem muitos pedidos de orçamento e perdem vendas no meio do caminho",
+   "mensagem": "Oi, {nome}! Ajudo lojas a recuperar vendas: falo com quem pediu orçamento e sumiu ou deixou o Pix sem pagar, com mensagens educadas. Quer saber como funcionaria na sua loja?",
+   "respostas": {
+    "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre a recuperação de vendas. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
+    "quanto_custa": "A recuperação de vendas do mês sai por {seu preço}. Começa 5 dias depois de receber o acesso. Quer ver um exemplo parecido com o que você precisa?",
+    "vou_pensar": "Claro, fica à vontade! Se ajudar a decidir, te mando o roteiro de mensagens que eu usaria. Posso te chamar na semana que vem para saber o que você achou?",
+    "esta_caro": "Entendo. Posso fazer uma versão menor: só os orçamentos sem resposta, 3 dias por semana, por {preço do pacote menor}. Assim você conhece o meu trabalho e, se gostar, seguimos com o pacote completo."
+   },
+   "obs": "Aparece também em Comunicador + Comandante."
+  },
+  "RE069": {
+   "comecar": "uma plataforma só, como Shopee, Mercado Livre ou Nuvemshop",
+   "amostras": "5 produtos cadastrados numa loja de teste, com prints do antes e depois",
+   "pacote": "cadastro de 20 produtos com título, descrição, até 5 fotos, variações, preço e frete, conferidos depois de publicados",
+   "pacote_menor": "cadastro de 10 produtos, sem variações, por R$ 50",
+   "prazo": "3 dias úteis",
+   "manda": "Planilha ou lista com nome, preço, medidas, peso e fotos de cada produto, e o acesso à loja",
+   "ajustes": "1",
+   "ferramenta": "Central do vendedor da plataforma escolhida",
+   "ia": "A IA sugere títulos e descrições com as palavras que os compradores buscam, e você confere medidas, preço e variações antes de publicar.",
+   "preco": "R$ 3 a 10 por produto (pedido mínimo de R$ 50)",
+   "faixa": "R$ 3 a 10 por produto (pedido mínimo de R$ 50)",
+   "confianca_baixa": false,
+   "publico": "lojas pequenas que estão entrando no marketplace ou abrindo loja online",
+   "mensagem": "Oi, {nome}! Cadastro produtos em lojas online e marketplaces: título, descrição, fotos, variações e frete. Você me manda a lista e eu deixo tudo publicado. Quer saber como funciona?",
+   "respostas": {
+    "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre o cadastro dos seus produtos. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
+    "quanto_custa": "O cadastro de 20 produtos sai por {seu preço}. 3 dias úteis. Quer ver um exemplo parecido com o que você precisa?",
+    "vou_pensar": "Claro, fica à vontade! Se ajudar a decidir, te mando os prints de um produto cadastrado. Posso te chamar na semana que vem para saber o que você achou?",
+    "esta_caro": "Entendo. Posso fazer uma versão menor: cadastro de 10 produtos, sem variações, por R$ 50. Assim você conhece o meu trabalho e, se gostar, seguimos com o pacote completo."
+   },
+   "obs": ""
+  },
+  "HM21": {
+   "comecar": "uma plataforma só, como Nuvemshop, Shopee ou Mercado Livre",
+   "amostras": "uma loja de teste montada na plataforma escolhida, com 5 produtos inventados",
+   "pacote": "loja configurada com visual, páginas de política, frete, pagamento e 20 produtos cadastrados, com uma videochamada de 1 hora para ensinar a usar",
+   "pacote_menor": "loja configurada com frete e pagamento e 5 produtos, sem a videochamada, por R$ 300",
+   "prazo": "10 dias úteis",
+   "manda": "Logo, fotos e lista de produtos, regras de troca, dados para a conta de pagamento (feitos pelo próprio cliente)",
+   "ajustes": "1",
+   "ferramenta": "A plataforma escolhida (cursos gratuitos da própria plataforma)",
+   "ia": "A IA ajuda a escrever as páginas de política e as descrições, e você confere tudo com o cliente e testa uma compra antes de entregar.",
+   "preco": "R$ 300 a 1.000",
+   "faixa": "R$ 300 a 1.000",
+   "confianca_baixa": false,
+   "publico": "quem já vende pelo Instagram ou WhatsApp e quer uma loja online",
+   "mensagem": "Oi, {nome}! Monto lojas online para quem já vende no Instagram: visual, frete, pagamento e os primeiros produtos, e te ensino a usar. Quer ver uma loja que eu montei?",
+   "respostas": {
+    "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre a sua loja online. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
+    "quanto_custa": "A loja montada com 20 produtos e videochamada sai por {seu preço}. 10 dias úteis. Quer ver um exemplo parecido com o que você precisa?",
+    "vou_pensar": "Claro, fica à vontade! Se ajudar a decidir, te mando a loja de teste que eu montei. Posso te chamar na semana que vem para saber o que você achou?",
+    "esta_caro": "Entendo. Posso fazer uma versão menor: loja configurada com frete e pagamento e 5 produtos, sem a videochamada, por R$ 300. Assim você conhece o meu trabalho e, se gostar, seguimos com o pacote completo."
+   },
+   "obs": "O cliente cria a conta de pagamento com os próprios dados; você nunca recebe senha bancária."
+  },
+  "RE098": {
+   "comecar": "uma plataforma só, como Shopee ou Mercado Livre",
+   "amostras": "o antes e depois de 3 anúncios inventados numa planilha",
+   "pacote": "10 anúncios revisados (título, descrição, fotos, palavras-chave e ficha técnica), com uma planilha do antes e depois",
+   "pacote_menor": "5 anúncios revisados, sem planilha, por R$ 50",
+   "prazo": "5 dias úteis",
+   "manda": "Acesso à loja (como colaborador) e os produtos que quer melhorar",
+   "ajustes": "Não se aplica",
+   "ferramenta": "Central do vendedor da plataforma e a busca do próprio marketplace",
+   "ia": "A IA sugere títulos e descrições com as palavras que os compradores usam, e você confere se tudo é verdade sobre o produto.",
+   "preco": "R$ 10 a 30 por anúncio (pedido mínimo de R$ 50)",
+   "faixa": "R$ 10 a 30 por anúncio (pedido mínimo de R$ 50)",
+   "confianca_baixa": false,
+   "publico": "lojas que já vendem em marketplace, mas com poucas visitas",
+   "mensagem": "Oi, {nome}! Melhoro anúncios na Shopee e no Mercado Livre: título, descrição, fotos e palavras-chave para o produto aparecer mais na busca. Quer que eu olhe um anúncio seu de graça?",
+   "respostas": {
+    "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre os seus anúncios. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
+    "quanto_custa": "A revisão de 10 anúncios sai por {seu preço}. 5 dias úteis. Quer ver um exemplo parecido com o que você precisa?",
+    "vou_pensar": "Claro, fica à vontade! Se ajudar a decidir, te mando um antes e depois de anúncio. Posso te chamar na semana que vem para saber o que você achou?",
+    "esta_caro": "Entendo. Posso fazer uma versão menor: 5 anúncios revisados, sem planilha, por R$ 50. Assim você conhece o meu trabalho e, se gostar, seguimos com o pacote completo."
+   },
+   "obs": ""
+  },
+  "HM22": {
+   "comecar": "uma plataforma só, como Shopee, Mercado Livre ou Nuvemshop",
+   "amostras": "uma loja de teste com rotina documentada e um modelo de resumo mensal",
+   "pacote": "até 20 produtos novos por mês, estoque e preços atualizados, perguntas respondidas em até 1 dia útil, acompanhamento de pedidos e resumo mensal",
+   "pacote_menor": "estoque e preços atualizados e perguntas respondidas, sem cadastro de novidades, por R$ 300 por mês",
+   "prazo": "Começa 5 dias depois de receber o acesso",
+   "manda": "Acesso de colaborador à loja, regras de preço e troca e a lista de novidades do mês",
+   "ajustes": "Não se aplica (serviço mensal)",
+   "ferramenta": "Central do vendedor da plataforma e Planilhas Google",
+   "ia": "A IA ajuda a escrever descrições e respostas às perguntas, e você confere preço, estoque e prazo antes de publicar.",
+   "preco": "R$ 600 a 1.500 por mês",
+   "faixa": "R$ 600 a 1.500 por mês",
+   "confianca_baixa": false,
+   "publico": "lojas pequenas que já vendem online e a dona faz tudo sozinha",
+   "mensagem": "Oi, {nome}! Cuido da operação de lojas online todo mês: cadastro novidades, atualizo estoque e preços e respondo as perguntas. Você fica livre para produzir. Quer saber como funciona?",
+   "respostas": {
+    "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre a operação da sua loja. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
+    "quanto_custa": "A operação mensal da loja sai por {seu preço}. Começa 5 dias depois de receber o acesso. Quer ver um exemplo parecido com o que você precisa?",
+    "vou_pensar": "Claro, fica à vontade! Se ajudar a decidir, te mando o modelo de resumo mensal. Posso te chamar na semana que vem para saber o que você achou?",
+    "esta_caro": "Entendo. Posso fazer uma versão menor: estoque e preços atualizados e perguntas respondidas, sem cadastro de novidades, por R$ 300 por mês. Assim você conhece o meu trabalho e, se gostar, seguimos com o pacote completo."
+   },
+   "obs": ""
+  },
+  "HM23": {
+   "comecar": "um tipo de negócio de comida, como marmitaria, lanchonete ou confeitaria",
+   "amostras": "um cardápio de exemplo montado numa planilha no formato do iFood, com descrições e adicionais",
+   "pacote": "cardápio de até 40 itens com categorias, fotos, descrições e adicionais, horário e área de entrega configurados",
+   "pacote_menor": "cardápio de até 15 itens, sem adicionais",
+   "prazo": "7 dias úteis",
+   "manda": "Cardápio com preços, fotos dos pratos, horário, área de entrega e acesso ao portal do parceiro (conta aberta pelo dono)",
+   "ajustes": "1",
+   "ferramenta": "Portal do Parceiro iFood (cursos gratuitos da própria plataforma)",
+   "ia": "A IA ajuda a escrever descrições apetitosas e a organizar as categorias, e você confere preços e ingredientes com o dono.",
+   "preco": "a pesquisar (criar: R$ 200 a 600; manter: R$ 300 a 800 por mês, estimado)",
+   "faixa": null,
+   "confianca_baixa": true,
+   "publico": "restaurantes, lanchonetes, confeitarias e marmitarias pequenas",
+   "mensagem": "Oi, {nome}! Monto o cardápio no iFood para negócios de comida: categorias, fotos, descrições e adicionais, tudo pronto para vender. Quer saber como funciona?",
+   "respostas": {
+    "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre o seu cardápio no iFood. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
+    "quanto_custa": "O cardápio de até 40 itens no iFood sai por {seu preço}. 7 dias úteis. Quer ver um exemplo parecido com o que você precisa?",
+    "vou_pensar": "Claro, fica à vontade! Se ajudar a decidir, te mando um cardápio de exemplo. Posso te chamar na semana que vem para saber o que você achou?",
+    "esta_caro": "Entendo. Posso fazer uma versão menor: cardápio de até 15 itens, sem adicionais, por {preço do pacote menor}. Assim você conhece o meu trabalho e, se gostar, seguimos com o pacote completo."
+   },
+   "obs": "A manutenção mensal do cardápio é um passo seguinte desta renda."
+  },
+  "HM24": {
+   "comecar": "um tipo de cliente, como filhos e netos que querem presentear os pais",
+   "amostras": "20 fotos antigas da sua família digitalizadas e organizadas, com o antes e depois",
+   "pacote": "100 fotos digitalizadas com app de digitalização, cortadas, endireitadas e organizadas em pastas, entregues num link",
+   "pacote_menor": "30 fotos digitalizadas e organizadas, por R$ 50",
+   "prazo": "5 dias úteis depois de receber as fotos",
+   "manda": "As fotos, entregues em mãos, e como quer organizar",
+   "ajustes": "Não se aplica",
+   "ferramenta": "Google PhotoScan (ou outro app de digitalização) e Google Drive",
+   "ia": "A IA endireita, corta e melhora a luz das fotos digitalizadas, e você confere cada foto e a organização das pastas.",
+   "preco": "R$ 1 a 3 por foto (pedido mínimo de R$ 50)",
+   "faixa": "R$ 1 a 3 por foto (pedido mínimo de R$ 50)",
+   "confianca_baixa": false,
+   "publico": "famílias que moram perto de você e guardam fotos de papel",
+   "mensagem": "Oi, {nome}! Digitalizo fotos de família aqui do bairro: transformo as fotos de papel em arquivos organizados por ano ou evento, num link para guardar e compartilhar. Quer saber como funciona?",
+   "respostas": {
+    "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre a digitalização das fotos. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
+    "quanto_custa": "As 100 fotos digitalizadas e organizadas sai por {seu preço}. 5 dias úteis depois de receber as fotos. Quer ver um exemplo parecido com o que você precisa?",
+    "vou_pensar": "Claro, fica à vontade! Se ajudar a decidir, te mando um antes e depois de fotos digitalizadas. Posso te chamar na semana que vem para saber o que você achou?",
+    "esta_caro": "Entendo. Posso fazer uma versão menor: 30 fotos digitalizadas e organizadas, por R$ 50. Assim você conhece o meu trabalho e, se gostar, seguimos com o pacote completo."
+   },
+   "obs": "Nunca como renda principal: entra como complemento da restauração e do álbum digital, só com clientes que moram perto, porque as fotos são entregues e devolvidas em mãos."
+  },
+  "RE089": {
+   "comecar": "um tipo de pedido, como presentes de Dia das Mães ou aniversários de família",
+   "amostras": "o antes e depois de 3 fotos antigas (da sua família ou de acervo com uso livre)",
+   "pacote": "1 foto restaurada (riscos, manchas e rasgos), em alta resolução, com 1 rodada de ajuste",
+   "pacote_menor": "1 foto com limpeza de riscos e manchas leves, sem rasgos e sem ajuste, por R$ 50",
+   "prazo": "3 dias úteis",
+   "manda": "A foto digitalizada ou fotografada com boa luz, e o que quer que seja corrigido",
+   "ajustes": "1",
+   "ferramenta": "Uma ferramenta de restauração de fotos (como Remini ou Photoshop Express) e Snapseed",
+   "ia": "A IA tira riscos e melhora a nitidez, e você confere se o rosto continua o da pessoa, sem traços inventados.",
+   "preco": "R$ 50 a 120 por foto",
+   "faixa": "R$ 50 a 120 por foto",
+   "confianca_baixa": false,
+   "publico": "famílias que têm fotos antigas danificadas e querem presentear ou guardar",
+   "mensagem": "Oi, {nome}! Restauro fotos antigas: tiro riscos, manchas e rasgos e melhoro a nitidez. É um presente lindo para a família. Quer que eu te mostre um antes e depois?",
+   "respostas": {
+    "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre a restauração das fotos. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
+    "quanto_custa": "A restauração da foto sai por {seu preço}. 3 dias úteis. Quer ver um exemplo parecido com o que você precisa?",
+    "vou_pensar": "Claro, fica à vontade! Se ajudar a decidir, te mando mais um antes e depois. Posso te chamar na semana que vem para saber o que você achou?",
+    "esta_caro": "Entendo. Posso fazer uma versão menor: 1 foto com limpeza de riscos e manchas leves, sem rasgos e sem ajuste, por R$ 50. Assim você conhece o meu trabalho e, se gostar, seguimos com o pacote completo."
+   },
+   "obs": ""
+  },
+  "RE090": {
+   "comecar": "um tipo de ocasião, como aniversários de 60 anos, casamentos ou formaturas",
+   "amostras": "1 álbum de exemplo com fotos da sua família ou de banco de imagens gratuito",
+   "pacote": "álbum de até 30 páginas com até 80 fotos, textos e datas, em PDF e link, com 1 rodada de ajuste",
+   "pacote_menor": "álbum de até 12 páginas com até 30 fotos, sem ajuste, por R$ 120",
+   "prazo": "7 dias úteis",
+   "manda": "As fotos escolhidas, a ordem ou os temas e os textos ou legendas que quer",
+   "ajustes": "1",
+   "ferramenta": "Canva (álbum de fotos e PDF)",
+   "ia": "A IA ajuda a escrever as legendas e a sugerir a ordem das fotos, e você monta o álbum e confere nomes e datas com o cliente.",
+   "preco": "R$ 120 a 250",
+   "faixa": "R$ 120 a 250",
+   "confianca_baixa": false,
+   "publico": "famílias que querem presentear em aniversários, casamentos, formaturas ou homenagens",
+   "mensagem": "Oi, {nome}! Monto álbuns digitais de família: as fotos de um aniversário, casamento ou de uma história, com textos e datas, num PDF lindo para presentear. Quer ver um exemplo?",
+   "respostas": {
+    "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre o álbum digital. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
+    "quanto_custa": "O álbum de até 30 páginas sai por {seu preço}. 7 dias úteis. Quer ver um exemplo parecido com o que você precisa?",
+    "vou_pensar": "Claro, fica à vontade! Se ajudar a decidir, te mando um álbum de exemplo. Posso te chamar na semana que vem para saber o que você achou?",
+    "esta_caro": "Entendo. Posso fazer uma versão menor: álbum de até 12 páginas com até 30 fotos, sem ajuste, por R$ 120. Assim você conhece o meu trabalho e, se gostar, seguimos com o pacote completo."
+   },
+   "obs": ""
+  },
+  "RE088": {
+   "comecar": "um tipo de ocasião, como aniversários, casamentos ou formaturas",
+   "amostras": "2 vídeos de exemplo (um com fotos e um com recados), com material seu ou de banco gratuito",
+   "pacote": "vídeo de até 3 minutos com até 40 fotos ou 10 recados, música e textos, com 1 rodada de ajuste",
+   "pacote_menor": "vídeo de até 1 minuto com até 15 fotos, sem ajuste, por R$ 50",
+   "prazo": "5 dias úteis depois de receber o material",
+   "manda": "Fotos, vídeos ou recados, a música preferida e a data em que vai usar",
+   "ajustes": "1",
+   "ferramenta": "CapCut",
+   "ia": "A IA ajuda a escrever os textos e a organizar a ordem das fotos, e você monta o vídeo e assiste inteiro antes de entregar.",
+   "preco": "R$ 50 a 150",
+   "faixa": "R$ 50 a 150",
+   "confianca_baixa": false,
+   "publico": "famílias e amigos que querem presentear ou homenagear alguém",
+   "mensagem": "Oi, {nome}! Monto vídeos de momentos especiais com fotos ou recados de amigos e família, com música e textos. É um presente que emociona. Quer ver um exemplo?",
+   "respostas": {
+    "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre o vídeo de momento especial. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
+    "quanto_custa": "O vídeo de até 3 minutos sai por {seu preço}. 5 dias úteis depois de receber o material. Quer ver um exemplo parecido com o que você precisa?",
+    "vou_pensar": "Claro, fica à vontade! Se ajudar a decidir, te mando mais um vídeo de exemplo. Posso te chamar na semana que vem para saber o que você achou?",
+    "esta_caro": "Entendo. Posso fazer uma versão menor: vídeo de até 1 minuto com até 15 fotos, sem ajuste, por R$ 50. Assim você conhece o meu trabalho e, se gostar, seguimos com o pacote completo."
+   },
+   "obs": ""
+  },
+  "PG002": {
+   "comecar": "um tipo de profissional, como manicures, cabeleireiras ou terapeutas",
+   "amostras": "um roteiro de mensagens de agenda (marcar, confirmar, remarcar, falta) e uma agenda de exemplo no Google Agenda",
+   "pacote": "agendamento, confirmação no dia anterior, remarcações e lista de espera, de segunda a sábado em horário combinado, com resumo semanal",
+   "pacote_menor": "só a confirmação dos horários no dia anterior, por R$ 150 por mês",
+   "prazo": "Começa 3 dias depois de receber o acesso",
+   "manda": "Acesso ao WhatsApp Business (ou número de agenda), agenda atual, serviços, duração e regras de remarcação",
+   "ajustes": "Não se aplica (serviço mensal)",
+   "ferramenta": "WhatsApp Business e Google Agenda",
+   "ia": "A IA ajuda a escrever as mensagens de agenda no tom do profissional, sem nunca receber nome ou telefone dos clientes dele.",
+   "preco": "R$ 300 a 700 por mês",
+   "faixa": "R$ 300 a 700 por mês",
+   "confianca_baixa": false,
+   "publico": "profissionais autônomos com agenda: manicures, cabeleireiras, terapeutas, personal trainers e dentistas",
+   "mensagem": "Oi, {nome}! Cuido da agenda de profissionais pelo WhatsApp: marco, confirmo e remarco horários e mando lembretes. Você atende tranquila e a agenda fica cheia. Quer saber como funciona?",
+   "respostas": {
+    "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre a sua agenda. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
+    "quanto_custa": "A agenda pelo WhatsApp, por mês sai por {seu preço}. Começa 3 dias depois de receber o acesso. Quer ver um exemplo parecido com o que você precisa?",
+    "vou_pensar": "Claro, fica à vontade! Se ajudar a decidir, te mando o roteiro de mensagens que eu usaria. Posso te chamar na semana que vem para saber o que você achou?",
+    "esta_caro": "Entendo. Posso fazer uma versão menor: só a confirmação dos horários no dia anterior, por R$ 150 por mês. Assim você conhece o meu trabalho e, se gostar, seguimos com o pacote completo."
+   },
+   "obs": ""
+  },
+  "RE096": {
+   "comecar": "um tipo de cliente, como profissionais de saúde, corretores ou pequenos negócios de serviço",
+   "amostras": "uma lista de tarefas de exemplo no Trello ou Planilhas e um modelo de resumo semanal",
+   "pacote": "até 20 horas por mês de tarefas combinadas (e-mails, agenda, planilhas, orçamentos e pesquisas), com lista de tarefas compartilhada e resumo semanal",
+   "pacote_menor": "até 10 horas por mês, por R$ 300 por mês",
+   "prazo": "Começa 5 dias depois de combinar as tarefas",
+   "manda": "Lista de tarefas, acessos necessários (sem senha de banco) e o horário de contato",
+   "ajustes": "Não se aplica (serviço mensal)",
+   "ferramenta": "Google Agenda, Gmail, Planilhas Google e Trello",
+   "ia": "A IA ajuda a escrever e-mails, resumir documentos e organizar listas, sem nunca receber senha ou dado sensível do cliente.",
+   "preco": "R$ 600 a 1.500 por mês",
+   "faixa": "R$ 600 a 1.500 por mês",
+   "confianca_baixa": false,
+   "publico": "autônomos e pequenos negócios que perdem tempo com tarefas administrativas",
+   "mensagem": "Oi, {nome}! Sou assistente virtual para autônomos: cuido de e-mails, agenda, planilhas e orçamentos à distância. Você fica com o tempo para atender. Quer saber como funciona?",
+   "respostas": {
+    "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre o apoio como assistente virtual. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
+    "quanto_custa": "As 20 horas de assistente virtual por mês sai por {seu preço}. Começa 5 dias depois de combinar as tarefas. Quer ver um exemplo parecido com o que você precisa?",
+    "vou_pensar": "Claro, fica à vontade! Se ajudar a decidir, te mando o modelo de resumo semanal. Posso te chamar na semana que vem para saber o que você achou?",
+    "esta_caro": "Entendo. Posso fazer uma versão menor: até 10 horas por mês, por R$ 300 por mês. Assim você conhece o meu trabalho e, se gostar, seguimos com o pacote completo."
+   },
+   "obs": ""
+  },
+  "HM25": {
+   "comecar": "as plataformas que aceitam o seu idioma e o seu país",
+   "amostras": "o teste de prática de cada plataforma, feito com calma",
+   "pacote": "perfil completo em 2 ou 3 plataformas e todos os testes de qualificação que aparecerem",
+   "pacote_menor": "Não se aplica",
+   "prazo": "Não se aplica",
+   "manda": "Não se aplica",
+   "ajustes": "Não se aplica",
+   "ferramenta": "As plataformas de teste (o tutorial de cada uma) e o gravador de tela do celular",
+   "ia": "A IA ajuda a entender as instruções do teste, mas as respostas e as falas precisam ser suas, do seu uso real.",
+   "preco": "a pesquisar (pago pela plataforma por teste)",
+   "faixa": null,
+   "confianca_baixa": false,
+   "publico": "as próprias plataformas de teste (a maioria pede inglês)",
+   "mensagem": "",
+   "respostas": {},
+   "obs": "Nunca como renda principal: só alternativa extra, com aviso de que há cada vez menos testes e a maioria das plataformas pede inglês. Usa o plano de plataforma, sem mensagens nem prospecção."
+  },
+  "RE067": {
+   "comecar": "um tipo de produto que você usa de verdade, como cosméticos, casa ou comida",
+   "amostras": "3 vídeos UGC com produtos que você já tem em casa",
+   "pacote": "2 vídeos de até 30 segundos com o produto, com roteiro aprovado pela marca, em vertical e sem marca d'água, com 1 rodada de ajuste em cada",
+   "pacote_menor": "1 vídeo de até 30 segundos, sem ajuste, por R$ 100",
+   "prazo": "5 dias úteis depois de receber o produto",
+   "manda": "O produto, o objetivo do vídeo e o que pode e não pode ser dito",
+   "ajustes": "1 por vídeo",
+   "ferramenta": "CapCut e a câmera do celular (luz e som)",
+   "ia": "A IA ajuda a escrever roteiros e ganchos, mas a opinião no vídeo é a sua, do uso real do produto.",
+   "preco": "R$ 100 a 250 por vídeo",
+   "faixa": "R$ 100 a 250 por vídeo",
+   "confianca_baixa": false,
+   "publico": "marcas pequenas e lojas online que vendem pelo Instagram e TikTok",
+   "mensagem": "Oi, {nome}! Gravo vídeos UGC: vídeos curtos usando o produto, no estilo de cliente real, para você usar nos anúncios e nas redes. Quer ver meu portfólio?",
+   "respostas": {
+    "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre os vídeos UGC. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
+    "quanto_custa": "Os 2 vídeos UGC sai por {seu preço}. 5 dias úteis depois de receber o produto. Quer ver um exemplo parecido com o que você precisa?",
+    "vou_pensar": "Claro, fica à vontade! Se ajudar a decidir, te mando o meu portfólio. Posso te chamar na semana que vem para saber o que você achou?",
+    "esta_caro": "Entendo. Posso fazer uma versão menor: 1 vídeo de até 30 segundos, sem ajuste, por R$ 100. Assim você conhece o meu trabalho e, se gostar, seguimos com o pacote completo."
+   },
+   "obs": "Locução é complemento desta renda."
+  },
+  "HM26": {
+   "comecar": "um tipo de profissional, como cabeleireiras, corretores ou professores",
+   "amostras": "2 aulas de teste gratuitas para conhecidos, com um guia de comandos para a profissão deles",
+   "pacote": "pacote de 4 aulas de 1 hora por videochamada, com exercícios do próprio trabalho do aluno e um guia de comandos para guardar",
+   "pacote_menor": "1 aula de 1 hora com o guia de comandos, por R$ 50",
+   "prazo": "Aulas semanais, marcadas na primeira conversa",
+   "manda": "O que faz no trabalho, o que quer resolver com IA e o aparelho que vai usar",
+   "ajustes": "Não se aplica",
+   "ferramenta": "Uma IA gratuita (como Claude ou ChatGPT) e Google Meet",
+   "ia": "A IA é o próprio assunto da aula, e você ensina o aluno a revisar tudo o que ela escreve antes de usar.",
+   "preco": "R$ 50 a 100 por hora, ou pacote de 4 a 5 aulas por R$ 250 a 500",
+   "faixa": "R$ 50 a 100 por hora, ou pacote de 4 a 5 aulas por R$ 250 a 500",
+   "confianca_baixa": false,
+   "publico": "profissionais autônomos e pequenos negócios que nunca usaram IA no trabalho",
+   "mensagem": "Oi, {nome}! Dou aulas de IA por videochamada para profissionais: em 4 aulas você aprende a usar no seu trabalho, para posts, mensagens e organização. Quer saber como funciona?",
+   "respostas": {
+    "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre as aulas de IA. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
+    "quanto_custa": "O pacote de 4 aulas sai por {seu preço}. Aulas semanais, marcadas na primeira conversa. Quer ver um exemplo parecido com o que você precisa?",
+    "vou_pensar": "Claro, fica à vontade! Se ajudar a decidir, te mando o guia de comandos que eu uso nas aulas. Posso te chamar na semana que vem para saber o que você achou?",
+    "esta_caro": "Entendo. Posso fazer uma versão menor: 1 aula de 1 hora com o guia de comandos, por R$ 50. Assim você conhece o meu trabalho e, se gostar, seguimos com o pacote completo."
+   },
+   "obs": "Só celular: Dá (ramo 2 da profissão)."
+  },
+  "RE039": {
+   "comecar": "um tipo de problema, como celular sem espaço, WhatsApp e fotos, ou aplicativos de banco e de saúde",
+   "amostras": "2 atendimentos de teste gratuitos para conhecidos, com o resumo por escrito",
+   "pacote": "1 atendimento de até 1 hora por videochamada, com um resumo por escrito do que foi feito e como repetir",
+   "pacote_menor": "1 atendimento de até 30 minutos, sem resumo por escrito, por R$ 50",
+   "prazo": "Atendimento marcado em até 2 dias",
+   "manda": "O problema, o modelo do aparelho e prints da tela",
+   "ajustes": "Não se aplica",
+   "ferramenta": "Google Meet ou chamada de vídeo do WhatsApp (compartilhar tela)",
+   "ia": "A IA ajuda a achar o passo a passo de cada problema e a escrever o resumo, e você testa o caminho antes de ensinar.",
+   "preco": "R$ 50 a 100 por atendimento",
+   "faixa": "R$ 50 a 100 por atendimento",
+   "confianca_baixa": false,
+   "publico": "pessoas que têm dificuldade com tecnologia, principalmente mais velhas, e pequenos negócios",
+   "mensagem": "Oi, {nome}! Ajudo por videochamada com celular, computador e aplicativos: liberar espaço, configurar, instalar e ensinar a usar, com toda a paciência. Precisa de ajuda com alguma coisa?",
+   "respostas": {
+    "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre a ajuda com tecnologia. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
+    "quanto_custa": "O atendimento de até 1 hora sai por {seu preço}. Atendimento marcado em até 2 dias. Quer ver um exemplo parecido com o que você precisa?",
+    "vou_pensar": "Claro, fica à vontade! Se ajudar a decidir, te mando um resumo de atendimento de exemplo. Posso te chamar na semana que vem para saber o que você achou?",
+    "esta_caro": "Entendo. Posso fazer uma versão menor: 1 atendimento de até 30 minutos, sem resumo por escrito, por R$ 50. Assim você conhece o meu trabalho e, se gostar, seguimos com o pacote completo."
+   },
+   "obs": "Nunca pedir a senha do cliente."
+  },
+  "HM27": {
+   "comecar": "um tipo de negócio, como salões, confeitarias ou lojas de roupa",
+   "amostras": "2 diagnósticos de perfis públicos de negócios (sem citar o nome) ou de perfis inventados",
+   "pacote": "análise do perfil, dos últimos 12 posts e dos números do perfil, num documento de 2 páginas com 5 ações, e uma videochamada de 30 minutos",
+   "pacote_menor": "o documento de 2 páginas, sem a videochamada",
+   "prazo": "5 dias úteis",
+   "manda": "O @ do perfil, prints das estatísticas e o que vende",
+   "ajustes": "Não se aplica",
+   "ferramenta": "Instagram (painel profissional) e Google Docs",
+   "ia": "A IA ajuda a organizar as observações e a escrever o documento, e você olha o perfil com os próprios olhos antes de concluir.",
+   "preco": "a pesquisar",
+   "faixa": null,
+   "confianca_baixa": false,
+   "publico": "pequenos negócios e profissionais que postam, mas não veem resultado",
+   "mensagem": "Oi, {nome}! Faço diagnóstico do Instagram de pequenos negócios: o que está bom, o que atrapalha e 5 ações para o próximo mês. Quer que eu olhe o seu?",
+   "respostas": {
+    "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre o diagnóstico do seu Instagram. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
+    "quanto_custa": "O diagnóstico com 5 ações e videochamada sai por {seu preço}. 5 dias úteis. Quer ver um exemplo parecido com o que você precisa?",
+    "vou_pensar": "Claro, fica à vontade! Se ajudar a decidir, te mando um diagnóstico de exemplo. Posso te chamar na semana que vem para saber o que você achou?",
+    "esta_caro": "Entendo. Posso fazer uma versão menor: o documento de 2 páginas, sem a videochamada, por {preço do pacote menor}. Assim você conhece o meu trabalho e, se gostar, seguimos com o pacote completo."
+   },
+   "obs": ""
+  },
+  "HM28": {
+   "comecar": "um tipo de loja, como roupas, cosméticos ou eletrônicos",
+   "amostras": "5 respostas a reclamações inventadas e uma planilha de acompanhamento",
+   "pacote": "todas as reclamações respondidas em até 2 dias úteis, acompanhamento até a solução, planilha de casos e resumo mensal",
+   "pacote_menor": "só as reclamações do Reclame Aqui, sem resumo mensal",
+   "prazo": "Começa 5 dias depois de receber o acesso e as regras",
+   "manda": "Acesso às contas, regras de troca e reembolso e o contato de quem decide na loja",
+   "ajustes": "Não se aplica (serviço mensal)",
+   "ferramenta": "Reclame Aqui (área da empresa) e Planilhas Google",
+   "ia": "A IA ajuda a escrever respostas educadas e claras, sem nunca receber dados pessoais dos clientes da loja.",
+   "preco": "a pesquisar (R$ 300 a 800 por mês, estimado)",
+   "faixa": null,
+   "confianca_baixa": true,
+   "publico": "lojas online e negócios com reclamações sem resposta",
+   "mensagem": "Oi, {nome}! Respondo reclamações de lojas no Reclame Aqui, no Google e nas redes, com respostas educadas e acompanhamento até a solução. Quer saber como funcionaria na sua loja?",
+   "respostas": {
+    "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre as reclamações da sua loja. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
+    "quanto_custa": "A resolução mensal de reclamações sai por {seu preço}. Começa 5 dias depois de receber o acesso e as regras. Quer ver um exemplo parecido com o que você precisa?",
+    "vou_pensar": "Claro, fica à vontade! Se ajudar a decidir, te mando as respostas de exemplo que eu daria. Posso te chamar na semana que vem para saber o que você achou?",
+    "esta_caro": "Entendo. Posso fazer uma versão menor: só as reclamações do Reclame Aqui, sem resumo mensal, por {preço do pacote menor}. Assim você conhece o meu trabalho e, se gostar, seguimos com o pacote completo."
+   },
+   "obs": "Aparece também em Solucionador + Comandante. Só celular: Dá num caminho e Sim no outro; ficou Dá."
+  },
+  "HM29": {
+   "comecar": "um tipo de negócio, como confeitarias, salões ou lojas de roupa",
+   "amostras": "1 roteiro completo para um negócio inventado (por exemplo, uma confeitaria)",
+   "pacote": "roteiro com 15 mensagens (primeira resposta, apresentação, preço, 5 objeções, fechamento e pós-venda), salvas como respostas rápidas, com 1 rodada de ajuste",
+   "pacote_menor": "5 mensagens (primeira resposta, preço e 3 objeções), sem ajuste, por R$ 50",
+   "prazo": "5 dias úteis",
+   "manda": "O que vende, preços, as perguntas e objeções mais comuns e prints de conversas (sem dados dos clientes)",
+   "ajustes": "1",
+   "ferramenta": "WhatsApp Business (respostas rápidas) e Google Docs",
+   "ia": "A IA sugere versões das mensagens para cada objeção, e você reescreve no jeito de falar do cliente e testa com ele.",
+   "preco": "R$ 50 a 300",
+   "faixa": "R$ 50 a 300",
+   "confianca_baixa": false,
+   "publico": "pequenos negócios e profissionais que vendem pelo WhatsApp",
+   "mensagem": "Oi, {nome}! Escrevo roteiros de venda para o WhatsApp: o que responder quando perguntam o preço, quando dizem que está caro e como fechar. Quer ver um exemplo?",
+   "respostas": {
+    "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre o roteiro de vendas. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
+    "quanto_custa": "O roteiro com 15 mensagens sai por {seu preço}. 5 dias úteis. Quer ver um exemplo parecido com o que você precisa?",
+    "vou_pensar": "Claro, fica à vontade! Se ajudar a decidir, te mando um roteiro de exemplo. Posso te chamar na semana que vem para saber o que você achou?",
+    "esta_caro": "Entendo. Posso fazer uma versão menor: 5 mensagens (primeira resposta, preço e 3 objeções), sem ajuste, por R$ 50. Assim você conhece o meu trabalho e, se gostar, seguimos com o pacote completo."
+   },
+   "obs": "Exige marcar “escrever bem” na entrevista do Mapa."
+  },
+  "PG012": {
+   "comecar": "um tipo de negócio cujo produto você entende, como cosméticos, moda ou cursos online",
+   "amostras": "um roteiro de atendimento e venda para um negócio inventado e uma planilha de vendas e comissão",
+   "pacote": "atendimento dos contatos que o negócio passa, em horário combinado, com planilha de vendas e comissão",
+   "pacote_menor": "Não se aplica",
+   "prazo": "Não se aplica",
+   "manda": "Não se aplica",
+   "ajustes": "Não se aplica",
+   "ferramenta": "WhatsApp Business e Planilhas Google",
+   "ia": "A IA ajuda a preparar respostas para as dúvidas mais comuns, mas cada conversa é sua e nada promete o que o produto não faz.",
+   "preco": "Comissão de 10 a 30% por venda, conforme o negócio",
+   "faixa": "Comissão de 10 a 30% por venda, conforme o negócio",
+   "confianca_baixa": false,
+   "publico": "negócios que recebem muitas mensagens e infoprodutores que precisam de quem feche vendas",
+   "mensagem": "Oi, {nome}! Trabalho como vendedora pelo WhatsApp, por comissão: atendo quem chega e fecho o pedido, e só recebo quando vende. Seu negócio precisa de alguém para isso?",
+   "respostas": {
+    "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre a vaga de vendedora por comissão. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação."
+   },
+   "obs": "Combinado de comissão sempre por escrito. Quem precisa de renda fixa recebe junto um serviço pago por trabalho do mesmo caminho."
+  },
+  "PG004": {
+   "comecar": "um tipo de grupo, como clientes de loja, alunas de curso ou comunidade de bairro",
+   "amostras": "regras, mensagem de boas-vindas e um calendário de 1 mês para um grupo inventado",
+   "pacote": "até 2 grupos, com regras, boas-vindas, 3 conteúdos por semana, moderação diária e resumo mensal",
+   "pacote_menor": "1 grupo, com regras, boas-vindas e moderação, sem conteúdos, por R$ 150 por mês",
+   "prazo": "Começa 3 dias depois de virar administradora",
+   "manda": "Acesso de administradora, objetivo do grupo, ofertas do mês e materiais da marca",
+   "ajustes": "Não se aplica (serviço mensal)",
+   "ferramenta": "WhatsApp (comunidades e configurações de administrador)",
+   "ia": "A IA ajuda a escrever os conteúdos e as mensagens do grupo, e você modera as conversas com os próprios olhos.",
+   "preco": "R$ 300 a 800 por mês",
+   "faixa": "R$ 300 a 800 por mês",
+   "confianca_baixa": false,
+   "publico": "negócios, professoras e infoprodutores que têm grupos de clientes ou alunos",
+   "mensagem": "Oi, {nome}! Cuido de grupos de WhatsApp de negócios: regras, boas-vindas, conteúdo e moderação, para o grupo ficar vivo e sem spam. Quer saber como funciona?",
+   "respostas": {
+    "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre o seu grupo. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
+    "quanto_custa": "A gestão de até 2 grupos sai por {seu preço}. Começa 3 dias depois de virar administradora. Quer ver um exemplo parecido com o que você precisa?",
+    "vou_pensar": "Claro, fica à vontade! Se ajudar a decidir, te mando as regras e o calendário de exemplo. Posso te chamar na semana que vem para saber o que você achou?",
+    "esta_caro": "Entendo. Posso fazer uma versão menor: 1 grupo, com regras, boas-vindas e moderação, sem conteúdos, por R$ 150 por mês. Assim você conhece o meu trabalho e, se gostar, seguimos com o pacote completo."
+   },
+   "obs": ""
+  },
+  "HM30": {
+   "comecar": "um nicho de criadores, como maternidade, beleza ou receitas",
+   "amostras": "1 mídia kit e 1 planilha de controle para uma criadora inventada",
+   "pacote": "mídia kit e tabela de preços, resposta a todas as propostas em até 2 dias, negociação e planilha de entregas e pagamentos",
+   "pacote_menor": "mídia kit e tabela de preços, sem atendimento às marcas",
+   "prazo": "Começa 5 dias depois do combinado",
+   "manda": "Estatísticas do perfil, trabalhos anteriores, preços atuais e o e-mail comercial",
+   "ajustes": "Não se aplica (serviço mensal)",
+   "ferramenta": "Canva (mídia kit) e Planilhas Google",
+   "ia": "A IA ajuda a escrever propostas e respostas às marcas, e você combina cada preço e condição com o criador.",
+   "preco": "a pesquisar",
+   "faixa": null,
+   "confianca_baixa": false,
+   "publico": "criadores de conteúdo e microinfluenciadoras que já recebem propostas de marcas",
+   "mensagem": "Oi, {nome}! Faço a parte comercial de criadores: mídia kit, tabela de preços, resposta às marcas e controle de pagamentos. Você cria e eu negocio. Quer saber como funciona?",
+   "respostas": {
+    "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre a assessoria comercial. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
+    "quanto_custa": "A assessoria comercial do mês sai por {seu preço}. Começa 5 dias depois do combinado. Quer ver um exemplo parecido com o que você precisa?",
+    "vou_pensar": "Claro, fica à vontade! Se ajudar a decidir, te mando um mídia kit de exemplo. Posso te chamar na semana que vem para saber o que você achou?",
+    "esta_caro": "Entendo. Posso fazer uma versão menor: mídia kit e tabela de preços, sem atendimento às marcas, por {preço do pacote menor}. Assim você conhece o meu trabalho e, se gostar, seguimos com o pacote completo."
+   },
+   "obs": ""
+  },
+  "HM31": {
+   "comecar": "um tipo de ferramenta, como agenda online, link de pagamento ou formulário de pedido",
+   "amostras": "2 ferramentas configuradas para um negócio inventado (agenda online e formulário de pedido)",
+   "pacote": "até 2 ferramentas configuradas e testadas (por exemplo, agenda online e link de pagamento), com um vídeo curto ensinando a usar",
+   "pacote_menor": "1 ferramenta configurada, com instruções por escrito",
+   "prazo": "5 dias úteis",
+   "manda": "O que quer resolver, lista de serviços e preços, e as contas criadas pelo próprio cliente",
+   "ajustes": "1",
+   "ferramenta": "Google Agenda (agendamento), Google Forms e o link de pagamento de um banco digital",
+   "ia": "A IA ajuda a achar o passo a passo e a escrever as instruções para o cliente, e você testa cada ferramenta como se fosse um cliente.",
+   "preco": "a pesquisar (R$ 150 a 500, estimado)",
+   "faixa": null,
+   "confianca_baixa": true,
+   "publico": "pequenos negócios e autônomos que fazem tudo à mão pelo WhatsApp",
+   "mensagem": "Oi, {nome}! Configuro ferramentas digitais para pequenos negócios: agenda online, link de pagamento e formulário de pedido, para você parar de fazer tudo à mão. Quer ver um exemplo?",
+   "respostas": {
+    "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre as ferramentas digitais. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
+    "quanto_custa": "As 2 ferramentas configuradas sai por {seu preço}. 5 dias úteis. Quer ver um exemplo parecido com o que você precisa?",
+    "vou_pensar": "Claro, fica à vontade! Se ajudar a decidir, te mando um exemplo de agenda online funcionando. Posso te chamar na semana que vem para saber o que você achou?",
+    "esta_caro": "Entendo. Posso fazer uma versão menor: 1 ferramenta configurada, com instruções por escrito, por {preço do pacote menor}. Assim você conhece o meu trabalho e, se gostar, seguimos com o pacote completo."
+   },
+   "obs": ""
+  },
+  "RE057": {
+   "comecar": "um tipo de tarefa, como pedidos, agendamentos ou cobranças",
+   "amostras": "2 automações de exemplo (formulário para planilha e aviso de novo pedido), com vídeo mostrando funcionando",
+   "pacote": "até 3 automações simples configuradas e testadas, com um documento explicando cada uma",
+   "pacote_menor": "1 automação simples, com instruções, por R$ 300",
+   "prazo": "7 dias úteis",
+   "manda": "As tarefas que repete, as ferramentas que usa e os acessos (contas criadas pelo próprio cliente)",
+   "ajustes": "1",
+   "ferramenta": "Uma ferramenta de automação sem código (como Zapier ou Make) e Planilhas Google",
+   "ia": "A IA ajuda a montar o passo a passo de cada automação, e você testa com dados de exemplo antes de ligar com dados reais.",
+   "preco": "R$ 300 a 1.500",
+   "faixa": "R$ 300 a 1.500",
+   "confianca_baixa": false,
+   "publico": "pequenos negócios que repetem as mesmas tarefas todo dia",
+   "mensagem": "Oi, {nome}! Faço automações simples para pequenos negócios, sem programar: pedido do formulário direto na planilha, aviso de novo pedido e lembretes. Quer ver um exemplo funcionando?",
+   "respostas": {
+    "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre as automações. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
+    "quanto_custa": "As 3 automações configuradas sai por {seu preço}. 7 dias úteis. Quer ver um exemplo parecido com o que você precisa?",
+    "vou_pensar": "Claro, fica à vontade! Se ajudar a decidir, te mando um vídeo de uma automação funcionando. Posso te chamar na semana que vem para saber o que você achou?",
+    "esta_caro": "Entendo. Posso fazer uma versão menor: 1 automação simples, com instruções, por R$ 300. Assim você conhece o meu trabalho e, se gostar, seguimos com o pacote completo."
+   },
+   "obs": ""
+  },
+  "HM32": {
+   "comecar": "um tipo de negócio, como clínicas, salões ou lojas online",
+   "amostras": "1 assistente de exemplo para um negócio inventado, com 10 perguntas e respostas testadas",
+   "pacote": "1 assistente configurado com instruções e base de informações do negócio, testado com 20 perguntas reais e 1 videochamada de treinamento",
+   "pacote_menor": "as instruções e a base de informações prontas para o cliente colar na IA que já usa, por R$ 250",
+   "prazo": "10 dias úteis",
+   "manda": "Informações do negócio (serviços, preços, regras, perguntas frequentes) e a conta da IA criada pelo próprio cliente",
+   "ajustes": "1",
+   "ferramenta": "Projetos ou assistentes personalizados de uma IA (como Claude ou ChatGPT)",
+   "ia": "Você monta o assistente e ensina o cliente a revisar tudo o que ele responde antes de mandar.",
+   "preco": "R$ 500 a 1.500 para montar, mais R$ 100 a 300 por mês para manter",
+   "faixa": "R$ 500 a 1.500 para montar, mais R$ 100 a 300 por mês para manter",
+   "confianca_baixa": false,
+   "publico": "pequenos negócios e profissionais que respondem as mesmas perguntas todo dia",
+   "mensagem": "Oi, {nome}! Monto assistentes de IA para pequenos negócios, que já sabem seus serviços, preços e regras e te ajudam a responder clientes e escrever posts. Quer ver um exemplo?",
+   "respostas": {
+    "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre o assistente de IA. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
+    "quanto_custa": "O assistente de IA configurado com treinamento sai por {seu preço}. 10 dias úteis. Quer ver um exemplo parecido com o que você precisa?",
+    "vou_pensar": "Claro, fica à vontade! Se ajudar a decidir, te mando um assistente de exemplo funcionando. Posso te chamar na semana que vem para saber o que você achou?",
+    "esta_caro": "Entendo. Posso fazer uma versão menor: as instruções e a base de informações prontas para o cliente colar na IA que já usa, por R$ 250. Assim você conhece o meu trabalho e, se gostar, seguimos com o pacote completo."
+   },
+   "obs": "O cliente revisa as respostas antes de mandar; o assistente não atende sozinho."
+  },
+  "PG020": {
+   "comecar": "um tipo de negócio local, como salões, clínicas ou restaurantes",
+   "amostras": "1 plano de campanha para um negócio inventado, com público, anúncios e modelo de relatório",
+   "pacote": "até 2 campanhas por mês, criação dos anúncios, acompanhamento semanal e relatório mensal",
+   "pacote_menor": "1 campanha por mês, com relatório, por R$ 250 por mês",
+   "prazo": "Campanha no ar em até 7 dias",
+   "manda": "Acesso ao Gerenciador de Anúncios, verba mensal, fotos e vídeos e o que quer anunciar",
+   "ajustes": "Não se aplica (serviço mensal)",
+   "ferramenta": "Gerenciador de Anúncios da Meta",
+   "ia": "A IA ajuda a escrever variações de texto dos anúncios e o relatório, e você decide público, verba e o que pausar.",
+   "preco": "R$ 500 a 1.200 por mês, sem a verba dos anúncios",
+   "faixa": "R$ 500 a 1.200 por mês, sem a verba dos anúncios",
+   "confianca_baixa": false,
+   "publico": "negócios locais que já vendem e querem mais clientes da região",
+   "mensagem": "Oi, {nome}! Cuido de anúncios no Instagram e no Facebook para negócios da região: crio, acompanho toda semana e mando um relatório. Quer saber como funcionaria para o seu?",
+   "respostas": {
+    "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre os anúncios do seu negócio. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
+    "quanto_custa": "A gestão de até 2 campanhas por mês sai por {seu preço}. Campanha no ar em até 7 dias. Quer ver um exemplo parecido com o que você precisa?",
+    "vou_pensar": "Claro, fica à vontade! Se ajudar a decidir, te mando um plano de campanha de exemplo. Posso te chamar na semana que vem para saber o que você achou?",
+    "esta_caro": "Entendo. Posso fazer uma versão menor: 1 campanha por mês, com relatório, por R$ 250 por mês. Assim você conhece o meu trabalho e, se gostar, seguimos com o pacote completo."
+   },
+   "obs": "Só para quem já estudou ou já faz tráfego pago (aviso aprovado)."
+  },
+  "HM33": {
+   "comecar": "um tipo de loja, como moda, cosméticos ou eletrônicos",
+   "amostras": "1 manual de respostas e 1 painel de prazos com casos inventados",
+   "pacote": "regras e modelos de resposta, divisão diária dos casos, revisão por amostra, painel de prazos e reunião semanal de 30 minutos",
+   "pacote_menor": "regras, modelos de resposta e painel de prazos, sem reunião semanal, por R$ 300 por mês",
+   "prazo": "Começa 5 dias depois de receber os acessos",
+   "manda": "Acessos às contas, regras da loja, quem está na equipe e o volume de casos por semana",
+   "ajustes": "Não se aplica (serviço mensal)",
+   "ferramenta": "Planilhas Google (painel) e Reclame Aqui (área da empresa)",
+   "ia": "A IA ajuda a escrever os modelos de resposta e o manual, sem receber dados pessoais dos clientes da loja.",
+   "preco": "R$ 300 a 800 por mês por loja atendida",
+   "faixa": "R$ 300 a 800 por mês por loja atendida",
+   "confianca_baixa": false,
+   "publico": "lojas online com volume de reclamações que já não cabe numa pessoa só",
+   "mensagem": "Oi, {nome}! Coordeno equipes que respondem reclamações de lojas online: regras, modelos de resposta, prazos e um painel para nada ficar sem resposta. Quer saber como funciona?",
+   "respostas": {
+    "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre a coordenação do atendimento a reclamações. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
+    "quanto_custa": "A coordenação mensal da equipe sai por {seu preço}. Começa 5 dias depois de receber os acessos. Quer ver um exemplo parecido com o que você precisa?",
+    "vou_pensar": "Claro, fica à vontade! Se ajudar a decidir, te mando um manual de respostas de exemplo. Posso te chamar na semana que vem para saber o que você achou?",
+    "esta_caro": "Entendo. Posso fazer uma versão menor: regras, modelos de resposta e painel de prazos, sem reunião semanal, por R$ 300 por mês. Assim você conhece o meu trabalho e, se gostar, seguimos com o pacote completo."
+   },
+   "obs": ""
+  },
+  "RE006": {
+   "comecar": "uma necessidade bem específica, como controle de gastos de confeiteira ou orçamento doméstico",
+   "amostras": "a planilha pronta com dados inventados e 3 prints mostrando como ela funciona",
+   "pacote": "1 planilha para 1 necessidade, com instruções em vídeo curto, vendida como link para copiar",
+   "pacote_menor": "Não se aplica: produto pronto tem preço único",
+   "prazo": "Não se aplica",
+   "manda": "Não se aplica",
+   "ajustes": "Não se aplica",
+   "ferramenta": "Planilhas Google e um link de pagamento",
+   "ia": "A IA ajuda a montar fórmulas e instruções, e você testa cada cálculo com dados de exemplo antes de vender.",
+   "preco": "a pesquisar",
+   "faixa": null,
+   "confianca_baixa": false,
+   "publico": "pessoas e pequenos negócios de um nicho, como confeiteiras, manicures ou famílias que querem organizar as contas",
+   "mensagem": "Oi, {nome}! Criei uma planilha pronta para {nicho} controlar os gastos em poucos minutos por semana. É só copiar e usar. Quer ver como ela funciona?",
+   "respostas": {
+    "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre a planilha pronta. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
+    "vou_pensar": "Claro, fica à vontade! Se ajudar a decidir, te mando 3 prints de como a planilha funciona. Posso te chamar na semana que vem para saber o que você achou?"
+   },
+   "obs": "Produto pronto barato só é indicado para vender sem anúncio."
+  },
+  "RE078": {
+   "comecar": "um tipo de trabalho, como TCC de graduação ou relatório de estágio",
+   "amostras": "1 trabalho de exemplo formatado (um texto de domínio público), com o antes e depois",
+   "pacote": "formatação de até 40 páginas com sumário automático, citações, referências e numeração, com 1 rodada de ajuste",
+   "pacote_menor": "formatação de capa, sumário e referências, sem o corpo do texto",
+   "prazo": "5 dias úteis",
+   "manda": "O arquivo em Word ou Google Docs e o modelo ou as regras da instituição",
+   "ajustes": "1",
+   "ferramenta": "Word ou Google Docs (estilos, sumário automático e quebras de seção)",
+   "ia": "A IA ajuda a conferir o formato das referências, e você confere cada uma na norma antes de entregar.",
+   "preco": "a pesquisar",
+   "faixa": null,
+   "confianca_baixa": false,
+   "publico": "estudantes de graduação, pós e técnico com trabalho pronto",
+   "mensagem": "Oi, {nome}! Formato trabalhos nas normas ABNT: margens, sumário automático, citações e referências. Você escreve e eu deixo nas regras. Tem algum trabalho para entregar?",
+   "respostas": {
+    "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre a formatação do seu trabalho. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
+    "quanto_custa": "A formatação de até 40 páginas sai por {seu preço}. 5 dias úteis. Quer ver um exemplo parecido com o que você precisa?",
+    "vou_pensar": "Claro, fica à vontade! Se ajudar a decidir, te mando um antes e depois de formatação. Posso te chamar na semana que vem para saber o que você achou?",
+    "esta_caro": "Entendo. Posso fazer uma versão menor: formatação de capa, sumário e referências, sem o corpo do texto, por {preço do pacote menor}. Assim você conhece o meu trabalho e, se gostar, seguimos com o pacote completo."
+   },
+   "obs": "Nunca escrever o trabalho pelo aluno."
+  },
+  "RE021": {
+   "comecar": "um tipo de cliente, como professores, palestrantes ou pequenos negócios",
+   "amostras": "o antes e depois de 5 slides de uma apresentação inventada",
+   "pacote": "até 20 slides criados ou refeitos com o conteúdo do cliente, com 1 rodada de ajuste",
+   "pacote_menor": "até 10 slides refeitos, sem ajuste, por R$ 80",
+   "prazo": "5 dias úteis",
+   "manda": "O conteúdo (texto ou slides antigos), o logo e as cores, e para quem vai apresentar",
+   "ajustes": "1",
+   "ferramenta": "Canva ou Google Apresentações",
+   "ia": "A IA ajuda a resumir textos longos em tópicos curtos, e você monta os slides e confere se nada mudou de sentido.",
+   "preco": "R$ 80 a 250 (aula de 1 hora com 40 slides: R$ 200 a 250)",
+   "faixa": "R$ 80 a 250 (aula de 1 hora com 40 slides: R$ 200 a 250)",
+   "confianca_baixa": false,
+   "publico": "professores, palestrantes, profissionais e pequenos negócios",
+   "mensagem": "Oi, {nome}! Refaço apresentações em slides: tiro o excesso de texto, organizo as ideias e deixo o visual limpo. Tem alguma aula ou palestra chegando?",
+   "respostas": {
+    "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre a sua apresentação. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
+    "quanto_custa": "Os até 20 slides sai por {seu preço}. 5 dias úteis. Quer ver um exemplo parecido com o que você precisa?",
+    "vou_pensar": "Claro, fica à vontade! Se ajudar a decidir, te mando um antes e depois de slides. Posso te chamar na semana que vem para saber o que você achou?",
+    "esta_caro": "Entendo. Posso fazer uma versão menor: até 10 slides refeitos, sem ajuste, por R$ 80. Assim você conhece o meu trabalho e, se gostar, seguimos com o pacote completo."
+   },
+   "obs": ""
+  },
+  "RE084": {
+   "comecar": "um tipo de material, como e-books de receitas ou apostilas de cursos",
+   "amostras": "1 e-book curto de exemplo (texto de domínio público), com capa e sumário",
+   "pacote": "diagramação de até 30 páginas com capa, sumário e imagens, em PDF, com 1 rodada de ajuste",
+   "pacote_menor": "diagramação de até 8 páginas, sem capa, por R$ 50",
+   "prazo": "7 dias úteis",
+   "manda": "O texto final revisado, as imagens, o logo e as cores",
+   "ajustes": "1",
+   "ferramenta": "Canva (documentos de várias páginas)",
+   "ia": "A IA ajuda a sugerir a divisão em capítulos e títulos, e você diagrama e confere cada página.",
+   "preco": "R$ 6 a 12 por página (pedido mínimo de R$ 50)",
+   "faixa": "R$ 6 a 12 por página (pedido mínimo de R$ 50)",
+   "confianca_baixa": false,
+   "publico": "profissionais, professores e criadores que têm o texto pronto",
+   "mensagem": "Oi, {nome}! Diagramo e-books e apostilas: capa, sumário e páginas organizadas para ler no celular e imprimir. Você manda o texto pronto e eu deixo bonito. Quer ver um exemplo?",
+   "respostas": {
+    "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre a diagramação do seu material. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
+    "quanto_custa": "A diagramação de até 30 páginas sai por {seu preço}. 7 dias úteis. Quer ver um exemplo parecido com o que você precisa?",
+    "vou_pensar": "Claro, fica à vontade! Se ajudar a decidir, te mando um e-book de exemplo. Posso te chamar na semana que vem para saber o que você achou?",
+    "esta_caro": "Entendo. Posso fazer uma versão menor: diagramação de até 8 páginas, sem capa, por R$ 50. Assim você conhece o meu trabalho e, se gostar, seguimos com o pacote completo."
+   },
+   "obs": ""
+  },
+  "RE010": {
+   "comecar": "um estilo de casamento, como casamento simples ou no civil com festa pequena",
+   "amostras": "o planner pronto e 3 páginas de amostra gratuita",
+   "pacote": "1 planner com cronograma de 12 meses, orçamento, lista de convidados, fornecedores e checklist do dia, vendido como link",
+   "pacote_menor": "Não se aplica: produto pronto tem preço único",
+   "prazo": "Não se aplica",
+   "manda": "Não se aplica",
+   "ajustes": "Não se aplica",
+   "ferramenta": "Canva (PDF) ou Planilhas Google, e um link de pagamento",
+   "ia": "A IA ajuda a montar a lista de tarefas mês a mês, e você confere tudo com casamentos reais que conhece.",
+   "preco": "R$ 67 a 100",
+   "faixa": "R$ 67 a 100",
+   "confianca_baixa": false,
+   "publico": "noivas e noivos que estão organizando o casamento sozinhos",
+   "mensagem": "Oi, {nome}! Fiz um planner de casamento pronto: cronograma, orçamento, lista de convidados e checklist do grande dia. Se você ou alguém que conhece vai casar, posso mandar 3 páginas de amostra?",
+   "respostas": {
+    "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre o planner de casamento. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
+    "vou_pensar": "Claro, fica à vontade! Se ajudar a decidir, te mando 3 páginas de amostra do planner. Posso te chamar na semana que vem para saber o que você achou?"
+   },
+   "obs": "Referência de preço da responsável: R$ 67 a 100."
+  },
+  "HM34": {
+   "comecar": "um tipo de festa, como festa em casa para até 30 pessoas",
+   "amostras": "o guia pronto e 3 páginas de amostra gratuita",
+   "pacote": "1 guia em PDF com cronograma, lista de compras, planilha de orçamento, 10 brincadeiras e checklist do dia, vendido como link",
+   "pacote_menor": "Não se aplica: produto pronto tem preço único",
+   "prazo": "Não se aplica",
+   "manda": "Não se aplica",
+   "ajustes": "Não se aplica",
+   "ferramenta": "Canva (PDF) e um link de pagamento",
+   "ia": "A IA ajuda a montar listas e ideias de brincadeiras, e você confere quantidades e preços com festas reais.",
+   "preco": "a pesquisar",
+   "faixa": null,
+   "confianca_baixa": true,
+   "publico": "mães e pais que vão fazer festa infantil e querem gastar menos e se organizar",
+   "mensagem": "Oi, {nome}! Fiz um guia pronto para organizar festa infantil: cronograma, lista de compras, orçamento e brincadeiras. Quer que eu te mande 3 páginas de amostra?",
+   "respostas": {
+    "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre o guia de festa infantil. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
+    "vou_pensar": "Claro, fica à vontade! Se ajudar a decidir, te mando 3 páginas de amostra do guia. Posso te chamar na semana que vem para saber o que você achou?"
+   },
+   "obs": "Produto pronto barato só é indicado para vender sem anúncio."
+  },
+  "RE024": {
+   "comecar": "um tipo de festa, como aniversário infantil, chá de bebê ou casamento",
+   "amostras": "3 convites de exemplo com temas diferentes (aniversário infantil, chá e casamento)",
+   "pacote": "1 convite em imagem, com tema e textos personalizados, em 2 formatos (WhatsApp e story), com 1 rodada de ajuste",
+   "pacote_menor": "1 convite em 1 formato, a partir de um modelo pronto, sem ajuste, por R$ 50",
+   "prazo": "2 dias úteis",
+   "manda": "Tipo de festa, tema, nome, data, horário, local e foto (se quiser)",
+   "ajustes": "1",
+   "ferramenta": "Canva",
+   "ia": "A IA sugere textos e ideias de tema, e você monta o convite no Canva e confere data, horário e local com o cliente.",
+   "preco": "R$ 50 a 120",
+   "faixa": "R$ 50 a 120",
+   "confianca_baixa": false,
+   "publico": "famílias que estão organizando festas e eventos",
+   "mensagem": "Oi, {nome}! Faço convites digitais personalizados para aniversários, chás e casamentos, prontos para mandar no WhatsApp. Tem alguma festa chegando?",
+   "respostas": {
+    "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre o convite digital. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
+    "quanto_custa": "O convite em 2 formatos sai por {seu preço}. 2 dias úteis. Quer ver um exemplo parecido com o que você precisa?",
+    "vou_pensar": "Claro, fica à vontade! Se ajudar a decidir, te mando mais um convite de exemplo. Posso te chamar na semana que vem para saber o que você achou?",
+    "esta_caro": "Entendo. Posso fazer uma versão menor: 1 convite em 1 formato, a partir de um modelo pronto, sem ajuste, por R$ 50. Assim você conhece o meu trabalho e, se gostar, seguimos com o pacote completo."
+   },
+   "obs": "Convite animado é complemento, vendido separado."
+  },
+  "RE087": {
+   "comecar": "um tipo de festa, como aniversário infantil ou chá de bebê",
+   "amostras": "1 kit de exemplo com 5 itens de um tema inventado",
+   "pacote": "até 8 itens personalizados com o tema e o nome, em PDF pronto para imprimir, com 1 rodada de ajuste",
+   "pacote_menor": "até 3 itens personalizados, sem ajuste, por R$ 50",
+   "prazo": "5 dias úteis",
+   "manda": "Tema, nome, idade, data e quais itens quer",
+   "ajustes": "1",
+   "ferramenta": "Canva (PDF para impressão)",
+   "ia": "A IA sugere ideias de tema e frases curtas, e você monta as artes e confere nomes e datas.",
+   "preco": "R$ 50 a 150",
+   "faixa": "R$ 50 a 150",
+   "confianca_baixa": false,
+   "publico": "famílias que fazem festas em casa ou em salões simples",
+   "mensagem": "Oi, {nome}! Faço kits de festa personalizados para imprimir: topo de bolo, rótulos, tags e toppers com o tema e o nome. Tem alguma festa chegando?",
+   "respostas": {
+    "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre o kit de festa. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
+    "quanto_custa": "O kit com até 8 itens sai por {seu preço}. 5 dias úteis. Quer ver um exemplo parecido com o que você precisa?",
+    "vou_pensar": "Claro, fica à vontade! Se ajudar a decidir, te mando um kit de exemplo. Posso te chamar na semana que vem para saber o que você achou?",
+    "esta_caro": "Entendo. Posso fazer uma versão menor: até 3 itens personalizados, sem ajuste, por R$ 50. Assim você conhece o meu trabalho e, se gostar, seguimos com o pacote completo."
+   },
+   "obs": ""
+  },
+  "RE092": {
+   "comecar": "um tema próprio, como safári, jardim ou fundo do mar",
+   "amostras": "o kit pronto e 2 itens de amostra gratuita",
+   "pacote": "1 kit com 8 a 10 itens de um tema próprio (sem personagem com direitos autorais), em PDF, com convite editável no Canva",
+   "pacote_menor": "Não se aplica: produto pronto tem preço único",
+   "prazo": "Não se aplica",
+   "manda": "Não se aplica",
+   "ajustes": "Não se aplica",
+   "ferramenta": "Canva (PDF e link de modelo editável) e um link de pagamento",
+   "ia": "A IA ajuda a pensar temas e frases, e você cria as artes sem copiar personagens protegidos.",
+   "preco": "a pesquisar",
+   "faixa": null,
+   "confianca_baixa": false,
+   "publico": "famílias que fazem festas simples em casa",
+   "mensagem": "Oi, {nome}! Fiz um kit de festa pronto para imprimir, tema {tema}: topo de bolo, rótulos, tags e convite editável. Quer que eu te mande 2 itens de amostra?",
+   "respostas": {
+    "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre o kit de festa pronto. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
+    "vou_pensar": "Claro, fica à vontade! Se ajudar a decidir, te mando 2 itens de amostra do kit. Posso te chamar na semana que vem para saber o que você achou?"
+   },
+   "obs": "Nunca usar personagens com direitos autorais. Produto pronto barato só é indicado para vender sem anúncio."
+  },
+  "PG017": {
+   "comecar": "um tipo de canal, como aulas, receitas ou tecnologia",
+   "amostras": "1 vídeo longo editado a partir de uma gravação sua",
+   "pacote": "4 vídeos por mês de até 15 minutos, com cortes, legendas, trilha e vinheta, com 1 rodada de ajuste em cada",
+   "pacote_menor": "2 vídeos por mês de até 10 minutos, sem legendas",
+   "prazo": "Cada vídeo entregue em 3 dias úteis",
+   "manda": "Os arquivos gravados, a vinheta e a logo, e 2 vídeos de referência",
+   "ajustes": "1 por vídeo",
+   "ferramenta": "CapCut para computador ou DaVinci Resolve",
+   "ia": "A IA gera as legendas e marca as pausas para cortar, e você assiste e decide cada corte.",
+   "preco": "a pesquisar",
+   "faixa": null,
+   "confianca_baixa": false,
+   "publico": "criadores, professores e profissionais com canal no YouTube",
+   "mensagem": "Oi, {nome}! Edito vídeos longos para YouTube: cortes, ritmo, legendas e trilha, entregues toda semana. Você grava e eu deixo pronto para subir. Quer ver um exemplo?",
+   "respostas": {
+    "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre a edição dos seus vídeos. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
+    "quanto_custa": "A edição de 4 vídeos por mês sai por {seu preço}. Cada vídeo entregue em 3 dias úteis. Quer ver um exemplo parecido com o que você precisa?",
+    "vou_pensar": "Claro, fica à vontade! Se ajudar a decidir, te mando um vídeo de exemplo. Posso te chamar na semana que vem para saber o que você achou?",
+    "esta_caro": "Entendo. Posso fazer uma versão menor: 2 vídeos por mês de até 10 minutos, sem legendas, por {preço do pacote menor}. Assim você conhece o meu trabalho e, se gostar, seguimos com o pacote completo."
+   },
+   "obs": "Capas de YouTube são complemento desta renda."
+  },
+  "RE072": {
+   "comecar": "um nicho, como salões, confeitarias ou nutricionistas",
+   "amostras": "o pacote pronto e 3 prints dos modelos",
+   "pacote": "pacote de 20 modelos editáveis no Canva para 1 nicho, vendido como link de modelo",
+   "pacote_menor": "Não se aplica: produto pronto tem preço único",
+   "prazo": "Não se aplica",
+   "manda": "Não se aplica",
+   "ajustes": "Não se aplica",
+   "ferramenta": "Canva (link de modelo) e um link de pagamento",
+   "ia": "A IA sugere ideias de posts para o nicho, e você cria os modelos e testa a edição como se fosse a compradora.",
+   "preco": "a pesquisar",
+   "faixa": null,
+   "confianca_baixa": false,
+   "publico": "pequenos negócios e profissionais de um nicho, como salões, confeitarias ou nutricionistas",
+   "mensagem": "Oi, {nome}! Criei modelos de posts no Canva para {nicho}: é só trocar o texto e a foto e postar. Quer ver 3 modelos?",
+   "respostas": {
+    "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre os modelos de posts. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
+    "vou_pensar": "Claro, fica à vontade! Se ajudar a decidir, te mando 3 prints dos modelos. Posso te chamar na semana que vem para saber o que você achou?"
+   },
+   "obs": "Produto pronto barato só é indicado para vender sem anúncio."
+  },
+  "PG024": {
+   "comecar": "um tipo de documento, como receitas, cadernos antigos ou tabelas em PDF",
+   "amostras": "3 páginas manuscritas suas digitadas, com o antes e depois",
+   "pacote": "até 20 páginas digitadas ou convertidas, conferidas e formatadas, em Word ou Google Docs",
+   "pacote_menor": "até 10 páginas simples, sem formatação, por R$ 50",
+   "prazo": "3 dias úteis",
+   "manda": "As fotos ou os arquivos e o formato que quer receber",
+   "ajustes": "1",
+   "ferramenta": "Google Docs (digitação por voz e leitura de imagem) e Planilhas Google",
+   "ia": "A IA lê o texto da imagem, e você confere cada linha contra o original antes de entregar.",
+   "preco": "R$ 1 a 5 por página (pedido mínimo de R$ 50)",
+   "faixa": "R$ 1 a 5 por página (pedido mínimo de R$ 50)",
+   "confianca_baixa": false,
+   "publico": "pessoas, pequenos negócios e profissionais com papéis ou PDFs para passar a limpo",
+   "mensagem": "Oi, {nome}! Digito e converto documentos: papéis escritos à mão, fotos e PDFs viram texto editável ou planilha. Tem algo parado esperando para ser passado a limpo?",
+   "respostas": {
+    "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre a digitação dos documentos. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
+    "quanto_custa": "As até 20 páginas sai por {seu preço}. 3 dias úteis. Quer ver um exemplo parecido com o que você precisa?",
+    "vou_pensar": "Claro, fica à vontade! Se ajudar a decidir, te mando um antes e depois de digitação. Posso te chamar na semana que vem para saber o que você achou?",
+    "esta_caro": "Entendo. Posso fazer uma versão menor: até 10 páginas simples, sem formatação, por R$ 50. Assim você conhece o meu trabalho e, se gostar, seguimos com o pacote completo."
+   },
+   "obs": ""
+  },
+  "HM35": {
+   "comecar": "as plataformas que aceitam o seu idioma e o seu país",
+   "amostras": "os testes de prática de cada plataforma, feitos com calma",
+   "pacote": "perfil completo em 2 ou 3 plataformas e os testes de qualificação que aparecerem",
+   "pacote_menor": "Não se aplica",
+   "prazo": "Não se aplica",
+   "manda": "Não se aplica",
+   "ajustes": "Não se aplica",
+   "ferramenta": "As plataformas de treinamento (o tutorial de cada uma)",
+   "ia": "Aqui você trabalha para a IA: siga as regras da plataforma e nunca use outra IA para fazer a tarefa.",
+   "preco": "R$ 27 a 120 por hora, conforme a plataforma",
+   "faixa": "R$ 27 a 120 por hora, conforme a plataforma",
+   "confianca_baixa": false,
+   "publico": "as próprias plataformas de treinamento de IA",
+   "mensagem": "",
+   "respostas": {},
+   "obs": "Nunca como renda principal: só alternativa extra. Usa o plano de plataforma, sem mensagens nem prospecção."
+  },
+  "RE062": {
+   "comecar": "uma matéria ou um idioma e uma faixa de idade",
+   "amostras": "2 aulas de teste gratuitas para conhecidos",
+   "pacote": "pacote de 4 aulas de 1 hora por videochamada, com exercícios entre as aulas e um resumo para os pais",
+   "pacote_menor": "1 aula de 1 hora, por R$ 50",
+   "prazo": "Aulas semanais, marcadas na primeira conversa",
+   "manda": "Série ou nível, a dificuldade e o material da escola ou o objetivo com o idioma",
+   "ajustes": "Não se aplica",
+   "ferramenta": "Google Meet (compartilhar tela e quadro)",
+   "ia": "A IA ajuda a preparar exercícios e explicações de outro jeito, e você confere cada resposta antes da aula.",
+   "preco": "R$ 50 a 65 por hora",
+   "faixa": "R$ 50 a 65 por hora",
+   "confianca_baixa": false,
+   "publico": "estudantes, pais e adultos que querem reforço escolar ou praticar um idioma",
+   "mensagem": "Oi, {nome}! Estou dando aulas particulares de {matéria} por videochamada, com exercícios entre as aulas. Se você ou seu filho precisa de reforço, posso ajudar?",
+   "respostas": {
+    "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre as aulas particulares. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
+    "quanto_custa": "O pacote de 4 aulas sai por {seu preço}. Aulas semanais, marcadas na primeira conversa. Quer ver um exemplo parecido com o que você precisa?",
+    "vou_pensar": "Claro, fica à vontade! Se ajudar a decidir, te mando um resumo de aula de exemplo. Posso te chamar na semana que vem para saber o que você achou?",
+    "esta_caro": "Entendo. Posso fazer uma versão menor: 1 aula de 1 hora, por R$ 50. Assim você conhece o meu trabalho e, se gostar, seguimos com o pacote completo."
+   },
+   "obs": "Junta aulas particulares e conversação em outro idioma (PG027)."
+  },
+  "RE079": {
+   "comecar": "um tipo de prova, como ENEM ou vestibulares da sua região",
+   "amostras": "3 redações de exemplo corrigidas (de banco de redações públicas), com nota e comentários",
+   "pacote": "4 redações corrigidas por mês, com nota por competência, comentários e uma sugestão de tema por semana",
+   "pacote_menor": "2 redações corrigidas por mês, por R$ 50",
+   "prazo": "Cada redação devolvida em 3 dias",
+   "manda": "A redação em foto ou arquivo e o tema",
+   "ajustes": "Não se aplica",
+   "ferramenta": "A grade de correção do ENEM (material oficial do INEP) e Google Docs (comentários)",
+   "ia": "A IA ajuda a organizar os comentários, e a nota de cada competência é sempre a sua, pela grade oficial.",
+   "preco": "pacote mensal a partir de R$ 50",
+   "faixa": "pacote mensal a partir de R$ 50",
+   "confianca_baixa": false,
+   "publico": "estudantes que vão fazer ENEM ou vestibular",
+   "mensagem": "Oi, {nome}! Corrijo redações para o ENEM com nota por competência e comentários do que melhorar, em pacote mensal. Você ou alguém da família está estudando para a prova?",
+   "respostas": {
+    "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre a correção das redações. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
+    "quanto_custa": "As 4 redações corrigidas por mês sai por {seu preço}. Cada redação devolvida em 3 dias. Quer ver um exemplo parecido com o que você precisa?",
+    "vou_pensar": "Claro, fica à vontade! Se ajudar a decidir, te mando uma redação corrigida de exemplo. Posso te chamar na semana que vem para saber o que você achou?",
+    "esta_caro": "Entendo. Posso fazer uma versão menor: 2 redações corrigidas por mês, por R$ 50. Assim você conhece o meu trabalho e, se gostar, seguimos com o pacote completo."
+   },
+   "obs": ""
+  },
+  "HM36": {
+   "comecar": "um tipo de aluno, como vestibulandos ou ensino médio",
+   "amostras": "1 cronograma de estudos de exemplo e 2 encontros de teste gratuitos",
+   "pacote": "1 encontro de 30 minutos por semana, cronograma de estudos, metas semanais e acompanhamento pelo WhatsApp em horário combinado",
+   "pacote_menor": "cronograma e 2 encontros por mês, sem acompanhamento pelo WhatsApp, por R$ 100",
+   "prazo": "Começa na semana seguinte ao primeiro encontro",
+   "manda": "Objetivo, rotina atual, matérias e datas das provas",
+   "ajustes": "Não se aplica",
+   "ferramenta": "Google Agenda e Planilhas Google (cronograma)",
+   "ia": "A IA ajuda a montar o cronograma a partir das datas e matérias, e você ajusta com o aluno à rotina real dele.",
+   "preco": "R$ 100 a 300 por mês",
+   "faixa": "R$ 100 a 300 por mês",
+   "confianca_baixa": false,
+   "publico": "estudantes de ensino médio, vestibular e concurso que não conseguem manter uma rotina",
+   "mensagem": "Oi, {nome}! Acompanho estudantes na organização dos estudos: cronograma, metas da semana e um encontro semanal por videochamada. Conhece alguém que precisa de ajuda para manter a rotina?",
+   "respostas": {
+    "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre a mentoria de estudos. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
+    "quanto_custa": "A mentoria do mês sai por {seu preço}. Começa na semana seguinte ao primeiro encontro. Quer ver um exemplo parecido com o que você precisa?",
+    "vou_pensar": "Claro, fica à vontade! Se ajudar a decidir, te mando um cronograma de exemplo. Posso te chamar na semana que vem para saber o que você achou?",
+    "esta_caro": "Entendo. Posso fazer uma versão menor: cronograma e 2 encontros por mês, sem acompanhamento pelo WhatsApp, por R$ 100. Assim você conhece o meu trabalho e, se gostar, seguimos com o pacote completo."
+   },
+   "obs": ""
+  },
+  "RE012": {
+   "comecar": "um tipo de texto, como trabalhos acadêmicos, textos de site ou e-books",
+   "amostras": "2 textos de exemplo revisados com as mudanças marcadas",
+   "pacote": "revisão de até 20 laudas com as mudanças marcadas e comentários onde o sentido não está claro",
+   "pacote_menor": "revisão de até 5 laudas, só ortografia e gramática, por R$ 50",
+   "prazo": "5 dias úteis",
+   "manda": "O arquivo em Word ou Google Docs e o tipo de texto",
+   "ajustes": "Não se aplica",
+   "ferramenta": "Word ou Google Docs (controle de alterações e comentários)",
+   "ia": "A IA aponta possíveis erros, e você decide cada mudança para não alterar o sentido nem a voz do autor.",
+   "preco": "R$ 5 a 15 por lauda (pedido mínimo de R$ 50)",
+   "faixa": "R$ 5 a 15 por lauda (pedido mínimo de R$ 50)",
+   "confianca_baixa": false,
+   "publico": "estudantes, profissionais e pequenos negócios com textos prontos",
+   "mensagem": "Oi, {nome}! Reviso textos: ortografia, gramática, pontuação e clareza, com as mudanças marcadas para você aprovar. Tem algum texto para entregar em breve?",
+   "respostas": {
+    "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre a revisão do seu texto. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
+    "quanto_custa": "A revisão de até 20 laudas sai por {seu preço}. 5 dias úteis. Quer ver um exemplo parecido com o que você precisa?",
+    "vou_pensar": "Claro, fica à vontade! Se ajudar a decidir, te mando um trecho revisado de exemplo. Posso te chamar na semana que vem para saber o que você achou?",
+    "esta_caro": "Entendo. Posso fazer uma versão menor: revisão de até 5 laudas, só ortografia e gramática, por R$ 50. Assim você conhece o meu trabalho e, se gostar, seguimos com o pacote completo."
+   },
+   "obs": "Exige marcar “escrever bem” na entrevista do Mapa."
+  },
+  "PG003": {
+   "comecar": "um tipo de negócio, como salões, confeitarias ou lojas de roupa",
+   "amostras": "6 legendas para um negócio inventado",
+   "pacote": "12 legendas no tom da marca, com chamada para ação e hashtags, com 1 rodada de ajuste",
+   "pacote_menor": "6 legendas, sem ajuste, por R$ 150",
+   "prazo": "5 dias úteis",
+   "manda": "O que vende, o tom da marca, os temas ou as artes dos posts",
+   "ajustes": "1",
+   "ferramenta": "Google Docs e os perfis de referência do nicho",
+   "ia": "A IA sugere rascunhos, e você reescreve no tom da marca e confere cada informação.",
+   "preco": "R$ 150 a 400",
+   "faixa": "R$ 150 a 400",
+   "confianca_baixa": false,
+   "publico": "pequenos negócios e profissionais que postam, mas não sabem o que escrever",
+   "mensagem": "Oi, {nome}! Escrevo legendas para posts de pequenos negócios, no tom da marca e com chamada para ação. Você faz a arte e eu escrevo. Quer ver um exemplo?",
+   "respostas": {
+    "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre as legendas dos seus posts. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
+    "quanto_custa": "As 12 legendas sai por {seu preço}. 5 dias úteis. Quer ver um exemplo parecido com o que você precisa?",
+    "vou_pensar": "Claro, fica à vontade! Se ajudar a decidir, te mando legendas de exemplo. Posso te chamar na semana que vem para saber o que você achou?",
+    "esta_caro": "Entendo. Posso fazer uma versão menor: 6 legendas, sem ajuste, por R$ 150. Assim você conhece o meu trabalho e, se gostar, seguimos com o pacote completo."
+   },
+   "obs": "Exige marcar “escrever bem” na entrevista do Mapa."
+  },
+  "RE083": {
+   "comecar": "um tipo de texto, como cardápios, descrições de produto ou cartas",
+   "amostras": "2 textos curtos traduzidos (um cardápio e uma descrição de produto)",
+   "pacote": "tradução de até 1.500 palavras, revisada e formatada como o original, com 1 rodada de ajuste",
+   "pacote_menor": "tradução de até 500 palavras, sem formatação",
+   "prazo": "5 dias úteis",
+   "manda": "O texto em arquivo editável e para quem é o texto",
+   "ajustes": "1",
+   "ferramenta": "Google Docs e um dicionário de qualidade do idioma",
+   "ia": "A IA faz um primeiro rascunho, e você revisa frase por frase, porque a responsabilidade pela tradução é sua.",
+   "preco": "a pesquisar",
+   "faixa": null,
+   "confianca_baixa": false,
+   "publico": "pequenos negócios que atendem estrangeiros e pessoas com textos pessoais para traduzir",
+   "mensagem": "Oi, {nome}! Traduzo textos curtos entre português e {idioma}: cardápios, descrições de produto e materiais de divulgação. Seu negócio atende turistas ou estrangeiros?",
+   "respostas": {
+    "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre a tradução. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
+    "quanto_custa": "A tradução de até 1.500 palavras sai por {seu preço}. 5 dias úteis. Quer ver um exemplo parecido com o que você precisa?",
+    "vou_pensar": "Claro, fica à vontade! Se ajudar a decidir, te mando um texto traduzido de exemplo. Posso te chamar na semana que vem para saber o que você achou?",
+    "esta_caro": "Entendo. Posso fazer uma versão menor: tradução de até 500 palavras, sem formatação, por {preço do pacote menor}. Assim você conhece o meu trabalho e, se gostar, seguimos com o pacote completo."
+   },
+   "obs": "Só para quem domina o idioma (aviso aprovado)."
+  },
+  "PG006": {
+   "comecar": "um tipo de curso, como confeitaria, maquiagem ou marketing",
+   "amostras": "15 respostas prontas para um curso inventado e um modelo de resumo semanal",
+   "pacote": "respostas em até 1 dia útil, de segunda a sexta, com respostas prontas aprovadas pela professora e um resumo semanal das dúvidas",
+   "pacote_menor": "só dúvidas de acesso e plataforma, 3 dias por semana",
+   "prazo": "Começa 5 dias depois de receber os acessos",
+   "manda": "Acesso à plataforma e ao grupo, perguntas frequentes e regras de reembolso",
+   "ajustes": "Não se aplica (serviço mensal)",
+   "ferramenta": "A plataforma de cursos do cliente (Hotmart, Kiwify ou outra) e WhatsApp",
+   "ia": "A IA ajuda a escrever respostas claras e o resumo semanal, sem receber dados pessoais dos alunos.",
+   "preco": "a pesquisar",
+   "faixa": null,
+   "confianca_baixa": false,
+   "publico": "professoras e criadoras de cursos online com turmas abertas",
+   "mensagem": "Oi, {nome}! Cuido do suporte a alunos de cursos online: respondo dúvidas de acesso e plataforma e passo para você só o que é de conteúdo. Quer saber como funciona?",
+   "respostas": {
+    "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre o suporte aos seus alunos. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
+    "quanto_custa": "O suporte aos alunos, por mês sai por {seu preço}. Começa 5 dias depois de receber os acessos. Quer ver um exemplo parecido com o que você precisa?",
+    "vou_pensar": "Claro, fica à vontade! Se ajudar a decidir, te mando as respostas prontas de exemplo. Posso te chamar na semana que vem para saber o que você achou?",
+    "esta_caro": "Entendo. Posso fazer uma versão menor: só dúvidas de acesso e plataforma, 3 dias por semana, por {preço do pacote menor}. Assim você conhece o meu trabalho e, se gostar, seguimos com o pacote completo."
+   },
+   "obs": ""
+  },
+  "HM37": {
+   "comecar": "um tipo de condomínio, como prédios pequenos sem administradora",
+   "amostras": "5 comunicados de exemplo e 1 calendário de manutenções para um condomínio inventado",
+   "pacote": "até 12 comunicados por mês, gestão do grupo de avisos, 1 enquete e calendário de manutenções atualizado",
+   "pacote_menor": "até 6 comunicados por mês, sem gestão do grupo",
+   "prazo": "Começa 3 dias depois de virar administradora do grupo",
+   "manda": "Regras do condomínio, contatos da administração e o calendário de manutenções",
+   "ajustes": "Não se aplica (serviço mensal)",
+   "ferramenta": "WhatsApp (comunidades e enquetes) e Canva",
+   "ia": "A IA ajuda a escrever comunicados claros e educados, e o síndico aprova cada aviso antes de enviar.",
+   "preco": "a pesquisar",
+   "faixa": null,
+   "confianca_baixa": false,
+   "publico": "síndicos e administradoras de condomínios pequenos e médios",
+   "mensagem": "Oi, {nome}! Cuido da comunicação de condomínios: avisos, comunicados, enquetes e calendário de manutenções, tudo claro para os moradores. Quer saber como funcionaria no seu?",
+   "respostas": {
+    "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre a comunicação do condomínio. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
+    "quanto_custa": "A comunicação do condomínio, por mês sai por {seu preço}. Começa 3 dias depois de virar administradora do grupo. Quer ver um exemplo parecido com o que você precisa?",
+    "vou_pensar": "Claro, fica à vontade! Se ajudar a decidir, te mando comunicados de exemplo. Posso te chamar na semana que vem para saber o que você achou?",
+    "esta_caro": "Entendo. Posso fazer uma versão menor: até 6 comunicados por mês, sem gestão do grupo, por {preço do pacote menor}. Assim você conhece o meu trabalho e, se gostar, seguimos com o pacote completo."
+   },
+   "obs": ""
+  },
+  "HM38": {
+   "comecar": "uma plataforma só, como Nuvemshop ou Shopify",
+   "amostras": "uma loja de teste com frete, Pix e uma integração configurados, em prints",
+   "pacote": "frete, meios de pagamento e até 2 integrações configurados e testados com uma compra de teste, com um documento explicando o que foi feito",
+   "pacote_menor": "só frete ou só pagamento configurado e testado",
+   "prazo": "5 dias úteis",
+   "manda": "Acesso de administradora à loja, medidas e pesos dos produtos e as contas de pagamento criadas pelo próprio cliente",
+   "ajustes": "1",
+   "ferramenta": "A plataforma escolhida (central de ajuda e cursos gratuitos)",
+   "ia": "A IA ajuda a achar o passo a passo de cada configuração, e você testa com uma compra de verdade antes de entregar.",
+   "preco": "a pesquisar",
+   "faixa": null,
+   "confianca_baixa": false,
+   "publico": "lojas online pequenas com problemas de frete, pagamento ou integração",
+   "mensagem": "Oi, {nome}! Configuro frete, pagamento e integrações em lojas online, com compra de teste para garantir que está tudo funcionando. Sua loja tem algum problema assim?",
+   "respostas": {
+    "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre a configuração da sua loja. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
+    "quanto_custa": "Frete, pagamento e 2 integrações configurados sai por {seu preço}. 5 dias úteis. Quer ver um exemplo parecido com o que você precisa?",
+    "vou_pensar": "Claro, fica à vontade! Se ajudar a decidir, te mando os prints de uma loja configurada. Posso te chamar na semana que vem para saber o que você achou?",
+    "esta_caro": "Entendo. Posso fazer uma versão menor: só frete ou só pagamento configurado e testado, por {preço do pacote menor}. Assim você conhece o meu trabalho e, se gostar, seguimos com o pacote completo."
+   },
+   "obs": ""
+  }
+ },
+ "medida_de_sucesso": "Amostras feitas, ofertas enviadas e respostas recebidas. A primeira venda é o objetivo, não a condição: sem venda, você sai com informação para ajustar.",
+ "aviso_ia": "A IA faz o rascunho, você faz a entrega. Revise tudo antes de mandar ao cliente, e nunca use a IA para decidir o seu preço.",
+ "plano_b": "Se até hoje ninguém respondeu, isso não quer dizer que você não serve para esse trabalho. Quer dizer que a mensagem ainda não chegou nas pessoas certas. Mude uma coisa só e mande uma nova rodada: outro público (por exemplo, sair dos conhecidos e ir para os negócios do bairro), outro canal ou uma mensagem mais curta.",
+ "semana_cheia": "Esta semana está mais cheia. Se não der tempo, faça só as tarefas marcadas como principais.",
+ "preco": {
+  "faixa_comecando": "Comece perto do menor valor que você encontrou na pesquisa, dentro da faixa de {faixa}.",
+  "faixa_ja_faz": "Como você já fez isso por dinheiro, use o que já cobra como base e compare com a faixa de {faixa}.",
+  "pesquisa": "Faça a pesquisa da etapa 1 e use o menor valor que encontrar como base, nunca abaixo de R$ 50 por serviço.",
+  "comissao": "Aqui você não cobra de ninguém: a loja ou a empresa paga a comissão.",
+  "produto_pesquisa": "Faça a pesquisa da etapa 1 e use os preços dos produtos parecidos como base."
+ },
+ "conta": "Conta de quanto cobrar: {seu preço} × {quantos clientes por mês você quer atender}."
+}

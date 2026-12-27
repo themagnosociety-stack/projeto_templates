@@ -60,6 +60,8 @@
     var d = new Date(iso)
     return ('0' + d.getDate()).slice(-2) + '/' + ('0' + (d.getMonth() + 1)).slice(-2) + '/' + d.getFullYear()
   }
+  /** Texto de uma tarefa: os planos antigos guardam só o texto; os novos (T16), também tempo e critério de pronto. */
+  function txt(tx) { return typeof tx === 'string' ? tx : tx.texto }
   function total(c) { return c.plano.etapas.reduce(function (n, e) { return n + e.tarefas.length }, 0) }
   function barra(f, t) { return el('div', 'barra', [el('div', { style: 'width:' + (t ? Math.round((100 * f) / t) : 0) + '%' })]) }
 
@@ -217,18 +219,28 @@
   }
 
   /**
-   * Bloco "Comece com a ajuda da IA" (T07). O texto do prompt e a montagem dele são da T14:
-   * até lá, o bloco existe na tela, mas fica escondido.
+   * Bloco "Comece com a ajuda da IA" (T14): o prompt da renda escolhida para começar
+   * (ou o da situação C), pronto para copiar e levar à IA que a pessoa preferir.
+   * Mapas antigos não têm prompt, e o bloco não aparece.
    */
-  var MOSTRAR_IA = false
-  function blocoIA() {
-    var b = el('section', { class: 'bloco-int bloco-ia', id: 'bloco-ia' }, [
+  function blocoIA(m, principal) {
+    var texto = m.mapa.prompt_c || (principal && principal.prompt)
+    if (!texto) return null
+    var aviso = el('span', { class: 'copiado', role: 'status' })
+    var area = el('textarea', { class: 'prompt-texto', readonly: 'readonly', rows: '8', 'aria-label': 'Prompt para a IA' })
+    area.value = texto
+    function copiar() {
+      var feito = function () { aviso.textContent = 'Copiado. Agora é só colar na IA.' }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(texto).then(feito, function () { area.select(); document.execCommand('copy'); feito() })
+      } else { area.select(); document.execCommand('copy'); feito() }
+    }
+    return el('section', { class: 'bloco-int bloco-ia', id: 'bloco-ia' }, [
       el('h2', { text: 'Comece com a ajuda da IA' }),
-      el('p', { text: 'Copie o prompt e cole no ChatGPT. Ele vira um guia para você colocar a sua renda em prática, passo a passo.' }),
-      botao('btn', 'Copiar prompt', function () {}, { disabled: 'disabled' }),
+      el('p', { text: m.mapa.instrucao_prompt || '' }),
+      area,
+      el('div', 'acoes-ia', [botao('btn', 'Copiar prompt', copiar), aviso]),
     ])
-    if (!MOSTRAR_IA) b.hidden = true
-    return b
   }
 
   // ---------------------------------------------------------------- ilustrações dos perfis (traço)
@@ -382,7 +394,7 @@
   function proximas(m, c, quantas) {
     var feitas = m.progresso[c.id] || [], out = [], k = 0
     c.plano.etapas.forEach(function (e) {
-      e.tarefas.forEach(function (tx) { var n = k++; if (feitas.indexOf(n) < 0 && out.length < quantas) out.push({ n: n, etapa: e.nome, dias: e.dias, texto: tx }) })
+      e.tarefas.forEach(function (tx) { var n = k++; if (feitas.indexOf(n) < 0 && out.length < quantas) out.push({ n: n, etapa: e.nome, dias: e.dias, texto: txt(tx) }) })
     })
     return out
   }
@@ -486,7 +498,53 @@
 
   var D = { id: null, R: {}, qi: -1, refazendo: false, perguntas: [], nenhuma: {} }
 
+  /** Perguntas da entrevista nova (T13). */
+  function montarPerguntasV2(G, comForma) {
+    var L = []
+    if (comForma) L.push({ campo: 'forma', unica: true, pre: 'Antes de começar', titulo: 'Como você prefere que a gente te chame?', ajuda: 'Usamos isso para escrever o nome do seu perfil no painel. Dá para mudar depois, em "Minha conta".', alts: function () { return FORMAS } })
+    var rot = {}
+    G.areas.forEach(function (a) { G['faz_bem_' + a[0]].forEach(function (o) { rot[o[0]] = o[1] }) })
+    D.marcadas = function () {
+      var out = []
+      G.areas.forEach(function (a) { (D.R['faz_' + a[0]] || []).forEach(function (x) { if (out.indexOf(x) < 0) out.push(x) }) })
+      return out
+    }
+    var derivada = function () { return D.marcadas().map(function (id) { return [id, rot[id]] }) }
+    var P1 = 'Parte 1 · O que você faz bem hoje', P2 = 'Parte 2 · Aprofundando', P3 = 'Parte 3 · A sua situação hoje'
+    L.push({ campo: 'situacao', unica: true, pre: 'Antes de começar', alts: function () { return G.situacao } })
+    G.areas.forEach(function (a) { L.push({ campo: 'faz_' + a[0], pre: P1, alts: function () { return G['faz_bem_' + a[0]] } }) })
+    L.push(
+      { campo: 'ja_dinheiro', pre: P2, derivada: true, alts: derivada },
+      { campo: 'pedem', pre: P2, derivada: true, alts: derivada },
+      { campo: 'cansa', pre: P2, derivada: true, alts: derivada },
+      { campo: 'experiencia', pre: P3, semNenhuma: true, alts: function () { return G.experiencia } },
+      { campo: 'oque_faz', pre: P3, texto: true, se: function (R) { return R.situacao === 'C' } },
+      { campo: 'para_quem', pre: P3, texto: true, se: function (R) { return R.situacao === 'C' } },
+      { campo: 'formacao', pre: P3, unica: true, alts: function () { return G.formacao } },
+      { campo: 'ajudar', pre: P3, unica: true, se: function (R) { return R.formacao === 'sim' }, alts: function () { return G.ajudar } },
+      { campo: 'temas', pre: P3, max: 3, alts: function () { return G.temas } },
+      { campo: 'rede', pre: P3, alts: function () { return G.rede } },
+      { campo: 'objetivo', pre: P3, unica: true, alts: function () { return G.objetivo } },
+      { campo: 'horas', pre: P3, unica: true, alts: function () { return G.horas } },
+      { campo: 'horario_fixo', pre: P3, unica: true, alts: function () { return G.horario_fixo } },
+      { campo: 'investimento', pre: P3, unica: true, alts: function () { return G.investimento } },
+      { campo: 'aparelho', pre: P3, unica: true, alts: function () { return G.aparelho } },
+      { campo: 'a_vontade', pre: P3, alts: function () { return G.a_vontade } },
+      { campo: 'formato', pre: P3, unica: true, alts: function () { return G.formato } }
+    )
+    L.forEach(function (p) {
+      var t = G.textos && G.textos[p.campo]
+      if (!t) return
+      if (t.titulo) p.titulo = t.titulo
+      if (typeof t.ajuda === 'string') p.ajuda = t.ajuda || undefined
+    })
+    return L
+  }
+  function visivel(q) { return !q.se || q.se(D.R) }
+
   function montarPerguntas(G, comForma) {
+    if (G.situacao) { D.v2 = true; return montarPerguntasV2(G, comForma) }
+    D.v2 = false
     var V = function (k) { return Object.keys(G[k]).map(function (n) { return [Number(n), G[k][n].texto || G[k][n]] }) }
     var L = []
     if (comForma) L.push({ campo: 'forma', unica: true, pre: 'Antes de começar', titulo: 'Como você prefere que a gente te chame?', ajuda: 'Usamos isso para escrever o nome do seu perfil no painel. Dá para mudar depois, em "Minha conta".', alts: function () { return FORMAS } })
@@ -661,6 +719,13 @@
   function respostas() {
     var r = {}
     for (var k in D.R) if (k !== 'forma') r[k] = D.R[k]
+    if (D.v2) {
+      var m = D.marcadas()
+      ;['ja_dinheiro', 'pedem', 'cansa'].forEach(function (c) { if (r[c]) r[c] = r[c].filter(function (x) { return m.indexOf(x) >= 0 }) })
+      if (r.situacao !== 'C') { delete r.oque_faz; delete r.para_quem }
+      if (r.formacao !== 'sim') delete r.ajudar
+      return r
+    }
     if (r.ja_recebeu) { var s = r.sabe_usar || []; r.ja_recebeu = r.ja_recebeu.filter(function (x) { return s.indexOf(x) >= 0 }) }
     return r
   }
@@ -679,85 +744,130 @@
     var C = cartaoNovo()
     var corpo = el('div', 'q-corpo intro')
     corpo.insertAdjacentHTML('beforeend', ILU_INTRO)
-    corpo.appendChild(el('h2', { id: 'q-titulo', text: 'Agora que você já deu o primeiro passo para monetizar a sua habilidade, precisamos de mais algumas informações para aperfeiçoar o seu Mapa.' }))
-    corpo.appendChild(el('p', { class: 'ajuda', text: 'Vai levar uns 12 minutos, mas é muito importante: é com as suas respostas que montamos as rendas que mais combinam com você e o seu plano de 30 dias. Suas respostas ficam salvas, então dá para parar e continuar depois.' }))
+    if (D.v2) {
+      corpo.appendChild(el('h2', { id: 'q-titulo', text: 'Agora vamos montar o seu Mapa' }))
+      corpo.appendChild(el('p', { class: 'ajuda', text: (estado.perguntas && estado.perguntas.abertura) || '' }))
+      corpo.appendChild(el('p', { class: 'ajuda', text: 'Suas respostas ficam salvas, então dá para parar e continuar depois.' }))
+    } else {
+      corpo.appendChild(el('h2', { id: 'q-titulo', text: 'Agora que você já deu o primeiro passo para monetizar a sua habilidade, precisamos de mais algumas informações para aperfeiçoar o seu Mapa.' }))
+      corpo.appendChild(el('p', { class: 'ajuda', text: 'Vai levar uns 12 minutos, mas é muito importante: é com as suas respostas que montamos as rendas que mais combinam com você e o seu plano de 30 dias. Suas respostas ficam salvas, então dá para parar e continuar depois.' }))
+    }
     C.appendChild(corpo)
     var b = botao('q-seguir', 'Começar', function () { D.qi = 0; guardar(); desenharQ() })
     C.appendChild(el('div', 'q-pe', [b]))
     b.focus()
   }
 
+  /** Próxima (passo 1) ou anterior (passo -1) pergunta que aparece para a pessoa. */
+  function andar(de, passo) {
+    var n = de + passo
+    while (n >= 0 && n < D.perguntas.length && !visivel(D.perguntas[n])) n += passo
+    return n
+  }
+  function redesenharMesma(corpo, seletor) {
+    var y = corpo.scrollTop
+    desenharQ(); $('cartao-q').classList.remove('entra')
+    document.querySelector('.q-corpo').scrollTop = y
+    var foco = typeof seletor === 'number' ? document.querySelectorAll('.alt')[seletor] : seletor && document.querySelector(seletor)
+    if (foco) foco.focus()
+  }
+
   function desenharQ() {
     if (D.qi < 0) return desenharIntro()
-    var q = D.perguntas[D.qi], alts = q.alts(), C = cartaoNovo()
+    if (!visivel(D.perguntas[D.qi])) { D.qi = andar(D.qi, 1); if (D.qi >= D.perguntas.length) D.qi = andar(D.perguntas.length, -1) }
+    var q = D.perguntas[D.qi], alts = q.texto ? [] : q.alts(), C = cartaoNovo()
     var nPerg = D.perguntas.filter(function (x) { return x.campo !== 'forma' }).length
     var numero = D.perguntas.slice(0, D.qi + 1).filter(function (x) { return x.campo !== 'forma' }).length
 
-    var passos = el('div', { class: 'passos', 'aria-hidden': 'true' })
-    D.perguntas.forEach(function (_, n) { passos.appendChild(el('i', n < D.qi ? 'feito' : n === D.qi ? 'agora' : '')) })
-    var topo = el('div', 'q-topo', [passos])
+    var topo
+    if (D.v2) {
+      // Entrevista nova (T13): barra de progresso sem contagem.
+      topo = el('div', 'q-topo', [barra(D.qi, D.perguntas.length)])
+    } else {
+      var passos = el('div', { class: 'passos', 'aria-hidden': 'true' })
+      D.perguntas.forEach(function (_, n) { passos.appendChild(el('i', n < D.qi ? 'feito' : n === D.qi ? 'agora' : '')) })
+      topo = el('div', 'q-topo', [passos])
+    }
     if (D.refazendo) topo.appendChild(botao('q-depois', '×', fecharDiag, { 'aria-label': 'Fechar e continuar depois' }))
     C.appendChild(topo)
 
     var corpo = el('div', 'q-corpo')
-    corpo.appendChild(el('span', { class: 'mono', text: q.pre || ('Pergunta ' + String(numero).padStart(2, '0') + ' de ' + nPerg) }))
+    corpo.appendChild(el('span', { class: 'mono', text: q.pre || (D.v2 ? '' : 'Pergunta ' + String(numero).padStart(2, '0') + ' de ' + nPerg) }))
     corpo.appendChild(el('h2', { id: 'q-titulo', text: q.titulo }))
     if (q.ajuda) corpo.appendChild(el('p', { class: 'ajuda', text: q.ajuda }))
-    corpo.appendChild(el('span', { class: 'mono', text: q.unica ? 'Escolha uma' : 'Marque quantas quiser' }))
-    var lista = el('div', { class: 'alts', role: q.unica ? 'radiogroup' : 'group', 'aria-labelledby': 'q-titulo' })
-    if (q.campo === 'ja_recebeu' && !alts.length) lista.appendChild(el('p', { class: 'ajuda', text: 'Você não marcou nada na pergunta anterior, então pode seguir.' }))
-    alts.forEach(function (a, i) {
-      if (q.blocos) estado.perguntas.blocos_q4.forEach(function (b) { if (b[1] === a[0]) lista.appendChild(el('span', { class: 'mono bloco', text: b[0] })) })
-      var marcado = q.unica ? D.R[q.campo] === a[0] : (D.R[q.campo] || []).indexOf(a[0]) >= 0
-      var b = el('button', { type: 'button', class: 'alt' + (q.unica ? '' : ' multi'), role: q.unica ? 'radio' : 'checkbox', 'aria-checked': String(marcado) },
-        [el('span', 'marca-alt'), el('span', {}, [a[1], a[2] ? el('small', { text: a[2] }) : null])])
-      b.onclick = function () {
-        if (q.unica) D.R[q.campo] = a[0]
-        else { D.nenhuma[q.campo] = false; var l = D.R[q.campo] = (D.R[q.campo] || []).slice(), j = l.indexOf(a[0]); if (j >= 0) l.splice(j, 1); else l.push(a[0]) }
-        if (q.campo !== 'forma') guardar()
-        var y = corpo.scrollTop
-        desenharQ(); $('cartao-q').classList.remove('entra')
-        document.querySelector('.q-corpo').scrollTop = y
-        var foco = document.querySelectorAll('.alt')[i]; if (foco) foco.focus()
+    var aviso = el('span', { class: 'aviso', role: 'alert' })
+
+    if (q.texto) {
+      var entrada = el('input', { type: 'text', class: 'q-texto', maxlength: '120', 'aria-labelledby': 'q-titulo', autocomplete: 'off' })
+      entrada.value = D.R[q.campo] || ''
+      var espera = null
+      entrada.oninput = function () {
+        D.R[q.campo] = entrada.value
+        clearTimeout(espera); espera = setTimeout(guardar, 600)
       }
-      lista.appendChild(b)
-    })
-    // Nas perguntas de marcar várias, "Nenhuma dessas" é a resposta para quem não marca nada.
-    if (!q.unica && alts.length) {
-      var nada = Boolean(D.nenhuma[q.campo])
-      var bn = el('button', { type: 'button', class: 'alt multi nenhuma', role: 'checkbox', 'aria-checked': String(nada) }, [el('span', 'marca-alt'), el('span', { text: 'Nenhuma dessas' })])
-      bn.onclick = function () {
-        D.nenhuma[q.campo] = !D.nenhuma[q.campo]
-        D.R[q.campo] = []
-        guardar()
-        var y = corpo.scrollTop
-        desenharQ(); $('cartao-q').classList.remove('entra')
-        document.querySelector('.q-corpo').scrollTop = y
-        var foco = document.querySelector('.alt.nenhuma'); if (foco) foco.focus()
+      corpo.appendChild(entrada)
+      corpo.appendChild(el('p', { class: 'ajuda', text: 'Não escreva nome, telefone ou e-mail: esta resposta vai para o prompt da IA.' }))
+    } else {
+      corpo.appendChild(el('span', { class: 'mono', text: q.unica ? 'Escolha uma' : q.max ? 'Escolha até ' + q.max : 'Marque quantas quiser' }))
+      var lista = el('div', { class: 'alts', role: q.unica ? 'radiogroup' : 'group', 'aria-labelledby': 'q-titulo' })
+      if ((q.campo === 'ja_recebeu' || q.derivada) && !alts.length) lista.appendChild(el('p', { class: 'ajuda', text: 'Você não marcou nada nas perguntas anteriores, então pode seguir.' }))
+      alts.forEach(function (a, i) {
+        if (q.blocos) estado.perguntas.blocos_q4.forEach(function (b) { if (b[1] === a[0]) lista.appendChild(el('span', { class: 'mono bloco', text: b[0] })) })
+        var marcado = q.unica ? D.R[q.campo] === a[0] : (D.R[q.campo] || []).indexOf(a[0]) >= 0
+        var b = el('button', { type: 'button', class: 'alt' + (q.unica ? '' : ' multi'), role: q.unica ? 'radio' : 'checkbox', 'aria-checked': String(marcado) },
+          [el('span', 'marca-alt'), el('span', {}, [a[1], a[2] ? el('small', { text: a[2] }) : null])])
+        b.onclick = function () {
+          if (q.unica) D.R[q.campo] = a[0]
+          else {
+            var l = (D.R[q.campo] || []).slice(), j = l.indexOf(a[0])
+            if (j >= 0) l.splice(j, 1)
+            else if (q.max && l.length >= q.max) { aviso.textContent = 'Escolha até ' + q.max + '.'; return }
+            else l.push(a[0])
+            D.nenhuma[q.campo] = false
+            D.R[q.campo] = l
+          }
+          if (q.campo !== 'forma') guardar()
+          redesenharMesma(corpo, i)
+        }
+        lista.appendChild(b)
+      })
+      // Nas perguntas de marcar várias, "Nenhuma dessas" é a resposta para quem não marca nada.
+      if (!q.unica && alts.length && !q.semNenhuma) {
+        var nada = Boolean(D.nenhuma[q.campo])
+        var bn = el('button', { type: 'button', class: 'alt multi nenhuma', role: 'checkbox', 'aria-checked': String(nada) }, [el('span', 'marca-alt'), el('span', { text: 'Nenhuma dessas' })])
+        bn.onclick = function () {
+          D.nenhuma[q.campo] = !D.nenhuma[q.campo]
+          D.R[q.campo] = []
+          guardar()
+          redesenharMesma(corpo, '.alt.nenhuma')
+        }
+        lista.appendChild(bn)
       }
-      lista.appendChild(bn)
+      corpo.appendChild(lista)
     }
-    corpo.appendChild(lista)
     C.appendChild(corpo)
 
-    var aviso = el('span', { class: 'aviso', role: 'alert' })
     var pe = el('div', 'q-pe', [aviso])
-    if (D.qi > 0) pe.appendChild(botao('q-voltar', 'Voltar', function () { D.qi--; guardar(); desenharQ() }))
-    var ultima = D.qi === D.perguntas.length - 1
+    var anterior = andar(D.qi, -1)
+    if (anterior >= 0) pe.appendChild(botao('q-voltar', 'Voltar', function () { D.qi = anterior; guardar(); desenharQ() }))
+    var proxima = andar(D.qi, 1)
+    var ultima = proxima >= D.perguntas.length
     var seguir = botao('q-seguir', ultima ? 'Ver meu painel' : 'Próxima', function () {
       // Nenhuma pergunta fica sem resposta.
-      if (q.unica && D.R[q.campo] === undefined) { aviso.textContent = 'Escolha uma resposta para seguir.'; return }
-      if (!q.unica && alts.length && !(D.R[q.campo] || []).length && !D.nenhuma[q.campo]) {
-        aviso.textContent = 'Marque pelo menos uma opção, ou "Nenhuma dessas".'
+      if (q.texto) {
+        if (!String(D.R[q.campo] || '').trim()) { aviso.textContent = 'Escreva uma resposta curta para seguir.'; return }
+      } else if (q.unica && D.R[q.campo] === undefined) { aviso.textContent = 'Escolha uma resposta para seguir.'; return }
+      else if (!q.unica && alts.length && !(D.R[q.campo] || []).length && !D.nenhuma[q.campo]) {
+        aviso.textContent = q.semNenhuma ? 'Marque pelo menos uma opção.' : 'Marque pelo menos uma opção, ou "Nenhuma dessas".'
         return
       }
-      if (!q.unica && !D.R[q.campo]) D.R[q.campo] = []
+      if (!q.unica && !q.texto && !D.R[q.campo]) D.R[q.campo] = []
       if (q.campo === 'forma') {
         var forma = D.R.forma
         api('PUT', '/api/conta/tratamento', { forma: forma }).catch(function () {})
         if (estado.painel) estado.painel.forma_tratamento = forma
       }
-      if (!ultima) { D.qi++; guardar(); desenharQ(); var sc = document.querySelector('.q-corpo'); if (sc) sc.scrollTop = 0; return }
+      if (!ultima) { D.qi = proxima; guardar(); desenharQ(); var sc = document.querySelector('.q-corpo'); if (sc) sc.scrollTop = 0; return }
       seguir.disabled = true; seguir.textContent = 'Montando seu Mapa…'
       api('POST', '/api/caderno/diagnostico/' + D.id + '/concluir', { respostas: respostas() }).then(function () {
         fecharDiag()
@@ -770,6 +880,7 @@
     })
     pe.appendChild(seguir)
     C.appendChild(pe)
+    if (q.texto) corpo.querySelector('input').focus()
   }
 
   // ---------------------------------------------------------------- Mapa completo, plano e conta
@@ -785,14 +896,30 @@
     if (estado.painel && estado.painel.mapa_atual && estado.painel.mapa_atual.id === id) return Promise.resolve(estado.painel.mapa_atual)
     if (estado.mapas[id]) return Promise.resolve(estado.mapas[id])
     return api('GET', '/api/caderno/mapa/' + encodeURIComponent(id)).then(function (m) {
-      var x = { id: m.id, feito_em: m.feito_em, plano_ativo: m.plano_ativo, mapa: m.mapa, progresso: m.progresso }
+      var x = { id: m.id, feito_em: m.feito_em, plano_ativo: m.plano_ativo, mapa: m.mapa, progresso: m.progresso, contadores: m.contadores || {} }
       estado.mapas[id] = x
       return x
     })
   }
 
   /** Quando nenhuma renda combinou: explica por quê e convida a refazer o diagnóstico. */
-  function mapaVazio() {
+  function mapaVazio(m) {
+    if (m && m.mapa.versao && m.mapa.versao !== 'HM_MAPA_V1') {
+      var v = el('section', 'mapa-vazio', [
+        el('div', { class: 'mapa-vazio-ilu', 'aria-hidden': 'true' }),
+        el('h2', { text: 'Nenhuma renda serviu para começar agora' }),
+        el('p', { text: 'Preferimos dizer isso com honestidade a indicar algo que não combina com você. As causas mais comuns:' }),
+        el('ul', 'lista-simples', [
+          el('li', { text: 'pouca coisa marcada em "o que você faz bem hoje";' }),
+          el('li', { text: 'as rendas da sua combinação pedem algo que você não marcou em "com o que você se sente à vontade", como chamada de vídeo ou oferecer seu trabalho;' }),
+          el('li', { text: 'só celular, quando as rendas da sua combinação pedem computador.' }),
+        ]),
+        el('p', { text: 'Responda de novo com calma, marcando tudo o que for verdade para você, mesmo o que parece pequeno. Este Mapa continua guardado.' }),
+        botao('btn so-tela', 'Refazer o diagnóstico', function () { abrirDiag(true) }),
+      ])
+      v.querySelector('.mapa-vazio-ilu').innerHTML = ILU_INTRO
+      return v
+    }
     var c = el('section', 'mapa-vazio', [
       el('div', { class: 'mapa-vazio-ilu', 'aria-hidden': 'true' }),
       el('h2', { text: 'Nenhuma renda combinou com as respostas de hoje' }),
@@ -821,13 +948,15 @@
       var sete = seteDoMapa(m), principal = principalDoMapa(m)
       var nada = !sete.length
       if (s.aviso && !nada) nos.push(el('p', { class: 'recado', text: s.aviso }))
+      if (s.profissao && !nada) nos.push(el('p', { class: 'recado profissao' }, [el('strong', { text: 'A profissão da sua combinação: ' }), s.profissao.nome + ' (' + s.profissao.par + ').']))
       function cartao(c, comPlano) {
         var f = (m.progresso[c.id] || []).length, t = total(c)
         return el('article', 'renda-mapa', [
           el('h3', { text: c.titulo }), el('p', { text: c.entrega }),
           c.motivos && c.motivos.length ? el('p', { class: 'mao porque', text: 'Por que está aqui: ' + c.motivos.join('; ') }) : null,
-          c.pedido ? el('p', { text: 'Pedido típico: “' + c.pedido + '”' }) : null,
+          c.pedido ? el('p', { text: /^[“"]/.test(c.pedido) || /^Não há/.test(c.pedido) ? 'Pedido típico: ' + c.pedido : 'Pedido típico: “' + c.pedido + '”' }) : null,
           c.condicao ? el('p', { class: 'cond', text: c.condicao }) : null,
+          c.preco !== undefined ? el('p', { class: 'preco-renda', text: 'Preço de iniciante: ' + (c.preco || 'faça a pesquisa da etapa 1 do plano') }) : null,
           c.avisos && c.avisos.length ? el('p', { class: 'avisos', text: c.avisos.join(' · ') }) : null,
           el('div', 'progresso', [barra(f, t), el('span', { text: f + ' de ' + t + ' tarefas', style: 'font-size:14px;color:var(--suave)' })]),
           comPlano ? botao('btn so-tela', 'Ver o plano de 30 dias', function () { ir('plano/' + m.id + '/' + c.id) }) : null,
@@ -852,10 +981,65 @@
           nos.push(d)
         })
       }
-      if (!nada) nos.push(blocoIA())
-      if (nada) nos.push(mapaVazio())
+      if (!nada) nos.push(blocoIA(m, principal))
+      if (nada) nos.push(mapaVazio(m))
       pagina('mapa', nos)
     }).catch(tratarErro)
+  }
+
+  /** Contador da etapa 4 (T16): mensagens enviadas e respostas recebidas. */
+  function blocoContador(m, c) {
+    var v = (m.contadores && m.contadores[c.id]) || { enviadas: 0, respostas: 0 }
+    var rot = c.plano.contador === 'mensagens enviadas e respostas recebidas' ? ['Mensagens enviadas', 'Respostas recebidas'] : ['Tarefas feitas', 'Tarefas aprovadas']
+    var caixa = el('div', 'contador')
+    function linha(chave, nome) {
+      var n = el('strong', { text: String(v[chave] || 0), 'aria-live': 'polite' })
+      function mudar(d) {
+        v[chave] = Math.max(0, Math.min(999, (v[chave] || 0) + d))
+        n.textContent = String(v[chave])
+        m.contadores = m.contadores || {}
+        m.contadores[c.id] = v
+        api('PUT', '/api/caderno/mapa/' + m.id + '/contador/' + c.id, { enviadas: v.enviadas || 0, respostas: v.respostas || 0 }).catch(tratarErro)
+      }
+      return el('div', 'contador-linha', [
+        el('span', { text: nome }),
+        botao('passo-menos', '−', function () { mudar(-1) }, { 'aria-label': 'Diminuir ' + nome.toLowerCase() }),
+        n,
+        botao('passo-mais', '+', function () { mudar(1) }, { 'aria-label': 'Aumentar ' + nome.toLowerCase() }),
+      ])
+    }
+    caixa.appendChild(linha('enviadas', rot[0]))
+    caixa.appendChild(linha('respostas', rot[1]))
+    return el('div', 'bloco-int', [el('h3', { text: 'Contador' }), caixa])
+  }
+  /** Conta de quanto cobrar (T08, dentro da T12): a própria pessoa preenche; nada fica salvo. */
+  function blocoPreco(c) {
+    var faixa = c.plano.preco
+    var preco = el('input', { type: 'number', min: '0', step: '1', inputmode: 'numeric', 'aria-label': 'Seu preço, em reais' })
+    var qtd = el('input', { type: 'number', min: '0', step: '1', inputmode: 'numeric', 'aria-label': 'Quantos clientes por mês você quer atender' })
+    var res = el('strong', { text: 'R$ 0', 'aria-live': 'polite' })
+    function conta() {
+      var t = Math.max(0, Number(preco.value) || 0) * Math.max(0, Number(qtd.value) || 0)
+      res.textContent = 'R$ ' + t.toLocaleString('pt-BR')
+    }
+    preco.oninput = conta; qtd.oninput = conta
+    return el('div', 'bloco-int bloco-preco', [
+      el('h2', { text: 'Quanto cobrar' }),
+      el('p', { text: faixa ? 'Preço de iniciante: ' + faixa + '.' : 'Faça a pesquisa da etapa 1: ela mostra quanto cobram por aqui.' }),
+      c.plano.pacote_menor ? el('p', { text: 'Pacote menor, para quando disserem "está caro": ' + c.plano.pacote_menor + '.' }) : null,
+      el('div', 'conta', [el('label', {}, ['Seu preço (R$) ', preco]), el('span', { text: '×' }), el('label', {}, ['Clientes por mês ', qtd]), el('span', { text: '=' }), res]),
+      el('p', { class: 'ajuda', text: 'Essa conta é sua: o número de clientes é você quem decide.' }),
+    ])
+  }
+  function blocoMensagens(c) {
+    var R = c.plano.respostas || {}
+    var itens = [['Mensagem 1', c.plano.mensagem], ['Mensagem 2, para quem não respondeu', R.mensagem_2], ['Quando perguntarem "quanto custa?"', R.quanto_custa], ['Quando disserem "vou pensar"', R.vou_pensar], ['Quando disserem "está caro"', R.esta_caro]]
+    var b = el('div', 'bloco-int mensagens', [el('h3', { text: 'Mensagens prontas' }), el('p', { class: 'ajuda', text: 'Troque o que está entre chaves antes de mandar.' })])
+    itens.forEach(function (x) {
+      if (!x[1]) return
+      b.appendChild(el('div', 'msg', [el('span', { class: 'rotulo', text: x[0] }), el('p', { text: x[1] })]))
+    })
+    return b
   }
 
   function telaPlano(id, renda) {
@@ -870,12 +1054,21 @@
         el('div', 'progresso', [barra(feitas.length, t), el('span', { text: feitas.length + ' de ' + t + ' tarefas feitas', style: 'font-size:14px;color:var(--suave)' })]),
         el('div', 'acoes-topo so-tela', [botao('btn vazado', 'Salvar em PDF', function () { print() }), botao('btn vazado', 'Voltar ao painel', function () { ir('painel') })]),
       ]
+      if (c.plano.aviso_ia) nos.push(el('p', { class: 'recado aviso-ia', text: c.plano.aviso_ia }))
+      if (c.plano.conta) nos.push(blocoPreco(c))
       var k = 0
-      c.plano.etapas.forEach(function (e) {
+      c.plano.etapas.forEach(function (e, ie) {
         var bloco = el('section', 'etapa-pag', [el('h2', {}, [e.nome, el('span', { text: 'dias ' + e.dias })])])
+        if (e.aviso) bloco.appendChild(el('p', { class: 'recado semana-cheia', text: e.aviso }))
         e.tarefas.forEach(function (tx) {
           var n = k++, feita = feitas.indexOf(n) >= 0
-          var b = el('button', { type: 'button', class: 'tarefa', role: 'checkbox', 'aria-checked': String(feita) }, [el('span', 'caixa'), el('span', { class: 'txt', text: tx })])
+          var partes = [el('span', { class: 'txt', text: txt(tx) })]
+          if (typeof tx !== 'string') {
+            var meta = tx.tempo + ' · Pronto quando: ' + tx.pronto
+            if (e.aviso && tx.principal) meta = 'Principal · ' + meta
+            partes.push(el('span', { class: 'meta', text: meta }))
+          }
+          var b = el('button', { type: 'button', class: 'tarefa', role: 'checkbox', 'aria-checked': String(feita) }, [el('span', 'caixa'), el('span', 'corpo-tarefa', partes)])
           b.onclick = function () {
             var i = feitas.indexOf(n); if (i >= 0) feitas.splice(i, 1); else feitas.push(n)
             salvarProgresso(m, c.id, feitas).catch(tratarErro)
@@ -883,6 +1076,12 @@
           }
           bloco.appendChild(b)
         })
+        // Etapa 4 dos planos novos: mensagens prontas, contador e regra do plano B.
+        if (ie === 3 && c.plano.contador) {
+          if (c.plano.mensagem) bloco.appendChild(blocoMensagens(c))
+          bloco.appendChild(blocoContador(m, c))
+          if (c.plano.plano_b) bloco.appendChild(el('p', { class: 'recado plano-b' }, [el('strong', { text: 'Regra do plano B (dia 23): ' }), c.plano.plano_b]))
+        }
         nos.push(bloco)
       })
       nos.push(el('div', 'bloco-int', [el('h2', { text: 'No fim dos 30 dias, responda' }), el('ul', 'lista-simples', c.plano.avaliacao.map(function (x) { return el('li', { text: x }) }))]))

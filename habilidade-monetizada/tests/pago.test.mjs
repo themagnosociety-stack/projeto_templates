@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url'
 
 import { montarMapa } from '../src/pago/mapa.mjs'
 import { montarPlano } from '../src/pago/planos.mjs'
-import { carregarConteudoPago, VERSAO_MAPA } from '../src/pago/conteudo.mjs'
+import { carregarConteudoPago, VERSAO_MAPA_V1 as V1 } from '../src/pago/conteudo.mjs'
 import { validarRespostas } from '../src/pago/diagnostico.mjs'
 import { saudacao, NOMES, FORMAS } from '../src/pago/tratamento.mjs'
 
@@ -30,7 +30,7 @@ test('Mapa 3 + 4 a partir da regra aprovada em todos os casos de referência', (
   assert.ok(REF.casos.length >= 60)
   let completos = 0
   for (const c of REF.casos) {
-    const m = montarMapa(c.respostas, c.perfis)
+    const m = montarMapa(c.respostas, c.perfis, V1)
     const velho = c.mapa
     const esperadas3 = [...velho.prioritarias, ...velho.fortes].slice(0, 3)
     assert.deepEqual(m.prioritarias.map((x) => x.id), esperadas3, `${c.nome} · as 3 principais`)
@@ -66,15 +66,15 @@ test('Mapa 3 + 4 a partir da regra aprovada em todos os casos de referência', (
 test('planos iguais aos da regra aprovada', () => {
   let n = 0
   for (const p of REF.planos) {
-    assert.deepEqual(montarPlano(p.id, p.perfil), p.plano, p.id)
+    assert.deepEqual(montarPlano(p.id, p.perfil, V1), p.plano, p.id)
     n++
   }
   for (const c of REF.casos.filter((c) => c.planos)) {
-    const m = montarMapa(c.respostas, c.perfis)
+    const m = montarMapa(c.respostas, c.perfis, V1)
     for (const x of [...m.prioritarias, ...m.fortes]) {
       if (!c.planos[x.id]) continue // renda que antes ficava entre as adicionais (sem plano na referência)
       const perfil = { horas: c.respostas.horas, a_vontade: c.respostas.a_vontade, ja_faz: x.ja_faz, aprender: x.aprender }
-      assert.deepEqual(montarPlano(x.id, perfil), c.planos[x.id], `${c.nome} · ${x.id}`)
+      assert.deepEqual(montarPlano(x.id, perfil, V1), c.planos[x.id], `${c.nome} · ${x.id}`)
       n++
     }
   }
@@ -82,10 +82,10 @@ test('planos iguais aos da regra aprovada', () => {
 })
 
 test('todas as 84 rendas têm plano montável e sem marcador sobrando', () => {
-  const C = carregarConteudoPago()
+  const C = carregarConteudoPago(V1)
   assert.equal(C.biblioteca.length, 84)
   for (const r of C.biblioteca) {
-    const p = montarPlano(r.opportunity_id, { horas: 'até 5', a_vontade: [], aprender: ['Canva'] })
+    const p = montarPlano(r.opportunity_id, { horas: 'até 5', a_vontade: [], aprender: ['Canva'] }, V1)
     assert.ok(p, r.opportunity_id)
     assert.equal(p.etapas.length, 5)
     assert.doesNotMatch(JSON.stringify(p), /\{\w+\}|undefined|null/, r.opportunity_id)
@@ -93,7 +93,7 @@ test('todas as 84 rendas têm plano montável e sem marcador sobrando', () => {
 })
 
 test('o Mapa e os planos não trazem preço tirado da internet nem evidência de mercado', () => {
-  const C = carregarConteudoPago()
+  const C = carregarConteudoPago(V1)
   // O orçamento de quem pede ("até R$ 150" no pedido típico) e a faixa de investimento podem ter valor;
   // o que a renda paga, não.
   const semValor = C.biblioteca.map(({ typical_request, investimento, ...r }) => r)
@@ -104,11 +104,13 @@ test('o Mapa e os planos não trazem preço tirado da internet nem evidência de
 
 test('versão editada depois de publicada é recusada', () => {
   const base = mkdtempSync(join(tmpdir(), 'hm-pago-'))
-  const origem = join(AQUI, '..', 'src', 'data', 'pago', VERSAO_MAPA)
-  cpSync(origem, join(base, VERSAO_MAPA), { recursive: true })
-  const arq = join(base, VERSAO_MAPA, 'planos.json')
-  writeFileSync(arq, readFileSync(arq, 'utf8').replace('Preparar', 'Prepara'))
-  assert.throws(() => carregarConteudoPago(VERSAO_MAPA, base), /alterado depois de publicado/)
+  for (const versao of [V1, 'HM_MAPA_V2']) {
+    const origem = join(AQUI, '..', 'src', 'data', 'pago', versao)
+    cpSync(origem, join(base, versao), { recursive: true })
+    const arq = join(base, versao, 'planos.json')
+    writeFileSync(arq, readFileSync(arq, 'utf8').replace('Preparar', 'Prepara'))
+    assert.throws(() => carregarConteudoPago(versao, base), /alterado depois de publicado/)
+  }
 })
 
 test('respostas do diagnóstico: aceita as válidas e recusa as estranhas', () => {
@@ -116,12 +118,12 @@ test('respostas do diagnóstico: aceita as válidas e recusa as estranhas', () =
     pedem: [1, 2], facil: [3], cansa: [], sabe_usar: [1, 8], ja_recebeu: [8],
     horas: 'até 5', horario_fixo: false, investimento: 'nenhum', aparelho: 'celular',
     a_vontade: ['mensagem'], formato: 'avulso',
-  })
+  }, { versao: V1 })
   assert.equal(ok.ok, true)
   assert.deepEqual(ok.respostas.ja_recebeu, [8])
 
   // ja_recebeu só vale para o que foi marcado na pergunta 4
-  const filtrado = validarRespostas({ ...ok.respostas, ja_recebeu: [8, 9] })
+  const filtrado = validarRespostas({ ...ok.respostas, ja_recebeu: [8, 9] }, { versao: V1 })
   assert.deepEqual(filtrado.respostas.ja_recebeu, [8])
 
   for (const ruim of [
@@ -134,7 +136,7 @@ test('respostas do diagnóstico: aceita as válidas e recusa as estranhas', () =
     { ...ok.respostas, formato: 'x' },
     { ...ok.respostas, horario_fixo: 'sim' },
   ]) {
-    assert.equal(validarRespostas(ruim).ok, false, JSON.stringify(ruim))
+    assert.equal(validarRespostas(ruim, { versao: V1 }).ok, false, JSON.stringify(ruim))
   }
 })
 

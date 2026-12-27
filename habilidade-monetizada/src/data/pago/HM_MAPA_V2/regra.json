@@ -1,0 +1,377 @@
+{
+ "caminhos": {
+  "CRI_EST": {
+   "par": "Estrategista + Criador",
+   "profissao": "Identidade e posicionamento para pequenos negócios",
+   "rendas": [
+    "RE025",
+    "HM01",
+    "PG013",
+    "RE031",
+    "HM02",
+    "HM03"
+   ],
+   "papeis": {
+    "RE025": "porta de entrada",
+    "HM01": "",
+    "PG013": "",
+    "RE031": "",
+    "HM02": "",
+    "HM03": "produto"
+   }
+  },
+  "COM_EST": {
+   "par": "Estrategista + Comunicador",
+   "profissao": "Posicionamento profissional",
+   "rendas": [
+    "PG023",
+    "HM02",
+    "PG025",
+    "HM03"
+   ],
+   "papeis": {
+    "PG023": "porta de entrada",
+    "HM02": "",
+    "PG025": "",
+    "HM03": "produto"
+   }
+  },
+  "EST_REA": {
+   "par": "Estrategista + Realizador",
+   "profissao": "Organização e controle para pequenos negócios",
+   "rendas": [
+    "RE004",
+    "PG021",
+    "HM04"
+   ],
+   "papeis": {
+    "RE004": "porta de entrada",
+    "PG021": "",
+    "HM04": "produto"
+   }
+  },
+  "EST_PIO": {
+   "par": "Estrategista + Pioneiro",
+   "profissao": "Viagens planejadas online",
+   "rendas": [
+    "HM05",
+    "RE009",
+    "HM06"
+   ],
+   "papeis": {
+    "HM05": "porta de entrada (produto)",
+    "RE009": "",
+    "HM06": ""
+   }
+  },
+  "EST_SOL": {
+   "par": "Estrategista + Solucionador",
+   "profissao": "Presença digital de negócios locais",
+   "rendas": [
+    "RE056",
+    "RE077",
+    "HM07",
+    "HM08"
+   ],
+   "papeis": {
+    "RE056": "porta de entrada",
+    "RE077": "",
+    "HM07": "",
+    "HM08": ""
+   }
+  },
+  "CMD_EST": {
+   "par": "Estrategista + Comandante",
+   "profissao": "Gestão de programas de afiliados e indicação",
+   "rendas": [
+    "HM09",
+    "HM10",
+    "HM11"
+   ],
+   "papeis": {
+    "HM09": "porta de entrada",
+    "HM10": "",
+    "HM11": ""
+   }
+  },
+  "COM_CRI": {
+   "par": "Criador + Comunicador",
+   "profissao": "Conteúdo para pequenos negócios",
+   "rendas": [
+    "RE032",
+    "PG008",
+    "PG001",
+    "HM12",
+    "PG026"
+   ],
+   "papeis": {
+    "RE032": "porta de entrada",
+    "PG008": "",
+    "PG001": "",
+    "HM12": "renda a mais",
+    "PG026": "produto"
+   }
+  },
+  "CRI_REA": {
+   "par": "Criador + Realizador",
+   "profissao": "Materiais e fotos para lojas online",
+   "rendas": [
+    "RE028",
+    "RE031",
+    "HM13"
+   ],
+   "papeis": {
+    "RE028": "porta de entrada",
+    "RE031": "",
+    "HM13": ""
+   }
+  },
+  "CRI_PIO": {
+   "par": "Criador + Pioneiro",
+   "profissao": "Conteúdo com IA para marcas",
+   "rendas": [
+    "HM14",
+    "HM15",
+    "HM16"
+   ],
+   "papeis": {
+    "HM14": "porta de entrada",
+    "HM15": "",
+    "HM16": "comissão"
+   }
+  },
+  "CRI_SOL": {
+   "par": "Criador + Solucionador",
+   "profissao": "Páginas digitais para profissionais",
+   "rendas": [
+    "HM17",
+    "RE071",
+    "HM07"
+   ],
+   "papeis": {
+    "HM17": "porta de entrada",
+    "RE071": "",
+    "HM07": ""
+   }
+  },
+  "CMD_CRI": {
+   "par": "Criador + Comandante",
+   "profissao": "Campanhas com criadoras para marcas",
+   "rendas": [
+    "HM18",
+    "HM19",
+    "HM09"
+   ],
+   "papeis": {
+    "HM18": "porta de entrada",
+    "HM19": "",
+    "HM09": ""
+   }
+  },
+  "COM_REA": {
+   "par": "Realizador + Comunicador",
+   "profissao": "Atendimento e pós-venda para lojas online",
+   "rendas": [
+    "HM20",
+    "RE101",
+    "PG015"
+   ],
+   "papeis": {
+    "HM20": "porta de entrada",
+    "RE101": "",
+    "PG015": ""
+   }
+  },
+  "PIO_REA": {
+   "par": "Realizador + Pioneiro",
+   "profissao": "Operação de lojas online",
+   "rendas": [
+    "RE069",
+    "HM21",
+    "RE098",
+    "HM22",
+    "HM23"
+   ],
+   "papeis": {
+    "RE069": "porta de entrada",
+    "HM21": "",
+    "RE098": "",
+    "HM22": "",
+    "HM23": "renda a mais"
+   }
+  },
+  "REA_SOL": {
+   "par": "Realizador + Solucionador",
+   "profissao": "Memórias de família digitais",
+   "rendas": [
+    "RE089",
+    "RE090",
+    "RE088",
+    "HM24"
+   ],
+   "papeis": {
+    "RE089": "porta de entrada",
+    "RE090": "",
+    "RE088": "",
+    "HM24": "complemento, nunca principal"
+   }
+  },
+  "CMD_REA": {
+   "par": "Realizador + Comandante",
+   "profissao": "Assistente virtual para autônomos",
+   "rendas": [
+    "PG002",
+    "RE096",
+    "HM10"
+   ],
+   "papeis": {
+    "PG002": "porta de entrada",
+    "RE096": "",
+    "HM10": ""
+   }
+  },
+  "COM_PIO": {
+   "par": "Comunicador + Pioneiro",
+   "profissao": "Criadora de UGC e afiliada, ou professora de IA",
+   "rendas": [
+    "RE067",
+    "RE086",
+    "HM16",
+    "HM26",
+    "HM25"
+   ],
+   "papeis": {
+    "RE067": "ramo 1, porta de entrada",
+    "RE086": "ramo 1, comissão",
+    "HM16": "ramo 1, comissão",
+    "HM26": "ramo 2",
+    "HM25": "alternativa extra, nunca principal"
+   }
+  },
+  "COM_SOL": {
+   "par": "Comunicador + Solucionador",
+   "profissao": "Suporte e reputação online",
+   "rendas": [
+    "RE039",
+    "HM27",
+    "HM28"
+   ],
+   "papeis": {
+    "RE039": "porta de entrada",
+    "HM27": "",
+    "HM28": ""
+   }
+  },
+  "CMD_COM": {
+   "par": "Comunicador + Comandante",
+   "profissao": "Vendas pelo WhatsApp",
+   "rendas": [
+    "HM29",
+    "PG012",
+    "PG015",
+    "PG004",
+    "HM30"
+   ],
+   "papeis": {
+    "HM29": "porta de entrada",
+    "PG012": "comissão",
+    "PG015": "",
+    "PG004": "",
+    "HM30": "renda a mais"
+   }
+  },
+  "PIO_SOL": {
+   "par": "Pioneiro + Solucionador",
+   "profissao": "IA e ferramentas para pequenos negócios",
+   "rendas": [
+    "HM31",
+    "RE057",
+    "HM32",
+    "PG020"
+   ],
+   "papeis": {
+    "HM31": "porta de entrada",
+    "RE057": "",
+    "HM32": "",
+    "PG020": "só para quem já estudou"
+   }
+  },
+  "CMD_PIO": {
+   "par": "Pioneiro + Comandante",
+   "profissao": "Afiliados e mobilização",
+   "rendas": [
+    "HM09",
+    "HM11",
+    "RE086",
+    "HM16"
+   ],
+   "papeis": {
+    "HM09": "porta de entrada paga",
+    "HM11": "",
+    "RE086": "renda paralela",
+    "HM16": "renda paralela"
+   }
+  },
+  "CMD_SOL": {
+   "par": "Solucionador + Comandante",
+   "profissao": "Reputação e reclamações de lojas online, com equipe",
+   "rendas": [
+    "HM28",
+    "HM33"
+   ],
+   "papeis": {
+    "HM28": "porta de entrada",
+    "HM33": ""
+   }
+  }
+ },
+ "travas": {
+  "escrita": {
+   "qualquer": [
+    "textos",
+    "persuasao",
+    "revisar",
+    "abnt",
+    "legendas",
+    "idioma"
+   ]
+  },
+  "idioma": {
+   "qualquer": [
+    "idioma"
+   ]
+  },
+  "ia": {
+   "qualquer": [
+    "ia_trabalho"
+   ]
+  },
+  "anuncios_dinheiro": {
+   "qualquer": [
+    "anuncios"
+   ],
+   "dinheiro": [
+    "anuncios"
+   ]
+  }
+ },
+ "comeco_possivel": [
+  "RE086",
+  "RE101",
+  "PG002"
+ ],
+ "pesos": {
+  "faz_bem": 1,
+  "pedem": 2,
+  "dinheiro": 3,
+  "cansa": -3,
+  "experiencia": 2,
+  "rede": 1,
+  "tema": 1,
+  "formato": 1,
+  "caminho": 2,
+  "forca": 0.5
+ },
+ "principais": 3,
+ "outras": 4
+}
