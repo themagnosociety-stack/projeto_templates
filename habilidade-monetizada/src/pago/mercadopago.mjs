@@ -18,6 +18,7 @@
  *   A volta do navegador (back_url) nunca libera nada: só mostra o status.
  */
 
+import { gravarOrigem, origemDaCompra } from '../origem.mjs'
 import crypto from 'node:crypto'
 import { Router } from 'express'
 
@@ -281,6 +282,8 @@ export function criarCobranca(db, conta, { sessionFromToken = async () => null, 
         agora,
         agora,
       )
+      // T19: de qual anúncio veio esta compra.
+      await gravarOrigem(x, 'compra', id, await origemDaCompra(q, req.body, quizResultId)).catch((e) => console.error('[origem]', e.message))
 
       const site = siteUrl()
       const volta = `${site}/mapa/?compra=${ref}`

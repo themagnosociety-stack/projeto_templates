@@ -409,8 +409,40 @@
           })),
         ])]) : el('p', { class: 'vazio', text: 'Nenhuma venda ainda. 🛌' }),
       ]))
+      // T19: de onde vieram os quizzes, os e-mails e as compras.
+      var origens = el('section', 'cartao-adm', [el('h2', { text: 'Por campanha e criativo 📣' }), el('p', { class: 'nota', text: 'Carregando…' })])
+      nos.splice(3, 0, origens)
       pagina('vendas', nos)
+      carregarOrigens(origens, estado.diasOrigens || 30)
     }).catch(erro)
+  }
+
+  function carregarOrigens(caixa, dias) {
+    estado.diasOrigens = dias
+    api('GET', '/api/admin/origens?dias=' + dias).then(function (d) {
+      var filtro = el('div', { class: 'filtro', role: 'group', 'aria-label': 'Período' })
+      ;[[7, '7 dias'], [30, '30 dias'], [90, '90 dias']].forEach(function (o) {
+        filtro.appendChild(botao('', o[1], function () { carregarOrigens(caixa, o[0]) }, { 'aria-pressed': String(d.dias === o[0]) }))
+      })
+      var nome = function (v, vazio) { return v || vazio }
+      caixa.innerHTML = ''
+      caixa.appendChild(el('div', 'linha-topo', [el('h2', { text: 'Por campanha e criativo 📣' }), filtro]))
+      caixa.appendChild(el('p', { class: 'nota', text: 'Vem dos links de anúncio com utm_campaign (campanha) e utm_content (criativo). Quem chegou sem link de anúncio aparece como "sem campanha".' }))
+      if (!d.linhas.length) { caixa.appendChild(el('p', { class: 'vazio', text: 'Nada neste período.' })); return }
+      caixa.appendChild(el('div', 'tabela-caixa', [el('table', {}, [
+        el('thead', {}, [el('tr', {}, [el('th', { text: 'Campanha' }), el('th', { text: 'Criativo' }), el('th', { class: 'num-col', text: 'Quizzes' }), el('th', { class: 'num-col', text: 'E-mails' }), el('th', { class: 'num-col', text: 'Compras' }), el('th', { class: 'num-col', text: 'Receita' })])]),
+        el('tbody', {}, d.linhas.map(function (l) {
+          return el('tr', {}, [
+            el('td', {}, [el('span', { text: nome(l.campanha, 'sem campanha') }), l.fonte ? el('div', { class: 'nota', text: l.fonte }) : null]),
+            el('td', { text: nome(l.criativo, '—') }),
+            el('td', { class: 'num-col', text: String(l.quizzes) }),
+            el('td', { class: 'num-col', text: String(l.emails) }),
+            el('td', { class: 'num-col', text: String(l.compras) }),
+            el('td', { class: 'num-col', text: l.receita_centavos ? reais(l.receita_centavos) : '—' }),
+          ])
+        }).concat([el('tr', { class: 'total' }, [el('td', { text: 'Total' }), el('td', { text: '' }), el('td', { class: 'num-col', text: String(d.total.quizzes) }), el('td', { class: 'num-col', text: String(d.total.emails) }), el('td', { class: 'num-col', text: String(d.total.compras) }), el('td', { class: 'num-col', text: d.total.receita_centavos ? reais(d.total.receita_centavos) : '—' })])])),
+      ])]))
+    }).catch(function () { caixa.innerHTML = ''; caixa.appendChild(el('p', { class: 'vazio', text: 'Não foi possível carregar agora.' })) })
   }
 
   // ---------------------------------------------------------------- buscar pessoa

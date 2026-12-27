@@ -114,10 +114,12 @@
   function iniciarSessao(dados) {
     carregando('Preparando suas perguntas…')
 
+    // T19: origem do link de anúncio (desta página ou guardada por origem.js em outra).
     var params = new URLSearchParams(window.location.search)
-    dados.utm_source = params.get('utm_source') || null
-    dados.utm_medium = params.get('utm_medium') || null
-    dados.utm_campaign = params.get('utm_campaign') || null
+    var guardada = (window.hmOrigem && window.hmOrigem()) || {}
+    ;['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid'].forEach(function (c) {
+      dados[c] = params.get(c) || guardada[c] || null
+    })
 
     post('/api/quiz/session', dados)
       .then(function (s) {
@@ -597,6 +599,7 @@
     // T01: a prova de que este quiz é da pessoa (sessão do quiz ou link do e-mail).
     if (estado.acesso) corpo.quiz_acesso = estado.acesso
     else if (estado.token) corpo.quiz_token = estado.token
+    if (window.hmOrigem && window.hmOrigem()) corpo.origem = window.hmOrigem() // T19
     if (!corpo.computador) {
       erro.textContent = 'Confirme que você tem um computador para continuar.'
       erro.classList.remove('oculto')

@@ -9,6 +9,7 @@
  * significa. Assim ninguém consegue forjar um resultado editando a requisição.
  */
 
+import { limparOrigem, gravarOrigem } from './origem.mjs'
 import { rotasLegais, pendenciasLegais } from './legal.mjs'
 import 'dotenv/config' // lê o arquivo .env antes de qualquer outra coisa
 import express from 'express'
@@ -298,17 +299,22 @@ app.post('/api/quiz/session', async (req, res) => {
     leadId = lead.id
   }
 
+  // T19: as 5 UTMs vão para a sessão; o fbclid, para paid_origins.
+  const origem = limparOrigem(req.body)
   const { token, session } = await novaSessaoDoQuiz({
     leadId,
-    utmSource: req.body?.utm_source || null,
-    utmMedium: req.body?.utm_medium || null,
-    utmCampaign: req.body?.utm_campaign || null,
+    utmSource: origem?.utm_source || null,
+    utmMedium: origem?.utm_medium || null,
+    utmCampaign: origem?.utm_campaign || null,
+    utmContent: origem?.utm_content || null,
+    utmTerm: origem?.utm_term || null,
   })
+  if (origem?.fbclid) await gravarOrigem((sql, ...a) => db.$executeRawUnsafe(sql, ...a), 'quiz', session.id, { fbclid: origem.fbclid }).catch((e) => console.error('[origem]', e.message))
   res.json({ session_token: token, total_questions: await totalDe(QUIZ_VERSION), started_at: session.startedAt })
 })
 
 /** Cria uma sessão do quiz e devolve o token (usada pelo quiz gratuito e pelo quiz dentro do Mapa, T13). */
-async function novaSessaoDoQuiz({ leadId = null, utmSource = null, utmMedium = null, utmCampaign = null } = {}) {
+async function novaSessaoDoQuiz({ leadId = null, utmSource = null, utmMedium = null, utmCampaign = null, utmContent = null, utmTerm = null } = {}) {
   const token = newToken()
   const session = await db.quizSession.create({
     data: {
@@ -321,6 +327,8 @@ async function novaSessaoDoQuiz({ leadId = null, utmSource = null, utmMedium = n
       utmSource,
       utmMedium,
       utmCampaign,
+      utmContent,
+      utmTerm,
     },
   })
   return { token, session }

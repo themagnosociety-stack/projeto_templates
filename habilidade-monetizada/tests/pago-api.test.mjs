@@ -1032,3 +1032,46 @@ test('T17: privacidade e termos no ar, com os dados de quem vende vindos das var
     for (const k of ['LEGAL_NOME', 'LEGAL_TITULAR', 'LEGAL_DOCUMENTO', 'LEGAL_EMAIL']) { if (k in antes) process.env[k] = antes[k]; else delete process.env[k] }
   }
 })
+
+test('T19: quiz aberto por link com as 4 UTMs termina numa compra que aparece no admin com a campanha e o criativo', async () => {
+  process.env.VENDAS_MAPA = 'abertas'
+  try {
+    await db.$executeRawUnsafe('DELETE FROM paid_login_attempts')
+    const camp = `camp-${sufixo}`, criativo = `video-${sufixo}`
+    const utm = { utm_source: 'meta', utm_medium: 'pago', utm_campaign: camp, utm_content: criativo, fbclid: 'IwAR-teste' }
+    // 1) Quiz pelo link do anúncio: as 5 colunas da sessão e o fbclid ficam guardados.
+    const email = `t19.${sufixo}@exemplo.test`
+    const s = await (await pedir('POST', '/api/quiz/session', { firstName: 'Lia', email, ...utm, utm_term: 'x'.repeat(300) })).json()
+    const token = await fazerQuiz(email, 'Lia', NOTA_CRI_COM, s.session_token)
+    const [sess] = await db.$queryRawUnsafe('SELECT id, utm_source, utm_medium, utm_campaign, utm_content, utm_term FROM quiz_sessions WHERE session_token_hash = SHA2(?, 256)', token)
+    assert.deepEqual([sess.utm_source, sess.utm_medium, sess.utm_campaign, sess.utm_content], ['meta', 'pago', camp, criativo])
+    assert.equal(sess.utm_term.length, 120, 'texto longo é cortado')
+    const [fq] = await db.$queryRawUnsafe("SELECT fbclid FROM paid_origins WHERE kind = 'quiz' AND ref_id = ?", sess.id)
+    assert.equal(fq.fbclid, 'IwAR-teste')
+
+    // 2) Compra sem a origem no corpo: a origem vem do quiz provado (T01).
+    const { ref: r1 } = await comprar(email, { quiz_token: token })
+    const [o1] = await db.$queryRawUnsafe("SELECT o.* FROM paid_origins o JOIN paid_purchases p ON p.id = o.ref_id AND o.kind = 'compra' WHERE p.external_reference = ?", r1)
+    assert.deepEqual([o1.utm_campaign, o1.utm_content, o1.fbclid], [camp, criativo, 'IwAR-teste'])
+
+    // 3) Compra direta pela página de compra, com a origem guardada no navegador.
+    const { ref: r2 } = await comprar(`t19b.${sufixo}@exemplo.test`, { origem: { ...utm, utm_content: criativo + '-b', extra: 'ignorado' } })
+    const [o2] = await db.$queryRawUnsafe("SELECT o.* FROM paid_origins o JOIN paid_purchases p ON p.id = o.ref_id AND o.kind = 'compra' WHERE p.external_reference = ?", r2)
+    assert.equal(o2.utm_content, criativo + '-b')
+
+    // 4) Relatório do admin: por campanha e criativo.
+    const hash = await gerarHashSenha('senha da admin de teste')
+    await garantirAdmin(db, () => {}, hash)
+    const adm = cookieDe(await pedir('POST', '/api/conta/entrar', { email: EMAIL_ADMIN, senha: 'senha da admin de teste' }))
+    assert.equal((await pedir('GET', '/api/admin/origens')).status, 401)
+    const rel = await (await pedir('GET', '/api/admin/origens?dias=7', undefined, adm)).json()
+    assert.equal(rel.dias, 7)
+    const a = rel.linhas.find((l) => l.campanha === camp && l.criativo === criativo)
+    assert.deepEqual({ fonte: a.fonte, quizzes: a.quizzes, emails: a.emails, compras: a.compras, receita: a.receita_centavos }, { fonte: 'meta', quizzes: 1, emails: 1, compras: 1, receita: 4700 })
+    const b = rel.linhas.find((l) => l.campanha === camp && l.criativo === criativo + '-b')
+    assert.deepEqual([b.quizzes, b.compras], [0, 1])
+    assert.ok(rel.total.compras >= 2)
+  } finally {
+    delete process.env.VENDAS_MAPA
+  }
+})

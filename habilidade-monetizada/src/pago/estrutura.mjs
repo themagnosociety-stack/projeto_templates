@@ -36,6 +36,22 @@ const TABELAS = {
     INDEX paid_purchases_user_id_idx (user_id),
     PRIMARY KEY (id)`,
 
+  /** T19: de qual anúncio veio cada compra (e o fbclid do quiz). Só acréscimo. */
+  paid_origins: `
+    id VARCHAR(191) NOT NULL,
+    kind VARCHAR(16) NOT NULL,
+    ref_id VARCHAR(191) NOT NULL,
+    utm_source VARCHAR(120) NULL,
+    utm_medium VARCHAR(120) NULL,
+    utm_campaign VARCHAR(120) NULL,
+    utm_content VARCHAR(120) NULL,
+    utm_term VARCHAR(120) NULL,
+    fbclid VARCHAR(255) NULL,
+    created_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    INDEX paid_origins_ref_idx (kind, ref_id),
+    INDEX paid_origins_campanha_idx (utm_campaign, utm_content),
+    PRIMARY KEY (id)`,
+
   /** Sessão de quem entrou com e-mail e senha. Guarda só o hash do token do cookie. */
   paid_login_sessions: `
     id VARCHAR(191) NOT NULL,

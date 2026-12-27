@@ -462,6 +462,48 @@ export function criarAdmin(db, conta) {
     return emailValido(email) ? email : null
   }
 
+  /**
+   * T19: por campanha e por criativo, no período: quizzes iniciados, e-mails
+   * deixados e compras pagas (com a receita). Fora: o quiz dentro do Mapa,
+   * a conta de administração e as cortesias.
+   */
+  r.get('/origens', async (req, res, next) => {
+    try {
+      const dias = Math.min(Math.max(parseInt(req.query.dias, 10) || 30, 1), 365)
+      const desde = new Date(Date.now() - dias * DIA)
+      const quizzes = await q(
+        `SELECT s.utm_source AS fonte, s.utm_campaign AS campanha, s.utm_content AS criativo,
+                COUNT(*) AS quizzes, SUM(CASE WHEN s.lead_id IS NOT NULL THEN 1 ELSE 0 END) AS emails
+           FROM quiz_sessions s LEFT JOIN leads l ON l.id = s.lead_id
+          WHERE s.created_at >= ? AND (s.utm_source IS NULL OR s.utm_source <> 'mapa_pago') AND (l.email IS NULL OR l.email <> ?)
+          GROUP BY fonte, campanha, criativo`,
+        desde, EMAIL_ADMIN,
+      )
+      const compras = await q(
+        `SELECT o.utm_source AS fonte, o.utm_campaign AS campanha, o.utm_content AS criativo,
+                COUNT(*) AS compras, SUM(p.amount_cents) AS receita
+           FROM paid_purchases p LEFT JOIN paid_origins o ON o.kind = 'compra' AND o.ref_id = p.id
+          WHERE p.status = 'approved' AND p.provider <> 'cortesia' AND p.paid_at >= ? AND p.email <> ?
+          GROUP BY fonte, campanha, criativo`,
+        desde, EMAIL_ADMIN,
+      )
+      const linhas = new Map()
+      const chave = (x) => [x.fonte || '', x.campanha || '', x.criativo || ''].join('\u0001')
+      const linha = (x) => {
+        const k = chave(x)
+        if (!linhas.has(k)) linhas.set(k, { fonte: x.fonte || null, campanha: x.campanha || null, criativo: x.criativo || null, quizzes: 0, emails: 0, compras: 0, receita_centavos: 0 })
+        return linhas.get(k)
+      }
+      for (const x of quizzes) { const l = linha(x); l.quizzes += n(x.quizzes); l.emails += n(x.emails) }
+      for (const x of compras) { const l = linha(x); l.compras += n(x.compras); l.receita_centavos += n(x.receita) }
+      const lista = [...linhas.values()].sort((a, b) => b.compras - a.compras || b.emails - a.emails || b.quizzes - a.quizzes)
+      const total = lista.reduce((t, l) => ({ quizzes: t.quizzes + l.quizzes, emails: t.emails + l.emails, compras: t.compras + l.compras, receita_centavos: t.receita_centavos + l.receita_centavos }), { quizzes: 0, emails: 0, compras: 0, receita_centavos: 0 })
+      res.json({ dias, linhas: lista, total })
+    } catch (err) {
+      next(err)
+    }
+  })
+
   r.get('/pessoa', async (req, res, next) => {
     try {
       const email = emailDo(req)
