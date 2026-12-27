@@ -1,5 +1,5 @@
 import json,sys
-d=json.load(open('fichas.json')); F=d['fichas']; NA="Não se aplica"
+d=json.load(open('../fichas.json')); F=d['fichas']; NA="Não se aplica"
 def preco(f):
     if f['preco'].startswith('a pesquisar') and f['conf']!='baixa': return 'Faça a pesquisa da etapa 1 (sem preço publicado)'
     if f['conf']=='baixa':
@@ -26,7 +26,7 @@ for i,p in enumerate(d['profissoes'],1):
         ex=" Ficha de exemplo já aprovada." if f['exemplo_ficha'] else ""
         L.append(f"#### {f['t']}{tag}")
         L.append("")
-        L.append(f"Modelo de plano: {dict(servico_avulso='serviço avulso',clientes_fixos='clientes fixos por mês',produto_digital='produto pronto',comissao='comissão ou afiliado',ensino_consultoria='ensino ou consultoria por videochamada',plataforma='plataforma (modelo novo, ver decisões)')[f['modelo']]}.{nova}{ex}")
+        L.append(("**Nunca como renda principal.** " if not f.get("principal",True) else "")+f"Modelo de plano: {dict(servico_avulso='serviço avulso',clientes_fixos='clientes fixos por mês',produto_digital='produto pronto',comissao='comissão ou afiliado',ensino_consultoria='ensino ou consultoria por videochamada',plataforma='plataforma, sem mensagens nem prospecção')[f['modelo']]}.{nova}{ex}")
         L.append("")
         rows=[("O que é entregue",f['entrega']),("Pedido típico",f['pedido']),("O que não entra",f['nao'][0].upper()+f['nao'][1:]),
               ("Para quem",f['para']),("Onde oferecer",f['onde']),("Preço de iniciante",preco(f)),
@@ -51,7 +51,7 @@ L=[]
 for f in SP:
     L.append(f"### {f['t']} ({f['perfil']})"); L.append("")
     nova=" Renda nova." if f['nova'] else ""
-    L.append(f"Modelo de plano: {dict(servico_avulso='serviço avulso',clientes_fixos='clientes fixos por mês',produto_digital='produto pronto',comissao='comissão ou afiliado',ensino_consultoria='ensino ou consultoria por videochamada',plataforma='plataforma (modelo novo, ver decisões)')[f['modelo']]}.{nova}"); L.append("")
+    L.append(("**Nunca como renda principal.** " if not f.get("principal",True) else "")+f"Modelo de plano: {dict(servico_avulso='serviço avulso',clientes_fixos='clientes fixos por mês',produto_digital='produto pronto',comissao='comissão ou afiliado',ensino_consultoria='ensino ou consultoria por videochamada',plataforma='plataforma, sem mensagens nem prospecção')[f['modelo']]}.{nova}"); L.append("")
     rows=[("O que é entregue",f['entrega']),("Pedido típico",f['pedido']),("O que não entra",f['nao'][0].upper()+f['nao'][1:]),
           ("Para quem",f['para']),("Onde oferecer",f['onde']),("Preço de iniciante",preco(f)),
           ("Só celular · força (proposta)",f"{f['cel']} · {f['forca']}"),("Pacote",f['pacote'][0].upper()+f['pacote'][1:]),

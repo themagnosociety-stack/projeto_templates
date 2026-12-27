@@ -1,6 +1,6 @@
 import json, re, sys
 sys.path.insert(0, sys.path[0])
-from base import FICHAS, PROFISSOES, NA
+from base import FICHAS, PROFISSOES, NA, MODELO_PLATAFORMA
 import f1, f2, f3, f4  # noqa
 
 ORD = {"Não": 0, "Dá": 1, "Sim": 2}
@@ -52,6 +52,7 @@ for fid, f in FICHAS.items():
                 niveis.append(nivel(cel))
         esperado = min(niveis, key=lambda x: ORD[x])
         if nivel(f["cel"]) != esperado: P(f"{fid}: só celular {f['cel']} mas os caminhos pedem {esperado}")
+        if not f['principal'] and any(a[4]==0 for a in aps): P(f"{fid}: nunca principal, mas é porta de entrada")
         fe = "Forte" if any(a[3] == "Forte" for a in aps) else "Média"
         if f["forca"] != fe: P(f"{fid}: força {f['forca']} mas os caminhos dão {fe}")
 
@@ -78,11 +79,8 @@ for fid, f in FICHAS.items():
     d["caminhos"] = [{"par": a[0], "profissao": a[1], "posicao": a[4] + 1, "papel": a[5]} for a in onde_aparece.get(fid, [])]
     saida[fid] = d
 
-json.dump({"profissoes": [{"par": p[0], "profissao": p[1], "so_celular": p[2], "forca": p[3], "caminho": [c[0] for c in p[4]]} for p in PROFISSOES],
+json.dump({"modelos_novos": {"plataforma": MODELO_PLATAFORMA}, "profissoes": [{"par": p[0], "profissao": p[1], "so_celular": p[2], "forca": p[3], "caminho": [c[0] for c in p[4]]} for p in PROFISSOES],
            "fichas": saida}, open(sys.argv[1], "w"), ensure_ascii=False, indent=1)
 
 print(len(FICHAS), "fichas;", len(problemas), "problemas")
 for p in problemas: print(" -", p)
-for fid, f in FICHAS.items():
-    if f["modelo"] != "plataforma":
-        print(fid, len(f["msg"]))

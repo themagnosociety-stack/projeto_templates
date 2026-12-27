@@ -1145,35 +1145,9 @@ Mensagem 1: “Oi, {nome}! Monto o cardápio no iFood para negócios de comida: 
 
 ## 14. Realizador + Solucionador: Memórias de família digitais
 
-Caminho: Digitalização de fotos de família → Restauração de fotos antigas → Álbum digital de família → Vídeo de momento especial.
+Caminho: Restauração de fotos antigas → Álbum digital de família → Vídeo de momento especial → Digitalização de fotos de família.
 
-### Digitalização de fotos de família (porta de entrada)
-
-Modelo de plano: serviço avulso. Renda nova.
-
-| Campo | Conteúdo |
-| --- | --- |
-| O que é entregue | Fotos de papel transformadas em arquivos digitais com boa qualidade, organizadas em pastas por ano ou evento e entregues num link |
-| Pedido típico | “Minha mãe tem caixas de fotos antigas e eu queria guardar tudo no celular.” |
-| O que não entra | Buscar as fotos na casa do cliente, restaurar fotos danificadas (é outra renda) e guardar as fotos depois de entregues |
-| Para quem | Famílias que guardam fotos de papel e querem preservar e compartilhar |
-| Onde oferecer | Status do WhatsApp, grupos de família e de bairro e indicação |
-| Preço de iniciante | R$ 1 a 3 por foto (pedido mínimo de R$ 50) |
-| Só celular · força (interna) | Sim · Média |
-| Pacote | 100 fotos digitalizadas com app de digitalização, cortadas, endireitadas e organizadas em pastas, entregues num link |
-| Pacote menor | 30 fotos digitalizadas e organizadas, por R$ 50 |
-| Prazo · ajustes incluídos | 5 dias úteis depois de receber as fotos · Não se aplica |
-| O que o cliente manda | As fotos (pelo correio ou fotografadas pelo próprio cliente seguindo o seu passo a passo) e como quer organizar |
-| Amostras | 20 fotos antigas da sua família digitalizadas e organizadas, com o antes e depois |
-| Por onde começar | Um tipo de cliente, como filhos e netos que querem presentear os pais |
-| Ferramenta para aprender | Google PhotoScan (ou outro app de digitalização) e Google Drive |
-| Como a IA ajuda | A IA endireita, corta e melhora a luz das fotos digitalizadas, e você confere cada foto e a organização das pastas. |
-| Próximos passos do caminho | Restauração de fotos antigas (R$ 50 a 120 por foto); Álbum digital de família (R$ 120 a 250); Vídeo de momento especial (R$ 50 a 150) |
-| Observação | Renda online: quando o cliente não pode mandar as fotos, ele mesmo fotografa com o passo a passo, e você trata e organiza. |
-
-Mensagem 1: “Oi, {nome}! Digitalizo fotos de família: transformo as fotos de papel em arquivos organizados por ano ou evento, num link para guardar e compartilhar. Quer saber como funciona?”
-
-### Restauração de fotos antigas
+### Restauração de fotos antigas (porta de entrada)
 
 Modelo de plano: serviço avulso.
 
@@ -1194,7 +1168,7 @@ Modelo de plano: serviço avulso.
 | Por onde começar | Um tipo de pedido, como presentes de Dia das Mães ou aniversários de família |
 | Ferramenta para aprender | Uma ferramenta de restauração de fotos (como Remini ou Photoshop Express) e Snapseed |
 | Como a IA ajuda | A IA tira riscos e melhora a nitidez, e você confere se o rosto continua o da pessoa, sem traços inventados. |
-| Próximos passos do caminho | Álbum digital de família (R$ 120 a 250); Vídeo de momento especial (R$ 50 a 150) |
+| Próximos passos do caminho | Álbum digital de família (R$ 120 a 250); Vídeo de momento especial (R$ 50 a 150); Digitalização de fotos de família (R$ 1 a 3 por foto) |
 
 Mensagem 1: “Oi, {nome}! Restauro fotos antigas: tiro riscos, manchas e rasgos e melhoro a nitidez. É um presente lindo para a família. Quer que eu te mostre um antes e depois?”
 
@@ -1219,7 +1193,7 @@ Modelo de plano: serviço avulso.
 | Por onde começar | Um tipo de ocasião, como aniversários de 60 anos, casamentos ou formaturas |
 | Ferramenta para aprender | Canva (álbum de fotos e PDF) |
 | Como a IA ajuda | A IA ajuda a escrever as legendas e a sugerir a ordem das fotos, e você monta o álbum e confere nomes e datas com o cliente. |
-| Próximos passos do caminho | Vídeo de momento especial (R$ 50 a 150) |
+| Próximos passos do caminho | Vídeo de momento especial (R$ 50 a 150); Digitalização de fotos de família (R$ 1 a 3 por foto) |
 
 Mensagem 1: “Oi, {nome}! Monto álbuns digitais de família: as fotos de um aniversário, casamento ou de uma história, com textos e datas, num PDF lindo para presentear. Quer ver um exemplo?”
 
@@ -1244,8 +1218,34 @@ Modelo de plano: serviço avulso.
 | Por onde começar | Um tipo de ocasião, como aniversários, casamentos ou formaturas |
 | Ferramenta para aprender | CapCut |
 | Como a IA ajuda | A IA ajuda a escrever os textos e a organizar a ordem das fotos, e você monta o vídeo e assiste inteiro antes de entregar. |
+| Próximos passos do caminho | Digitalização de fotos de família (R$ 1 a 3 por foto) |
 
 Mensagem 1: “Oi, {nome}! Monto vídeos de momentos especiais com fotos ou recados de amigos e família, com música e textos. É um presente que emociona. Quer ver um exemplo?”
+
+### Digitalização de fotos de família (complemento, nunca principal)
+
+**Nunca como renda principal.** Modelo de plano: serviço avulso. Renda nova.
+
+| Campo | Conteúdo |
+| --- | --- |
+| O que é entregue | Fotos de papel transformadas em arquivos digitais com boa qualidade, organizadas em pastas por ano ou evento e entregues num link, com as fotos devolvidas em mãos |
+| Pedido típico | “Minha mãe tem caixas de fotos antigas e eu queria guardar tudo no celular.” |
+| O que não entra | Clientes de outras cidades, envio de fotos pelo correio, restaurar fotos danificadas (é outra renda) e guardar as fotos depois de entregues |
+| Para quem | Famílias que moram perto de você e guardam fotos de papel |
+| Onde oferecer | Status do WhatsApp, grupos do bairro e do condomínio e indicação de vizinhos |
+| Preço de iniciante | R$ 1 a 3 por foto (pedido mínimo de R$ 50) |
+| Só celular · força (interna) | Sim · Média |
+| Pacote | 100 fotos digitalizadas com app de digitalização, cortadas, endireitadas e organizadas em pastas, entregues num link |
+| Pacote menor | 30 fotos digitalizadas e organizadas, por R$ 50 |
+| Prazo · ajustes incluídos | 5 dias úteis depois de receber as fotos · Não se aplica |
+| O que o cliente manda | As fotos, entregues em mãos, e como quer organizar |
+| Amostras | 20 fotos antigas da sua família digitalizadas e organizadas, com o antes e depois |
+| Por onde começar | Um tipo de cliente, como filhos e netos que querem presentear os pais |
+| Ferramenta para aprender | Google PhotoScan (ou outro app de digitalização) e Google Drive |
+| Como a IA ajuda | A IA endireita, corta e melhora a luz das fotos digitalizadas, e você confere cada foto e a organização das pastas. |
+| Observação | Nunca como renda principal: entra como complemento da restauração e do álbum digital, só com clientes que moram perto, porque as fotos são entregues e devolvidas em mãos. |
+
+Mensagem 1: “Oi, {nome}! Digitalizo fotos de família aqui do bairro: transformo as fotos de papel em arquivos organizados por ano ou evento, num link para guardar e compartilhar. Quer saber como funciona?”
 
 ## 15. Realizador + Comandante: Assistente virtual para autônomos
 
@@ -1305,31 +1305,9 @@ Mensagem 1: “Oi, {nome}! Sou assistente virtual para autônomos: cuido de e-ma
 
 ## 16. Comunicador + Pioneiro: Criadora de UGC e afiliada, ou professora de IA
 
-Caminho: Teste de sites e aplicativos → Vídeos UGC para marcas → Achadinhos como afiliada → Afiliada do TikTok Shop → Aulas de IA para profissionais.
+Caminho: Vídeos UGC para marcas → Achadinhos como afiliada → Afiliada do TikTok Shop → Aulas de IA para profissionais → Teste de sites e aplicativos.
 
-### Teste de sites e aplicativos (ramo 1, porta de entrada)
-
-Modelo de plano: plataforma (modelo novo, ver decisões). Renda nova.
-
-| Campo | Conteúdo |
-| --- | --- |
-| O que é entregue | Testar sites e aplicativos para plataformas de teste: usar, gravar a tela falando o que pensa e responder perguntas, recebendo por teste aprovado |
-| Pedido típico | Não há cliente que encomenda: a plataforma manda os testes, e você recebe por teste aprovado |
-| O que não entra | Pagar para entrar em plataforma, usar dados falsos e fazer testes em idioma que você não domina |
-| Para quem | As próprias plataformas de teste (a maioria pede inglês) |
-| Onde oferecer | Cadastro em 2 ou 3 plataformas de teste de usabilidade |
-| Preço de iniciante | Faça a pesquisa da etapa 1 (sem preço publicado) |
-| Só celular · força (interna) | Sim · Forte |
-| Pacote | Perfil completo em 2 ou 3 plataformas e todos os testes de qualificação que aparecerem |
-| Pacote menor | Não se aplica |
-| Amostras | O teste de prática de cada plataforma, feito com calma |
-| Por onde começar | As plataformas que aceitam o seu idioma e o seu país |
-| Ferramenta para aprender | As plataformas de teste (o tutorial de cada uma) e o gravador de tela do celular |
-| Como a IA ajuda | A IA ajuda a entender as instruções do teste, mas as respostas e as falas precisam ser suas, do seu uso real. |
-| Próximos passos do caminho | Vídeos UGC para marcas (R$ 100 a 250 por vídeo); Achadinhos como afiliada (Não cobra de ninguém: comissão de 2 a 15% na Shopee, até 16% no Mercado Livre e de 3 a 15% na Amazon); Afiliada do TikTok Shop (Não cobra de ninguém: comissão de 5 a 30% por venda, conforme o produto); Aulas de IA para profissionais (R$ 50 a 100 por hora, ou pacote de 4 a 5 aulas por R$ 250 a 500) |
-| Observação | Só porta de entrada, com aviso: há cada vez menos testes e a maioria das plataformas pede inglês. Precisa de um modelo de plano novo (ver decisões). |
-
-### Vídeos UGC para marcas (ramo 1)
+### Vídeos UGC para marcas (ramo 1, porta de entrada)
 
 Modelo de plano: serviço avulso.
 
@@ -1350,7 +1328,7 @@ Modelo de plano: serviço avulso.
 | Por onde começar | Um tipo de produto que você usa de verdade, como cosméticos, casa ou comida |
 | Ferramenta para aprender | CapCut e a câmera do celular (luz e som) |
 | Como a IA ajuda | A IA ajuda a escrever roteiros e ganchos, mas a opinião no vídeo é a sua, do uso real do produto. |
-| Próximos passos do caminho | Achadinhos como afiliada (Não cobra de ninguém: comissão de 2 a 15% na Shopee, até 16% no Mercado Livre e de 3 a 15% na Amazon); Afiliada do TikTok Shop (Não cobra de ninguém: comissão de 5 a 30% por venda, conforme o produto); Aulas de IA para profissionais (R$ 50 a 100 por hora, ou pacote de 4 a 5 aulas por R$ 250 a 500) |
+| Próximos passos do caminho | Achadinhos como afiliada (Não cobra de ninguém: comissão de 2 a 15% na Shopee, até 16% no Mercado Livre e de 3 a 15% na Amazon); Afiliada do TikTok Shop (Não cobra de ninguém: comissão de 5 a 30% por venda, conforme o produto); Aulas de IA para profissionais (R$ 50 a 100 por hora, ou pacote de 4 a 5 aulas por R$ 250 a 500); Teste de sites e aplicativos (faça a pesquisa da etapa 1) |
 | Observação | Locução é complemento desta renda. |
 
 Mensagem 1: “Oi, {nome}! Gravo vídeos UGC: vídeos curtos usando o produto, no estilo de cliente real, para você usar nos anúncios e nas redes. Quer ver meu portfólio?”
@@ -1374,7 +1352,7 @@ Modelo de plano: comissão ou afiliado. Ficha de exemplo já aprovada.
 | Por onde começar | Um nicho que você já compra e entende, como casa e cozinha, beleza ou papelaria |
 | Ferramenta para aprender | Programa de afiliados da Shopee e do Mercado Livre (como gerar o link) |
 | Como a IA ajuda | A IA resume as avaliações dos compradores e escreve legendas curtas, mas nunca diz que você testou o que não testou: o preço e o link você confere na loja antes de postar. |
-| Próximos passos do caminho | Afiliada do TikTok Shop (Não cobra de ninguém: comissão de 5 a 30% por venda, conforme o produto); Aulas de IA para profissionais (R$ 50 a 100 por hora, ou pacote de 4 a 5 aulas por R$ 250 a 500) |
+| Próximos passos do caminho | Afiliada do TikTok Shop (Não cobra de ninguém: comissão de 5 a 30% por venda, conforme o produto); Aulas de IA para profissionais (R$ 50 a 100 por hora, ou pacote de 4 a 5 aulas por R$ 250 a 500); Teste de sites e aplicativos (faça a pesquisa da etapa 1) |
 | Observação | Quem precisa de renda fixa recebe junto um serviço pago por trabalho do mesmo caminho (conclusão 5 do teste de mesa). |
 
 Mensagem 1: “Oi, {nome}! Criei um grupo no WhatsApp para mandar achados bons e baratos de casa e cozinha, com produtos bem avaliados. No máximo 1 por dia, sem spam. Quer que eu te adicione?”
@@ -1402,9 +1380,31 @@ Modelo de plano: ensino ou consultoria por videochamada. Renda nova.
 | Por onde começar | Um tipo de profissional, como cabeleireiras, corretores ou professores |
 | Ferramenta para aprender | Uma IA gratuita (como Claude ou ChatGPT) e Google Meet |
 | Como a IA ajuda | A IA é o próprio assunto da aula, e você ensina o aluno a revisar tudo o que ela escreve antes de usar. |
+| Próximos passos do caminho | Teste de sites e aplicativos (faça a pesquisa da etapa 1) |
 | Observação | Só celular: Dá (ramo 2 da profissão). |
 
 Mensagem 1: “Oi, {nome}! Dou aulas de IA por videochamada para profissionais: em 4 aulas você aprende a usar no seu trabalho, para posts, mensagens e organização. Quer saber como funciona?”
+
+### Teste de sites e aplicativos (alternativa extra, nunca principal)
+
+**Nunca como renda principal.** Modelo de plano: plataforma, sem mensagens nem prospecção. Renda nova.
+
+| Campo | Conteúdo |
+| --- | --- |
+| O que é entregue | Testar sites e aplicativos para plataformas de teste: usar, gravar a tela falando o que pensa e responder perguntas, recebendo por teste aprovado |
+| Pedido típico | Não há cliente que encomenda: a plataforma manda os testes, e você recebe por teste aprovado |
+| O que não entra | Pagar para entrar em plataforma, usar dados falsos e fazer testes em idioma que você não domina |
+| Para quem | As próprias plataformas de teste (a maioria pede inglês) |
+| Onde oferecer | Cadastro em 2 ou 3 plataformas de teste de usabilidade |
+| Preço de iniciante | Faça a pesquisa da etapa 1 (sem preço publicado) |
+| Só celular · força (interna) | Sim · Forte |
+| Pacote | Perfil completo em 2 ou 3 plataformas e todos os testes de qualificação que aparecerem |
+| Pacote menor | Não se aplica |
+| Amostras | O teste de prática de cada plataforma, feito com calma |
+| Por onde começar | As plataformas que aceitam o seu idioma e o seu país |
+| Ferramenta para aprender | As plataformas de teste (o tutorial de cada uma) e o gravador de tela do celular |
+| Como a IA ajuda | A IA ajuda a entender as instruções do teste, mas as respostas e as falas precisam ser suas, do seu uso real. |
+| Observação | Nunca como renda principal: só alternativa extra, com aviso de que há cada vez menos testes e a maioria das plataformas pede inglês. Usa o plano de plataforma, sem mensagens nem prospecção. |
 
 ## 17. Comunicador + Solucionador: Suporte e reputação online
 
@@ -2030,7 +2030,7 @@ Mensagem 1: “Oi, {nome}! Digito e converto documentos: papéis escritos à mã
 
 ### Treinamento de IA (Realizador)
 
-Modelo de plano: plataforma (modelo novo, ver decisões). Renda nova.
+**Nunca como renda principal.** Modelo de plano: plataforma, sem mensagens nem prospecção. Renda nova.
 
 | Campo | Conteúdo |
 | --- | --- |
@@ -2047,7 +2047,7 @@ Modelo de plano: plataforma (modelo novo, ver decisões). Renda nova.
 | Por onde começar | As plataformas que aceitam o seu idioma e o seu país |
 | Ferramenta para aprender | As plataformas de treinamento (o tutorial de cada uma) |
 | Como a IA ajuda | Aqui você trabalha para a IA: siga as regras da plataforma e nunca use outra IA para fazer a tarefa. |
-| Observação | Precisa do modelo de plano novo (plataforma). |
+| Observação | Nunca como renda principal: só alternativa extra. Usa o plano de plataforma, sem mensagens nem prospecção. |
 
 ### Aulas particulares e de idiomas por videochamada (Comunicador)
 

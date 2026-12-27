@@ -1,22 +1,22 @@
 from base import F
 
 # ---------- 14. Realizador + Solucionador ----------
-F(id="HM24", t="Digitalização de fotos de família", modelo="servico_avulso", nova=True,
-  entrega="Fotos de papel transformadas em arquivos digitais com boa qualidade, organizadas em pastas por ano ou evento e entregues num link",
+F(id="HM24", t="Digitalização de fotos de família", modelo="servico_avulso", nova=True, principal=False,
+  entrega="Fotos de papel transformadas em arquivos digitais com boa qualidade, organizadas em pastas por ano ou evento e entregues num link, com as fotos devolvidas em mãos",
   pedido="“Minha mãe tem caixas de fotos antigas e eu queria guardar tudo no celular.”",
-  nao="buscar as fotos na casa do cliente, restaurar fotos danificadas (é outra renda) e guardar as fotos depois de entregues",
-  para="Famílias que guardam fotos de papel e querem preservar e compartilhar",
-  onde="Status do WhatsApp, grupos de família e de bairro e indicação",
+  nao="clientes de outras cidades, envio de fotos pelo correio, restaurar fotos danificadas (é outra renda) e guardar as fotos depois de entregues",
+  para="Famílias que moram perto de você e guardam fotos de papel",
+  onde="Status do WhatsApp, grupos do bairro e do condomínio e indicação de vizinhos",
   preco="R$ 1 a 3 por foto (pedido mínimo de R$ 50)", cel="Sim", forca="Média",
   pacote="100 fotos digitalizadas com app de digitalização, cortadas, endireitadas e organizadas em pastas, entregues num link",
   menor="30 fotos digitalizadas e organizadas, por R$ 50",
-  prazo="5 dias úteis depois de receber as fotos", manda="As fotos (pelo correio ou fotografadas pelo próprio cliente seguindo o seu passo a passo) e como quer organizar",
+  prazo="5 dias úteis depois de receber as fotos", manda="As fotos, entregues em mãos, e como quer organizar",
   ajustes="Não se aplica", amostras="20 fotos antigas da sua família digitalizadas e organizadas, com o antes e depois",
   comecar="um tipo de cliente, como filhos e netos que querem presentear os pais", ferr="Google PhotoScan (ou outro app de digitalização) e Google Drive",
   ia="A IA endireita, corta e melhora a luz das fotos digitalizadas, e você confere cada foto e a organização das pastas.",
-  msg="Oi, {nome}! Digitalizo fotos de família: transformo as fotos de papel em arquivos organizados por ano ou evento, num link para guardar e compartilhar. Quer saber como funciona?",
+  msg="Oi, {nome}! Digitalizo fotos de família aqui do bairro: transformo as fotos de papel em arquivos organizados por ano ou evento, num link para guardar e compartilhar. Quer saber como funciona?",
   assunto="a digitalização das fotos", curto="As 100 fotos digitalizadas e organizadas", exemplo="um antes e depois de fotos digitalizadas",
-  obs="Renda online: quando o cliente não pode mandar as fotos, ele mesmo fotografa com o passo a passo, e você trata e organiza.")
+  obs="Nunca como renda principal: entra como complemento da restauração e do álbum digital, só com clientes que moram perto, porque as fotos são entregues e devolvidas em mãos.")
 
 F(id="RE089", t="Restauração de fotos antigas", modelo="servico_avulso",
   entrega="Fotos antigas restauradas: riscos, manchas e rasgos tirados, cor e nitidez melhoradas e, se o cliente quiser, colorização",
@@ -100,7 +100,7 @@ F(id="RE096", t="Assistente virtual para autônomos", modelo="clientes_fixos",
   assunto="o apoio como assistente virtual", curto="As 20 horas de assistente virtual por mês", exemplo="o modelo de resumo semanal")
 
 # ---------- 16. Comunicador + Pioneiro ----------
-F(id="HM25", t="Teste de sites e aplicativos", modelo="plataforma", nova=True,
+F(id="HM25", t="Teste de sites e aplicativos", modelo="plataforma", nova=True, principal=False,
   entrega="Testar sites e aplicativos para plataformas de teste: usar, gravar a tela falando o que pensa e responder perguntas, recebendo por teste aprovado",
   pedido="Não há cliente que encomenda: a plataforma manda os testes, e você recebe por teste aprovado",
   nao="pagar para entrar em plataforma, usar dados falsos e fazer testes em idioma que você não domina",
@@ -114,7 +114,7 @@ F(id="HM25", t="Teste de sites e aplicativos", modelo="plataforma", nova=True,
   ia="A IA ajuda a entender as instruções do teste, mas as respostas e as falas precisam ser suas, do seu uso real.",
   msg="",
   assunto="",
-  obs="Só porta de entrada, com aviso: há cada vez menos testes e a maioria das plataformas pede inglês. Precisa de um modelo de plano novo (ver decisões).")
+  obs="Nunca como renda principal: só alternativa extra, com aviso de que há cada vez menos testes e a maioria das plataformas pede inglês. Usa o plano de plataforma, sem mensagens nem prospecção.")
 
 F(id="RE067", t="Vídeos UGC para marcas", modelo="servico_avulso",
   entrega="Vídeos curtos gravados por você usando o produto de uma marca, no estilo de cliente real, para a marca usar em anúncios e redes",

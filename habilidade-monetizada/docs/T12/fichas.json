@@ -1,4 +1,118 @@
 {
+ "modelos_novos": {
+  "plataforma": {
+   "nome": "Plataforma (tarefas pagas por uma plataforma)",
+   "etapas": [
+    [
+     "Preparar",
+     "1–5",
+     [
+      [
+       "Entenda exatamente como e quando cada plataforma paga, e desconfie de quem pede pagamento para você começar.",
+       "30 min",
+       "você souber a forma e o prazo de pagamento de cada plataforma."
+      ],
+      [
+       "Escolha por onde começar: {comecar}.",
+       "20 min",
+       "você tiver 2 ou 3 plataformas escolhidas."
+      ],
+      [
+       "Defina o que você não faz: {limite}",
+       "5 min",
+       "a lista estiver anotada."
+      ],
+      [
+       "Aprenda o básico de {ferramenta}. Reserve de 1 a 2 horas: leia o tutorial de cada plataforma.",
+       "1 a 2 horas",
+       "você souber como uma tarefa é feita e aprovada."
+      ]
+     ]
+    ],
+    [
+     "Montar o perfil",
+     "6–10",
+     [
+      [
+       "Crie a conta em cada plataforma com os seus dados verdadeiros e complete o perfil.",
+       "1 hora",
+       "os perfis estiverem 100% preenchidos."
+      ],
+      [
+       "Configure como vai receber (conta no seu nome) e anote a data prevista de cada pagamento.",
+       "20 min",
+       "as datas estiverem anotadas."
+      ],
+      [
+       "Escolha um horário fixo do dia para olhar se há tarefas novas.",
+       "10 min",
+       "o horário estiver na sua agenda."
+      ]
+     ]
+    ],
+    [
+     "Provar que sabe",
+     "11–15",
+     [
+      [
+       "Faça {amostras}.",
+       "1 a 2 horas",
+       "os testes de prática estiverem concluídos."
+      ],
+      [
+       "Faça os testes de qualificação que aparecerem, com calma e seguindo as regras de cada plataforma.",
+       "varia",
+       "você tiver feito todos os testes disponíveis."
+      ]
+     ]
+    ],
+    [
+     "Fazer as primeiras tarefas",
+     "16–23",
+     [
+      [
+       "Todo dia, no horário escolhido, confira as tarefas disponíveis e faça as que aparecerem.",
+       "30 min a 1 hora por dia",
+       "o contador mostrar as tarefas feitas na semana."
+      ],
+      [
+       "Anote cada tarefa feita, aprovada e recusada, e o motivo da recusa.",
+       "10 min por dia",
+       "a planilha estiver em dia."
+      ],
+      [
+       "Dia 23: se nenhuma tarefa apareceu até hoje, isso não quer dizer que você não serve para esse trabalho. Cadastre-se em mais uma plataforma e refaça os testes de qualificação que ficaram pendentes.",
+       "1 hora",
+       "você tiver feito o cadastro novo ou confirmado que já há tarefas chegando."
+      ]
+     ]
+    ],
+    [
+     "Primeira validação",
+     "24–30",
+     [
+      [
+       "Confira se o primeiro pagamento caiu na data anotada na etapa 2.",
+       "10 min",
+       "cada data estiver conferida."
+      ],
+      [
+       "Calcule quantas horas você trabalhou no mês.",
+       "10 min",
+       "o total de horas estiver anotado."
+      ]
+     ]
+    ]
+   ],
+   "contador": "tarefas feitas e tarefas aprovadas",
+   "dia_30": [
+    "Apareceram tarefas?",
+    "Quanto tempo levou cada tarefa?",
+    "Você gostou de fazer?",
+    "O pagamento caiu na data?"
+   ]
+  }
+ },
  "profissoes": [
   {
    "par": "Estrategista + Criador",
@@ -158,10 +272,10 @@
    "so_celular": "Sim",
    "forca": "Média",
    "caminho": [
-    "HM24",
     "RE089",
     "RE090",
-    "RE088"
+    "RE088",
+    "HM24"
    ]
   },
   {
@@ -181,11 +295,11 @@
    "so_celular": "Sim (ramo 1), Dá (ramo 2)",
    "forca": "Forte",
    "caminho": [
-    "HM25",
     "RE067",
     "RE086",
     "HM16",
-    "HM26"
+    "HM26",
+    "HM25"
    ]
   },
   {
@@ -278,6 +392,7 @@
    "nova": false,
    "escrever": false,
    "obs": "",
+   "principal": true,
    "respostas": {
     "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre o logo. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
     "quanto_custa": "As 2 opções de logo sai por {seu preço}. 5 dias úteis. Quer ver um exemplo parecido com o que você precisa?",
@@ -323,6 +438,7 @@
    "conf": null,
    "escrever": false,
    "obs": "",
+   "principal": true,
    "respostas": {
     "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre o pós-venda da sua loja. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
     "quanto_custa": "O pós-venda de até 100 pedidos por mês sai por {seu preço}. Começa 3 dias depois de receber o acesso. Quer ver um exemplo parecido com o que você precisa?",
@@ -362,6 +478,7 @@
    "conf": null,
    "nova": false,
    "escrever": false,
+   "principal": true,
    "menor": "Não se aplica",
    "prazo": "Não se aplica",
    "manda": "Não se aplica",
@@ -373,7 +490,7 @@
     {
      "par": "Comunicador + Pioneiro",
      "profissao": "Criadora de UGC e afiliada, ou professora de IA",
-     "posicao": 3,
+     "posicao": 2,
      "papel": "ramo 1, comissão"
     },
     {
@@ -414,6 +531,7 @@
    "escrever": false,
    "obs": "",
    "exemplo_ficha": false,
+   "principal": true,
    "respostas": {
     "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre o kit de identidade. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
     "quanto_custa": "O kit com logo, cores, fontes e 3 modelos no Canva sai por {seu preço}. 7 dias úteis. Quer ver um exemplo parecido com o que você precisa?",
@@ -459,6 +577,7 @@
    "nova": false,
    "escrever": false,
    "exemplo_ficha": false,
+   "principal": true,
    "respostas": {
     "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre o seu perfil do Instagram. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
     "quanto_custa": "A arrumação do perfil, com bio, destaques e 3 posts fixados sai por {seu preço}. 5 dias úteis. Quer ver um exemplo parecido com o que você precisa?",
@@ -504,6 +623,7 @@
    "escrever": false,
    "obs": "",
    "exemplo_ficha": false,
+   "principal": true,
    "respostas": {
     "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre o cardápio ou tabela de preços. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
     "quanto_custa": "A tabela de até 2 páginas, em imagem e PDF sai por {seu preço}. 3 dias úteis. Quer ver um exemplo parecido com o que você precisa?",
@@ -555,6 +675,7 @@
    "conf": null,
    "escrever": false,
    "exemplo_ficha": false,
+   "principal": true,
    "respostas": {
     "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre o posicionamento do seu negócio. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
     "quanto_custa": "O posicionamento com plano de 30 dias sai por {seu preço}. 7 dias úteis depois da conversa. Quer ver um exemplo parecido com o que você precisa?",
@@ -601,6 +722,7 @@
    "conf": null,
    "escrever": false,
    "exemplo_ficha": false,
+   "principal": true,
    "menor": "Não se aplica: produto pronto tem preço único",
    "prazo": "Não se aplica",
    "manda": "Não se aplica",
@@ -654,6 +776,7 @@
    "conf": null,
    "nova": false,
    "exemplo_ficha": false,
+   "principal": true,
    "respostas": {
     "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre o seu LinkedIn. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
     "quanto_custa": "O perfil do LinkedIn reescrito sai por {seu preço}. 5 dias úteis. Quer ver um exemplo parecido com o que você precisa?",
@@ -699,6 +822,7 @@
    "conf": null,
    "nova": false,
    "exemplo_ficha": false,
+   "principal": true,
    "respostas": {
     "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre os artigos para o seu blog. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
     "quanto_custa": "Os 2 artigos de até 1.000 palavras sai por {seu preço}. 7 dias úteis para os 2 textos. Quer ver um exemplo parecido com o que você precisa?",
@@ -744,6 +868,7 @@
    "escrever": false,
    "obs": "",
    "exemplo_ficha": false,
+   "principal": true,
    "respostas": {
     "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre a planilha de controle. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
     "quanto_custa": "A planilha de até 3 abas, com vídeo explicando sai por {seu preço}. 5 dias úteis. Quer ver um exemplo parecido com o que você precisa?",
@@ -789,6 +914,7 @@
    "nova": false,
    "escrever": false,
    "exemplo_ficha": false,
+   "principal": true,
    "respostas": {
     "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre a organização financeira. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
     "quanto_custa": "A organização financeira do mês, com resumo sai por {seu preço}. Resumo entregue até o dia 5 de cada mês. Quer ver um exemplo parecido com o que você precisa?",
@@ -829,6 +955,7 @@
    "conf": null,
    "escrever": false,
    "exemplo_ficha": false,
+   "principal": true,
    "menor": "Não se aplica: produto pronto tem preço único",
    "prazo": "Não se aplica",
    "manda": "Não se aplica",
@@ -871,6 +998,7 @@
    "conf": null,
    "escrever": false,
    "exemplo_ficha": false,
+   "principal": true,
    "menor": "Não se aplica: produto pronto tem preço único",
    "prazo": "Não se aplica",
    "manda": "Não se aplica",
@@ -918,6 +1046,7 @@
    "escrever": false,
    "obs": "",
    "exemplo_ficha": false,
+   "principal": true,
    "respostas": {
     "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre o roteiro da sua viagem. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
     "quanto_custa": "O roteiro de até 7 dias sai por {seu preço}. 5 dias úteis. Quer ver um exemplo parecido com o que você precisa?",
@@ -963,6 +1092,7 @@
    "escrever": false,
    "obs": "",
    "exemplo_ficha": false,
+   "principal": true,
    "respostas": {
     "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre o planejamento da viagem em grupo. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
     "quanto_custa": "O planejamento da viagem em grupo sai por {seu preço}. 7 dias úteis. Quer ver um exemplo parecido com o que você precisa?",
@@ -1008,6 +1138,7 @@
    "escrever": false,
    "obs": "",
    "exemplo_ficha": false,
+   "principal": true,
    "respostas": {
     "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre o WhatsApp Business. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
     "quanto_custa": "A configuração completa do WhatsApp Business sai por {seu preço}. 3 dias úteis. Quer ver um exemplo parecido com o que você precisa?",
@@ -1053,6 +1184,7 @@
    "escrever": false,
    "obs": "",
    "exemplo_ficha": false,
+   "principal": true,
    "respostas": {
     "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre o perfil do seu negócio no Google. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
     "quanto_custa": "O perfil no Google completo sai por {seu preço}. 5 dias úteis (a verificação do Google pode levar mais). Quer ver um exemplo parecido com o que você precisa?",
@@ -1098,6 +1230,7 @@
    "obs": "Aparece também em Criador + Solucionador. Só celular: Sim num caminho e Não no outro; ficou Não (a configuração pede computador).",
    "escrever": false,
    "exemplo_ficha": false,
+   "principal": true,
    "respostas": {
     "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre o e-mail profissional. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
     "quanto_custa": "O domínio e o e-mail profissional configurados sai por {seu preço}. 5 dias úteis. Quer ver um exemplo parecido com o que você precisa?",
@@ -1149,6 +1282,7 @@
    "escrever": false,
    "obs": "",
    "exemplo_ficha": false,
+   "principal": true,
    "respostas": {
     "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre a manutenção do seu perfil no Google. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
     "quanto_custa": "A manutenção mensal do perfil no Google sai por {seu preço}. Começa 3 dias depois de receber o acesso. Quer ver um exemplo parecido com o que você precisa?",
@@ -1194,6 +1328,7 @@
    "obs": "Aparece também em Criador + Comandante e em Pioneiro + Comandante. Só celular: Dá num caminho e Sim nos outros; ficou Dá.",
    "escrever": false,
    "exemplo_ficha": false,
+   "principal": true,
    "respostas": {
     "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre o sorteio entre lojas. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
     "quanto_custa": "A organização do sorteio, por loja sai por {seu preço}. Sorteio no ar em 10 dias. Quer ver um exemplo parecido com o que você precisa?",
@@ -1251,6 +1386,7 @@
    "obs": "Aparece também em Realizador + Comandante. Só celular: Dá num caminho e Sim no outro; ficou Dá.",
    "escrever": false,
    "exemplo_ficha": false,
+   "principal": true,
    "respostas": {
     "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre a seleção de freelancers. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
     "quanto_custa": "A seleção com 3 indicados sai por {seu preço}. 10 dias úteis. Quer ver um exemplo parecido com o que você precisa?",
@@ -1302,6 +1438,7 @@
    "obs": "Aparece também em Pioneiro + Comandante (como gestora de afiliados). Só celular: Dá num caminho e Sim no outro; ficou Dá.",
    "escrever": false,
    "exemplo_ficha": false,
+   "principal": true,
    "respostas": {
     "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre o seu programa de afiliados. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
     "quanto_custa": "A gestão mensal do programa de afiliados sai por {seu preço}. Começa 5 dias depois de receber o acesso. Quer ver um exemplo parecido com o que você precisa?",
@@ -1353,6 +1490,7 @@
    "nova": false,
    "escrever": false,
    "exemplo_ficha": false,
+   "principal": true,
    "respostas": {
     "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre a edição dos seus vídeos. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
     "quanto_custa": "Os 3 vídeos editados sai por {seu preço}. 3 dias úteis. Quer ver um exemplo parecido com o que você precisa?",
@@ -1398,6 +1536,7 @@
    "conf": null,
    "nova": false,
    "exemplo_ficha": false,
+   "principal": true,
    "respostas": {
     "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre os roteiros de vídeo. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
     "quanto_custa": "Os 8 roteiros de vídeos curtos sai por {seu preço}. 5 dias úteis. Quer ver um exemplo parecido com o que você precisa?",
@@ -1443,6 +1582,7 @@
    "nova": false,
    "escrever": false,
    "exemplo_ficha": false,
+   "principal": true,
    "respostas": {
     "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre os posts do seu perfil. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
     "quanto_custa": "O pacote de 12 posts por mês sai por {seu preço}. Calendário e posts entregues até o dia 25 do mês anterior. Quer ver um exemplo parecido com o que você precisa?",
@@ -1488,6 +1628,7 @@
    "escrever": false,
    "obs": "",
    "exemplo_ficha": false,
+   "principal": true,
    "respostas": {
     "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre os cortes das suas lives. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
     "quanto_custa": "Os 8 cortes por episódio sai por {seu preço}. 3 dias úteis depois de receber o arquivo. Quer ver um exemplo parecido com o que você precisa?",
@@ -1528,6 +1669,7 @@
    "nova": false,
    "escrever": false,
    "exemplo_ficha": false,
+   "principal": true,
    "menor": "Não se aplica: produto pronto tem preço único",
    "prazo": "Não se aplica",
    "manda": "Não se aplica",
@@ -1575,6 +1717,7 @@
    "escrever": false,
    "obs": "",
    "exemplo_ficha": false,
+   "principal": true,
    "respostas": {
     "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre o tratamento das fotos. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
     "quanto_custa": "As 10 fotos tratadas sai por {seu preço}. 3 dias úteis. Quer ver um exemplo parecido com o que você precisa?",
@@ -1620,6 +1763,7 @@
    "conf": null,
    "escrever": false,
    "exemplo_ficha": false,
+   "principal": true,
    "respostas": {
     "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre os rótulos do seu produto. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
     "quanto_custa": "O rótulo em até 3 versões sai por {seu preço}. 5 dias úteis. Quer ver um exemplo parecido com o que você precisa?",
@@ -1665,6 +1809,7 @@
    "conf": null,
    "escrever": false,
    "exemplo_ficha": false,
+   "principal": true,
    "respostas": {
     "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre as fotos de produto com IA. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
     "quanto_custa": "As 6 fotos em 3 cenários sai por {seu preço}. 3 dias úteis. Quer ver um exemplo parecido com o que você precisa?",
@@ -1710,6 +1855,7 @@
    "escrever": false,
    "obs": "",
    "exemplo_ficha": false,
+   "principal": true,
    "respostas": {
     "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre os vídeos dos seus produtos. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
     "quanto_custa": "Os 3 vídeos de até 20 segundos sai por {seu preço}. 5 dias úteis. Quer ver um exemplo parecido com o que você precisa?",
@@ -1749,6 +1895,7 @@
    "conf": null,
    "escrever": false,
    "exemplo_ficha": false,
+   "principal": true,
    "menor": "Não se aplica",
    "prazo": "Não se aplica",
    "manda": "Não se aplica",
@@ -1766,7 +1913,7 @@
     {
      "par": "Comunicador + Pioneiro",
      "profissao": "Criadora de UGC e afiliada, ou professora de IA",
-     "posicao": 4,
+     "posicao": 3,
      "papel": "ramo 1, comissão"
     },
     {
@@ -1807,6 +1954,7 @@
    "escrever": false,
    "obs": "",
    "exemplo_ficha": false,
+   "principal": true,
    "respostas": {
     "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre o cartão de visita digital. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
     "quanto_custa": "O cartão digital com até 6 botões e QR code sai por {seu preço}. 3 dias úteis. Quer ver um exemplo parecido com o que você precisa?",
@@ -1852,6 +2000,7 @@
    "escrever": false,
    "obs": "",
    "exemplo_ficha": false,
+   "principal": true,
    "respostas": {
     "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre o seu site. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
     "quanto_custa": "O site de uma página com até 6 seções sai por {seu preço}. 7 dias úteis. Quer ver um exemplo parecido com o que você precisa?",
@@ -1897,6 +2046,7 @@
    "escrever": false,
    "obs": "",
    "exemplo_ficha": false,
+   "principal": true,
    "respostas": {
     "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre os vídeos UGC da sua marca. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
     "quanto_custa": "Os 5 vídeos UGC coordenados sai por {seu preço}. 10 dias úteis. Quer ver um exemplo parecido com o que você precisa?",
@@ -1942,6 +2092,7 @@
    "conf": null,
    "escrever": false,
    "exemplo_ficha": false,
+   "principal": true,
    "respostas": {
     "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre a campanha com influenciadoras. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
     "quanto_custa": "A gestão da campanha com até 5 microinfluenciadoras sai por {seu preço}. Campanha no ar em até 20 dias. Quer ver um exemplo parecido com o que você precisa?",
@@ -1987,6 +2138,7 @@
    "nova": false,
    "escrever": false,
    "exemplo_ficha": false,
+   "principal": true,
    "respostas": {
     "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre o atendimento do seu WhatsApp. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
     "quanto_custa": "O atendimento em meio período sai por {seu preço}. Começa 5 dias depois de receber o acesso e as respostas aprovadas. Quer ver um exemplo parecido com o que você precisa?",
@@ -2032,6 +2184,7 @@
    "nova": false,
    "escrever": false,
    "exemplo_ficha": false,
+   "principal": true,
    "respostas": {
     "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre a recuperação de vendas. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
     "quanto_custa": "A recuperação de vendas do mês sai por {seu preço}. Começa 5 dias depois de receber o acesso. Quer ver um exemplo parecido com o que você precisa?",
@@ -2083,6 +2236,7 @@
    "escrever": false,
    "obs": "",
    "exemplo_ficha": false,
+   "principal": true,
    "respostas": {
     "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre o cadastro dos seus produtos. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
     "quanto_custa": "O cadastro de 20 produtos sai por {seu preço}. 3 dias úteis. Quer ver um exemplo parecido com o que você precisa?",
@@ -2128,6 +2282,7 @@
    "conf": null,
    "escrever": false,
    "exemplo_ficha": false,
+   "principal": true,
    "respostas": {
     "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre a sua loja online. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
     "quanto_custa": "A loja montada com 20 produtos e videochamada sai por {seu preço}. 10 dias úteis. Quer ver um exemplo parecido com o que você precisa?",
@@ -2173,6 +2328,7 @@
    "escrever": false,
    "obs": "",
    "exemplo_ficha": false,
+   "principal": true,
    "respostas": {
     "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre os seus anúncios. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
     "quanto_custa": "A revisão de 10 anúncios sai por {seu preço}. 5 dias úteis. Quer ver um exemplo parecido com o que você precisa?",
@@ -2218,6 +2374,7 @@
    "escrever": false,
    "obs": "",
    "exemplo_ficha": false,
+   "principal": true,
    "respostas": {
     "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre a operação da sua loja. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
     "quanto_custa": "A operação mensal da loja sai por {seu preço}. Começa 5 dias depois de receber o acesso. Quer ver um exemplo parecido com o que você precisa?",
@@ -2263,6 +2420,7 @@
    "obs": "A manutenção mensal do cardápio é um passo seguinte desta renda.",
    "escrever": false,
    "exemplo_ficha": false,
+   "principal": true,
    "respostas": {
     "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre o seu cardápio no iFood. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
     "quanto_custa": "O cardápio de até 40 itens no iFood sai por {seu preço}. 7 dias úteis. Quer ver um exemplo parecido com o que você precisa?",
@@ -2283,28 +2441,29 @@
    "t": "Digitalização de fotos de família",
    "modelo": "servico_avulso",
    "nova": true,
-   "entrega": "Fotos de papel transformadas em arquivos digitais com boa qualidade, organizadas em pastas por ano ou evento e entregues num link",
+   "principal": false,
+   "entrega": "Fotos de papel transformadas em arquivos digitais com boa qualidade, organizadas em pastas por ano ou evento e entregues num link, com as fotos devolvidas em mãos",
    "pedido": "“Minha mãe tem caixas de fotos antigas e eu queria guardar tudo no celular.”",
-   "nao": "buscar as fotos na casa do cliente, restaurar fotos danificadas (é outra renda) e guardar as fotos depois de entregues",
-   "para": "Famílias que guardam fotos de papel e querem preservar e compartilhar",
-   "onde": "Status do WhatsApp, grupos de família e de bairro e indicação",
+   "nao": "clientes de outras cidades, envio de fotos pelo correio, restaurar fotos danificadas (é outra renda) e guardar as fotos depois de entregues",
+   "para": "Famílias que moram perto de você e guardam fotos de papel",
+   "onde": "Status do WhatsApp, grupos do bairro e do condomínio e indicação de vizinhos",
    "preco": "R$ 1 a 3 por foto (pedido mínimo de R$ 50)",
    "cel": "Sim",
    "forca": "Média",
    "pacote": "100 fotos digitalizadas com app de digitalização, cortadas, endireitadas e organizadas em pastas, entregues num link",
    "menor": "30 fotos digitalizadas e organizadas, por R$ 50",
    "prazo": "5 dias úteis depois de receber as fotos",
-   "manda": "As fotos (pelo correio ou fotografadas pelo próprio cliente seguindo o seu passo a passo) e como quer organizar",
+   "manda": "As fotos, entregues em mãos, e como quer organizar",
    "ajustes": "Não se aplica",
    "amostras": "20 fotos antigas da sua família digitalizadas e organizadas, com o antes e depois",
    "comecar": "um tipo de cliente, como filhos e netos que querem presentear os pais",
    "ferr": "Google PhotoScan (ou outro app de digitalização) e Google Drive",
    "ia": "A IA endireita, corta e melhora a luz das fotos digitalizadas, e você confere cada foto e a organização das pastas.",
-   "msg": "Oi, {nome}! Digitalizo fotos de família: transformo as fotos de papel em arquivos organizados por ano ou evento, num link para guardar e compartilhar. Quer saber como funciona?",
+   "msg": "Oi, {nome}! Digitalizo fotos de família aqui do bairro: transformo as fotos de papel em arquivos organizados por ano ou evento, num link para guardar e compartilhar. Quer saber como funciona?",
    "assunto": "a digitalização das fotos",
    "curto": "As 100 fotos digitalizadas e organizadas",
    "exemplo": "um antes e depois de fotos digitalizadas",
-   "obs": "Renda online: quando o cliente não pode mandar as fotos, ele mesmo fotografa com o passo a passo, e você trata e organiza.",
+   "obs": "Nunca como renda principal: entra como complemento da restauração e do álbum digital, só com clientes que moram perto, porque as fotos são entregues e devolvidas em mãos.",
    "conf": null,
    "escrever": false,
    "exemplo_ficha": false,
@@ -2318,8 +2477,8 @@
     {
      "par": "Realizador + Solucionador",
      "profissao": "Memórias de família digitais",
-     "posicao": 1,
-     "papel": "porta de entrada"
+     "posicao": 4,
+     "papel": "complemento, nunca principal"
     }
    ]
   },
@@ -2353,6 +2512,7 @@
    "escrever": false,
    "obs": "",
    "exemplo_ficha": false,
+   "principal": true,
    "respostas": {
     "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre a restauração das fotos. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
     "quanto_custa": "A restauração da foto sai por {seu preço}. 3 dias úteis. Quer ver um exemplo parecido com o que você precisa?",
@@ -2363,8 +2523,8 @@
     {
      "par": "Realizador + Solucionador",
      "profissao": "Memórias de família digitais",
-     "posicao": 2,
-     "papel": ""
+     "posicao": 1,
+     "papel": "porta de entrada"
     }
    ]
   },
@@ -2398,6 +2558,7 @@
    "escrever": false,
    "obs": "",
    "exemplo_ficha": false,
+   "principal": true,
    "respostas": {
     "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre o álbum digital. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
     "quanto_custa": "O álbum de até 30 páginas sai por {seu preço}. 7 dias úteis. Quer ver um exemplo parecido com o que você precisa?",
@@ -2408,7 +2569,7 @@
     {
      "par": "Realizador + Solucionador",
      "profissao": "Memórias de família digitais",
-     "posicao": 3,
+     "posicao": 2,
      "papel": ""
     }
    ]
@@ -2443,6 +2604,7 @@
    "escrever": false,
    "obs": "",
    "exemplo_ficha": false,
+   "principal": true,
    "respostas": {
     "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre o vídeo de momento especial. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
     "quanto_custa": "O vídeo de até 3 minutos sai por {seu preço}. 5 dias úteis depois de receber o material. Quer ver um exemplo parecido com o que você precisa?",
@@ -2453,7 +2615,7 @@
     {
      "par": "Realizador + Solucionador",
      "profissao": "Memórias de família digitais",
-     "posicao": 4,
+     "posicao": 3,
      "papel": ""
     }
    ]
@@ -2488,6 +2650,7 @@
    "escrever": false,
    "obs": "",
    "exemplo_ficha": false,
+   "principal": true,
    "respostas": {
     "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre a sua agenda. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
     "quanto_custa": "A agenda pelo WhatsApp, por mês sai por {seu preço}. Começa 3 dias depois de receber o acesso. Quer ver um exemplo parecido com o que você precisa?",
@@ -2533,6 +2696,7 @@
    "escrever": false,
    "obs": "",
    "exemplo_ficha": false,
+   "principal": true,
    "respostas": {
     "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre o apoio como assistente virtual. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
     "quanto_custa": "As 20 horas de assistente virtual por mês sai por {seu preço}. Começa 5 dias depois de combinar as tarefas. Quer ver um exemplo parecido com o que você precisa?",
@@ -2553,6 +2717,7 @@
    "t": "Teste de sites e aplicativos",
    "modelo": "plataforma",
    "nova": true,
+   "principal": false,
    "entrega": "Testar sites e aplicativos para plataformas de teste: usar, gravar a tela falando o que pensa e responder perguntas, recebendo por teste aprovado",
    "pedido": "Não há cliente que encomenda: a plataforma manda os testes, e você recebe por teste aprovado",
    "nao": "pagar para entrar em plataforma, usar dados falsos e fazer testes em idioma que você não domina",
@@ -2568,7 +2733,7 @@
    "ia": "A IA ajuda a entender as instruções do teste, mas as respostas e as falas precisam ser suas, do seu uso real.",
    "msg": "",
    "assunto": "",
-   "obs": "Só porta de entrada, com aviso: há cada vez menos testes e a maioria das plataformas pede inglês. Precisa de um modelo de plano novo (ver decisões).",
+   "obs": "Nunca como renda principal: só alternativa extra, com aviso de que há cada vez menos testes e a maioria das plataformas pede inglês. Usa o plano de plataforma, sem mensagens nem prospecção.",
    "conf": null,
    "escrever": false,
    "exemplo_ficha": false,
@@ -2581,8 +2746,8 @@
     {
      "par": "Comunicador + Pioneiro",
      "profissao": "Criadora de UGC e afiliada, ou professora de IA",
-     "posicao": 1,
-     "papel": "ramo 1, porta de entrada"
+     "posicao": 5,
+     "papel": "alternativa extra, nunca principal"
     }
    ]
   },
@@ -2616,6 +2781,7 @@
    "nova": false,
    "escrever": false,
    "exemplo_ficha": false,
+   "principal": true,
    "respostas": {
     "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre os vídeos UGC. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
     "quanto_custa": "Os 2 vídeos UGC sai por {seu preço}. 5 dias úteis depois de receber o produto. Quer ver um exemplo parecido com o que você precisa?",
@@ -2626,8 +2792,8 @@
     {
      "par": "Comunicador + Pioneiro",
      "profissao": "Criadora de UGC e afiliada, ou professora de IA",
-     "posicao": 2,
-     "papel": "ramo 1"
+     "posicao": 1,
+     "papel": "ramo 1, porta de entrada"
     }
    ]
   },
@@ -2661,6 +2827,7 @@
    "conf": null,
    "escrever": false,
    "exemplo_ficha": false,
+   "principal": true,
    "respostas": {
     "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre as aulas de IA. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
     "quanto_custa": "O pacote de 4 aulas sai por {seu preço}. Aulas semanais, marcadas na primeira conversa. Quer ver um exemplo parecido com o que você precisa?",
@@ -2671,7 +2838,7 @@
     {
      "par": "Comunicador + Pioneiro",
      "profissao": "Criadora de UGC e afiliada, ou professora de IA",
-     "posicao": 5,
+     "posicao": 4,
      "papel": "ramo 2"
     }
    ]
@@ -2706,6 +2873,7 @@
    "nova": false,
    "escrever": false,
    "exemplo_ficha": false,
+   "principal": true,
    "respostas": {
     "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre a ajuda com tecnologia. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
     "quanto_custa": "O atendimento de até 1 hora sai por {seu preço}. Atendimento marcado em até 2 dias. Quer ver um exemplo parecido com o que você precisa?",
@@ -2751,6 +2919,7 @@
    "escrever": false,
    "obs": "",
    "exemplo_ficha": false,
+   "principal": true,
    "respostas": {
     "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre o diagnóstico do seu Instagram. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
     "quanto_custa": "O diagnóstico com 5 ações e videochamada sai por {seu preço}. 5 dias úteis. Quer ver um exemplo parecido com o que você precisa?",
@@ -2796,6 +2965,7 @@
    "obs": "Aparece também em Solucionador + Comandante. Só celular: Dá num caminho e Sim no outro; ficou Dá.",
    "escrever": false,
    "exemplo_ficha": false,
+   "principal": true,
    "respostas": {
     "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre as reclamações da sua loja. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
     "quanto_custa": "A resolução mensal de reclamações sai por {seu preço}. Começa 5 dias depois de receber o acesso e as regras. Quer ver um exemplo parecido com o que você precisa?",
@@ -2847,6 +3017,7 @@
    "obs": "Exige marcar “escrever bem” na entrevista do Mapa.",
    "conf": null,
    "exemplo_ficha": false,
+   "principal": true,
    "respostas": {
     "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre o roteiro de vendas. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
     "quanto_custa": "O roteiro com 15 mensagens sai por {seu preço}. 5 dias úteis. Quer ver um exemplo parecido com o que você precisa?",
@@ -2886,6 +3057,7 @@
    "nova": false,
    "escrever": false,
    "exemplo_ficha": false,
+   "principal": true,
    "menor": "Não se aplica",
    "prazo": "Não se aplica",
    "manda": "Não se aplica",
@@ -2932,6 +3104,7 @@
    "escrever": false,
    "obs": "",
    "exemplo_ficha": false,
+   "principal": true,
    "respostas": {
     "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre o seu grupo. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
     "quanto_custa": "A gestão de até 2 grupos sai por {seu preço}. Começa 3 dias depois de virar administradora. Quer ver um exemplo parecido com o que você precisa?",
@@ -2977,6 +3150,7 @@
    "escrever": false,
    "obs": "",
    "exemplo_ficha": false,
+   "principal": true,
    "respostas": {
     "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre a assessoria comercial. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
     "quanto_custa": "A assessoria comercial do mês sai por {seu preço}. Começa 5 dias depois do combinado. Quer ver um exemplo parecido com o que você precisa?",
@@ -3022,6 +3196,7 @@
    "escrever": false,
    "obs": "",
    "exemplo_ficha": false,
+   "principal": true,
    "respostas": {
     "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre as ferramentas digitais. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
     "quanto_custa": "As 2 ferramentas configuradas sai por {seu preço}. 5 dias úteis. Quer ver um exemplo parecido com o que você precisa?",
@@ -3067,6 +3242,7 @@
    "escrever": false,
    "obs": "",
    "exemplo_ficha": false,
+   "principal": true,
    "respostas": {
     "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre as automações. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
     "quanto_custa": "As 3 automações configuradas sai por {seu preço}. 7 dias úteis. Quer ver um exemplo parecido com o que você precisa?",
@@ -3112,6 +3288,7 @@
    "conf": null,
    "escrever": false,
    "exemplo_ficha": false,
+   "principal": true,
    "respostas": {
     "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre o assistente de IA. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
     "quanto_custa": "O assistente de IA configurado com treinamento sai por {seu preço}. 10 dias úteis. Quer ver um exemplo parecido com o que você precisa?",
@@ -3157,6 +3334,7 @@
    "nova": false,
    "escrever": false,
    "exemplo_ficha": false,
+   "principal": true,
    "respostas": {
     "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre os anúncios do seu negócio. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
     "quanto_custa": "A gestão de até 2 campanhas por mês sai por {seu preço}. Campanha no ar em até 7 dias. Quer ver um exemplo parecido com o que você precisa?",
@@ -3202,6 +3380,7 @@
    "escrever": false,
    "obs": "",
    "exemplo_ficha": false,
+   "principal": true,
    "respostas": {
     "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre a coordenação do atendimento a reclamações. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
     "quanto_custa": "A coordenação mensal da equipe sai por {seu preço}. Começa 5 dias depois de receber os acessos. Quer ver um exemplo parecido com o que você precisa?",
@@ -3243,6 +3422,7 @@
    "nova": false,
    "escrever": false,
    "exemplo_ficha": false,
+   "principal": true,
    "menor": "Não se aplica: produto pronto tem preço único",
    "prazo": "Não se aplica",
    "manda": "Não se aplica",
@@ -3284,6 +3464,7 @@
    "nova": false,
    "escrever": false,
    "exemplo_ficha": false,
+   "principal": true,
    "respostas": {
     "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre a formatação do seu trabalho. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
     "quanto_custa": "A formatação de até 40 páginas sai por {seu preço}. 5 dias úteis. Quer ver um exemplo parecido com o que você precisa?",
@@ -3323,6 +3504,7 @@
    "escrever": false,
    "obs": "",
    "exemplo_ficha": false,
+   "principal": true,
    "respostas": {
     "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre a sua apresentação. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
     "quanto_custa": "Os até 20 slides sai por {seu preço}. 5 dias úteis. Quer ver um exemplo parecido com o que você precisa?",
@@ -3362,6 +3544,7 @@
    "escrever": false,
    "obs": "",
    "exemplo_ficha": false,
+   "principal": true,
    "respostas": {
     "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre a diagramação do seu material. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
     "quanto_custa": "A diagramação de até 30 páginas sai por {seu preço}. 7 dias úteis. Quer ver um exemplo parecido com o que você precisa?",
@@ -3396,6 +3579,7 @@
    "nova": false,
    "escrever": false,
    "exemplo_ficha": false,
+   "principal": true,
    "menor": "Não se aplica: produto pronto tem preço único",
    "prazo": "Não se aplica",
    "manda": "Não se aplica",
@@ -3432,6 +3616,7 @@
    "obs": "Produto pronto barato só é indicado para vender sem anúncio.",
    "escrever": false,
    "exemplo_ficha": false,
+   "principal": true,
    "menor": "Não se aplica: produto pronto tem preço único",
    "prazo": "Não se aplica",
    "manda": "Não se aplica",
@@ -3473,6 +3658,7 @@
    "nova": false,
    "escrever": false,
    "exemplo_ficha": false,
+   "principal": true,
    "respostas": {
     "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre o convite digital. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
     "quanto_custa": "O convite em 2 formatos sai por {seu preço}. 2 dias úteis. Quer ver um exemplo parecido com o que você precisa?",
@@ -3512,6 +3698,7 @@
    "escrever": false,
    "obs": "",
    "exemplo_ficha": false,
+   "principal": true,
    "respostas": {
     "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre o kit de festa. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
     "quanto_custa": "O kit com até 8 itens sai por {seu preço}. 5 dias úteis. Quer ver um exemplo parecido com o que você precisa?",
@@ -3546,6 +3733,7 @@
    "nova": false,
    "escrever": false,
    "exemplo_ficha": false,
+   "principal": true,
    "menor": "Não se aplica: produto pronto tem preço único",
    "prazo": "Não se aplica",
    "manda": "Não se aplica",
@@ -3587,6 +3775,7 @@
    "nova": false,
    "escrever": false,
    "exemplo_ficha": false,
+   "principal": true,
    "respostas": {
     "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre a edição dos seus vídeos. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
     "quanto_custa": "A edição de 4 vídeos por mês sai por {seu preço}. Cada vídeo entregue em 3 dias úteis. Quer ver um exemplo parecido com o que você precisa?",
@@ -3621,6 +3810,7 @@
    "nova": false,
    "escrever": false,
    "exemplo_ficha": false,
+   "principal": true,
    "menor": "Não se aplica: produto pronto tem preço único",
    "prazo": "Não se aplica",
    "manda": "Não se aplica",
@@ -3662,6 +3852,7 @@
    "escrever": false,
    "obs": "",
    "exemplo_ficha": false,
+   "principal": true,
    "respostas": {
     "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre a digitação dos documentos. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
     "quanto_custa": "As até 20 páginas sai por {seu preço}. 3 dias úteis. Quer ver um exemplo parecido com o que você precisa?",
@@ -3674,6 +3865,7 @@
    "id": "HM35",
    "perfil": "Realizador",
    "nova": true,
+   "principal": false,
    "t": "Treinamento de IA",
    "modelo": "plataforma",
    "entrega": "Tarefas para plataformas que treinam inteligência artificial: avaliar respostas, escrever exemplos e corrigir textos, recebendo por hora ou por tarefa",
@@ -3691,7 +3883,7 @@
    "ia": "Aqui você trabalha para a IA: siga as regras da plataforma e nunca use outra IA para fazer a tarefa.",
    "msg": "",
    "assunto": "",
-   "obs": "Precisa do modelo de plano novo (plataforma).",
+   "obs": "Nunca como renda principal: só alternativa extra. Usa o plano de plataforma, sem mensagens nem prospecção.",
    "conf": null,
    "escrever": false,
    "exemplo_ficha": false,
@@ -3733,6 +3925,7 @@
    "nova": false,
    "escrever": false,
    "exemplo_ficha": false,
+   "principal": true,
    "respostas": {
     "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre as aulas particulares. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
     "quanto_custa": "O pacote de 4 aulas sai por {seu preço}. Aulas semanais, marcadas na primeira conversa. Quer ver um exemplo parecido com o que você precisa?",
@@ -3772,6 +3965,7 @@
    "escrever": false,
    "obs": "",
    "exemplo_ficha": false,
+   "principal": true,
    "respostas": {
     "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre a correção das redações. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
     "quanto_custa": "As 4 redações corrigidas por mês sai por {seu preço}. Cada redação devolvida em 3 dias. Quer ver um exemplo parecido com o que você precisa?",
@@ -3811,6 +4005,7 @@
    "escrever": false,
    "obs": "",
    "exemplo_ficha": false,
+   "principal": true,
    "respostas": {
     "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre a mentoria de estudos. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
     "quanto_custa": "A mentoria do mês sai por {seu preço}. Começa na semana seguinte ao primeiro encontro. Quer ver um exemplo parecido com o que você precisa?",
@@ -3850,6 +4045,7 @@
    "conf": null,
    "nova": false,
    "exemplo_ficha": false,
+   "principal": true,
    "respostas": {
     "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre a revisão do seu texto. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
     "quanto_custa": "A revisão de até 20 laudas sai por {seu preço}. 5 dias úteis. Quer ver um exemplo parecido com o que você precisa?",
@@ -3889,6 +4085,7 @@
    "conf": null,
    "nova": false,
    "exemplo_ficha": false,
+   "principal": true,
    "respostas": {
     "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre as legendas dos seus posts. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
     "quanto_custa": "As 12 legendas sai por {seu preço}. 5 dias úteis. Quer ver um exemplo parecido com o que você precisa?",
@@ -3928,6 +4125,7 @@
    "conf": null,
    "nova": false,
    "exemplo_ficha": false,
+   "principal": true,
    "respostas": {
     "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre a tradução. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
     "quanto_custa": "A tradução de até 1.500 palavras sai por {seu preço}. 5 dias úteis. Quer ver um exemplo parecido com o que você precisa?",
@@ -3967,6 +4165,7 @@
    "escrever": false,
    "obs": "",
    "exemplo_ficha": false,
+   "principal": true,
    "respostas": {
     "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre o suporte aos seus alunos. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
     "quanto_custa": "O suporte aos alunos, por mês sai por {seu preço}. Começa 5 dias depois de receber os acessos. Quer ver um exemplo parecido com o que você precisa?",
@@ -4006,6 +4205,7 @@
    "escrever": false,
    "obs": "",
    "exemplo_ficha": false,
+   "principal": true,
    "respostas": {
     "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre a comunicação do condomínio. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
     "quanto_custa": "A comunicação do condomínio, por mês sai por {seu preço}. Começa 3 dias depois de virar administradora do grupo. Quer ver um exemplo parecido com o que você precisa?",
@@ -4045,6 +4245,7 @@
    "escrever": false,
    "obs": "",
    "exemplo_ficha": false,
+   "principal": true,
    "respostas": {
     "mensagem_2": "Oi, {nome}! Passando só para saber se você viu minha mensagem sobre a configuração da sua loja. Se não for o momento, tudo bem. E se você conhecer alguém que precise, fico feliz com a indicação.",
     "quanto_custa": "Frete, pagamento e 2 integrações configurados sai por {seu preço}. 5 dias úteis. Quer ver um exemplo parecido com o que você precisa?",

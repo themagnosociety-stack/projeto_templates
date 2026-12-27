@@ -193,7 +193,7 @@ F(id="PG024", perfil="Realizador", t="Digitação e conversão de documentos", m
   msg="Oi, {nome}! Digito e converto documentos: papéis escritos à mão, fotos e PDFs viram texto editável ou planilha. Tem algo parado esperando para ser passado a limpo?",
   assunto="a digitação dos documentos", curto="As até 20 páginas", exemplo="um antes e depois de digitação")
 
-F(id="HM35", perfil="Realizador", nova=True, t="Treinamento de IA", modelo="plataforma",
+F(id="HM35", perfil="Realizador", nova=True, principal=False, t="Treinamento de IA", modelo="plataforma",
   entrega="Tarefas para plataformas que treinam inteligência artificial: avaliar respostas, escrever exemplos e corrigir textos, recebendo por hora ou por tarefa",
   pedido="Não há cliente que encomenda: a plataforma manda as tarefas",
   nao="pagar para entrar, usar dados falsos e trabalhar em idioma que você não domina",
@@ -205,7 +205,7 @@ F(id="HM35", perfil="Realizador", nova=True, t="Treinamento de IA", modelo="plat
   comecar="as plataformas que aceitam o seu idioma e o seu país", ferr="As plataformas de treinamento (o tutorial de cada uma)",
   ia="Aqui você trabalha para a IA: siga as regras da plataforma e nunca use outra IA para fazer a tarefa.",
   msg="", assunto="",
-  obs="Precisa do modelo de plano novo (plataforma).")
+  obs="Nunca como renda principal: só alternativa extra. Usa o plano de plataforma, sem mensagens nem prospecção.")
 
 F(id="RE062", perfil="Comunicador", t="Aulas particulares e de idiomas por videochamada", modelo="ensino_consultoria",
   entrega="Aulas particulares por videochamada de uma matéria escolar ou de conversação em outro idioma, com exercícios entre as aulas",
