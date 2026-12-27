@@ -407,3 +407,16 @@ p { margin: 0; }
 .copiado { font-size: 14px; color: var(--suave); }
 .q-texto { width: 100%; box-sizing: border-box; font: inherit; font-size: 17px; padding: 12px 14px; border-radius: 12px; border: 2px solid currentColor; margin-top: 12px; }
 @media print { .bloco-preco .conta, .contador-linha button, .acoes-ia { display: none; } }
+
+/* T21 · Suas habilidades no Mapa */
+.secao-hab h3 { margin: 12px 0 6px; font-size: 16px; }
+.hab-grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
+.hab-item { background: var(--cartao); border-radius: 12px; padding: 10px 12px; }
+.hab-item h4 { margin: 0 0 4px; font-size: 15px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.hab-item p { margin: 4px 0 0; font-size: 14px; }
+.hab-exemplo { color: var(--suave); }
+.hab-usada a { color: inherit; text-decoration: underline; }
+.selo-hab { font-size: 11px; font-weight: 700; background: var(--limao); border-radius: 999px; padding: 2px 8px; }
+.hab-grupo { margin-top: 10px; }
+.hab-grupo summary { cursor: pointer; font-weight: 600; padding: 8px 0; }
+@media print { .hab-grupo { break-inside: avoid; } .hab-grupo:not([open]) > .hab-grade { display: grid; } }

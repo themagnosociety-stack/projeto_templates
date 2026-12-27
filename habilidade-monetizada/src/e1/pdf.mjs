@@ -85,6 +85,12 @@ export function escreverPdf(pub, { nome, link, comprar }, saida) {
     doc.moveDown(0.2)
     for (const s of lista) item(s.name, s.phrase, s.example ? `Exemplo: ${s.example}` : null)
   }
+  // T21: o mesmo corte da página, só com a quantidade das outras habilidades.
+  if (pub.habilidadesBloqueadas) {
+    doc.moveDown(0.2)
+    doc.font('Helvetica-Bold').fontSize(10.5).fillColor(TINTA).text(pub.habilidadesBloqueadas.pdf)
+    doc.moveDown(0.3)
+  }
 
   // Resultados de antes da T06 que ainda chegarem com as rendas: o corte vale para o PDF também.
   // Link pessoal

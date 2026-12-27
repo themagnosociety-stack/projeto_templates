@@ -651,19 +651,38 @@ test('E1 V4 (padrão): 2+2+2 habilidades, 4 rendas com selos e o Mapa da Renda E
   assert.equal(r.bloqueio.titulo, 'Agora falta descobrir por onde começar')
   assert.equal(r.bloqueio.cartoes.length, 3)
   assert.equal(r.bloqueio.botao, 'Desbloquear meu Mapa')
+  assert.ok(r.bloqueio.recebe.includes('Todas as suas habilidades, com as rendas em que cada uma é usada'))
+  // T21: as outras habilidades só como quantidade; nenhum nome ou frase bloqueada sai do servidor.
+  const hb = r.habilidadesBloqueadas
+  assert.equal(hb.titulo, 'Você tem mais habilidades do que estas 6')
+  assert.equal(hb.grupos.length, 3)
+  assert.equal(hb.botao, 'Desbloquear no meu Mapa')
+  const V8 = carregarConteudoE1('HM_CONTENT_E1_V8')
+  const abertas = [...r.primarySkills, ...r.secondarySkills, ...r.combinedSkills].map((x) => x.name)
+  const ativas = (p) => V8.habilidades.filter((h) => h.primary_profile === p && h.status === 'active' && h.public_phrase)
+  assert.equal(hb.grupos[0].n, ativas('CMD').length - 2)
+  assert.equal(hb.grupos[1].n, ativas('PIO').length - 2)
+  assert.equal(hb.grupos[2].n, 3)
+  const bloqueadas = [...ativas('CMD'), ...ativas('PIO'), ...V8.combinadas.filter((h) => ['PAIR_CMD_PIO', 'PAIR_PIO_CMD'].includes(h.pair_id) && h.status === 'active')]
+    .filter((h) => !abertas.includes(h.name))
+  const tudo = JSON.stringify(r)
+  for (const h of bloqueadas) {
+    assert.ok(!tudo.includes(h.name), `nome bloqueado apareceu: ${h.name}`)
+    assert.ok(!tudo.includes(h.public_phrase), `frase bloqueada apareceu: ${h.name}`)
+  }
   const out = JSON.stringify(r)
   for (const proibido of ['profileScores', 'evidence', 'PAIR_', 'CS_', 'RE0', 'RE1', 'NV', 'VA0', 'PG0', 'HM_']) {
     assert.ok(!out.includes(proibido), `não pode aparecer no resultado: ${proibido}`)
   }
   const row = await resultadoDe(token)
-  assert.equal(row.resultVersion, 'HM_FREE_E1_V7')
-  assert.equal(row.contentVersion, 'HM_CONTENT_E1_V7')
+  assert.equal(row.resultVersion, 'HM_FREE_E1_V8')
+  assert.equal(row.contentVersion, 'HM_CONTENT_E1_V8')
   assert.equal(row.selectionVersion, 'HM_SELECTION_E1_V5')
   const snap = JSON.parse(row.resultSnapshot)
   assert.equal(snap.public.income.title, '4 formas de começar uma renda extra')
   assert.equal(snap.public.income.highlights.length, 4)
   assert.ok(snap.public.income.highlights.every((h) => h.title && h.delivery && Array.isArray(h.badges)))
-  const C4 = carregarConteudoE1('HM_CONTENT_E1_V7')
+  const C4 = carregarConteudoE1('HM_CONTENT_E1_V8')
   const rs = snap.ids.opportunity_ids.map((id) => C4.rendas.get(id))
   assert.ok(rs.some((x) => x.profiles.includes('PIO')), 'pelo menos 1 do secundário')
   // Reabrir devolve as mesmas 4.

@@ -84,7 +84,7 @@ test('percurso completo: notas por perfil, principal e secundário, resultado V4
   assert.deepEqual(r.secondarySkills.map((x) => x.name), ['Experimentação', 'Navegação em incerteza'])
 
   const sessao = await db.quizSession.findFirst({ where: { quizVersion: 'HM_QUIZ_V3_SCALE' }, orderBy: { startedAt: 'desc' }, include: { result: true } })
-  assert.equal(sessao.result.resultVersion, 'HM_FREE_E1_V7')
+  assert.equal(sessao.result.resultVersion, 'HM_FREE_E1_V8')
   assert.equal(sessao.result.profileScores.CMD, 5)
   assert.equal(sessao.result.profileScores.SOL, 1)
 })

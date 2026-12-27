@@ -1,0 +1,27 @@
+{
+ "content_version": "HM_CONTENT_E1_V8",
+ "selection_version": "HM_SELECTION_E1_V5",
+ "result_version": "HM_FREE_E1_V8",
+ "quiz_version": "HM_QUIZ_V2_21_PILOT",
+ "approved_at": "2026-12-24",
+ "approved_in": [
+  "Lote 2",
+  "Lote 2B",
+  "Lote 3A",
+  "Lote 3B",
+  "Lote 4",
+  "Lote 5",
+  "Correção 09/12: produto digital no gratuito com aviso de venda direta (substitui a V5)",
+  "09/12: habilidades de perfil escolhidas pelas respostas (2 das 5 frases mais altas)",
+  "T21 (24/12/2026): as 88 frases públicas que faltavam, aprovadas pela responsável na aba “Frases das habilidades”; EST_TOMADA_DECISAO passa a se chamar “Escolha de caminhos”"
+ ],
+ "files": {
+  "profiles.json": "512c4a8061e9ec88fb1209e901afdaab6daf250d4ec8b4945121a685a4b4bf5c",
+  "directional_interpretations.json": "2d0ba9cc13df169c99c92589f00b56087bd755785576e894499fb89d8030d8e5",
+  "profile_skills.json": "bbd6079da6c61585f06cb5da7cfa35c7fe0936cb7a5c3e1054d14a7ab2c6e9e0",
+  "combined_skills.json": "f263580f55476f6d903e4470633a1e9773969a6b85a1d085b15fe9d5d06df5f7",
+  "opportunities.json": "d9eea9dc3cf097f17932307638a4267c9cbae4205b8b9b6b8700d1ab2f7ea972",
+  "pair_curations.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "import_corrections.json": "52f9ae6ec66209a969dd9025571ab02c2f82246956981b621f55f638ea8e7104"
+ }
+}

@@ -704,7 +704,7 @@ app.get('/api/quiz/result', async (req, res, next) => {
       extra.link = '/resultado/' + (await codigoDoResultado(db, result.id, firstName))
     }
     // T06: rendas guardadas para o Mapa pago (o snapshot continua inteiro no banco).
-    res.json({ ...cortarGratuito(snap.public), ...extra, firstName })
+    res.json({ ...cortarGratuito(snap.public, snap.ids), ...extra, firstName })
   } catch (err) {
     next(err)
   }
@@ -845,7 +845,7 @@ async function resultadoCompartilhado(code) {
   if (snap.public.status !== 'ok' || snap.public.layout !== 'e1') return null
   const session = await db.quizSession.findUnique({ where: { id: result.sessionId } })
   const lead = session?.leadId ? await db.lead.findUnique({ where: { id: session.leadId } }) : null
-  return { pub: cortarGratuito(snap.public), firstName: lead?.firstName || '' }
+  return { pub: cortarGratuito(snap.public, snap.ids), firstName: lead?.firstName || '' }
 }
 
 /**

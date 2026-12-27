@@ -896,7 +896,7 @@
     if (estado.painel && estado.painel.mapa_atual && estado.painel.mapa_atual.id === id) return Promise.resolve(estado.painel.mapa_atual)
     if (estado.mapas[id]) return Promise.resolve(estado.mapas[id])
     return api('GET', '/api/caderno/mapa/' + encodeURIComponent(id)).then(function (m) {
-      var x = { id: m.id, feito_em: m.feito_em, plano_ativo: m.plano_ativo, mapa: m.mapa, progresso: m.progresso, contadores: m.contadores || {} }
+      var x = { id: m.id, feito_em: m.feito_em, plano_ativo: m.plano_ativo, mapa: m.mapa, progresso: m.progresso, contadores: m.contadores || {}, habilidades: m.habilidades || null }
       estado.mapas[id] = x
       return x
     })
@@ -934,6 +934,48 @@
     ])
     c.querySelector('.mapa-vazio-ilu').innerHTML = ILU_INTRO
     return c
+  }
+
+  /**
+   * Seção "Suas habilidades" (T21): primeiro as do resultado gratuito, com o selo
+   * "do seu resultado"; depois todas as outras, em três blocos. "Usada em" leva
+   * ao plano da renda que a habilidade sustenta.
+   */
+  function secaoHabilidades(m) {
+    var H = m.habilidades
+    function cartaoHab(h, doResultado) {
+      var c = el('div', 'hab-item', [
+        el('h4', {}, [h.nome, doResultado ? el('span', { class: 'selo-hab', text: 'do seu resultado' }) : null]),
+        el('p', { text: h.frase }),
+        h.exemplo ? el('p', { class: 'hab-exemplo', text: 'Exemplo: ' + h.exemplo }) : null,
+      ])
+      if (h.usada_em && h.usada_em.length) {
+        var linha = el('p', { class: 'hab-usada' }, [el('strong', { text: 'Usada em: ' })])
+        h.usada_em.forEach(function (r, i) {
+          if (i) linha.appendChild(document.createTextNode(', '))
+          var a = el('a', { href: '#plano/' + m.id + '/' + r.id, text: r.titulo })
+          linha.appendChild(a)
+        })
+        c.appendChild(linha)
+      }
+      return c
+    }
+    var sec = el('section', { class: 'bloco-int secao-hab', id: 'suas-habilidades' }, [el('h2', { text: 'Suas habilidades' })])
+    if (H.do_resultado.length) {
+      sec.appendChild(el('h3', { text: 'Do seu resultado' }))
+      var g0 = el('div', 'hab-grade')
+      H.do_resultado.forEach(function (h) { g0.appendChild(cartaoHab(h, true)) })
+      sec.appendChild(g0)
+    }
+    H.grupos.forEach(function (g) {
+      if (!g.lista.length) return
+      var d = el('details', 'hab-grupo', [el('summary', { text: g.titulo + ' · mais ' + g.lista.length + ' habilidades' })])
+      var gr = el('div', 'hab-grade')
+      g.lista.forEach(function (h) { gr.appendChild(cartaoHab(h, false)) })
+      d.appendChild(gr)
+      sec.appendChild(d)
+    })
+    return sec
   }
 
   function telaMapa(id) {
@@ -981,6 +1023,7 @@
           nos.push(d)
         })
       }
+      if (!nada && m.habilidades) nos.push(secaoHabilidades(m))
       if (!nada) nos.push(blocoIA(m, principal))
       if (nada) nos.push(mapaVazio(m))
       pagina('mapa', nos)

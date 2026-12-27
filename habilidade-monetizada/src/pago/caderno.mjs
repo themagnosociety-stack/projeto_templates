@@ -20,6 +20,10 @@ import { montarPlano } from './planos.mjs'
 import { novoId, origemPermitida } from './seguranca.mjs'
 import { saudacao } from './tratamento.mjs'
 import { carregarConteudoE1, VERSOES_E1, RESULTADO_PADRAO } from '../e1/conteudo.mjs'
+import { readFileSync } from 'node:fs'
+
+/** Habilidades âncora de cada renda do Mapa (T21, "Usada em"). Só tela: não muda a regra. */
+const ANCORAS = JSON.parse(readFileSync(new URL('../data/pago/ancoras.json', import.meta.url), 'utf8')).ancoras
 
 const PERFIS = new Set(['EST', 'CRI', 'COM', 'REA', 'SOL', 'CMD', 'PIO'])
 const SUFIXO_CONTADOR = ':c'
@@ -58,11 +62,16 @@ export function criarCaderno(db, conta, { novaSessaoDoQuiz = null, sessionFromTo
     }
     const out = { codigos: [p.a, p.b], principal: perfil(p.a), secundario: perfil(p.b), combinacao: null, habilidades: null }
     let pub = null
+    let ids = null
     try {
-      pub = JSON.parse(p.snap || 'null')?.public
+      const snap = JSON.parse(p.snap || 'null')
+      pub = snap?.public
+      ids = snap?.ids || null
     } catch {
       pub = null
     }
+    // IDs das habilidades abertas no gratuito, para a seção "Suas habilidades" do Mapa (T21). Não vai para a tela.
+    Object.defineProperty(out, 'abertas', { value: ids, enumerable: false })
     if (pub && pub.layout === 'e1' && pub.status === 'ok') {
       const resumo = Array.isArray(pub.combination.summary) ? pub.combination.summary[0] : pub.combination.summary
       const h = (l) => (l || []).map((x) => ({ nome: x.name, frase: x.phrase || '' }))
@@ -70,6 +79,35 @@ export function criarCaderno(db, conta, { novaSessaoDoQuiz = null, sessionFromTo
       out.habilidades = { principal: h(pub.primarySkills), secundario: h(pub.secondarySkills), combinacao: h(pub.combinedSkills) }
     }
     return out
+  }
+
+  /**
+   * Seção "Suas habilidades" do Mapa (T21): primeiro as do resultado gratuito,
+   * depois todas as outras habilidades ativas do par, cada uma com a frase
+   * aprovada e o "Usada em" das rendas do Mapa que ela sustenta. Vale também
+   * para Mapas já entregues, montada com o par guardado.
+   */
+  function habilidadesDoMapa(gratuito, snap) {
+    if (!gratuito || !snap) return null
+    const C = carregarConteudoE1(VERSOES_E1[RESULTADO_PADRAO])
+    const [a, b] = gratuito.codigos
+    const sete = seteDoMapa(snap)
+    const usadaEm = (id) => sete.filter((c) => (ANCORAS[c.id] || []).includes(id)).map((c) => ({ id: c.id, titulo: c.titulo }))
+    const ativa = (h) => h.status === 'active' && h.public_phrase
+    const abertas = gratuito.abertas || {}
+    const idsAbertas = [...(abertas.primary_skill_ids || []), ...(abertas.secondary_skill_ids || []), ...(abertas.combined_skill_ids || [])]
+    const perfil = (h) => ({ id: h.skill_id, nome: h.name, frase: h.public_phrase, usada_em: usadaEm(h.skill_id) })
+    const comb = (h) => ({ id: h.combined_skill_id, nome: h.name, frase: h.public_phrase, exemplo: h.public_example || null, usada_em: usadaEm(h.combined_skill_id) })
+    const pares = C.combinadas.filter((h) => ativa(h) && [`PAIR_${a}_${b}`, `PAIR_${b}_${a}`].includes(h.pair_id))
+    const porId = new Map([...C.habilidades.map((h) => [h.skill_id, perfil(h)]), ...C.combinadas.map((h) => [h.combined_skill_id, comb(h)])])
+    return {
+      do_resultado: idsAbertas.map((id) => porId.get(id)).filter(Boolean),
+      grupos: [
+        { titulo: gratuito.principal.nome, lista: C.habilidades.filter((h) => h.primary_profile === a && ativa(h) && !idsAbertas.includes(h.skill_id)).map(perfil) },
+        { titulo: gratuito.secundario.nome, lista: C.habilidades.filter((h) => h.primary_profile === b && ativa(h) && !idsAbertas.includes(h.skill_id)).map(perfil) },
+        { titulo: `Combinação ${gratuito.principal.nome} + ${gratuito.secundario.nome}`, lista: pares.filter((h) => !idsAbertas.includes(h.combined_skill_id)).map(comb) },
+      ],
+    }
   }
 
   async function diagnosticoDe(userId, id) {
@@ -208,7 +246,7 @@ export function criarCaderno(db, conta, { novaSessaoDoQuiz = null, sessionFromTo
         rascunho: rascunho ? { id: rascunho.id, pagina: rascunho.page } : null,
         mapas,
         gratuito,
-        mapa_atual: await mapaAtual(linhas.find((l) => l.status === 'done')),
+        mapa_atual: await mapaAtual(linhas.find((l) => l.status === 'done'), gratuito),
       })
     } catch (err) {
       next(err)
@@ -216,9 +254,11 @@ export function criarCaderno(db, conta, { novaSessaoDoQuiz = null, sessionFromTo
   })
 
   /** O Mapa mais recente inteiro, para o quadro do painel. */
-  async function mapaAtual(l) {
+  async function mapaAtual(l, gratuito) {
     if (!l) return null
+    const mapa = JSON.parse(l.map_snapshot)
     return {
+      habilidades: habilidadesDoMapa(gratuito, mapa),
       id: l.id,
       feito_em: l.completed_at,
       plano_ativo: l.active_plan,
@@ -348,6 +388,7 @@ export function criarCaderno(db, conta, { novaSessaoDoQuiz = null, sessionFromTo
         mapa: JSON.parse(d.map_snapshot),
         progresso: await progressoDe(d.id),
         contadores: await contadoresDe(d.id),
+        habilidades: habilidadesDoMapa(await resultadoGratuito(req.conta.user), JSON.parse(d.map_snapshot)),
       })
     } catch (err) {
       next(err)

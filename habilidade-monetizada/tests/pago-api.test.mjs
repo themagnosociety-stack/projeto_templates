@@ -882,6 +882,24 @@ test('T01: o Mapa usa só o quiz provado na compra; um quiz com o e-mail da pess
     const [diag] = await db.$queryRawUnsafe('SELECT profiles FROM paid_diagnostics WHERE id = ?', d.id)
     assert.equal(diag.profiles, 'CRI+COM')
 
+    // T21: a seção "Suas habilidades" traz as 6 do resultado e todas as outras do par, com frase e "Usada em".
+    const m = await (await pedir('GET', `/api/caderno/mapa/${d.id}`, undefined, c)).json()
+    const H = m.habilidades
+    assert.equal(H.do_resultado.length, 6)
+    assert.equal(H.grupos.length, 3)
+    assert.equal(H.grupos[2].titulo, 'Combinação Criador + Comunicador')
+    assert.equal(H.grupos[2].lista.length, 3)
+    const todas = [...H.do_resultado, ...H.grupos.flatMap((g) => g.lista)]
+    assert.ok(todas.every((h) => h.nome && h.frase), 'toda habilidade tem frase aprovada')
+    assert.equal(new Set(todas.map((h) => h.id)).size, todas.length, 'nenhuma repetida')
+    const sete = [...m.mapa.prioritarias, ...m.mapa.fortes].map((x) => x.id)
+    const usadas = todas.flatMap((h) => h.usada_em)
+    assert.ok(usadas.length > 0, 'alguma habilidade sustenta uma das 7 rendas')
+    assert.ok(usadas.every((u) => sete.includes(u.id) && u.titulo), '"Usada em" só aponta para as 7 rendas do Mapa')
+    const painelT21 = await (await pedir('GET', '/api/caderno/painel', undefined, c)).json()
+    assert.deepEqual(painelT21.mapa_atual.habilidades, H)
+    assert.ok(!('abertas' in painelT21.gratuito), 'os IDs internos não vão para a tela')
+
     // Uma sessão de quiz qualquer (de outra pessoa) não serve de prova na compra.
     const emailU = `t01b.${sufixo}@exemplo.test`
     await pedir('POST', '/api/mapa/checkout', { email: emailU, computador: true, quiz_token: 'f'.repeat(64) })

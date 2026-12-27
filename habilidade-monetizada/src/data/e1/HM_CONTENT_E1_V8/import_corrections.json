@@ -1,0 +1,23 @@
+[
+ {
+  "id": "SOL_OTIMIZACAO_FUNC",
+  "tabela": "profile_skills",
+  "original": "Melhorar funcionamento, confiabilidade ou eficiência depois que a função básica já está estabelecida. | Perfil | Quantidade de habilidades | |---|---:| | Estrategista | 20 | | Criador | 20 | | Realizador | 20 | | Comunicador | 20 | | Comandante | 20 | | Pioneiro | 20 | | Solucionador | 20 | | **Total** | **140** |",
+  "corrigido": "Melhorar funcionamento, confiabilidade ou eficiência depois que a função básica já está estabelecida.",
+  "motivo": "O extrator colou a tabela de contagem do doc 06 no último registro."
+ },
+ {
+  "id": "CS_PIO_SOL_05",
+  "tabela": "combined_skills",
+  "original": "Ajustar repetidamente uma resposta com base no resultado de cada teste até atingir funcionamento suficiente. Cada um dos 21 pares possui 5 habilidades combinadas nesta versão da biblioteca.",
+  "corrigido": "Ajustar repetidamente uma resposta com base no resultado de cada teste até atingir funcionamento suficiente.",
+  "motivo": "O extrator colou uma frase de rodapé do doc 07 no último registro."
+ },
+ {
+  "id": "APP096",
+  "tabela": "applications",
+  "original": "Participação ou gestão de uma operação familiar em comércio, serviços, produção, alimentação ou outra atividade econômica. | Contexto | Quantidade | |---|---:| | Alimentação e produção caseira | 6 | | Artesanato e trabalho manual | 6 | | Beleza e cuidados pessoais | 6 | | Serviços domésticos e organização | 6 | | Construção, reparo e manutenção | 6 | | Comércio e vendas | 6 | | Atendimento, hospitalidade e serviço | 6 | | Cuidado e apoio | 6 | | Educação e conhecimento | 6 | | Criação, cultura e conteúdo | 6 | | Eventos | 6 | | Administração e finanças | 6 | | Produção e logística | 6 | | Técnico e tecnologia | 6 | | Profissões especializadas | 6 | | Negócios e empreendedorismo | 6 | | **Total** | **96** | A quantidade de registros por perfil é consequência da aderência dos mecanismos às aplicações cadastradas. Ela não é uma meta de igualdade matemática. | Perfil | Aplicações em que aparece como `primary_profile` | |---|---:| | `EST` | 53 | | `CRI` | 41 | | `REA` | 49 | | `COM` | 52 | | `CMD` | 23 | | `PIO` | 24 | | `SOL` | 52 | | Pair ID | Aplicações diretamente compatíveis | Contextos distintos | |---|---:|---:| | `PAIR_EST_CRI` | 11 | 10 | | `PAIR_EST_REA` | 18 | 7 | | `PAIR_EST_COM` | 27 | 13 | | `PAIR_EST_CMD` | 12 | 8 | | `PAIR_EST_PIO` | 11 | 7 | | `PAIR_EST_SOL` | 31 | 13 | | `PAIR_CRI_REA` | 20 | 9 | | `PAIR_CRI_COM` | 20 | 8 | | `PAIR_CRI_CMD` | 6 | 5 | | `PAIR_CRI_PIO` | 16 | 9 | | `PAIR_CRI_SOL` | 13 | 8 | | `PAIR_REA_COM` | 21 | 10 | | `PAIR_REA_CMD` | 8 | 6 | | `PAIR_REA_PIO` | 6 | 5 | | `PAIR_REA_SOL` | 27 | 12 | | `PAIR_COM_CMD` | 13 | 10 | | `PAIR_COM_PIO` | 7 | 5 | | `PAIR_COM_SOL` | 20 | 9 | | `PAIR_CMD_PIO` | 6 | 6 | | `PAIR_CMD_SOL` | 6 | 4 | | `PAIR_PIO_SOL` | 8 | 5 | A associação entre aplicação e perfil indica compatibilidade de mecanismo, não exclusividade. Por exemplo, a venda de brigadeiros pode envolver Criador, Realizador e Comunicador por razões diferentes: - criação, apresentação e identidade do produto; - produção e entrega; - relacionamento, entendimento do pedido e venda. Isso não significa que outros perfis sejam incapazes de vender brigadeiros. Significa apenas que a biblioteca utiliza associações primárias mais específicas para produzir um resultado útil e discriminante. A seleção final de exemplos deve considerar o par de perfis e as evidências comportamentais registradas no quiz.",
+  "corrigido": "Participação ou gestão de uma operação familiar em comércio, serviços, produção, alimentação ou outra atividade econômica.",
+  "motivo": "O extrator colou as tabelas de contagem do doc 08 no último registro."
+ }
+]

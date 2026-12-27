@@ -1,0 +1,44 @@
+[
+ {
+  "code": "EST",
+  "name": "Estrategista",
+  "identity_phrase": "Você tende a transformar complexidade em direção.",
+  "short_definition": "O Estrategista busca compreender como as partes se relacionam, identificar o que realmente importa e encontrar o caminho mais coerente diante de uma situação."
+ },
+ {
+  "code": "CRI",
+  "name": "Criador",
+  "identity_phrase": "Você tende a transformar possibilidades em algo com forma e identidade.",
+  "short_definition": "O Criador percebe maneiras diferentes de dar forma a ideias e tende a colocar identidade própria no que faz."
+ },
+ {
+  "code": "REA",
+  "name": "Realizador",
+  "identity_phrase": "Você tende a transformar intenção em entrega.",
+  "short_definition": "O Realizador identifica o que precisa efetivamente ser feito, reduz aquilo ao necessário e concentra energia na execução até concluir."
+ },
+ {
+  "code": "COM",
+  "name": "Comunicador",
+  "identity_phrase": "Você tende a transformar ideias em compreensão e conexão.",
+  "short_definition": "O Comunicador percebe como ideias, mensagens e situações chegam às pessoas e tende a ajustar a comunicação para criar entendimento, conexão ou adesão."
+ },
+ {
+  "code": "CMD",
+  "name": "Comandante",
+  "identity_phrase": "Você tende a organizar pessoas e responsabilidades para fazer as coisas avançarem.",
+  "short_definition": "O Comandante percebe responsabilidades, decisões, pessoas e recursos e tende a organizar esses elementos para produzir ação coletiva."
+ },
+ {
+  "code": "PIO",
+  "name": "Pioneiro",
+  "identity_phrase": "Você tende a encontrar caminhos onde ainda não existe uma resposta pronta.",
+  "short_definition": "O Pioneiro percebe possibilidades ainda não testadas e tende a explorar, experimentar e aprender pela experiência."
+ },
+ {
+  "code": "SOL",
+  "name": "Solucionador",
+  "identity_phrase": "Você tende a transformar problemas concretos em soluções que funcionam.",
+  "short_definition": "O Solucionador percebe falhas, gargalos e impedimentos concretos e tende a investigar o que está errado até encontrar uma forma de fazer funcionar."
+ }
+]

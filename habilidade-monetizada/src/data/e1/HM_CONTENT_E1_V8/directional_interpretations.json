@@ -1,0 +1,464 @@
+[
+ {
+  "combination_id": "EST_CRI",
+  "pair_id": "PAIR_EST_CRI",
+  "dominant_profile": "EST",
+  "secondary_profile": "CRI",
+  "title": "Estrategista + Criador",
+  "directional_summary": [
+   "Seu movimento principal tende a ser compreender, organizar e definir uma direção. O Criador acrescenta forma, identidade e expressão ao que você estruturou.",
+   "Você tende a partir do sentido para chegar à forma: primeiro precisa entender o que algo deve fazer ou representar, depois pensa em como isso pode ganhar uma expressão própria."
+  ]
+ },
+ {
+  "combination_id": "CRI_EST",
+  "pair_id": "PAIR_EST_CRI",
+  "dominant_profile": "CRI",
+  "secondary_profile": "EST",
+  "title": "Criador + Estrategista",
+  "directional_summary": [
+   "Seu movimento principal tende a ser imaginar, combinar referências e dar forma às ideias. O Estrategista acrescenta critérios, coerência e direção ao que você cria.",
+   "Você tende a partir da possibilidade para chegar à estrutura: primeiro percebe o que algo pode se tornar, depois usa análise e critérios para escolher quais caminhos merecem continuar."
+  ]
+ },
+ {
+  "combination_id": "EST_REA",
+  "pair_id": "PAIR_EST_REA",
+  "dominant_profile": "EST",
+  "secondary_profile": "REA",
+  "title": "Estrategista + Realizador",
+  "directional_summary": [
+   "Seu movimento principal tende a ser compreender o que importa, definir prioridades e escolher uma direção. O Realizador acrescenta capacidade de transformar essa definição em ação, ritmo e conclusão.",
+   "Você tende a partir da análise para chegar à execução: primeiro precisa entender onde vale colocar energia, depois transforma essa escolha em um caminho prático."
+  ]
+ },
+ {
+  "combination_id": "REA_EST",
+  "pair_id": "PAIR_EST_REA",
+  "dominant_profile": "REA",
+  "secondary_profile": "EST",
+  "title": "Realizador + Estrategista",
+  "directional_summary": [
+   "Seu movimento principal tende a ser agir, avançar e concluir. O Estrategista acrescenta prioridade, critério e visão de consequências ao que você executa.",
+   "Você tende a partir da ação para chegar à direção: começa pelo que precisa ser feito e usa análise para decidir onde vale insistir, ajustar ou parar."
+  ]
+ },
+ {
+  "combination_id": "EST_COM",
+  "pair_id": "PAIR_EST_COM",
+  "dominant_profile": "EST",
+  "secondary_profile": "COM",
+  "title": "Estrategista + Comunicador",
+  "directional_summary": [
+   "Seu movimento principal tende a ser organizar informações, relações e prioridades. O Comunicador acrescenta capacidade de transformar essa lógica em uma mensagem que outras pessoas consigam compreender e usar.",
+   "Você tende a partir da estrutura do raciocínio para chegar à comunicação: primeiro organiza o que precisa ser entendido, depois pensa em como apresentar isso."
+  ]
+ },
+ {
+  "combination_id": "COM_EST",
+  "pair_id": "PAIR_EST_COM",
+  "dominant_profile": "COM",
+  "secondary_profile": "EST",
+  "title": "Comunicador + Estrategista",
+  "directional_summary": [
+   "Seu movimento principal tende a ser gerar entendimento, conexão ou adesão. O Estrategista acrescenta estrutura, critérios e profundidade ao conteúdo que você comunica.",
+   "Você tende a partir da necessidade de compreensão para organizar melhor o raciocínio que será transmitido."
+  ]
+ },
+ {
+  "combination_id": "EST_CMD",
+  "pair_id": "PAIR_EST_CMD",
+  "dominant_profile": "EST",
+  "secondary_profile": "CMD",
+  "title": "Estrategista + Comandante",
+  "directional_summary": [
+   "Seu movimento principal tende a ser compreender prioridades e definir direção. O Comandante acrescenta capacidade de transformar essa direção em responsabilidade, decisão e movimento coletivo.",
+   "Você tende a partir da leitura do cenário para organizar pessoas e recursos em torno do que considera mais importante."
+  ]
+ },
+ {
+  "combination_id": "CMD_EST",
+  "pair_id": "PAIR_EST_CMD",
+  "dominant_profile": "CMD",
+  "secondary_profile": "EST",
+  "title": "Comandante + Estrategista",
+  "directional_summary": [
+   "Seu movimento principal tende a ser coordenar pessoas, definir responsabilidades e provocar decisões. O Estrategista acrescenta critérios, contexto e visão de consequências ao que você conduz.",
+   "Você tende a partir da necessidade de organizar o coletivo e usa análise para decidir onde concentrar recursos e esforço."
+  ]
+ },
+ {
+  "combination_id": "EST_PIO",
+  "pair_id": "PAIR_EST_PIO",
+  "dominant_profile": "EST",
+  "secondary_profile": "PIO",
+  "title": "Estrategista + Pioneiro",
+  "directional_summary": [
+   "Seu movimento principal tende a ser analisar possibilidades, construir critérios e escolher caminhos. O Pioneiro acrescenta disposição para experimentar quando a resposta ainda não está clara.",
+   "Você tende a partir da análise, mas aceita usar testes reais quando eles produzem informação que não seria obtida apenas pensando."
+  ]
+ },
+ {
+  "combination_id": "PIO_EST",
+  "pair_id": "PAIR_EST_PIO",
+  "dominant_profile": "PIO",
+  "secondary_profile": "EST",
+  "title": "Pioneiro + Estrategista",
+  "directional_summary": [
+   "Seu movimento principal tende a ser explorar, testar e abrir caminhos. O Estrategista acrescenta critérios para interpretar descobertas e decidir o que merece continuidade.",
+   "Você tende a partir da experiência para construir direção: primeiro descobre possibilidades na prática, depois organiza o que aprendeu."
+  ]
+ },
+ {
+  "combination_id": "EST_SOL",
+  "pair_id": "PAIR_EST_SOL",
+  "dominant_profile": "EST",
+  "secondary_profile": "SOL",
+  "title": "Estrategista + Solucionador",
+  "directional_summary": [
+   "Seu movimento principal tende a ser compreender relações, causas e consequências. O Solucionador acrescenta foco em localizar o ponto concreto que precisa ser corrigido.",
+   "Você tende a partir da visão de conjunto para chegar ao problema específico que merece intervenção."
+  ]
+ },
+ {
+  "combination_id": "SOL_EST",
+  "pair_id": "PAIR_EST_SOL",
+  "dominant_profile": "SOL",
+  "secondary_profile": "EST",
+  "title": "Solucionador + Estrategista",
+  "directional_summary": [
+   "Seu movimento principal tende a ser identificar e corrigir o que não funciona. O Estrategista acrescenta visão de contexto, prioridade e consequências à resolução.",
+   "Você tende a partir da falha concreta e amplia a análise quando precisa entender por que ela aconteceu ou o que mais pode ser afetado."
+  ]
+ },
+ {
+  "combination_id": "CRI_REA",
+  "pair_id": "PAIR_CRI_REA",
+  "dominant_profile": "CRI",
+  "secondary_profile": "REA",
+  "title": "Criador + Realizador",
+  "directional_summary": [
+   "Seu movimento principal tende a ser imaginar, combinar referências e dar forma às ideias. O Realizador acrescenta capacidade de transformar essas possibilidades em algo concreto e concluído.",
+   "Você tende a partir da criação para chegar à materialização: primeiro imagina a forma, depois entra em execução para fazê-la existir."
+  ]
+ },
+ {
+  "combination_id": "REA_CRI",
+  "pair_id": "PAIR_CRI_REA",
+  "dominant_profile": "REA",
+  "secondary_profile": "CRI",
+  "title": "Realizador + Criador",
+  "directional_summary": [
+   "Seu movimento principal tende a ser executar, avançar e concluir. O Criador acrescenta identidade, forma e diferenciação ao que você entrega.",
+   "Você tende a partir da necessidade de fazer acontecer e usa criatividade para tornar a entrega menos genérica e mais própria."
+  ]
+ },
+ {
+  "combination_id": "CRI_COM",
+  "pair_id": "PAIR_CRI_COM",
+  "dominant_profile": "CRI",
+  "secondary_profile": "COM",
+  "title": "Criador + Comunicador",
+  "directional_summary": [
+   "Seu movimento principal tende a ser criar forma, identidade e expressão. O Comunicador acrescenta sensibilidade para a maneira como isso será percebido e compreendido.",
+   "Você tende a partir da expressão para pensar na recepção: cria algo com personalidade e depois ajusta como essa expressão chega às pessoas."
+  ]
+ },
+ {
+  "combination_id": "COM_CRI",
+  "pair_id": "PAIR_CRI_COM",
+  "dominant_profile": "COM",
+  "secondary_profile": "CRI",
+  "title": "Comunicador + Criador",
+  "directional_summary": [
+   "Seu movimento principal tende a ser criar entendimento e conexão. O Criador acrescenta personalidade, repertório e forma própria à comunicação.",
+   "Você tende a partir da mensagem ou da relação que quer construir e usa criatividade para torná-la mais marcante."
+  ]
+ },
+ {
+  "combination_id": "CRI_CMD",
+  "pair_id": "PAIR_CRI_CMD",
+  "dominant_profile": "CRI",
+  "secondary_profile": "CMD",
+  "title": "Criador + Comandante",
+  "directional_summary": [
+   "Seu movimento principal tende a ser imaginar uma forma, conceito ou visão. O Comandante acrescenta capacidade de organizar pessoas e recursos para materializá-la.",
+   "Você tende a partir da visão criativa e depois estruturar a execução coletiva necessária para colocá-la no mundo."
+  ]
+ },
+ {
+  "combination_id": "CMD_CRI",
+  "pair_id": "PAIR_CRI_CMD",
+  "dominant_profile": "CMD",
+  "secondary_profile": "CRI",
+  "title": "Comandante + Criador",
+  "directional_summary": [
+   "Seu movimento principal tende a ser coordenar, decidir e distribuir responsabilidades. O Criador acrescenta visão, identidade e capacidade de imaginar soluções próprias.",
+   "Você tende a partir da necessidade de mobilizar pessoas e usa criatividade para dar uma direção mais autoral ao trabalho coletivo."
+  ]
+ },
+ {
+  "combination_id": "CRI_PIO",
+  "pair_id": "PAIR_CRI_PIO",
+  "dominant_profile": "CRI",
+  "secondary_profile": "PIO",
+  "title": "Criador + Pioneiro",
+  "directional_summary": [
+   "Seu movimento principal tende a ser imaginar e dar forma. O Pioneiro acrescenta curiosidade, experimentação e abertura para caminhos pouco explorados.",
+   "Você tende a usar testes e novas referências como matéria-prima para criar formas que ainda não estavam claras no início."
+  ]
+ },
+ {
+  "combination_id": "PIO_CRI",
+  "pair_id": "PAIR_CRI_PIO",
+  "dominant_profile": "PIO",
+  "secondary_profile": "CRI",
+  "title": "Pioneiro + Criador",
+  "directional_summary": [
+   "Seu movimento principal tende a ser explorar, experimentar e descobrir. O Criador acrescenta capacidade de transformar descobertas em formas, conceitos e expressões reconhecíveis.",
+   "Você tende a partir da experiência e usar o que encontra como matéria-prima para criar algo próprio."
+  ]
+ },
+ {
+  "combination_id": "CRI_SOL",
+  "pair_id": "PAIR_CRI_SOL",
+  "dominant_profile": "CRI",
+  "secondary_profile": "SOL",
+  "title": "Criador + Solucionador",
+  "directional_summary": [
+   "Seu movimento principal tende a ser imaginar outras formas de fazer, organizar ou apresentar. O Solucionador acrescenta foco em verificar se essas ideias funcionam diante de uma necessidade concreta.",
+   "Você tende a partir da possibilidade criativa e usa o problema real como critério para selecionar e ajustar a solução."
+  ]
+ },
+ {
+  "combination_id": "SOL_CRI",
+  "pair_id": "PAIR_CRI_SOL",
+  "dominant_profile": "SOL",
+  "secondary_profile": "CRI",
+  "title": "Solucionador + Criador",
+  "directional_summary": [
+   "Seu movimento principal tende a ser identificar e corrigir falhas. O Criador acrescenta repertório, flexibilidade e novas formas de pensar a solução.",
+   "Você tende a partir do problema concreto e amplia as alternativas quando a resposta mais óbvia não é suficiente."
+  ]
+ },
+ {
+  "combination_id": "REA_COM",
+  "pair_id": "PAIR_REA_COM",
+  "dominant_profile": "REA",
+  "secondary_profile": "COM",
+  "title": "Realizador + Comunicador",
+  "directional_summary": [
+   "Seu movimento principal tende a ser fazer avançar e concluir. O Comunicador acrescenta capacidade de manter pessoas informadas, alinhadas e envolvidas durante a execução.",
+   "Você tende a usar comunicação como ferramenta para remover dúvidas e manter o trabalho em movimento."
+  ]
+ },
+ {
+  "combination_id": "COM_REA",
+  "pair_id": "PAIR_REA_COM",
+  "dominant_profile": "COM",
+  "secondary_profile": "REA",
+  "title": "Comunicador + Realizador",
+  "directional_summary": [
+   "Seu movimento principal tende a ser gerar entendimento e alinhamento. O Realizador acrescenta capacidade de transformar esse entendimento em ação concreta.",
+   "Você tende a partir da conversa e conduzi-la até próximos passos, execução e conclusão."
+  ]
+ },
+ {
+  "combination_id": "REA_CMD",
+  "pair_id": "PAIR_REA_CMD",
+  "dominant_profile": "REA",
+  "secondary_profile": "CMD",
+  "title": "Realizador + Comandante",
+  "directional_summary": [
+   "Seu movimento principal tende a ser executar e concluir. O Comandante acrescenta capacidade de distribuir responsabilidades e ampliar a execução por meio de outras pessoas.",
+   "Você tende a partir da necessidade de entregar e organiza o coletivo para aumentar a capacidade de realização."
+  ]
+ },
+ {
+  "combination_id": "CMD_REA",
+  "pair_id": "PAIR_REA_CMD",
+  "dominant_profile": "CMD",
+  "secondary_profile": "REA",
+  "title": "Comandante + Realizador",
+  "directional_summary": [
+   "Seu movimento principal tende a ser criar responsabilidade, decisão e coordenação. O Realizador acrescenta forte orientação para avanço e conclusão.",
+   "Você tende a organizar o grupo com foco muito concreto no que precisa ser entregue."
+  ]
+ },
+ {
+  "combination_id": "REA_PIO",
+  "pair_id": "PAIR_REA_PIO",
+  "dominant_profile": "REA",
+  "secondary_profile": "PIO",
+  "title": "Realizador + Pioneiro",
+  "directional_summary": [
+   "Seu movimento principal tende a ser agir, avançar e concluir. O Pioneiro acrescenta flexibilidade para testar caminhos diferentes durante a execução.",
+   "Você tende a manter movimento mesmo quando precisa adaptar a rota, usando a prática para descobrir o que funciona melhor."
+  ]
+ },
+ {
+  "combination_id": "PIO_REA",
+  "pair_id": "PAIR_REA_PIO",
+  "dominant_profile": "PIO",
+  "secondary_profile": "REA",
+  "title": "Pioneiro + Realizador",
+  "directional_summary": [
+   "Seu movimento principal tende a ser explorar e experimentar. O Realizador acrescenta capacidade de transformar descobertas promissoras em ações concretas.",
+   "Você tende a partir do teste e rapidamente construir algo a partir do que parece funcionar."
+  ]
+ },
+ {
+  "combination_id": "REA_SOL",
+  "pair_id": "PAIR_REA_SOL",
+  "dominant_profile": "REA",
+  "secondary_profile": "SOL",
+  "title": "Realizador + Solucionador",
+  "directional_summary": [
+   "Seu movimento principal tende a ser fazer o necessário até concluir. O Solucionador acrescenta capacidade de identificar e remover problemas que aparecem durante a execução.",
+   "Você tende a manter o trabalho em movimento e resolver obstáculos conforme eles surgem."
+  ]
+ },
+ {
+  "combination_id": "SOL_REA",
+  "pair_id": "PAIR_REA_SOL",
+  "dominant_profile": "SOL",
+  "secondary_profile": "REA",
+  "title": "Solucionador + Realizador",
+  "directional_summary": [
+   "Seu movimento principal tende a ser identificar e corrigir o que não funciona. O Realizador acrescenta capacidade de transformar a solução em implementação, continuidade e conclusão.",
+   "Você tende a partir do problema e só considera a resolução completa quando a correção foi colocada em prática."
+  ]
+ },
+ {
+  "combination_id": "COM_CMD",
+  "pair_id": "PAIR_COM_CMD",
+  "dominant_profile": "COM",
+  "secondary_profile": "CMD",
+  "title": "Comunicador + Comandante",
+  "directional_summary": [
+   "Seu movimento principal tende a ser criar entendimento, conexão e adesão. O Comandante acrescenta capacidade de transformar esse alinhamento em decisão e coordenação.",
+   "Você tende a partir da comunicação e usar o entendimento construído para mobilizar pessoas em torno de uma ação."
+  ]
+ },
+ {
+  "combination_id": "CMD_COM",
+  "pair_id": "PAIR_COM_CMD",
+  "dominant_profile": "CMD",
+  "secondary_profile": "COM",
+  "title": "Comandante + Comunicador",
+  "directional_summary": [
+   "Seu movimento principal tende a ser coordenar, definir responsabilidades e provocar decisões. O Comunicador acrescenta capacidade de explicar, alinhar e adaptar a mensagem às pessoas envolvidas.",
+   "Você tende a partir da necessidade de organização e usa comunicação para tornar decisões e expectativas compreensíveis."
+  ]
+ },
+ {
+  "combination_id": "COM_PIO",
+  "pair_id": "PAIR_COM_PIO",
+  "dominant_profile": "COM",
+  "secondary_profile": "PIO",
+  "title": "Comunicador + Pioneiro",
+  "directional_summary": [
+   "Seu movimento principal tende a ser criar conexão e compreensão. O Pioneiro acrescenta abertura para novos contextos, pessoas, ideias e possibilidades.",
+   "Você tende a usar interação como forma de descobrir necessidades, testar mensagens e perceber oportunidades."
+  ]
+ },
+ {
+  "combination_id": "PIO_COM",
+  "pair_id": "PAIR_COM_PIO",
+  "dominant_profile": "PIO",
+  "secondary_profile": "COM",
+  "title": "Pioneiro + Comunicador",
+  "directional_summary": [
+   "Seu movimento principal tende a ser explorar pessoas, ambientes e possibilidades. O Comunicador acrescenta capacidade de transformar descobertas em conexão, troca e informação útil.",
+   "Você tende a aprender também pelas reações das pessoas e usa essas interações para orientar novas explorações."
+  ]
+ },
+ {
+  "combination_id": "COM_SOL",
+  "pair_id": "PAIR_COM_SOL",
+  "dominant_profile": "COM",
+  "secondary_profile": "SOL",
+  "title": "Comunicador + Solucionador",
+  "directional_summary": [
+   "Seu movimento principal tende a ser compreender a experiência, a necessidade e a percepção do outro. O Solucionador acrescenta capacidade de localizar o problema concreto e encontrar uma resposta funcional.",
+   "Você tende a partir do relato da pessoa e transformar essa compreensão em diagnóstico, orientação e resolução."
+  ]
+ },
+ {
+  "combination_id": "SOL_COM",
+  "pair_id": "PAIR_COM_SOL",
+  "dominant_profile": "SOL",
+  "secondary_profile": "COM",
+  "title": "Solucionador + Comunicador",
+  "directional_summary": [
+   "Seu movimento principal tende a ser localizar e corrigir problemas. O Comunicador acrescenta capacidade de compreender relatos, explicar soluções e adaptar a orientação a quem precisa utilizá-la.",
+   "Você tende a partir do funcionamento concreto e usa a comunicação para melhorar o diagnóstico e tornar a solução aplicável por outras pessoas."
+  ]
+ },
+ {
+  "combination_id": "CMD_PIO",
+  "pair_id": "PAIR_CMD_PIO",
+  "dominant_profile": "CMD",
+  "secondary_profile": "PIO",
+  "title": "Comandante + Pioneiro",
+  "directional_summary": [
+   "Seu movimento principal tende a ser mobilizar, decidir e criar coordenação. O Pioneiro acrescenta disposição para agir mesmo quando ainda não existe um caminho estabelecido.",
+   "Você tende a organizar pessoas e recursos para experimentar novas direções em vez de esperar todas as respostas aparecerem."
+  ]
+ },
+ {
+  "combination_id": "PIO_CMD",
+  "pair_id": "PAIR_CMD_PIO",
+  "dominant_profile": "PIO",
+  "secondary_profile": "CMD",
+  "title": "Pioneiro + Comandante",
+  "directional_summary": [
+   "Seu movimento principal tende a ser abrir caminhos e experimentar possibilidades. O Comandante acrescenta capacidade de mobilizar pessoas e recursos para transformar descoberta em movimento coletivo.",
+   "Você tende a partir da oportunidade e, quando percebe potencial, organiza outras pessoas para testá-la ou ampliá-la."
+  ]
+ },
+ {
+  "combination_id": "CMD_SOL",
+  "pair_id": "PAIR_CMD_SOL",
+  "dominant_profile": "CMD",
+  "secondary_profile": "SOL",
+  "title": "Comandante + Solucionador",
+  "directional_summary": [
+   "Seu movimento principal tende a ser organizar responsabilidades, recursos e decisões. O Solucionador acrescenta capacidade de identificar rapidamente o que está impedindo o funcionamento.",
+   "Você tende a coordenar o coletivo a partir dos problemas que precisam de resposta mais imediata."
+  ]
+ },
+ {
+  "combination_id": "SOL_CMD",
+  "pair_id": "PAIR_CMD_SOL",
+  "dominant_profile": "SOL",
+  "secondary_profile": "CMD",
+  "title": "Solucionador + Comandante",
+  "directional_summary": [
+   "Seu movimento principal tende a ser identificar e corrigir falhas. O Comandante acrescenta capacidade de distribuir responsabilidades e mobilizar recursos ao redor da solução.",
+   "Você tende a partir do problema e ampliar a resposta coletiva quando percebe que a resolução depende de várias pessoas."
+  ]
+ },
+ {
+  "combination_id": "PIO_SOL",
+  "pair_id": "PAIR_PIO_SOL",
+  "dominant_profile": "PIO",
+  "secondary_profile": "SOL",
+  "title": "Pioneiro + Solucionador",
+  "directional_summary": [
+   "Seu movimento principal tende a ser explorar alternativas e testar caminhos. O Solucionador acrescenta capacidade de observar resultados, eliminar hipóteses e convergir para o que funciona.",
+   "Você tende a partir da experimentação e usa o funcionamento real como critério para decidir quais possibilidades continuar testando."
+  ]
+ },
+ {
+  "combination_id": "SOL_PIO",
+  "pair_id": "PAIR_PIO_SOL",
+  "dominant_profile": "SOL",
+  "secondary_profile": "PIO",
+  "title": "Solucionador + Pioneiro",
+  "directional_summary": [
+   "Seu movimento principal tende a ser identificar e corrigir o que não funciona. O Pioneiro acrescenta abertura para experimentar alternativas quando a solução conhecida não resolve.",
+   "Você tende a partir do problema concreto e ampliar o repertório de tentativa quando o procedimento habitual falha."
+  ]
+ }
+]

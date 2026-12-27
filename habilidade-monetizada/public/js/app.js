@@ -480,6 +480,37 @@
     habilidades($('e1-hab-secundario'), r.secondarySkills)
     habilidades($('e1-hab-combinacao'), r.combinedSkills)
 
+    // T21: as outras habilidades com cadeado (só a quantidade de cada grupo; nome e frase ficam no Mapa).
+    var hm = r.habilidadesBloqueadas
+    var caixaMais = $('e1-hab-mais')
+    caixaMais.classList.toggle('oculto', !hm || Boolean(r.compartilhado))
+    if (hm) {
+      texto($('e1-hab-mais-titulo'), hm.titulo)
+      texto($('e1-hab-mais-texto'), hm.texto)
+      var grupos = $('e1-hab-mais-grupos')
+      grupos.innerHTML = ''
+      hm.grupos.forEach(function (g) {
+        var bloco = el('div', 'hab-mais__grupo')
+        var topo = el('div', 'hab-mais__topo')
+        topo.appendChild(el('strong', null, g.rotulo))
+        var desb = el('button', 'btn-discreto', '🔒 ' + hm.botao)
+        desb.type = 'button'
+        desb.onclick = abrirCompraDoMapa
+        topo.appendChild(desb)
+        bloco.appendChild(topo)
+        var cards = el('div', 'hab-mais__cartoes')
+        for (var i = 0; i < Math.min(3, g.n); i++) {
+          var c = el('div', 'cadeado cadeado--hab')
+          c.appendChild(el('span', 'cadeado__icone', '🔒'))
+          c.appendChild(el('span', 'cadeado__borrado', g.cartao))
+          c.appendChild(el('span', 'cadeado__selo', hm.selo))
+          cards.appendChild(c)
+        }
+        bloco.appendChild(cards)
+        grupos.appendChild(bloco)
+      })
+    }
+
     // T06: no lugar das rendas, o bloco do Mapa com três cartões de cadeado.
     var bl = r.bloqueio
     texto($('e1-mapa-titulo'), bl.titulo)
@@ -519,6 +550,14 @@
   }
 
   // ------------------------------------------- lista de interesse do Mapa
+
+  /** Os botões "Desbloquear no meu Mapa" (T21) levam à mesma compra do botão principal (T06). */
+  function abrirCompraDoMapa() {
+    var b = $('e1-btn-mapa')
+    if (b.classList.contains('oculto')) { $('e1-mapa').scrollIntoView({ behavior: 'smooth', block: 'start' }); return }
+    b.click()
+    $('e1-mapa').scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
 
   $('e1-btn-mapa').addEventListener('click', function () {
     $('e1-btn-mapa').classList.add('oculto')
