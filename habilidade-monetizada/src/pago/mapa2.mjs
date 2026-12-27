@@ -124,8 +124,10 @@ export function montarMapaV2(resp, perfis, versao) {
 
   // ------------------------------------------------ as 3 mais indicadas (do caminho do par)
   const doCaminho = itens.filter((x) => x.caminho !== null && x.podePrincipal).sort(porPontos)
-  if (resp.situacao === 'B') {
-    // Situação B: o caminho completo, da porta de entrada em diante (quando a porta serve).
+  if (resp.situacao === 'A' || resp.situacao === 'B') {
+    // Situações A e B: a porta de entrada do caminho vem primeiro quando a pontuação dela está
+    // perto da melhor (T13; caso Larissa do teste de mesa, aprovado em 27/12/2026). Na A, a
+    // renda mensal fica como próximo passo; na B, o caminho segue da porta em diante.
     const porta = doCaminho.find((x) => x.caminho === Math.min(...doCaminho.map((y) => y.caminho)))
     if (porta && porta.pontos >= doCaminho[0].pontos - 3) {
       doCaminho.splice(doCaminho.indexOf(porta), 1)

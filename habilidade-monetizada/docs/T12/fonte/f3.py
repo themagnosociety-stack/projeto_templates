@@ -202,7 +202,7 @@ F(id="HM28", t="Resolução de reclamações online", modelo="clientes_fixos", n
   obs="Aparece também em Solucionador + Comandante. Só celular: Dá num caminho e Sim no outro; ficou Dá.")
 
 # ---------- 18. Comunicador + Comandante ----------
-F(id="HM29", t="Scripts de venda pelo WhatsApp", modelo="servico_avulso", nova=True, escrever=True,
+F(id="HM29", t="Scripts de venda pelo WhatsApp", modelo="servico_avulso", nova=True,
   entrega="Roteiro de mensagens para vender pelo WhatsApp: primeira resposta, apresentação do produto, preço, objeções, fechamento e pós-venda",
   pedido="“As pessoas perguntam o preço e somem. Não sei o que responder.”",
   nao="atender os clientes (é outra renda), disparos em massa, compra de listas e promessa de vendas",
@@ -216,8 +216,7 @@ F(id="HM29", t="Scripts de venda pelo WhatsApp", modelo="servico_avulso", nova=T
   comecar="um tipo de negócio, como confeitarias, salões ou lojas de roupa", ferr="WhatsApp Business (respostas rápidas) e Google Docs",
   ia="A IA sugere versões das mensagens para cada objeção, e você reescreve no jeito de falar do cliente e testa com ele.",
   msg="Oi, {nome}! Escrevo roteiros de venda para o WhatsApp: o que responder quando perguntam o preço, quando dizem que está caro e como fechar. Quer ver um exemplo?",
-  assunto="o roteiro de vendas", curto="O roteiro com 15 mensagens", exemplo="um roteiro de exemplo",
-  obs="Exige marcar “escrever bem” na entrevista do Mapa.")
+  assunto="o roteiro de vendas", curto="O roteiro com 15 mensagens", exemplo="um roteiro de exemplo")
 
 F(id="PG012", t="Vendedora por comissão pelo WhatsApp", modelo="comissao",
   entrega="Vender os produtos ou serviços de um negócio pelo WhatsApp, atendendo quem chega e fechando o pedido, e receber uma comissão por venda feita",

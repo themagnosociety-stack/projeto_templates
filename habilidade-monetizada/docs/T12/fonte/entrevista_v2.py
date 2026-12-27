@@ -140,7 +140,7 @@ R("HM26", ["ia_trabalho", "ensinar", "explicar", "chamada"], exp=["escola"], red
 R("RE039", ["problemas", "descobrir", "explicar", "chamada"], rede=["familias", "negocios"], tema=["tecnologia"], pede=["chamada"])
 R("HM27", ["descobrir", "legendas", "explicar"], rede=["negocios", "liberais"], tema=["negocios"])
 R("HM28", ["reclamacoes", "atender", "textos"], exp=["atendimento"], rede=["lojas"], tema=["negocios"])
-R("HM29", ["persuasao", "vender", "textos"], exp=["comercio", "atendimento"], rede=["negocios", "criadores"], tema=["negocios"], trava=["escrita"])
+R("HM29", ["persuasao", "vender", "textos"], exp=["comercio", "atendimento"], rede=["negocios", "criadores"], tema=["negocios"])
 R("PG012", ["vender", "negociar", "atender"], exp=["comercio", "atendimento"], rede=["negocios", "criadores", "lojas"], tema=["negocios", "beleza", "moda"])
 R("PG004", ["grupo", "atender", "combinar"], rede=["negocios", "criadores"], tema=["negocios", "educacao"])
 R("HM30", ["negociar", "vender", "combinar"], rede=["criadores"], tema=["negocios", "beleza", "moda"])

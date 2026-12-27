@@ -1,9 +1,9 @@
 {
  "versao": "HM_MAPA_V2",
  "files": {
-  "biblioteca.json": "fbf0d125e2d44e1b6e80814086024d27a9b81fc9db5ad37a864df62d49c866c1",
+  "biblioteca.json": "7283d25f063d990a5204890a06582588e22688ee3e641c7679f5e9d8293d8239",
   "regra.json": "d0bfe7027f17a87c17459873c757e0f6c5261965a5fe539be2bb3a8f6670ce79",
-  "planos.json": "50727d00a7238272b2d6d4652b03c1ab0fcd36530206258a5517e18b17ed2e5a",
+  "planos.json": "2bcbbe4f51c941a8bab8cf3d28ecb9835f9f978170d3befed4417f1294395974",
   "diagnostico.json": "89a0db57e40484d6eb96e313ab85b2040c3aa36eec3412641c7974c72e3d718e"
  }
 }
