@@ -412,9 +412,33 @@
       // T19: de onde vieram os quizzes, os e-mails e as compras.
       var origens = el('section', 'cartao-adm', [el('h2', { text: 'Por campanha e criativo 📣' }), el('p', { class: 'nota', text: 'Carregando…' })])
       nos.splice(3, 0, origens)
+      // T23: sequência de e-mails do quiz e lembrete de compra.
+      var mails = el('section', 'cartao-adm', [el('h2', { text: 'E-mails 📬' }), el('p', { class: 'nota', text: 'Carregando…' })])
+      nos.splice(4, 0, mails)
       pagina('vendas', nos)
       carregarOrigens(origens, estado.diasOrigens || 30)
+      carregarEmails(mails)
     }).catch(erro)
+  }
+
+  function carregarEmails(caixa) {
+    api('GET', '/api/admin/emails').then(function (d) {
+      caixa.innerHTML = ''
+      caixa.appendChild(el('h2', { text: 'E-mails 📬' }))
+      caixa.appendChild(el('p', { class: 'nota', text: 'A sequência vai só para quem aceitou receber e-mails no quiz e para quando a pessoa compra. O lembrete vai uma vez para quem começou a compra e não pagou em 2 horas. Compras contadas pelas UTMs dos links (utm_source=email).' }))
+      caixa.appendChild(el('div', 'tabela-caixa', [el('table', {}, [
+        el('thead', {}, [el('tr', {}, [el('th', { text: 'E-mail' }), el('th', { class: 'num-col', text: 'Enviados' }), el('th', { class: 'num-col', text: 'Saíram da lista' }), el('th', { class: 'num-col', text: 'Compras' }), el('th', { class: 'num-col', text: 'Receita' })])]),
+        el('tbody', {}, d.linhas.map(function (l) {
+          return el('tr', {}, [
+            el('td', {}, [el('span', { text: l.nome }), el('div', { class: 'nota', text: l.campanha })]),
+            el('td', { class: 'num-col', text: String(l.enviados) }),
+            el('td', { class: 'num-col', text: l.sairam === null ? '—' : String(l.sairam) }),
+            el('td', { class: 'num-col', text: String(l.compras) }),
+            el('td', { class: 'num-col', text: l.receita_centavos ? reais(l.receita_centavos) : '—' }),
+          ])
+        })),
+      ])]))
+    }).catch(function () { caixa.innerHTML = ''; caixa.appendChild(el('p', { class: 'vazio', text: 'Não foi possível carregar agora.' })) })
   }
 
   function carregarOrigens(caixa, dias) {

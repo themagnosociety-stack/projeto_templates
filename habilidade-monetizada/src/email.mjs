@@ -37,7 +37,7 @@ function remetente() {
  * Manda um e-mail. Devolve o identificador que o Resend deu à mensagem.
  * Lança erro se a API recusar — quem chama decide o que fazer com isso.
  */
-export async function enviar({ para, assunto, html, texto }) {
+export async function enviar({ para, assunto, html, texto, cabecalhos }) {
   const controle = new AbortController()
   const relogio = setTimeout(() => controle.abort(), TIMEOUT_MS)
 
@@ -54,6 +54,7 @@ export async function enviar({ para, assunto, html, texto }) {
         subject: assunto,
         html,
         text: texto,
+        ...(cabecalhos ? { headers: cabecalhos } : {}),
       }),
       signal: controle.signal,
     })

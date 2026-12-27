@@ -9,6 +9,7 @@
  * Os números deixam de fora a conta de administração e os resultados de exemplo.
  */
 
+import { SEQUENCIA, CAMPANHA_LEMBRETE } from '../emails-agendados.mjs'
 import { Router } from 'express'
 import crypto from 'node:crypto'
 
@@ -499,6 +500,26 @@ export function criarAdmin(db, conta) {
       const lista = [...linhas.values()].sort((a, b) => b.compras - a.compras || b.emails - a.emails || b.quizzes - a.quizzes)
       const total = lista.reduce((t, l) => ({ quizzes: t.quizzes + l.quizzes, emails: t.emails + l.emails, compras: t.compras + l.compras, receita_centavos: t.receita_centavos + l.receita_centavos }), { quizzes: 0, emails: 0, compras: 0, receita_centavos: 0 })
       res.json({ dias, linhas: lista, total })
+    } catch (err) {
+      next(err)
+    }
+  })
+
+  /** T23: uma linha por e-mail da sequência (e o lembrete): enviados, quem saiu da lista e compras pelas UTMs. */
+  r.get('/emails', async (_req, res, next) => {
+    try {
+      const linhas = []
+      for (const e of [...SEQUENCIA.map((s) => ({ tipo: `seq${s.n}`, campanha: s.campanha, nome: `E-mail ${s.n} · dia ${s.dias}`, sair: `sair_email${s.n}` })), { tipo: CAMPANHA_LEMBRETE, campanha: CAMPANHA_LEMBRETE, nome: 'Lembrete de compra', sair: null }]) {
+        const [env] = await q("SELECT COUNT(*) AS n FROM communication_logs WHERE communication_type = ? AND status = 'sent'", e.tipo)
+        const [sa] = e.sair ? await q('SELECT COUNT(DISTINCT lead_id) AS n FROM access_tokens WHERE purpose = ? AND used_at IS NOT NULL', e.sair) : [{ n: null }]
+        const [co] = await q(
+          `SELECT COUNT(*) AS n, SUM(p.amount_cents) AS receita FROM paid_purchases p JOIN paid_origins o ON o.kind = 'compra' AND o.ref_id = p.id
+            WHERE p.status = 'approved' AND p.provider <> 'cortesia' AND o.utm_source = 'email' AND o.utm_campaign = ?`,
+          e.campanha,
+        )
+        linhas.push({ nome: e.nome, campanha: e.campanha, enviados: n(env.n), sairam: sa.n === null ? null : n(sa.n), compras: n(co.n), receita_centavos: n(co.receita) })
+      }
+      res.json({ linhas })
     } catch (err) {
       next(err)
     }

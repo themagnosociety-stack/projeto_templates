@@ -61,7 +61,7 @@ export function montarEmailConta({ tipo, firstName, link }) {
  * rodapé opcional (o link de sair da lista, na T23). Usado pelo reembolso
  * (T22), pela sequência do quiz e pelo lembrete de compra (T23).
  */
-export function montarEmailTexto({ assunto, paragrafos, botoes = [], rodape = null }) {
+export function montarEmailTexto({ assunto, paragrafos, botoes = [], depois = [], rodape = null }) {
   const fonte = "-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif"
   const ps = paragrafos.map((p) => `<p style="margin:0 0 16px">${esc(p)}</p>`).join('\n')
   const bs = botoes.length
@@ -78,6 +78,7 @@ export function montarEmailTexto({ assunto, paragrafos, botoes = [], rodape = nu
 <tr><td style="padding:32px;font-family:${fonte};font-size:16px;line-height:1.6;color:#171c63">
 ${ps}
 ${bs}
+${depois.map((p) => `<p style="margin:16px 0 0">${esc(p)}</p>`).join('\n')}
 </td></tr></table>
 <p style="margin:16px 0 0;font-family:${fonte};font-size:12px;color:#5c6489">Habilidade Monetizada</p>
 ${pe}
@@ -86,6 +87,7 @@ ${pe}
   const texto = [
     ...paragrafos.flatMap((p) => [p, '']),
     ...botoes.flatMap((b) => [`${b.texto}: ${b.link}`]),
+    ...depois.flatMap((p) => ['', p]),
     '',
     'Habilidade Monetizada',
     ...(rodape ? ['', `${rodape.texto} ${rodape.rotulo}: ${rodape.link}`] : []),

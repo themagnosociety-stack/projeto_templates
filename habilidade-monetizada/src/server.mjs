@@ -9,6 +9,7 @@
  * significa. Assim ninguém consegue forjar um resultado editando a requisição.
  */
 
+import { rodarEmailsAgendados, sairDaLista } from './emails-agendados.mjs'
 import { cabecalhosDeSeguranca } from './cabecalhos.mjs'
 import { pixelId, pendenciasMeta } from './pago/meta.mjs'
 import { limparOrigem, gravarOrigem } from './origem.mjs'
@@ -301,6 +302,10 @@ app.post('/api/quiz/session', async (req, res) => {
     const nome = String(firstName).trim().slice(0, 120)
     let lead = await db.lead.upsert({ where: { email: endereco }, create: { email: endereco, firstName: nome }, update: {} })
     if (!lead.firstName && nome) lead = await db.lead.update({ where: { id: lead.id }, data: { firstName: nome } })
+    // T23: a caixa "Quero receber e-mails" (desmarcada por padrão) só liga o aceite; nunca desliga aqui.
+    if (req.body?.aceita_emails === true && !lead.marketingOptIn) {
+      lead = await db.lead.update({ where: { id: lead.id }, data: { marketingOptIn: true, marketingOptInAt: new Date() } })
+    }
     leadId = lead.id
   }
 
@@ -924,6 +929,22 @@ app.get('/resultado/:code', (req, res) => {
 // T18: o ID do pixel (público) para o navegador; null enquanto não estiver configurado.
 app.get('/api/meta', (_req, res) => res.set('Cache-Control', 'no-store').json({ pixel_id: pixelId() }))
 
+// T23: sair da lista de e-mails, na hora. GET pelo link do e-mail; POST pelo botão do Gmail.
+const PAGINA_SAIU = (ok) => `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Lista de e-mails · Habilidade Monetizada</title><link rel="stylesheet" href="/css/styles.css?v=20261227a"><link rel="stylesheet" href="/css/legal.css?v=2"></head><body class="legal"><main class="wrap legal-texto"><h1>${ok ? 'Pronto, você saiu da lista' : 'Link inválido'}</h1><p>${ok ? 'Você não vai mais receber os e-mails da Habilidade Monetizada sobre o seu resultado e o Mapa. Os e-mails do serviço, como o da compra, continuam chegando quando for o caso.' : 'Este link de sair da lista não vale. Se quiser sair, responda qualquer e-mail nosso pedindo.'}</p><p><a href="/">Voltar ao site</a></p></main></body></html>`
+app.get('/sair/:token', async (req, res, next) => {
+  try {
+    res.set('X-Robots-Tag', 'noindex')
+    const ok = await sairDaLista(db, req.params.token)
+    res.status(ok ? 200 : 404).type('html').send(PAGINA_SAIU(ok))
+  } catch (err) { next(err) }
+})
+app.post('/sair/:token', async (req, res, next) => {
+  try {
+    const ok = await sairDaLista(db, req.params.token)
+    res.status(ok ? 200 : 404).json({ ok })
+  } catch (err) { next(err) }
+})
+
 // T17: política de privacidade e termos, com os dados de quem vende vindos das variáveis.
 rotasLegais(app, ROOT)
 
@@ -999,6 +1020,13 @@ if (process.env.NODE_ENV !== 'test') {
     console.log(`Habilidade Monetizada rodando em http://localhost:${PORT}`)
     tentarPrepararBanco()
   })
+  // T23: a cada 15 minutos, os e-mails da sequência do quiz e o lembrete de compra que venceram.
+  setInterval(() => {
+    if (!banco.pronto) return
+    rodarEmailsAgendados(db, { codigoDoResultado, protegerResultado })
+      .then((r) => { if (r.sequencia || r.lembretes) console.log(`[e-mails agendados] sequência: ${r.sequencia}, lembretes: ${r.lembretes}`) })
+      .catch((err) => console.error('[e-mails agendados]', err.message))
+  }, 15 * 60 * 1000).unref()
 }
 
 export { app, db, limitesDoLink, limites }

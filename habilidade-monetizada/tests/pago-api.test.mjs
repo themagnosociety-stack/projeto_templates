@@ -1225,3 +1225,112 @@ test('T22: textos novos, compra sem caixa de computador e reembolso que encerra 
     delete process.env.VENDAS_MAPA
   }
 })
+
+test('T23: sequência só para quem aceitou, nos dias certos, para na compra; sair da lista na hora; lembrete de compra uma vez só', async () => {
+  const { rodarSequencia, rodarLembretes } = await import('../src/emails-agendados.mjs')
+  const { codigoDoResultado } = await import('../src/e1/compartilhar.mjs')
+  const { protegerResultado } = await import('../src/e1/snapshot-legado.mjs')
+  const op = { codigoDoResultado, protegerResultado }
+  const DIA = 24 * 60 * 60 * 1000
+  const para = (end) => emails.filter((e) => e.to[0] === end)
+  const quiz = async (email, aceita) => {
+    const s = await (await pedir('POST', '/api/quiz/session', { firstName: 'Lu', email, aceita_emails: aceita })).json()
+    await fazerQuiz(email, 'Lu', NOTA_CRI_COM, s.session_token)
+    // O e-mail do resultado sai em segundo plano: espera o registro.
+    for (let i = 0; i < 50; i++) {
+      const [l] = await db.$queryRawUnsafe("SELECT c.sent_at FROM communication_logs c JOIN leads l ON l.id = c.lead_id WHERE l.email = ? AND c.communication_type = 'quiz_result' AND c.status = 'sent' ORDER BY c.sent_at DESC LIMIT 1", email)
+      if (l) return new Date(l.sent_at).getTime()
+      await new Promise((r) => setTimeout(r, 100))
+    }
+    throw new Error('o e-mail do resultado não saiu para ' + email)
+  }
+  process.env.VENDAS_MAPA = 'abertas'
+  try {
+    // A caixa de aceite está no quiz.
+    assert.match(await (await pedir('GET', '/quiz/')).text(), /id="campo-aceita-emails"[\s\S]*Quero receber e-mails da Habilidade Monetizada sobre o meu resultado e o Mapa\. Dá para sair quando quiser\./)
+
+    const com = `t23a.${sufixo}@exemplo.test`, sem = `t23b.${sufixo}@exemplo.test`, sai = `t23c.${sufixo}@exemplo.test`
+    const t0 = await quiz(com, true)
+    const t0b = await quiz(sem, false)
+    const t0c = await quiz(sai, true)
+    const [lead] = await db.$queryRawUnsafe('SELECT marketing_opt_in AS ok FROM leads WHERE email = ?', com)
+    assert.equal(Number(lead.ok), 1)
+
+    // Antes de 1 dia: nada.
+    await rodarSequencia(db, { ...op, agora: new Date(t0 + DIA - 60000) })
+    assert.equal(para(com).filter((e) => !/resultado/i.test(e.subject) || /faz bem/.test(e.subject)).length, 0)
+
+    // Dia 1: e-mail 1, com os perfis, o link do resultado e do Mapa com UTMs, e o link de sair.
+    await rodarSequencia(db, { ...op, agora: new Date(t0 + DIA + 60000) })
+    let seq = para(com).filter((e) => /faz bem|Quem está|dúvidas|continuam guardadas/.test(e.subject))
+    assert.equal(seq.length, 1)
+    assert.match(seq[0].subject, /^Lu, o que o seu jeito .+ \+ .+ faz bem$/)
+    assert.match(seq[0].text, /Oi, Lu! Ontem você descobriu que o seu jeito combina/)
+    assert.match(seq[0].text, /Ver o meu resultado: https:\/\/exemplo\.test\/resultado\/[^?\s]+\?utm_source=email&utm_medium=email&utm_campaign=email1_perfis/)
+    assert.match(seq[0].text, /Conhecer o Mapa: https:\/\/exemplo\.test\/comprar-mapa\/\?utm_source=email&utm_medium=email&utm_campaign=email1_perfis/)
+    assert.match(seq[0].headers['List-Unsubscribe'], /^<https:\/\/exemplo\.test\/sair\/[0-9a-f]{48}>$/)
+    // Rodar de novo no mesmo dia, ou no dia 2: nada novo.
+    await rodarSequencia(db, { ...op, agora: new Date(t0 + DIA + 120000) })
+    await rodarSequencia(db, { ...op, agora: new Date(t0 + 2 * DIA + 60000) })
+    assert.equal(para(com).filter((e) => /faz bem|Quem está|dúvidas|continuam guardadas/.test(e.subject)).length, 1)
+
+    // Sem aceite: nenhum e-mail da sequência.
+    await rodarSequencia(db, { ...op, agora: new Date(t0b + DIA + 60000) })
+    assert.equal(para(sem).filter((e) => /faz bem/.test(e.subject)).length, 0)
+
+    // Sair da lista funciona na hora.
+    await rodarSequencia(db, { ...op, agora: new Date(t0c + DIA + 60000) })
+    const e1c = para(sai).find((e) => /faz bem/.test(e.subject))
+    const link = e1c.text.match(/Sair da lista: (https:\/\/exemplo\.test(\/sair\/[0-9a-f]{48}))/)
+    const pg = await pedir('GET', link[2])
+    assert.equal(pg.status, 200)
+    assert.match(await pg.text(), /Pronto, você saiu da lista/)
+    const [ls] = await db.$queryRawUnsafe('SELECT marketing_opt_in AS ok FROM leads WHERE email = ?', sai)
+    assert.equal(Number(ls.ok), 0)
+    await rodarSequencia(db, { ...op, agora: new Date(t0c + 3 * DIA + 60000) })
+    assert.equal(para(sai).filter((e) => /Quem está/.test(e.subject)).length, 0)
+    assert.equal((await pedir('GET', '/sair/' + 'a'.repeat(48))).status, 404)
+
+    // Dia 3: e-mail 2, com o texto da Mariana e da Daiane.
+    await rodarSequencia(db, { ...op, agora: new Date(t0 + 3 * DIA + 60000) })
+    const e2 = para(com).find((e) => e.subject === 'Quem está por trás do Mapa')
+    assert.match(e2.text, /Somos a Mariana e a Daiane\./)
+    assert.match(e2.text, /utm_campaign=email2_quem_somos/)
+
+    // Compra vinda do e-mail 2: a sequência para e o admin mostra a compra na linha do e-mail.
+    await comprar(com, { origem: { utm_source: 'email', utm_medium: 'email', utm_campaign: 'email2_quem_somos' } })
+    await rodarSequencia(db, { ...op, agora: new Date(t0 + 5 * DIA + 60000) })
+    await rodarSequencia(db, { ...op, agora: new Date(t0 + 7 * DIA + 60000) })
+    assert.equal(para(com).filter((e) => /dúvidas|continuam guardadas/.test(e.subject)).length, 0, 'parou na compra')
+
+    // Lembrete de compra: só depois de 2 horas, uma vez só, e não para quem pagou.
+    const ab = `t23d.${sufixo}@exemplo.test`
+    assert.equal((await pedir('POST', '/api/mapa/checkout', { email: ab, firstName: 'Ana' })).status, 200)
+    assert.equal((await pedir('POST', '/api/mapa/checkout', { email: ab, firstName: 'Ana' })).status, 200)
+    await rodarLembretes(db, { agora: new Date(Date.now() + 60 * 60 * 1000) })
+    assert.equal(para(ab).length, 0)
+    await rodarLembretes(db, { agora: new Date(Date.now() + 2 * 60 * 60 * 1000 + 60000) })
+    await rodarLembretes(db, { agora: new Date(Date.now() + 3 * 60 * 60 * 1000) })
+    assert.equal(para(ab).length, 1)
+    const lb = para(ab)[0]
+    assert.equal(lb.subject, 'Seu Mapa ficou na metade do caminho')
+    assert.match(lb.text, /Oi, Ana\. Você começou a compra do Mapa da Renda Extra, mas o pagamento não foi concluído\.[\s\S]*Continuar a compra: https:\/\/exemplo\.test\/comprar-mapa\/\?utm_source=email&utm_medium=email&utm_campaign=lembrete_compra[\s\S]*Se teve algum problema no pagamento, responda este e-mail que a gente ajuda\./)
+    assert.equal(para(com).filter((e) => e.subject === 'Seu Mapa ficou na metade do caminho').length, 0, 'quem pagou não recebe')
+
+    // Admin: uma linha por e-mail; a compra aparece no e-mail 2.
+    const hash = await gerarHashSenha('senha da admin de teste')
+    await garantirAdmin(db, () => {}, hash)
+    await db.$executeRawUnsafe('DELETE FROM paid_login_attempts')
+    const adm = cookieDe(await pedir('POST', '/api/conta/entrar', { email: EMAIL_ADMIN, senha: 'senha da admin de teste' }))
+    const rel = await (await pedir('GET', '/api/admin/emails', undefined, adm)).json()
+    assert.equal(rel.linhas.length, 5)
+    const l2 = rel.linhas.find((l) => l.campanha === 'email2_quem_somos')
+    assert.ok(l2.enviados >= 1 && l2.compras >= 1)
+    assert.ok(rel.linhas.find((l) => l.campanha === 'email1_perfis').sairam >= 1)
+
+    // /privacidade cita o lembrete.
+    assert.match(await (await pedir('GET', '/privacidade')).text(), /Mandar um lembrete por e-mail se você começar a compra e não terminar\./)
+  } finally {
+    delete process.env.VENDAS_MAPA
+  }
+})

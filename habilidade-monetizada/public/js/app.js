@@ -102,7 +102,7 @@
     }
 
     erro.classList.add('oculto')
-    iniciarSessao({ firstName: nome, email: email })
+    iniciarSessao({ firstName: nome, email: email, aceita_emails: Boolean($('campo-aceita-emails') && $('campo-aceita-emails').checked) })
   })
 
   function mostrarErroForm(mensagem) {
