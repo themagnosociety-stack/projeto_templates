@@ -90,7 +90,7 @@ regra = {
     "comeco_possivel": E.COMECO_POSSIVEL,
     "pesos": {"faz_bem": 1, "pedem": 2, "dinheiro": 3, "cansa": -3, "experiencia": 2, "rede": 1, "tema": 1,
               "formato": 1, "caminho": 2, "forca": 0.5},
-    "principais": 3, "outras": 4,
+    "principais": 3, "outras": 4, "folga_excecao": 2,
 }
 
 modelos = {k: v for k, v in PL.MODELOS.items()}

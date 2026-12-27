@@ -373,5 +373,6 @@
   "forca": 0.5
  },
  "principais": 3,
- "outras": 4
+ "outras": 4,
+ "folga_excecao": 2
 }

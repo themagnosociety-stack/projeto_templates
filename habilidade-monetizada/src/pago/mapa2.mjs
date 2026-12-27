@@ -138,7 +138,8 @@ export function montarMapaV2(resp, perfis, versao) {
 
   // Exceção (teste de mesa, conclusão 2): experiência mais rede trazem uma renda de fora do caminho para a nº 1.
   const excecao = itens.filter((x) => x.caminho === null && x.podePrincipal && x.excecao).sort(porPontos)[0]
-  if (excecao && (!tres.length || excecao.pontos > tres[0].pontos)) {
+  // Só vale com folga de pelo menos 2 pontos sobre a nº 1 do caminho (decisão de 27/12/2026, casos Larissa e Joana).
+  if (excecao && (!tres.length || excecao.pontos >= tres[0].pontos + G.folga_excecao)) {
     tres = [excecao, ...tres].slice(0, G.principais)
   }
   // Caminho curto ou sem par: completa com as rendas de cada perfil que podem ser principal.

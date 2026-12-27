@@ -191,3 +191,28 @@ test('prompt da IA: sem dados de contato, sem campo vazio e com no máximo 550 p
   assert.match(c, /trabalho com sou manicure|trabalho com/)
   assert.ok(c.split(/\s+/).length <= 550)
 })
+
+// Teste de mesa da T13 (casos do Plano HM, atualizados em 27/12/2026). Em cada área da Parte 1,
+// o que não está listado é "nenhuma dessas". Respostas fora da entrevista aprovada ("tanto faz",
+// "conversar por mensagem", "vender produtos") ficam de fora.
+const CASOS = [
+  ['Larissa', ['EST', 'REA'], { situacao: 'A', faz_escrever: ['textos'], faz_falar: ['atender'], faz_organizar: ['organizar', 'planilhas', 'prazos'], faz_ia: ['ia_trabalho'], ja_dinheiro: ['planilhas', 'prazos'], pedem: ['planilhas'], experiencia: ['escritorio'], temas: ['beleza', 'negocios'], rede: ['liberais'], objetivo: '1000a2000', horas: '5 a 10', horario_fixo: true, aparelho: 'celular_computador', a_vontade: ['chamada'], formato: 'mensal' }, ['RE004']],
+  ['Joana', ['COM', 'REA'], { faz_falar: ['explicar', 'atender', 'chamada'], faz_organizar: ['prazos'], faz_pessoas: ['reclamacoes'], ja_dinheiro: ['atender', 'prazos'], pedem: ['atender'], experiencia: ['atendimento', 'salao_saude'], temas: ['saude', 'familia'], rede: ['liberais'], aparelho: 'celular', a_vontade: ['audio'], formato: 'mensal' }, ['PG002']],
+  ['Bruna', ['CRI', 'COM'], { faz_criar: ['canva', 'fotos', 'videos'], faz_escrever: ['legendas'], faz_falar: ['video'], faz_ia: ['ia_imagem', 'ferramentas'], pedem: ['videos', 'canva'], temas: ['moda', 'comida'], rede: ['criadores'], objetivo: 'ate300', aparelho: 'celular', a_vontade: ['video'], formato: 'avulso' }, ['RE032']],
+  ['Sônia', ['COM', 'CMD'], { faz_falar: ['explicar', 'atender'], faz_pessoas: ['vender', 'negociar', 'grupo', 'oferecer'], ja_dinheiro: ['vender', 'negociar'], pedem: ['vender'], experiencia: ['comercio'], temas: ['moda', 'negocios'], rede: ['negocios'], horas: '10 a 20', aparelho: 'celular', a_vontade: ['audio', 'oferecer'], formato: 'avulso' }, ['HM29']],
+  ['Carlos', ['SOL', 'PIO'], { situacao: 'B', faz_falar: ['chamada'], faz_tecnologia: ['problemas', 'descobrir', 'whatsapp_business', 'automatizar', 'dominio'], faz_ia: ['ia_trabalho', 'ferramentas'], ja_dinheiro: ['problemas', 'whatsapp_business'], pedem: ['problemas'], experiencia: ['comercio'], formacao: 'sim', ajudar: 'nao', temas: ['tecnologia', 'negocios'], rede: ['negocios'], objetivo: '1000a2000', horas: '10 a 20', investimento: 'até 100', aparelho: 'celular_computador', a_vontade: ['chamada', 'oferecer'], formato: 'mensal' }, ['HM31']],
+  ['Rita', ['CRI', 'EST'], { situacao: 'C', oque_faz: 'bolos e doces de festa', para_quem: 'famílias do bairro, para aniversários', faz_criar: ['personalizado', 'canva'], faz_organizar: ['planejar'], faz_pessoas: ['vender'], faz_internet: ['pedidos'], ja_dinheiro: ['personalizado', 'vender'], pedem: ['personalizado'], cansa: ['pedidos'], experiencia: ['alimentacao'], formacao: 'sim', ajudar: 'sim', temas: ['comida', 'festas'], rede: ['familias'], objetivo: '1000a2000', horas: 'até 5', investimento: 'até 100', aparelho: 'celular', a_vontade: ['audio'], formato: 'avulso' }, ['HM01', 'RE031']],
+  ['Márcia', ['REA', 'CMD'], { faz_falar: ['atender'], faz_organizar: ['organizar', 'planejar', 'prazos'], faz_pessoas: ['combinar', 'grupo'], pedem: ['planejar', 'combinar'], temas: ['familia', 'festas'], rede: ['familias'], objetivo: 'ate300', horario_fixo: true, aparelho: 'celular', a_vontade: ['audio'], formato: 'mensal' }, ['PG002']],
+]
+
+test('teste de mesa da T13: os 7 casos dão a renda nº 1 esperada', () => {
+  for (const [nome, perfis, r, esperada] of CASOS) {
+    const m = mapa(r, perfis)
+    assert.ok(esperada.includes(m.prioritarias[0]?.id), `${nome}: deu ${m.prioritarias[0]?.id}, esperado ${esperada.join(' ou ')}`)
+    // Quem só tem celular nunca recebe como nº 1 uma renda marcada Não.
+    if (r.aparelho === 'celular') assert.notEqual(C().rendas.get(m.prioritarias[0].id).so_celular, 'Não', nome)
+  }
+  // Carlos não marcou "criar anúncios pagos": tráfego pago não aparece.
+  const carlos = CASOS.find((c) => c[0] === 'Carlos')
+  assert.equal(mapa(carlos[2], carlos[1]).fora.PG020, 'trava: anuncios_dinheiro')
+})
