@@ -9,6 +9,7 @@
  * significa. Assim ninguém consegue forjar um resultado editando a requisição.
  */
 
+import { cabecalhosDeSeguranca } from './cabecalhos.mjs'
 import { pixelId, pendenciasMeta } from './pago/meta.mjs'
 import { limparOrigem, gravarOrigem } from './origem.mjs'
 import { rotasLegais, pendenciasLegais } from './legal.mjs'
@@ -101,6 +102,9 @@ const db = new PrismaClient()
 const app = express()
 // A Hostinger entrega os pedidos por um proxy: o IP de quem acessa vem no cabeçalho.
 app.set('trust proxy', 1)
+// T05: cabeçalhos de segurança em tudo, e sem anunciar que é Express.
+app.disable('x-powered-by')
+app.use(cabecalhosDeSeguranca)
 app.use(express.json({ limit: '32kb' }))
 
 /**

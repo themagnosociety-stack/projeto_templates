@@ -100,7 +100,10 @@ async function chamarMP(caminho, { method = 'GET', body, idempotencia } = {}) {
  * x-signature = "ts=<tempo>,v1=<hmac>"; o HMAC-SHA256, com a assinatura
  * secreta, é feito sobre "id:<data.id>;request-id:<x-request-id>;ts:<ts>;".
  */
-export function assinaturaValida({ assinatura, requestId, dataId, segredo = process.env.MP_WEBHOOK_SECRET }) {
+/** T05: aviso com horário fora desta janela é recusado, mesmo com assinatura certa (evita repetir um aviso antigo). */
+export const JANELA_AVISO_MS = { passado: 15 * 60 * 1000, futuro: 5 * 60 * 1000 }
+
+export function assinaturaValida({ assinatura, requestId, dataId, segredo = process.env.MP_WEBHOOK_SECRET, agora = Date.now() }) {
   if (!segredo || !assinatura || !dataId) return false
   let ts = null
   let v1 = null
@@ -115,7 +118,15 @@ export function assinaturaValida({ assinatura, requestId, dataId, segredo = proc
   if (requestId) manifesto += `request-id:${requestId};`
   manifesto += `ts:${ts};`
   const esperado = crypto.createHmac('sha256', segredo).update(manifesto).digest()
-  return crypto.timingSafeEqual(esperado, Buffer.from(v1, 'hex'))
+  if (!crypto.timingSafeEqual(esperado, Buffer.from(v1, 'hex'))) return false
+  // O ts do Mercado Pago pode vir em segundos ou em milissegundos.
+  if (!/^\d{9,14}$/.test(ts)) return false
+  const quando = ts.length <= 10 ? Number(ts) * 1000 : Number(ts)
+  if (agora - quando > JANELA_AVISO_MS.passado || quando - agora > JANELA_AVISO_MS.futuro) {
+    console.warn('[mercadopago] aviso recusado: horário fora da janela de 15 minutos.')
+    return false
+  }
+  return true
 }
 
 /** Status do Mercado Pago → status da nossa compra. */

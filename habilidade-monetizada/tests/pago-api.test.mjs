@@ -105,8 +105,7 @@ function pedir(metodo, caminho, body, cookie, extra = {}) {
 }
 const cookieDe = (r) => (r.headers.get('set-cookie') || '').split(';')[0]
 
-function avisoAssinado(id, { segredo = SEGREDO, requestId = 'req-' + id } = {}) {
-  const ts = String(Date.now())
+function avisoAssinado(id, { segredo = SEGREDO, requestId = 'req-' + id, ts = String(Date.now()) } = {}) {
   const v1 = createHmac('sha256', segredo).update(`id:${id};request-id:${requestId};ts:${ts};`).digest('hex')
   return pedir('POST', `/api/pagamentos/mercadopago?data.id=${id}&type=payment`, { type: 'payment', data: { id } }, null, {
     'x-signature': `ts=${ts},v1=${v1}`,
@@ -137,10 +136,18 @@ test('preço configurável e assinatura do aviso', () => {
   assert.equal(precoEmCentavos(''), null)
   const ts = '1700000000'
   const v1 = createHmac('sha256', 's').update('id:123;request-id:r;ts:1700000000;').digest('hex')
-  assert.equal(assinaturaValida({ assinatura: `ts=${ts},v1=${v1}`, requestId: 'r', dataId: '123', segredo: 's' }), true)
-  assert.equal(assinaturaValida({ assinatura: `ts=${ts},v1=${v1}`, requestId: 'r', dataId: '124', segredo: 's' }), false)
-  assert.equal(assinaturaValida({ assinatura: `ts=${ts},v1=${v1}`, requestId: 'r', dataId: '123', segredo: 'x' }), false)
-  assert.equal(assinaturaValida({ assinatura: 'lixo', requestId: 'r', dataId: '123', segredo: 's' }), false)
+  const agora = 1700000000 * 1000 + 60 * 1000 // um minuto depois do aviso
+  assert.equal(assinaturaValida({ assinatura: `ts=${ts},v1=${v1}`, requestId: 'r', dataId: '123', segredo: 's', agora }), true)
+  assert.equal(assinaturaValida({ assinatura: `ts=${ts},v1=${v1}`, requestId: 'r', dataId: '124', segredo: 's', agora }), false)
+  assert.equal(assinaturaValida({ assinatura: `ts=${ts},v1=${v1}`, requestId: 'r', dataId: '123', segredo: 'x', agora }), false)
+  assert.equal(assinaturaValida({ assinatura: 'lixo', requestId: 'r', dataId: '123', segredo: 's', agora }), false)
+  // T05: assinatura certa, mas horário antigo (16 minutos) ou adiantado demais (6 minutos): recusado.
+  assert.equal(assinaturaValida({ assinatura: `ts=${ts},v1=${v1}`, requestId: 'r', dataId: '123', segredo: 's', agora: 1700000000 * 1000 + 16 * 60 * 1000 }), false)
+  assert.equal(assinaturaValida({ assinatura: `ts=${ts},v1=${v1}`, requestId: 'r', dataId: '123', segredo: 's', agora: 1700000000 * 1000 - 6 * 60 * 1000 }), false)
+  // ts em milissegundos também vale
+  const tsMs = '1700000000000'
+  const v1ms = createHmac('sha256', 's').update(`id:123;request-id:r;ts:${tsMs};`).digest('hex')
+  assert.equal(assinaturaValida({ assinatura: `ts=${tsMs},v1=${v1ms}`, requestId: 'r', dataId: '123', segredo: 's', agora }), true)
 })
 
 test('com as vendas fechadas (padrão), a lista de espera continua e a compra é recusada', async () => {
@@ -1142,4 +1149,26 @@ test('T18: compra com aceite dos cookies vai para a API de Conversões uma vez, 
     setMetaBase('https://graph.facebook.com')
     meta.close()
   }
+})
+
+test('T05: cabeçalhos de segurança em páginas e na API; aviso antigo do Mercado Pago é recusado', async () => {
+  for (const p of ['/', '/quiz/', '/comprar-mapa/', '/mapa/', '/privacidade', '/api/health']) {
+    const r = await pedir('GET', p)
+    const csp = r.headers.get('content-security-policy') || ''
+    assert.match(csp, /default-src 'self'/, p)
+    assert.match(csp, /script-src 'self' https:\/\/connect\.facebook\.net/, 'pixel da Meta liberado em ' + p)
+    assert.match(csp, /frame-ancestors 'none'/, p)
+    assert.equal(r.headers.get('x-content-type-options'), 'nosniff', p)
+    assert.equal(r.headers.get('x-frame-options'), 'DENY', p)
+    assert.equal(r.headers.get('referrer-policy'), 'strict-origin-when-cross-origin', p)
+    assert.equal(r.headers.get('x-powered-by'), null, p)
+  }
+  // Aviso com assinatura certa, mas de 20 minutos atrás: 401 e nada muda.
+  const id = '6100' + Date.now().toString().slice(-6)
+  mp.pagamentos.set(id, { id: Number(id), status: 'approved', external_reference: 'f'.repeat(32), transaction_amount: 47, currency_id: 'BRL' })
+  const velho = await avisoAssinado(id, { ts: String(Date.now() - 20 * 60 * 1000) })
+  assert.equal(velho.status, 401)
+  const novo = await avisoAssinado(id)
+  assert.equal(novo.status, 200)
+  mp.pagamentos.delete(id)
 })
