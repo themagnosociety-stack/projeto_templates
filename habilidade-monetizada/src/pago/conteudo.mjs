@@ -19,7 +19,7 @@ import { aplicarPago, versaoEdicoes } from '../edicoes.mjs'
 const PASTA = join(dirname(fileURLToPath(import.meta.url)), '..', 'data', 'pago')
 
 /** Versão usada nos Mapas novos. */
-export const VERSAO_MAPA = 'HM_MAPA_V2'
+export const VERSAO_MAPA = 'HM_MAPA_V3'
 /** A primeira versão (entrevista e regra antigas). Mapas feitos nela reabrem pelo snapshot. */
 export const VERSAO_MAPA_V1 = 'HM_MAPA_V1'
 

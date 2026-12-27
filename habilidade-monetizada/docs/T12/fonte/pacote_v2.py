@@ -11,7 +11,8 @@ import entrevista_v2 as E
 import planos_v2 as PL
 import gerar  # noqa: F401  (confere as fichas; para com erro se houver problema)
 
-VERSAO = "HM_MAPA_V2"
+# HM_MAPA_V2 foi publicada em 27/12/2026 e não muda mais; o gerador agora escreve a V3.
+VERSAO = "HM_MAPA_V3"
 SAIDA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "src", "data", "pago", VERSAO)
 CODIGO = {"Estrategista": "EST", "Criador": "CRI", "Realizador": "REA", "Comunicador": "COM", "Comandante": "CMD", "Pioneiro": "PIO", "Solucionador": "SOL"}
 REMUN = {"comissao": "comissão", "produto_digital": "produto", "plataforma": "plataforma"}

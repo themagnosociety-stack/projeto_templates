@@ -1,0 +1,3206 @@
+[
+ {
+  "opportunity_id": "RE025",
+  "title": "Logo para negócio iniciante",
+  "delivery": "Logo simples para quem está começando um negócio, com os arquivos prontos para Instagram e WhatsApp",
+  "typical_request": "“Estou vendendo bolos e quero um logo simples para divulgar.”",
+  "public_condition": "Conhecidos que estão começando um negócio; depois, negócios do bairro que ainda não têm marca",
+  "scope_limit": "registro de marca, manual de identidade e papelaria impressa",
+  "channels": "Destaque “Logos” no Instagram, status do WhatsApp e grupos de empreendedoras do bairro",
+  "modelo_plano": "servico_avulso",
+  "remuneracao": "por trabalho",
+  "so_celular": "Sim",
+  "forca": "Forte",
+  "principal": true,
+  "perfis": [
+   "CRI",
+   "EST"
+  ],
+  "segundo_plano": false,
+  "habilidades": [
+   "canva",
+   "personalizado"
+  ],
+  "experiencia": [],
+  "rede": [
+   "negocios",
+   "familias"
+  ],
+  "temas": [
+   "negocios",
+   "comida",
+   "beleza",
+   "moda"
+  ],
+  "pede": [],
+  "travas": [],
+  "modalidade": "online"
+ },
+ {
+  "opportunity_id": "HM20",
+  "title": "Pós-venda de loja online",
+  "delivery": "Acompanhamento dos pedidos depois da compra: avisar o envio e o rastreio, responder dúvidas de entrega e troca pelo WhatsApp e pedir avaliação, no horário combinado",
+  "typical_request": "“Vendo bem pelo Instagram, mas não dou conta de responder todo mundo depois da compra.”",
+  "public_condition": "Lojas pequenas que vendem pelo Instagram, pela Shopee ou por site, em que a dona atende tudo sozinha",
+  "scope_limit": "vender, aprovar troca ou reembolso sem a dona da loja, mexer no estoque ou no site",
+  "channels": "Mensagem direta no Instagram de lojas pequenas, grupos de lojistas e indicação",
+  "modelo_plano": "clientes_fixos",
+  "remuneracao": "por trabalho",
+  "so_celular": "Sim",
+  "forca": "Forte",
+  "principal": true,
+  "perfis": [
+   "COM",
+   "REA"
+  ],
+  "segundo_plano": false,
+  "habilidades": [
+   "atender",
+   "pedidos",
+   "organizar"
+  ],
+  "experiencia": [
+   "atendimento",
+   "comercio"
+  ],
+  "rede": [
+   "lojas"
+  ],
+  "temas": [
+   "moda",
+   "beleza"
+  ],
+  "pede": [],
+  "travas": [],
+  "modalidade": "online"
+ },
+ {
+  "opportunity_id": "RE086",
+  "title": "Achadinhos como afiliada",
+  "delivery": "Indicar produtos com bom preço e boa avaliação, com o seu link de afiliada, num grupo de WhatsApp ou num perfil de ofertas",
+  "typical_request": "Não há cliente que encomenda: quem segue o grupo compra pelo link, e a loja paga a comissão",
+  "public_condition": "Amigos e família num grupo de WhatsApp criado por você; depois, quem chegar por indicação",
+  "scope_limit": "comprar estoque, revender, prometer desconto que a loja não dá ou indicar produto que você não conferiu",
+  "channels": "Grupo de WhatsApp de ofertas, status do WhatsApp e um perfil no Instagram ou no TikTok",
+  "modelo_plano": "comissao",
+  "remuneracao": "comissão",
+  "so_celular": "Sim",
+  "forca": "Forte",
+  "principal": true,
+  "perfis": [
+   "CMD",
+   "COM",
+   "PIO"
+  ],
+  "segundo_plano": false,
+  "habilidades": [
+   "achados",
+   "afiliada",
+   "grupo"
+  ],
+  "experiencia": [],
+  "rede": [
+   "familias"
+  ],
+  "temas": [
+   "familia",
+   "beleza",
+   "moda"
+  ],
+  "pede": [],
+  "travas": [],
+  "modalidade": "online"
+ },
+ {
+  "opportunity_id": "HM01",
+  "title": "Kit de identidade visual",
+  "delivery": "Logo com 2 variações, paleta de cores, 2 fontes e uma página de uso, mais modelos de post e de destaque no Canva com a cara do negócio",
+  "typical_request": "“Já tenho um logo, mas cada post sai de um jeito. Quero tudo com a mesma cara.”",
+  "public_condition": "Pequenos negócios que já vendem e querem parecer mais profissionais, como confeitarias, salões e lojas de roupa",
+  "scope_limit": "registro de marca, manual completo de marca, papelaria impressa e criação de posts do dia a dia",
+  "channels": "Instagram (antes e depois de um perfil), indicação de quem já pediu logo e grupos de empreendedoras",
+  "modelo_plano": "servico_avulso",
+  "remuneracao": "por trabalho",
+  "so_celular": "Sim",
+  "forca": "Forte",
+  "principal": true,
+  "perfis": [
+   "CRI",
+   "EST"
+  ],
+  "segundo_plano": false,
+  "habilidades": [
+   "canva",
+   "personalizado",
+   "planejar"
+  ],
+  "experiencia": [],
+  "rede": [
+   "negocios"
+  ],
+  "temas": [
+   "negocios",
+   "beleza",
+   "moda",
+   "comida"
+  ],
+  "pede": [],
+  "travas": [],
+  "modalidade": "online"
+ },
+ {
+  "opportunity_id": "PG013",
+  "title": "Perfil do Instagram para negócios",
+  "delivery": "Perfil do Instagram arrumado: nome e bio que dizem o que o negócio vende, link com os contatos, destaques organizados com capas e 3 posts fixados",
+  "typical_request": "“Meu Instagram não explica o que eu vendo e as pessoas perguntam tudo no direct.”",
+  "public_condition": "Pequenos negócios e profissionais autônomos com perfil bagunçado ou parado",
+  "scope_limit": "postar no dia a dia, responder clientes, fazer anúncios e prometer seguidores",
+  "channels": "Mensagem direta para perfis de negócios do bairro, status do WhatsApp e indicação",
+  "modelo_plano": "servico_avulso",
+  "remuneracao": "por trabalho",
+  "so_celular": "Sim",
+  "forca": "Forte",
+  "principal": true,
+  "perfis": [
+   "CRI",
+   "EST"
+  ],
+  "segundo_plano": false,
+  "habilidades": [
+   "canva",
+   "legendas",
+   "organizar"
+  ],
+  "experiencia": [],
+  "rede": [
+   "negocios",
+   "liberais"
+  ],
+  "temas": [
+   "negocios",
+   "beleza",
+   "moda"
+  ],
+  "pede": [],
+  "travas": [],
+  "modalidade": "online"
+ },
+ {
+  "opportunity_id": "RE031",
+  "title": "Cardápio, tabela de preços ou catálogo",
+  "delivery": "Cardápio, tabela de preços ou catálogo bonito e fácil de ler, em imagem para WhatsApp e Instagram e em PDF",
+  "typical_request": "“Mando os preços digitados no WhatsApp e fica confuso. Queria uma tabela bonita.”",
+  "public_condition": "Confeitarias, lanchonetes, salões, manicures e lojas pequenas que vendem pelo WhatsApp",
+  "scope_limit": "impressão, fotos dos produtos, cardápio dentro de aplicativo de entrega e atualização de preços toda semana",
+  "channels": "Status do WhatsApp, grupos de empreendedoras e mensagem direta para negócios do bairro",
+  "modelo_plano": "servico_avulso",
+  "remuneracao": "por trabalho",
+  "so_celular": "Sim",
+  "forca": "Forte",
+  "principal": true,
+  "perfis": [
+   "CRI",
+   "EST",
+   "REA"
+  ],
+  "segundo_plano": false,
+  "habilidades": [
+   "canva",
+   "organizar"
+  ],
+  "experiencia": [
+   "alimentacao",
+   "comercio"
+  ],
+  "rede": [
+   "negocios"
+  ],
+  "temas": [
+   "comida",
+   "beleza"
+  ],
+  "pede": [],
+  "travas": [],
+  "modalidade": "online"
+ },
+ {
+  "opportunity_id": "HM02",
+  "title": "Posicionamento e plano de ação para pequenos negócios",
+  "delivery": "Um documento curto que diz para quem o negócio vende, o que o diferencia e como falar disso, mais um plano de ação de 30 dias para a comunicação, apresentado numa videochamada",
+  "typical_request": "“Vendo de tudo um pouco e não sei como me apresentar nem o que postar.”",
+  "public_condition": "Pequenos negócios e autônomos que já vendem, mas não sabem explicar por que comprar deles",
+  "scope_limit": "criar posts, fazer anúncios, prometer aumento de vendas e consultoria financeira ou jurídica",
+  "channels": "Indicação de quem já fez logo ou perfil com você, grupos de empreendedoras e LinkedIn",
+  "modelo_plano": "servico_avulso",
+  "remuneracao": "por trabalho",
+  "so_celular": "Dá",
+  "forca": "Forte",
+  "principal": true,
+  "perfis": [
+   "COM",
+   "CRI",
+   "EST"
+  ],
+  "segundo_plano": false,
+  "habilidades": [
+   "explicar",
+   "planejar",
+   "persuasao",
+   "chamada"
+  ],
+  "experiencia": [
+   "comercio"
+  ],
+  "rede": [
+   "negocios",
+   "liberais"
+  ],
+  "temas": [
+   "negocios"
+  ],
+  "pede": [
+   "chamada"
+  ],
+  "travas": [],
+  "modalidade": "online"
+ },
+ {
+  "opportunity_id": "HM03",
+  "title": "Checklists de posicionamento e comunicação por nicho",
+  "delivery": "Checklist pronto em PDF ou no Canva, para um nicho, com o passo a passo para arrumar a comunicação (bio, destaques, posts fixados, respostas no WhatsApp)",
+  "typical_request": "Não há encomenda: a pessoa compra o checklist pronto",
+  "public_condition": "Profissionais de um nicho que ainda não podem contratar um serviço, como manicures, confeiteiras ou personal trainers",
+  "scope_limit": "atendimento individual, revisão do perfil de quem comprou e promessa de resultado",
+  "channels": "Seu próprio Instagram e WhatsApp, grupos do nicho e venda direta para conhecidos (sem anúncio)",
+  "modelo_plano": "produto_digital",
+  "remuneracao": "produto",
+  "so_celular": "Dá",
+  "forca": "Forte",
+  "principal": true,
+  "perfis": [
+   "COM",
+   "CRI",
+   "EST"
+  ],
+  "segundo_plano": false,
+  "habilidades": [
+   "textos",
+   "canva",
+   "explicar"
+  ],
+  "experiencia": [],
+  "rede": [
+   "liberais",
+   "negocios"
+  ],
+  "temas": [
+   "negocios",
+   "beleza",
+   "saude"
+  ],
+  "pede": [],
+  "travas": [
+   "escrita"
+  ],
+  "modalidade": "online"
+ },
+ {
+  "opportunity_id": "PG023",
+  "title": "Perfil do LinkedIn para profissionais",
+  "delivery": "Perfil do LinkedIn reescrito: título, resumo, experiências e competências que mostram o que a pessoa faz e o que procura",
+  "typical_request": "“Estou procurando emprego e meu LinkedIn está parado desde a faculdade.”",
+  "public_condition": "Profissionais em busca de emprego ou de mudança de área, e autônomos que vendem para empresas",
+  "scope_limit": "candidatura a vagas em nome do cliente, promessa de emprego ou de entrevista e posts semanais",
+  "channels": "Seu próprio LinkedIn, grupos de recolocação e indicação de conhecidos",
+  "modelo_plano": "servico_avulso",
+  "remuneracao": "por trabalho",
+  "so_celular": "Dá",
+  "forca": "Forte",
+  "principal": true,
+  "perfis": [
+   "COM",
+   "EST"
+  ],
+  "segundo_plano": false,
+  "habilidades": [
+   "textos",
+   "persuasao",
+   "revisar"
+  ],
+  "experiencia": [
+   "escritorio"
+  ],
+  "rede": [
+   "liberais",
+   "estudantes"
+  ],
+  "temas": [
+   "negocios"
+  ],
+  "pede": [],
+  "travas": [
+   "escrita"
+  ],
+  "modalidade": "online"
+ },
+ {
+  "opportunity_id": "PG025",
+  "title": "Artigos para blog de pequenos negócios",
+  "delivery": "Artigos de 600 a 1.000 palavras para o blog ou site de um negócio, respondendo dúvidas que os clientes buscam no Google",
+  "typical_request": "“Tenho site, mas está parado. Queria textos que tragam clientes.”",
+  "public_condition": "Negócios com site ou blog, como clínicas, escritórios, lojas online e prestadores de serviço",
+  "scope_limit": "publicar no site, prometer posição no Google e escrever sobre saúde, direito ou finanças sem fonte",
+  "channels": "LinkedIn, indicação e mensagem direta para negócios com blog parado",
+  "modelo_plano": "servico_avulso",
+  "remuneracao": "por trabalho",
+  "so_celular": "Dá",
+  "forca": "Forte",
+  "principal": true,
+  "perfis": [
+   "COM",
+   "EST"
+  ],
+  "segundo_plano": false,
+  "habilidades": [
+   "textos",
+   "revisar"
+  ],
+  "experiencia": [],
+  "rede": [
+   "negocios",
+   "liberais"
+  ],
+  "temas": [
+   "negocios",
+   "saude",
+   "beleza",
+   "tecnologia"
+  ],
+  "pede": [],
+  "travas": [
+   "escrita"
+  ],
+  "modalidade": "online"
+ },
+ {
+  "opportunity_id": "RE004",
+  "title": "Planilhas de controle para pequenos negócios",
+  "delivery": "Planilha pronta para controlar uma necessidade do negócio, como encomendas, estoque, gastos ou mensalidades, com instruções de uso",
+  "typical_request": "“Preciso controlar encomendas, pagamentos e entregas.”",
+  "public_condition": "Pequenos negócios que ainda anotam tudo no caderno ou no WhatsApp",
+  "scope_limit": "sistemas complexos, programação, contabilidade e suporte mensal",
+  "channels": "Indicação, grupos de empreendedoras e mensagem direta para negócios do bairro",
+  "modelo_plano": "servico_avulso",
+  "remuneracao": "por trabalho",
+  "so_celular": "Não",
+  "forca": "Média",
+  "principal": true,
+  "perfis": [
+   "EST",
+   "REA"
+  ],
+  "segundo_plano": false,
+  "habilidades": [
+   "planilhas",
+   "organizar",
+   "contas",
+   "prazos"
+  ],
+  "experiencia": [
+   "escritorio",
+   "comercio"
+  ],
+  "rede": [
+   "negocios"
+  ],
+  "temas": [
+   "negocios"
+  ],
+  "pede": [],
+  "travas": [],
+  "modalidade": "online"
+ },
+ {
+  "opportunity_id": "PG021",
+  "title": "Organização financeira mensal",
+  "delivery": "Todo mês, lançar entradas e saídas, separar o dinheiro do negócio e o pessoal, e mandar um resumo simples com o que entrou, o que saiu e o que está para vencer",
+  "typical_request": "“Vendo bem, mas no fim do mês não sei para onde foi o dinheiro.”",
+  "public_condition": "Pequenos negócios e autônomos (ou famílias) que misturam as contas e não sabem quanto sobra",
+  "scope_limit": "contabilidade, impostos, declaração de imposto de renda, empréstimos e conselho de investimento",
+  "channels": "Indicação de quem já comprou planilha, grupos de empreendedoras e LinkedIn",
+  "modelo_plano": "clientes_fixos",
+  "remuneracao": "por trabalho",
+  "so_celular": "Não",
+  "forca": "Média",
+  "principal": true,
+  "perfis": [
+   "EST",
+   "REA"
+  ],
+  "segundo_plano": false,
+  "habilidades": [
+   "contas",
+   "planilhas",
+   "organizar",
+   "prazos"
+  ],
+  "experiencia": [
+   "escritorio"
+  ],
+  "rede": [
+   "negocios",
+   "liberais",
+   "familias"
+  ],
+  "temas": [
+   "negocios"
+  ],
+  "pede": [],
+  "travas": [],
+  "modalidade": "online"
+ },
+ {
+  "opportunity_id": "HM04",
+  "title": "Quadros de organização de tarefas para vender",
+  "delivery": "Quadro pronto (em Planilhas Google, Notion ou Trello) para organizar tarefas de um tipo de negócio ou de rotina, com instruções de uso",
+  "typical_request": "Não há encomenda: a pessoa compra o modelo pronto",
+  "public_condition": "Autônomos e pequenos negócios de um nicho, como confeiteiras, social medias ou estudantes",
+  "scope_limit": "personalização para cada comprador, suporte mensal e promessa de produtividade",
+  "channels": "Seu próprio Instagram e WhatsApp, grupos do nicho e venda direta para conhecidos (sem anúncio)",
+  "modelo_plano": "produto_digital",
+  "remuneracao": "produto",
+  "so_celular": "Não",
+  "forca": "Média",
+  "principal": true,
+  "perfis": [
+   "EST",
+   "REA"
+  ],
+  "segundo_plano": false,
+  "habilidades": [
+   "organizar",
+   "prazos",
+   "planilhas"
+  ],
+  "experiencia": [
+   "escritorio"
+  ],
+  "rede": [
+   "liberais",
+   "estudantes"
+  ],
+  "temas": [
+   "negocios",
+   "educacao"
+  ],
+  "pede": [],
+  "travas": [],
+  "modalidade": "online"
+ },
+ {
+  "opportunity_id": "HM05",
+  "title": "Roteiro de viagem pronto por destino",
+  "delivery": "Roteiro pronto em PDF para um destino, com dias, passeios, onde comer, como se locomover e uma lista de custos para a pessoa preencher",
+  "typical_request": "Não há encomenda: a pessoa compra o roteiro pronto",
+  "public_condition": "Quem vai viajar para um destino que você conhece bem e quer economizar tempo de pesquisa",
+  "scope_limit": "reservas, venda de passagens ou hospedagem, atendimento durante a viagem e promessa de que os preços não mudam",
+  "channels": "Seu próprio Instagram e WhatsApp, grupos de viagem e venda direta para conhecidos (sem anúncio)",
+  "modelo_plano": "produto_digital",
+  "remuneracao": "produto",
+  "so_celular": "Sim",
+  "forca": "Média",
+  "principal": true,
+  "perfis": [
+   "EST",
+   "PIO"
+  ],
+  "segundo_plano": false,
+  "habilidades": [
+   "planejar",
+   "organizar",
+   "canva"
+  ],
+  "experiencia": [],
+  "rede": [
+   "familias"
+  ],
+  "temas": [
+   "viagens"
+  ],
+  "pede": [],
+  "travas": [],
+  "modalidade": "online"
+ },
+ {
+  "opportunity_id": "RE009",
+  "title": "Roteiro de viagem personalizado",
+  "delivery": "Roteiro dia a dia montado para a viagem da pessoa, com passeios, deslocamentos, sugestões de onde comer e uma estimativa de custos",
+  "typical_request": "“Vou para o Nordeste com a família em julho e não sei por onde começar.”",
+  "public_condition": "Famílias, casais e amigas que vão viajar e não têm tempo de pesquisar",
+  "scope_limit": "reservas, compra de passagens, atendimento durante a viagem e garantia de preços",
+  "channels": "Status do WhatsApp, grupos de viagem e indicação de quem comprou o roteiro pronto",
+  "modelo_plano": "servico_avulso",
+  "remuneracao": "por trabalho",
+  "so_celular": "Sim",
+  "forca": "Média",
+  "principal": true,
+  "perfis": [
+   "EST",
+   "PIO"
+  ],
+  "segundo_plano": false,
+  "habilidades": [
+   "planejar",
+   "organizar"
+  ],
+  "experiencia": [],
+  "rede": [
+   "familias"
+  ],
+  "temas": [
+   "viagens",
+   "familia"
+  ],
+  "pede": [],
+  "travas": [],
+  "modalidade": "online"
+ },
+ {
+  "opportunity_id": "HM06",
+  "title": "Roteiro de viagem em grupo",
+  "delivery": "Planejamento online de uma viagem em grupo: roteiro, divisão de custos numa planilha, lista do que cada um leva e mensagens prontas para o grupo",
+  "typical_request": "“Vamos em 8 amigas para a praia e ninguém se entende sobre o roteiro e as contas.”",
+  "public_condition": "Grupos de amigas, famílias grandes, igrejas e turmas que viajam juntas",
+  "scope_limit": "guiar a viagem, fazer reservas no seu nome, cobrar o dinheiro do grupo e vender pacote turístico",
+  "channels": "Grupos de WhatsApp, indicação de quem comprou roteiro personalizado e status do WhatsApp",
+  "modelo_plano": "servico_avulso",
+  "remuneracao": "por trabalho",
+  "so_celular": "Sim",
+  "forca": "Média",
+  "principal": true,
+  "perfis": [
+   "EST",
+   "PIO"
+  ],
+  "segundo_plano": false,
+  "habilidades": [
+   "planejar",
+   "combinar",
+   "contas"
+  ],
+  "experiencia": [],
+  "rede": [
+   "familias"
+  ],
+  "temas": [
+   "viagens",
+   "festas"
+  ],
+  "pede": [],
+  "travas": [],
+  "modalidade": "online"
+ },
+ {
+  "opportunity_id": "RE056",
+  "title": "WhatsApp Business configurado",
+  "delivery": "WhatsApp Business configurado: perfil completo, catálogo, mensagem de saudação e de ausência, respostas rápidas e etiquetas para organizar os clientes",
+  "typical_request": "“Uso o WhatsApp normal no negócio e me perco nas conversas.”",
+  "public_condition": "Pequenos negócios e autônomos que vendem pelo WhatsApp, como salões, confeitarias e lojas",
+  "scope_limit": "atender os clientes, fazer disparos em massa, instalar programas pagos e mexer no celular sem a dona por perto",
+  "channels": "Mensagem direta para negócios do bairro, grupos de empreendedoras e indicação",
+  "modelo_plano": "servico_avulso",
+  "remuneracao": "por trabalho",
+  "so_celular": "Sim",
+  "forca": "Forte",
+  "principal": true,
+  "perfis": [
+   "EST",
+   "SOL"
+  ],
+  "segundo_plano": false,
+  "habilidades": [
+   "whatsapp_business",
+   "atender",
+   "organizar"
+  ],
+  "experiencia": [
+   "comercio",
+   "atendimento",
+   "salao_saude"
+  ],
+  "rede": [
+   "negocios",
+   "liberais"
+  ],
+  "temas": [
+   "negocios"
+  ],
+  "pede": [],
+  "travas": [],
+  "modalidade": "online"
+ },
+ {
+  "opportunity_id": "RE077",
+  "title": "Perfil da empresa no Google",
+  "delivery": "Perfil da empresa no Google criado ou arrumado: dados certos, horário, fotos, serviços, link para o WhatsApp e um jeito simples de pedir avaliações",
+  "typical_request": "“Quando procuram meu salão no Google, não aparece nada.”",
+  "public_condition": "Negócios com endereço ou área de atendimento, como salões, oficinas, clínicas e lanchonetes",
+  "scope_limit": "prometer primeira posição no Google, comprar avaliações e responder avaliações todo mês (isso é a manutenção)",
+  "channels": "Mensagem direta para negócios que não aparecem no Google, grupos de empreendedoras e indicação",
+  "modelo_plano": "servico_avulso",
+  "remuneracao": "por trabalho",
+  "so_celular": "Sim",
+  "forca": "Forte",
+  "principal": true,
+  "perfis": [
+   "EST",
+   "SOL"
+  ],
+  "segundo_plano": false,
+  "habilidades": [
+   "google",
+   "organizar"
+  ],
+  "experiencia": [
+   "comercio",
+   "salao_saude",
+   "alimentacao"
+  ],
+  "rede": [
+   "negocios",
+   "liberais"
+  ],
+  "temas": [
+   "negocios"
+  ],
+  "pede": [],
+  "travas": [],
+  "modalidade": "online"
+ },
+ {
+  "opportunity_id": "HM07",
+  "title": "Domínio e e-mail profissional",
+  "delivery": "Registro do domínio no nome do cliente e configuração do e-mail profissional (como contato@negocio.com.br), com instruções para usar no celular",
+  "typical_request": "“Quero parar de usar Gmail pessoal para falar com clientes.”",
+  "public_condition": "Profissionais e pequenos negócios que querem parecer mais sérios com empresas e clientes",
+  "scope_limit": "registrar o domínio no seu nome, pagar o domínio pelo cliente, hospedar site e suporte mensal",
+  "channels": "Indicação de quem fez site ou cartão digital com você, LinkedIn e grupos de empreendedoras",
+  "modelo_plano": "servico_avulso",
+  "remuneracao": "por trabalho",
+  "so_celular": "Não",
+  "forca": "Forte",
+  "principal": true,
+  "perfis": [
+   "CRI",
+   "EST",
+   "SOL"
+  ],
+  "segundo_plano": false,
+  "habilidades": [
+   "dominio",
+   "problemas",
+   "descobrir"
+  ],
+  "experiencia": [
+   "escritorio"
+  ],
+  "rede": [
+   "liberais",
+   "negocios"
+  ],
+  "temas": [
+   "tecnologia",
+   "negocios"
+  ],
+  "pede": [],
+  "travas": [],
+  "modalidade": "online"
+ },
+ {
+  "opportunity_id": "HM08",
+  "title": "Manutenção do perfil no Google",
+  "delivery": "Todo mês, manter o perfil da empresa no Google vivo: responder avaliações, postar novidades, atualizar fotos e horário e mandar um resumo",
+  "typical_request": "“Arrumei meu perfil no Google, mas não tenho tempo de cuidar dele.”",
+  "public_condition": "Negócios do bairro que já têm o perfil no Google, como salões, clínicas, oficinas e restaurantes",
+  "scope_limit": "comprar avaliações, responder reclamação grave sem o dono, prometer posição no Google e fazer anúncios",
+  "channels": "Clientes do perfil no Google, indicação e mensagem direta para negócios com avaliações sem resposta",
+  "modelo_plano": "clientes_fixos",
+  "remuneracao": "por trabalho",
+  "so_celular": "Sim",
+  "forca": "Forte",
+  "principal": true,
+  "perfis": [
+   "EST",
+   "SOL"
+  ],
+  "segundo_plano": false,
+  "habilidades": [
+   "google",
+   "atender",
+   "reclamacoes"
+  ],
+  "experiencia": [
+   "atendimento",
+   "comercio"
+  ],
+  "rede": [
+   "negocios"
+  ],
+  "temas": [
+   "negocios"
+  ],
+  "pede": [],
+  "travas": [],
+  "modalidade": "online"
+ },
+ {
+  "opportunity_id": "HM09",
+  "title": "Sorteios entre lojas do bairro",
+  "delivery": "Organizar um sorteio no Instagram entre 3 a 6 lojas do bairro: regras, prêmio montado com produtos das lojas, arte, post em conjunto e anúncio do resultado",
+  "typical_request": "“Queria fazer um sorteio para ganhar seguidores, mas sozinha não compensa.”",
+  "public_condition": "Lojas e prestadores de serviço do mesmo bairro, com públicos parecidos (por exemplo, salão, loja de roupa e confeitaria)",
+  "scope_limit": "comprar prêmios com o seu dinheiro, prometer número de seguidores, sorteio que exija compra e guardar dados dos participantes",
+  "channels": "Mensagem direta para lojas do bairro, grupos de lojistas e indicação",
+  "modelo_plano": "servico_avulso",
+  "remuneracao": "por trabalho",
+  "so_celular": "Dá",
+  "forca": "Forte",
+  "principal": true,
+  "perfis": [
+   "CMD",
+   "CRI",
+   "EST",
+   "PIO"
+  ],
+  "segundo_plano": false,
+  "habilidades": [
+   "combinar",
+   "negociar",
+   "canva",
+   "grupo"
+  ],
+  "experiencia": [
+   "comercio"
+  ],
+  "rede": [
+   "negocios",
+   "lojas"
+  ],
+  "temas": [
+   "negocios"
+  ],
+  "pede": [],
+  "travas": [],
+  "modalidade": "online"
+ },
+ {
+  "opportunity_id": "HM10",
+  "title": "Seleção de freelancers para pequenos negócios",
+  "delivery": "Encontrar e pré-selecionar freelancers para uma tarefa (designer, editor de vídeo, social media): descrição da vaga, divulgação, triagem e 3 indicados com portfólio",
+  "typical_request": "“Preciso de alguém para editar meus vídeos e não sei onde achar nem como escolher.”",
+  "public_condition": "Pequenos negócios e criadores de conteúdo que precisam de ajuda e não têm tempo de procurar",
+  "scope_limit": "contratar em nome do cliente, pagar o freelancer, garantir o trabalho dele e vagas de carteira assinada",
+  "channels": "LinkedIn, grupos de empreendedoras e indicação",
+  "modelo_plano": "servico_avulso",
+  "remuneracao": "por trabalho",
+  "so_celular": "Dá",
+  "forca": "Média",
+  "principal": true,
+  "perfis": [
+   "CMD",
+   "EST",
+   "REA"
+  ],
+  "segundo_plano": false,
+  "habilidades": [
+   "combinar",
+   "organizar",
+   "negociar"
+  ],
+  "experiencia": [
+   "escritorio"
+  ],
+  "rede": [
+   "negocios",
+   "criadores"
+  ],
+  "temas": [
+   "negocios"
+  ],
+  "pede": [],
+  "travas": [],
+  "modalidade": "online"
+ },
+ {
+  "opportunity_id": "HM11",
+  "title": "Gestão de programa de afiliados",
+  "delivery": "Cuidar do programa de afiliados ou de indicação de uma marca: regras, convite de novos afiliados, materiais de divulgação, metas e números numa planilha",
+  "typical_request": "“Tenho afiliados cadastrados, mas ninguém divulga e eu não acompanho nada.”",
+  "public_condition": "Marcas pequenas e infoprodutores com programa de afiliados ou de indicação parado",
+  "scope_limit": "pagar comissões com o seu dinheiro, prometer vendas, criar o produto e mexer na plataforma de pagamento sem o dono",
+  "channels": "LinkedIn, indicação e mensagem direta para marcas com programa de afiliados",
+  "modelo_plano": "clientes_fixos",
+  "remuneracao": "por trabalho",
+  "so_celular": "Dá",
+  "forca": "Forte",
+  "principal": true,
+  "perfis": [
+   "CMD",
+   "EST",
+   "PIO"
+  ],
+  "segundo_plano": false,
+  "habilidades": [
+   "combinar",
+   "planilhas",
+   "vender",
+   "grupo"
+  ],
+  "experiencia": [],
+  "rede": [
+   "lojas",
+   "criadores"
+  ],
+  "temas": [
+   "negocios"
+  ],
+  "pede": [],
+  "travas": [],
+  "modalidade": "online"
+ },
+ {
+  "opportunity_id": "RE032",
+  "title": "Edição de vídeos curtos",
+  "delivery": "Vídeos curtos editados para Reels, TikTok ou Shorts, a partir do que o cliente gravou: cortes, legendas na tela, música e capa",
+  "typical_request": "“Gravo vários vídeos no celular, mas não tenho tempo de editar.”",
+  "public_condition": "Pequenos negócios, profissionais e criadores que gravam, mas não editam",
+  "scope_limit": "gravar os vídeos, criar roteiro, postar e responder comentários",
+  "channels": "Seu próprio Instagram com antes e depois, grupos de empreendedoras e indicação",
+  "modelo_plano": "servico_avulso",
+  "remuneracao": "por trabalho",
+  "so_celular": "Sim",
+  "forca": "Forte",
+  "principal": true,
+  "perfis": [
+   "COM",
+   "CRI"
+  ],
+  "segundo_plano": false,
+  "habilidades": [
+   "videos"
+  ],
+  "experiencia": [],
+  "rede": [
+   "negocios",
+   "liberais",
+   "criadores"
+  ],
+  "temas": [
+   "negocios",
+   "beleza",
+   "comida"
+  ],
+  "pede": [],
+  "travas": [],
+  "modalidade": "online"
+ },
+ {
+  "opportunity_id": "PG008",
+  "title": "Roteiros para vídeos curtos",
+  "delivery": "Roteiros prontos para vídeos curtos de um negócio: gancho de abertura, o que falar ou mostrar em cada cena e a chamada final",
+  "typical_request": "“Sei que preciso fazer vídeos, mas travo na hora de pensar o que falar.”",
+  "public_condition": "Pequenos negócios e profissionais que querem fazer vídeos e não sabem o que dizer",
+  "scope_limit": "gravar (a gravação é complemento, combinado à parte), editar, postar e prometer visualizações",
+  "channels": "Seu próprio Instagram, grupos de empreendedoras e indicação de quem edita vídeos",
+  "modelo_plano": "servico_avulso",
+  "remuneracao": "por trabalho",
+  "so_celular": "Sim",
+  "forca": "Forte",
+  "principal": true,
+  "perfis": [
+   "COM",
+   "CRI"
+  ],
+  "segundo_plano": false,
+  "habilidades": [
+   "persuasao",
+   "textos",
+   "explicar"
+  ],
+  "experiencia": [],
+  "rede": [
+   "negocios",
+   "liberais",
+   "criadores"
+  ],
+  "temas": [
+   "negocios"
+  ],
+  "pede": [],
+  "travas": [
+   "escrita"
+  ],
+  "modalidade": "online"
+ },
+ {
+  "opportunity_id": "PG001",
+  "title": "Pacote mensal de posts",
+  "delivery": "Todo mês, posts prontos para o Instagram de um negócio: arte, legenda e calendário de quando postar",
+  "typical_request": "“Sei que preciso postar, mas não tenho tempo nem ideia do que postar.”",
+  "public_condition": "Pequenos negócios que já vendem e postam pouco ou de qualquer jeito",
+  "scope_limit": "responder mensagens e comentários, fazer anúncios, prometer seguidores ou vendas e gravar vídeos",
+  "channels": "Mensagem direta para negócios do bairro, grupos de empreendedoras e indicação",
+  "modelo_plano": "clientes_fixos",
+  "remuneracao": "por trabalho",
+  "so_celular": "Sim",
+  "forca": "Forte",
+  "principal": true,
+  "perfis": [
+   "COM",
+   "CRI"
+  ],
+  "segundo_plano": false,
+  "habilidades": [
+   "canva",
+   "legendas",
+   "planejar"
+  ],
+  "experiencia": [],
+  "rede": [
+   "negocios"
+  ],
+  "temas": [
+   "negocios",
+   "comida",
+   "beleza",
+   "moda"
+  ],
+  "pede": [],
+  "travas": [],
+  "modalidade": "online"
+ },
+ {
+  "opportunity_id": "HM12",
+  "title": "Cortes de podcasts e lives",
+  "delivery": "Trechos curtos tirados de podcasts, lives ou aulas gravadas, com legenda na tela e título, prontos para Reels, TikTok e Shorts",
+  "typical_request": "“Faço lives toda semana e depois ninguém vê. Queria aproveitar em vídeos curtos.”",
+  "public_condition": "Quem tem podcast, faz lives ou dá aulas online: professores, terapeutas, consultores e criadores",
+  "scope_limit": "gravar, editar o episódio inteiro, postar e prometer visualizações",
+  "channels": "Mensagem direta para quem faz lives ou podcast, LinkedIn e indicação",
+  "modelo_plano": "servico_avulso",
+  "remuneracao": "por trabalho",
+  "so_celular": "Sim",
+  "forca": "Forte",
+  "principal": true,
+  "perfis": [
+   "COM",
+   "CRI"
+  ],
+  "segundo_plano": false,
+  "habilidades": [
+   "videos",
+   "legendas"
+  ],
+  "experiencia": [],
+  "rede": [
+   "criadores",
+   "liberais"
+  ],
+  "temas": [
+   "educacao",
+   "negocios"
+  ],
+  "pede": [],
+  "travas": [],
+  "modalidade": "online"
+ },
+ {
+  "opportunity_id": "PG026",
+  "title": "Atividades pedagógicas para vender",
+  "delivery": "Atividades prontas para imprimir, em PDF, para uma série e um tema (por exemplo, alfabetização no 1º ano), com gabarito",
+  "typical_request": "Não há encomenda: professoras e famílias compram as atividades prontas",
+  "public_condition": "Professoras, mães e pais que procuram atividades prontas para uma série e um tema",
+  "scope_limit": "atividades sob encomenda para cada comprador, cópia de material de outras autoras e promessa de aprendizado",
+  "channels": "Seu próprio Instagram e WhatsApp, grupos de professoras e venda direta para conhecidos (sem anúncio)",
+  "modelo_plano": "produto_digital",
+  "remuneracao": "produto",
+  "so_celular": "Sim",
+  "forca": "Forte",
+  "principal": true,
+  "perfis": [
+   "COM",
+   "CRI"
+  ],
+  "segundo_plano": false,
+  "habilidades": [
+   "ensinar",
+   "canva",
+   "explicar"
+  ],
+  "experiencia": [
+   "escola"
+  ],
+  "rede": [
+   "familias",
+   "estudantes"
+  ],
+  "temas": [
+   "educacao",
+   "familia"
+  ],
+  "pede": [],
+  "travas": [],
+  "modalidade": "online"
+ },
+ {
+  "opportunity_id": "RE028",
+  "title": "Tratamento de fotos de produto",
+  "delivery": "Fotos de produto tratadas: fundo limpo, luz e cor corrigidas e tamanho certo para loja online, marketplace e Instagram",
+  "typical_request": "“Minhas fotos ficam escuras e com o fundo bagunçado. Queria que parecessem de loja.”",
+  "public_condition": "Lojas pequenas que vendem pelo Instagram, Shopee, Mercado Livre ou site",
+  "scope_limit": "fotografar os produtos, criar cenários com IA sem avisar o cliente e alterar o produto (cor ou tamanho) na foto",
+  "channels": "Antes e depois no seu Instagram, grupos de lojistas e mensagem direta para lojas com fotos ruins",
+  "modelo_plano": "servico_avulso",
+  "remuneracao": "por trabalho",
+  "so_celular": "Sim",
+  "forca": "Forte",
+  "principal": true,
+  "perfis": [
+   "CRI",
+   "REA"
+  ],
+  "segundo_plano": false,
+  "habilidades": [
+   "fotos"
+  ],
+  "experiencia": [
+   "comercio"
+  ],
+  "rede": [
+   "lojas",
+   "negocios"
+  ],
+  "temas": [
+   "moda",
+   "beleza"
+  ],
+  "pede": [],
+  "travas": [],
+  "modalidade": "online"
+ },
+ {
+  "opportunity_id": "HM13",
+  "title": "Rótulos e etiquetas",
+  "delivery": "Arte de rótulos, etiquetas e tags para produtos feitos em casa ou de marca pequena, pronta para mandar à gráfica ou imprimir em casa",
+  "typical_request": "“Faço sabonetes e quero um rótulo bonito com as informações certas.”",
+  "public_condition": "Quem vende produtos feitos em casa ou marcas pequenas: doces, cosméticos naturais, velas e artesanato",
+  "scope_limit": "imprimir, comprar material, criar tabela nutricional ou informação obrigatória sem dado do cliente e registro de marca",
+  "channels": "Status do WhatsApp, grupos de empreendedoras e indicação de quem fez logo com você",
+  "modelo_plano": "servico_avulso",
+  "remuneracao": "por trabalho",
+  "so_celular": "Sim",
+  "forca": "Forte",
+  "principal": true,
+  "perfis": [
+   "CRI",
+   "REA"
+  ],
+  "segundo_plano": false,
+  "habilidades": [
+   "canva",
+   "personalizado"
+  ],
+  "experiencia": [],
+  "rede": [
+   "negocios",
+   "familias"
+  ],
+  "temas": [
+   "comida",
+   "beleza"
+  ],
+  "pede": [],
+  "travas": [],
+  "modalidade": "online"
+ },
+ {
+  "opportunity_id": "HM14",
+  "title": "Fotos de produto com IA",
+  "delivery": "Fotos de produto em cenários criados com IA (mesa posta, banheiro, natureza), a partir de uma foto simples do produto real",
+  "typical_request": "“Não tenho dinheiro para fotógrafo, mas queria fotos de produto bonitas.”",
+  "public_condition": "Lojas pequenas e marcas que vendem online e têm só fotos simples dos produtos",
+  "scope_limit": "mudar o produto (cor, tamanho, formato), criar produto que não existe, fotografar e usar rosto de pessoa real sem autorização",
+  "channels": "Antes e depois no seu Instagram, grupos de lojistas e mensagem direta para lojas online",
+  "modelo_plano": "servico_avulso",
+  "remuneracao": "por trabalho",
+  "so_celular": "Sim",
+  "forca": "Forte",
+  "principal": true,
+  "perfis": [
+   "CRI",
+   "PIO"
+  ],
+  "segundo_plano": false,
+  "habilidades": [
+   "ia_imagem",
+   "fotos"
+  ],
+  "experiencia": [],
+  "rede": [
+   "lojas",
+   "negocios"
+  ],
+  "temas": [
+   "moda",
+   "beleza",
+   "tecnologia"
+  ],
+  "pede": [],
+  "travas": [],
+  "modalidade": "online"
+ },
+ {
+  "opportunity_id": "HM15",
+  "title": "Vídeos de produto com IA",
+  "delivery": "Vídeos curtos de produto feitos com IA a partir de fotos reais: movimento, texto na tela, música e chamada para comprar",
+  "typical_request": "“Queria vídeos dos meus produtos para o Reels, mas não sei gravar.”",
+  "public_condition": "Lojas pequenas e marcas que vendem online e não gravam vídeos",
+  "scope_limit": "mudar o produto, criar depoimento falso, usar rosto ou voz de pessoa real sem autorização e prometer vendas",
+  "channels": "Seu próprio Instagram e TikTok, grupos de lojistas e mensagem direta para lojas online",
+  "modelo_plano": "servico_avulso",
+  "remuneracao": "por trabalho",
+  "so_celular": "Sim",
+  "forca": "Forte",
+  "principal": true,
+  "perfis": [
+   "CRI",
+   "PIO"
+  ],
+  "segundo_plano": false,
+  "habilidades": [
+   "ia_imagem",
+   "videos"
+  ],
+  "experiencia": [],
+  "rede": [
+   "lojas",
+   "negocios"
+  ],
+  "temas": [
+   "moda",
+   "beleza",
+   "tecnologia"
+  ],
+  "pede": [],
+  "travas": [],
+  "modalidade": "online"
+ },
+ {
+  "opportunity_id": "HM16",
+  "title": "Afiliada do TikTok Shop",
+  "delivery": "Vídeos curtos mostrando produtos do TikTok Shop com o seu link de afiliada: você recebe comissão quando alguém compra pelo vídeo",
+  "typical_request": "Não há cliente que encomenda: quem assiste compra pelo link, e a loja paga a comissão",
+  "public_condition": "Quem assiste vídeos no TikTok; começando por um nicho que você usa e entende",
+  "scope_limit": "comprar estoque, revender, mostrar produto que você não conferiu e falar que testou o que não testou",
+  "channels": "Seu perfil no TikTok (e os mesmos vídeos no Instagram)",
+  "modelo_plano": "comissao",
+  "remuneracao": "comissão",
+  "so_celular": "Sim",
+  "forca": "Forte",
+  "principal": true,
+  "perfis": [
+   "CMD",
+   "COM",
+   "CRI",
+   "PIO"
+  ],
+  "segundo_plano": false,
+  "habilidades": [
+   "afiliada",
+   "achados",
+   "videos",
+   "video"
+  ],
+  "experiencia": [],
+  "rede": [
+   "familias"
+  ],
+  "temas": [
+   "beleza",
+   "moda",
+   "familia",
+   "tecnologia"
+  ],
+  "pede": [
+   "video"
+  ],
+  "travas": [],
+  "modalidade": "online"
+ },
+ {
+  "opportunity_id": "HM17",
+  "title": "Cartão de visita digital",
+  "delivery": "Cartão de visita digital (uma página de link na bio) com foto, serviços, botões para WhatsApp, Instagram, localização e pagamento, e um QR code",
+  "typical_request": "“Quero um link só com tudo meu para mandar para os clientes.”",
+  "public_condition": "Profissionais autônomos: manicures, personal trainers, terapeutas, corretores e prestadores de serviço",
+  "scope_limit": "site completo, hospedagem paga em seu nome, domínio próprio (é outra renda) e manutenção mensal",
+  "channels": "Status do WhatsApp, grupos de profissionais e mensagem direta para quem usa só o WhatsApp na bio",
+  "modelo_plano": "servico_avulso",
+  "remuneracao": "por trabalho",
+  "so_celular": "Não",
+  "forca": "Média",
+  "principal": true,
+  "perfis": [
+   "CRI",
+   "SOL"
+  ],
+  "segundo_plano": false,
+  "habilidades": [
+   "pagina",
+   "canva"
+  ],
+  "experiencia": [],
+  "rede": [
+   "liberais"
+  ],
+  "temas": [
+   "negocios",
+   "beleza",
+   "saude"
+  ],
+  "pede": [],
+  "travas": [],
+  "modalidade": "online"
+ },
+ {
+  "opportunity_id": "RE071",
+  "title": "Site de uma página para profissionais",
+  "delivery": "Site simples de uma página com apresentação, serviços, depoimentos, fotos e botão para o WhatsApp, publicado e funcionando no celular",
+  "typical_request": "“Preciso de um site simples para passar confiança aos clientes.”",
+  "public_condition": "Profissionais liberais e pequenos negócios: psicólogas, nutricionistas, advogados, salões e prestadores de serviço",
+  "scope_limit": "loja virtual, blog, sistema de agendamento sob medida, hospedagem paga em seu nome e manutenção mensal",
+  "channels": "LinkedIn, indicação de quem fez cartão digital e mensagem direta para profissionais sem site",
+  "modelo_plano": "servico_avulso",
+  "remuneracao": "por trabalho",
+  "so_celular": "Não",
+  "forca": "Média",
+  "principal": true,
+  "perfis": [
+   "CRI",
+   "SOL"
+  ],
+  "segundo_plano": false,
+  "habilidades": [
+   "pagina",
+   "textos",
+   "canva"
+  ],
+  "experiencia": [],
+  "rede": [
+   "liberais",
+   "negocios"
+  ],
+  "temas": [
+   "negocios",
+   "saude"
+  ],
+  "pede": [],
+  "travas": [],
+  "modalidade": "online"
+ },
+ {
+  "opportunity_id": "HM18",
+  "title": "Coordenação de criadoras de UGC",
+  "delivery": "Montar e coordenar um grupo de criadoras de vídeos UGC para uma marca: escolher as criadoras, passar o roteiro, cobrar prazos, revisar e entregar os vídeos",
+  "typical_request": "“Quero vários vídeos de clientes usando meu produto, mas não tenho tempo de falar com cada criadora.”",
+  "public_condition": "Marcas pequenas e lojas online que precisam de vários vídeos por mês",
+  "scope_limit": "aparecer nos vídeos, pagar as criadoras com o seu dinheiro antes da marca pagar, prometer vendas e postar nos perfis",
+  "channels": "LinkedIn, mensagem direta para marcas que já usam UGC e grupos de criadoras",
+  "modelo_plano": "servico_avulso",
+  "remuneracao": "por trabalho",
+  "so_celular": "Sim",
+  "forca": "Forte",
+  "principal": true,
+  "perfis": [
+   "CMD",
+   "CRI"
+  ],
+  "segundo_plano": false,
+  "habilidades": [
+   "combinar",
+   "negociar",
+   "prazos",
+   "videos"
+  ],
+  "experiencia": [],
+  "rede": [
+   "lojas",
+   "criadores"
+  ],
+  "temas": [
+   "beleza",
+   "moda"
+  ],
+  "pede": [],
+  "travas": [],
+  "modalidade": "online"
+ },
+ {
+  "opportunity_id": "HM19",
+  "title": "Campanhas com microinfluenciadoras",
+  "delivery": "Planejar e coordenar uma campanha com microinfluenciadoras para uma marca: escolher os perfis, negociar, passar o briefing, acompanhar as postagens e fazer o relatório",
+  "typical_request": "“Quero que influenciadoras da minha cidade falem da minha loja, mas não sei por onde começar.”",
+  "public_condition": "Marcas e lojas pequenas que querem aparecer para um público local ou de nicho",
+  "scope_limit": "pagar os cachês com o seu dinheiro, prometer vendas ou seguidores, comprar seguidores e postar no lugar das influenciadoras",
+  "channels": "LinkedIn, mensagem direta para marcas e indicação",
+  "modelo_plano": "servico_avulso",
+  "remuneracao": "por trabalho",
+  "so_celular": "Sim",
+  "forca": "Forte",
+  "principal": true,
+  "perfis": [
+   "CMD",
+   "CRI"
+  ],
+  "segundo_plano": false,
+  "habilidades": [
+   "combinar",
+   "negociar",
+   "planejar"
+  ],
+  "experiencia": [],
+  "rede": [
+   "lojas",
+   "negocios",
+   "criadores"
+  ],
+  "temas": [
+   "moda",
+   "beleza",
+   "comida"
+  ],
+  "pede": [],
+  "travas": [],
+  "modalidade": "online"
+ },
+ {
+  "opportunity_id": "RE101",
+  "title": "Atendimento por WhatsApp para lojas online",
+  "delivery": "Atender os clientes da loja pelo WhatsApp em meio período: tirar dúvidas, passar preço e prazo, ajudar a fechar o pedido e passar para a dona o que for decisão dela",
+  "typical_request": "“Perco venda porque demoro para responder o WhatsApp.”",
+  "public_condition": "Lojas online e negócios que recebem muitas mensagens e perdem venda por demora",
+  "scope_limit": "dar desconto ou aprovar troca sem a dona, mexer no estoque e responder fora do horário combinado",
+  "channels": "Clientes do pós-venda, grupos de lojistas e mensagem direta para lojas no Instagram",
+  "modelo_plano": "clientes_fixos",
+  "remuneracao": "por trabalho",
+  "so_celular": "Sim",
+  "forca": "Forte",
+  "principal": true,
+  "perfis": [
+   "COM",
+   "REA"
+  ],
+  "segundo_plano": false,
+  "habilidades": [
+   "atender",
+   "vender",
+   "pedidos"
+  ],
+  "experiencia": [
+   "atendimento",
+   "comercio"
+  ],
+  "rede": [
+   "lojas",
+   "negocios"
+  ],
+  "temas": [
+   "moda",
+   "beleza",
+   "negocios"
+  ],
+  "pede": [],
+  "travas": [],
+  "modalidade": "online"
+ },
+ {
+  "opportunity_id": "PG015",
+  "title": "Recuperação de vendas",
+  "delivery": "Falar com quem abandonou o carrinho, pediu orçamento e sumiu, ou não pagou o Pix, para ajudar a terminar a compra, com mensagens educadas e no horário combinado",
+  "typical_request": "“Muita gente pergunta o preço e some. Queria alguém para ir atrás.”",
+  "public_condition": "Lojas online e negócios que recebem muitos pedidos de orçamento e perdem vendas no meio do caminho",
+  "scope_limit": "insistir com quem pediu para não receber mensagem, dar desconto sem a dona, comprar lista de contatos e disparar mensagens em massa",
+  "channels": "Clientes do atendimento ou do pós-venda, grupos de lojistas e LinkedIn",
+  "modelo_plano": "clientes_fixos",
+  "remuneracao": "por trabalho",
+  "so_celular": "Sim",
+  "forca": "Forte",
+  "principal": true,
+  "perfis": [
+   "CMD",
+   "COM",
+   "REA"
+  ],
+  "segundo_plano": false,
+  "habilidades": [
+   "vender",
+   "persuasao",
+   "atender"
+  ],
+  "experiencia": [
+   "atendimento",
+   "comercio"
+  ],
+  "rede": [
+   "lojas"
+  ],
+  "temas": [
+   "negocios"
+  ],
+  "pede": [],
+  "travas": [],
+  "modalidade": "online"
+ },
+ {
+  "opportunity_id": "RE069",
+  "title": "Cadastro de produtos em lojas online",
+  "delivery": "Cadastrar produtos em loja online ou marketplace (Shopee, Mercado Livre, Nuvemshop): título, descrição, fotos, variações, preço e frete",
+  "typical_request": "“Tenho 50 produtos para colocar na Shopee e não tenho tempo.”",
+  "public_condition": "Lojas pequenas que estão entrando no marketplace ou abrindo loja online",
+  "scope_limit": "definir o preço do cliente, tirar fotos, responder clientes e gerenciar estoque",
+  "channels": "Grupos de lojistas, mensagem direta para lojas no Instagram e indicação",
+  "modelo_plano": "servico_avulso",
+  "remuneracao": "por trabalho",
+  "so_celular": "Dá",
+  "forca": "Forte",
+  "principal": true,
+  "perfis": [
+   "PIO",
+   "REA"
+  ],
+  "segundo_plano": false,
+  "habilidades": [
+   "marketplace",
+   "repetitivo",
+   "organizar"
+  ],
+  "experiencia": [
+   "comercio",
+   "escritorio"
+  ],
+  "rede": [
+   "lojas"
+  ],
+  "temas": [
+   "moda",
+   "negocios"
+  ],
+  "pede": [],
+  "travas": [],
+  "modalidade": "online"
+ },
+ {
+  "opportunity_id": "HM21",
+  "title": "Abertura de loja online",
+  "delivery": "Montar a loja online do zero numa plataforma pronta (Nuvemshop, Shopee ou Mercado Livre): conta, visual, páginas de política, frete, pagamento e os primeiros produtos",
+  "typical_request": "“Quero vender pela internet, mas não sei nem por onde começar a loja.”",
+  "public_condition": "Quem já vende pelo Instagram ou WhatsApp e quer uma loja online",
+  "scope_limit": "programar, pagar a plataforma pelo cliente, abrir CNPJ, definir preços e cuidar da loja depois de entregue",
+  "channels": "Grupos de lojistas, indicação de clientes de cadastro de produtos e mensagem direta para lojas do Instagram",
+  "modelo_plano": "servico_avulso",
+  "remuneracao": "por trabalho",
+  "so_celular": "Dá",
+  "forca": "Forte",
+  "principal": true,
+  "perfis": [
+   "PIO",
+   "REA"
+  ],
+  "segundo_plano": false,
+  "habilidades": [
+   "marketplace",
+   "pedidos",
+   "ferramentas"
+  ],
+  "experiencia": [
+   "comercio"
+  ],
+  "rede": [
+   "lojas",
+   "negocios"
+  ],
+  "temas": [
+   "moda",
+   "negocios"
+  ],
+  "pede": [],
+  "travas": [],
+  "modalidade": "online"
+ },
+ {
+  "opportunity_id": "RE098",
+  "title": "Otimização de anúncios em marketplaces",
+  "delivery": "Melhorar anúncios que já existem no marketplace: título, descrição, fotos na ordem certa, palavras-chave, variações e ficha técnica",
+  "typical_request": "“Meus produtos na Shopee não aparecem na busca.”",
+  "public_condition": "Lojas que já vendem em marketplace, mas com poucas visitas",
+  "scope_limit": "anúncios pagos dentro do marketplace, definir preço, prometer vendas ou posição na busca",
+  "channels": "Grupos de lojistas, clientes de cadastro de produtos e mensagem direta para lojas na Shopee ou no Mercado Livre",
+  "modelo_plano": "servico_avulso",
+  "remuneracao": "por trabalho",
+  "so_celular": "Dá",
+  "forca": "Forte",
+  "principal": true,
+  "perfis": [
+   "PIO",
+   "REA"
+  ],
+  "segundo_plano": false,
+  "habilidades": [
+   "marketplace",
+   "textos",
+   "fotos"
+  ],
+  "experiencia": [
+   "comercio"
+  ],
+  "rede": [
+   "lojas"
+  ],
+  "temas": [
+   "moda",
+   "negocios"
+  ],
+  "pede": [],
+  "travas": [],
+  "modalidade": "online"
+ },
+ {
+  "opportunity_id": "HM22",
+  "title": "Operadora de loja online",
+  "delivery": "Cuidar da operação da loja online todo mês: cadastrar novidades, atualizar estoque e preços, responder perguntas, acompanhar pedidos e mandar um resumo",
+  "typical_request": "“A loja está aberta, mas não dou conta de cuidar dela e de produzir.”",
+  "public_condition": "Lojas pequenas que já vendem online e a dona faz tudo sozinha",
+  "scope_limit": "definir preços e promoções sem a dona, embalar e enviar, pagar fornecedores e anúncios pagos",
+  "channels": "Clientes de abertura de loja e de cadastro, grupos de lojistas e indicação",
+  "modelo_plano": "clientes_fixos",
+  "remuneracao": "por trabalho",
+  "so_celular": "Dá",
+  "forca": "Forte",
+  "principal": true,
+  "perfis": [
+   "PIO",
+   "REA"
+  ],
+  "segundo_plano": false,
+  "habilidades": [
+   "marketplace",
+   "pedidos",
+   "prazos",
+   "atender"
+  ],
+  "experiencia": [
+   "comercio",
+   "atendimento"
+  ],
+  "rede": [
+   "lojas"
+  ],
+  "temas": [
+   "moda",
+   "negocios"
+  ],
+  "pede": [],
+  "travas": [],
+  "modalidade": "online"
+ },
+ {
+  "opportunity_id": "HM23",
+  "title": "Cardápio e loja no iFood",
+  "delivery": "Montar o cardápio e a loja no iFood para um restaurante ou confeitaria: categorias, fotos, descrições, adicionais, horário e área de entrega",
+  "typical_request": "“Quero vender pelo iFood, mas o cadastro do cardápio é muito trabalhoso.”",
+  "public_condition": "Restaurantes, lanchonetes, confeitarias e marmitarias pequenas",
+  "scope_limit": "abrir a conta no lugar do dono, definir preços, fazer as entregas e prometer pedidos",
+  "channels": "Mensagem direta para negócios de comida do bairro, grupos de empreendedoras e indicação",
+  "modelo_plano": "servico_avulso",
+  "remuneracao": "por trabalho",
+  "so_celular": "Dá",
+  "forca": "Forte",
+  "principal": true,
+  "perfis": [
+   "PIO",
+   "REA"
+  ],
+  "segundo_plano": false,
+  "habilidades": [
+   "ifood",
+   "organizar",
+   "canva"
+  ],
+  "experiencia": [
+   "alimentacao"
+  ],
+  "rede": [
+   "negocios"
+  ],
+  "temas": [
+   "comida"
+  ],
+  "pede": [],
+  "travas": [],
+  "modalidade": "online"
+ },
+ {
+  "opportunity_id": "HM24",
+  "title": "Digitalização de fotos de família",
+  "delivery": "Fotos de papel transformadas em arquivos digitais com boa qualidade, organizadas em pastas por ano ou evento e entregues num link, com as fotos devolvidas em mãos",
+  "typical_request": "“Minha mãe tem caixas de fotos antigas e eu queria guardar tudo no celular.”",
+  "public_condition": "Famílias que moram perto de você e guardam fotos de papel",
+  "scope_limit": "clientes de outras cidades, envio de fotos pelo correio, restaurar fotos danificadas (é outra renda) e guardar as fotos depois de entregues",
+  "channels": "Status do WhatsApp, grupos do bairro e do condomínio e indicação de vizinhos",
+  "modelo_plano": "servico_avulso",
+  "remuneracao": "por trabalho",
+  "so_celular": "Sim",
+  "forca": "Média",
+  "principal": false,
+  "perfis": [
+   "REA",
+   "SOL"
+  ],
+  "segundo_plano": false,
+  "habilidades": [
+   "fotos",
+   "organizar",
+   "repetitivo"
+  ],
+  "experiencia": [],
+  "rede": [
+   "familias"
+  ],
+  "temas": [
+   "familia"
+  ],
+  "pede": [
+   "ir_cliente"
+  ],
+  "travas": [],
+  "modalidade": "online"
+ },
+ {
+  "opportunity_id": "RE089",
+  "title": "Restauração de fotos antigas",
+  "delivery": "Fotos antigas restauradas: riscos, manchas e rasgos tirados, cor e nitidez melhoradas e, se o cliente quiser, colorização",
+  "typical_request": "“Tenho a única foto do meu avô e ela está rasgada e manchada.”",
+  "public_condition": "Famílias que têm fotos antigas danificadas e querem presentear ou guardar",
+  "scope_limit": "inventar partes do rosto que não existem, mudar a pessoa e imprimir",
+  "channels": "Antes e depois no seu Instagram e status do WhatsApp, grupos de família e indicação",
+  "modelo_plano": "servico_avulso",
+  "remuneracao": "por trabalho",
+  "so_celular": "Sim",
+  "forca": "Média",
+  "principal": true,
+  "perfis": [
+   "REA",
+   "SOL"
+  ],
+  "segundo_plano": false,
+  "habilidades": [
+   "fotos"
+  ],
+  "experiencia": [],
+  "rede": [
+   "familias"
+  ],
+  "temas": [
+   "familia"
+  ],
+  "pede": [],
+  "travas": [],
+  "modalidade": "online"
+ },
+ {
+  "opportunity_id": "RE090",
+  "title": "Álbum digital de família",
+  "delivery": "Álbum digital montado com fotos de um evento ou de uma história de família, com textos e datas, em PDF ou num link para ver no celular",
+  "typical_request": "“Queria juntar as fotos dos 60 anos da minha mãe num álbum para dar de presente.”",
+  "public_condition": "Famílias que querem presentear em aniversários, casamentos, formaturas ou homenagens",
+  "scope_limit": "impressão, fotografar o evento e conseguir fotos que o cliente não tem",
+  "channels": "Status do WhatsApp, grupos de família e indicação de quem restaurou ou digitalizou fotos",
+  "modelo_plano": "servico_avulso",
+  "remuneracao": "por trabalho",
+  "so_celular": "Sim",
+  "forca": "Média",
+  "principal": true,
+  "perfis": [
+   "REA",
+   "SOL"
+  ],
+  "segundo_plano": false,
+  "habilidades": [
+   "fotos",
+   "canva",
+   "organizar"
+  ],
+  "experiencia": [],
+  "rede": [
+   "familias"
+  ],
+  "temas": [
+   "familia",
+   "festas"
+  ],
+  "pede": [],
+  "travas": [],
+  "modalidade": "online"
+ },
+ {
+  "opportunity_id": "RE088",
+  "title": "Vídeo de momento especial",
+  "delivery": "Vídeo montado com fotos, vídeos curtos ou recados de amigos e família, com música e textos, para aniversário, casamento, formatura ou homenagem",
+  "typical_request": "“Quero juntar recados dos amigos para o aniversário do meu marido.”",
+  "public_condition": "Famílias e amigos que querem presentear ou homenagear alguém",
+  "scope_limit": "gravar o evento, filmagem ao vivo e uso de música protegida em vídeo comercial",
+  "channels": "Status do WhatsApp, grupos de família e indicação",
+  "modelo_plano": "servico_avulso",
+  "remuneracao": "por trabalho",
+  "so_celular": "Sim",
+  "forca": "Média",
+  "principal": true,
+  "perfis": [
+   "REA",
+   "SOL"
+  ],
+  "segundo_plano": false,
+  "habilidades": [
+   "videos",
+   "personalizado"
+  ],
+  "experiencia": [],
+  "rede": [
+   "familias"
+  ],
+  "temas": [
+   "festas",
+   "familia"
+  ],
+  "pede": [],
+  "travas": [],
+  "modalidade": "online"
+ },
+ {
+  "opportunity_id": "PG002",
+  "title": "Secretária de agenda por WhatsApp",
+  "delivery": "Cuidar da agenda de um profissional pelo WhatsApp: marcar, confirmar e remarcar horários, mandar lembretes e avisar sobre faltas",
+  "typical_request": "“Perco tempo entre um atendimento e outro respondendo quem quer marcar horário.”",
+  "public_condition": "Profissionais autônomos com agenda: manicures, cabeleireiras, terapeutas, personal trainers e dentistas",
+  "scope_limit": "cobrar clientes sem combinado, dar desconto, atender fora do horário combinado e decidir encaixes sem o profissional",
+  "channels": "Mensagem direta para profissionais do bairro, grupos de profissionais e indicação",
+  "modelo_plano": "clientes_fixos",
+  "remuneracao": "por trabalho",
+  "so_celular": "Sim",
+  "forca": "Média",
+  "principal": true,
+  "perfis": [
+   "CMD",
+   "REA"
+  ],
+  "segundo_plano": false,
+  "habilidades": [
+   "atender",
+   "prazos",
+   "organizar"
+  ],
+  "experiencia": [
+   "atendimento",
+   "salao_saude"
+  ],
+  "rede": [
+   "liberais"
+  ],
+  "temas": [
+   "beleza",
+   "saude"
+  ],
+  "pede": [],
+  "travas": [],
+  "modalidade": "online"
+ },
+ {
+  "opportunity_id": "RE096",
+  "title": "Assistente virtual para autônomos",
+  "delivery": "Apoio administrativo à distância para um autônomo ou pequeno negócio: e-mails, agenda, planilhas, orçamentos, pesquisas e lembretes de contas",
+  "typical_request": "“Passo mais tempo com burocracia do que atendendo cliente.”",
+  "public_condition": "Autônomos e pequenos negócios que perdem tempo com tarefas administrativas",
+  "scope_limit": "assinar em nome do cliente, mexer em banco ou pagar contas com senha do cliente, contabilidade e decisões do negócio",
+  "channels": "LinkedIn, indicação de clientes da agenda e grupos de empreendedoras",
+  "modelo_plano": "clientes_fixos",
+  "remuneracao": "por trabalho",
+  "so_celular": "Sim",
+  "forca": "Média",
+  "principal": true,
+  "perfis": [
+   "CMD",
+   "REA"
+  ],
+  "segundo_plano": false,
+  "habilidades": [
+   "organizar",
+   "prazos",
+   "planilhas",
+   "atender"
+  ],
+  "experiencia": [
+   "escritorio",
+   "atendimento"
+  ],
+  "rede": [
+   "liberais",
+   "negocios"
+  ],
+  "temas": [
+   "negocios"
+  ],
+  "pede": [],
+  "travas": [],
+  "modalidade": "online"
+ },
+ {
+  "opportunity_id": "HM25",
+  "title": "Teste de sites e aplicativos",
+  "delivery": "Testar sites e aplicativos para plataformas de teste: usar, gravar a tela falando o que pensa e responder perguntas, recebendo por teste aprovado",
+  "typical_request": "Não há cliente que encomenda: a plataforma manda os testes, e você recebe por teste aprovado",
+  "public_condition": "As próprias plataformas de teste (a maioria pede inglês)",
+  "scope_limit": "pagar para entrar em plataforma, usar dados falsos e fazer testes em idioma que você não domina",
+  "channels": "Cadastro em 2 ou 3 plataformas de teste de usabilidade",
+  "modelo_plano": "plataforma",
+  "remuneracao": "plataforma",
+  "so_celular": "Sim",
+  "forca": "Forte",
+  "principal": false,
+  "perfis": [
+   "COM",
+   "PIO"
+  ],
+  "segundo_plano": false,
+  "habilidades": [
+   "idioma",
+   "ferramentas",
+   "explicar"
+  ],
+  "experiencia": [],
+  "rede": [],
+  "temas": [
+   "tecnologia"
+  ],
+  "pede": [],
+  "travas": [
+   "idioma"
+  ],
+  "modalidade": "online"
+ },
+ {
+  "opportunity_id": "RE067",
+  "title": "Vídeos UGC para marcas",
+  "delivery": "Vídeos curtos gravados por você usando o produto de uma marca, no estilo de cliente real, para a marca usar em anúncios e redes",
+  "typical_request": "“Preciso de vídeos de pessoas reais usando meu produto para os anúncios.”",
+  "public_condition": "Marcas pequenas e lojas online que vendem pelo Instagram e TikTok",
+  "scope_limit": "postar no seu perfil (a não ser que seja combinado e pago à parte), prometer vendas e falar do produto o que não é verdade",
+  "channels": "Portfólio no Instagram ou TikTok, mensagem direta para marcas e plataformas de UGC",
+  "modelo_plano": "servico_avulso",
+  "remuneracao": "por trabalho",
+  "so_celular": "Sim",
+  "forca": "Forte",
+  "principal": true,
+  "perfis": [
+   "COM",
+   "PIO"
+  ],
+  "segundo_plano": false,
+  "habilidades": [
+   "video",
+   "videos"
+  ],
+  "experiencia": [],
+  "rede": [
+   "lojas",
+   "negocios"
+  ],
+  "temas": [
+   "beleza",
+   "moda",
+   "comida",
+   "familia"
+  ],
+  "pede": [
+   "video"
+  ],
+  "travas": [],
+  "modalidade": "online"
+ },
+ {
+  "opportunity_id": "HM26",
+  "title": "Aulas de IA para profissionais",
+  "delivery": "Aulas por videochamada para ensinar um profissional a usar IA no próprio trabalho: escrever textos, organizar a agenda, criar posts e responder clientes",
+  "typical_request": "“Todo mundo fala de IA e eu não sei nem por onde começar no meu salão.”",
+  "public_condition": "Profissionais autônomos e pequenos negócios que nunca usaram IA no trabalho",
+  "scope_limit": "prometer economia de tempo ou dinheiro, configurar sistemas pagos e consultoria técnica",
+  "channels": "Seu próprio Instagram e LinkedIn, grupos de profissionais e indicação",
+  "modelo_plano": "ensino_consultoria",
+  "remuneracao": "por trabalho",
+  "so_celular": "Dá",
+  "forca": "Forte",
+  "principal": true,
+  "perfis": [
+   "COM",
+   "PIO"
+  ],
+  "segundo_plano": false,
+  "habilidades": [
+   "ia_trabalho",
+   "ensinar",
+   "explicar",
+   "chamada"
+  ],
+  "experiencia": [
+   "escola"
+  ],
+  "rede": [
+   "liberais",
+   "negocios"
+  ],
+  "temas": [
+   "tecnologia",
+   "educacao"
+  ],
+  "pede": [
+   "chamada"
+  ],
+  "travas": [
+   "ia"
+  ],
+  "modalidade": "online"
+ },
+ {
+  "opportunity_id": "RE039",
+  "title": "Suporte de tecnologia por videochamada",
+  "delivery": "Ajudar por videochamada a resolver problemas de celular, computador e aplicativos: configurar, instalar, organizar e ensinar a usar",
+  "typical_request": "“Meu celular está sem espaço e não sei apagar nada sem perder as fotos.”",
+  "public_condition": "Pessoas que têm dificuldade com tecnologia, principalmente mais velhas, e pequenos negócios",
+  "scope_limit": "consertar aparelho, ir à casa do cliente, pedir senhas e mexer em banco ou gov.br pelo cliente",
+  "channels": "Status do WhatsApp, grupos de bairro e de família e indicação",
+  "modelo_plano": "ensino_consultoria",
+  "remuneracao": "por trabalho",
+  "so_celular": "Dá",
+  "forca": "Média",
+  "principal": true,
+  "perfis": [
+   "COM",
+   "SOL"
+  ],
+  "segundo_plano": false,
+  "habilidades": [
+   "problemas",
+   "descobrir",
+   "explicar",
+   "chamada"
+  ],
+  "experiencia": [],
+  "rede": [
+   "familias",
+   "negocios"
+  ],
+  "temas": [
+   "tecnologia"
+  ],
+  "pede": [
+   "chamada"
+  ],
+  "travas": [],
+  "modalidade": "online"
+ },
+ {
+  "opportunity_id": "HM27",
+  "title": "Diagnóstico do Instagram",
+  "delivery": "Análise do Instagram de um negócio com uma lista do que está bom, do que atrapalha e de 5 ações para o próximo mês, apresentada por videochamada ou em vídeo gravado",
+  "typical_request": "“Posto todo dia e ninguém compra. Queria saber o que estou fazendo de errado.”",
+  "public_condition": "Pequenos negócios e profissionais que postam, mas não veem resultado",
+  "scope_limit": "executar as mudanças (pode virar outro serviço), prometer seguidores ou vendas e fazer anúncios",
+  "channels": "Seu próprio Instagram, mensagem direta para negócios do bairro e indicação",
+  "modelo_plano": "servico_avulso",
+  "remuneracao": "por trabalho",
+  "so_celular": "Dá",
+  "forca": "Média",
+  "principal": true,
+  "perfis": [
+   "COM",
+   "SOL"
+  ],
+  "segundo_plano": false,
+  "habilidades": [
+   "descobrir",
+   "legendas",
+   "explicar"
+  ],
+  "experiencia": [],
+  "rede": [
+   "negocios",
+   "liberais"
+  ],
+  "temas": [
+   "negocios"
+  ],
+  "pede": [],
+  "travas": [],
+  "modalidade": "online"
+ },
+ {
+  "opportunity_id": "HM28",
+  "title": "Resolução de reclamações online",
+  "delivery": "Responder e acompanhar as reclamações de uma loja no Reclame Aqui, no Google e nas redes, com respostas educadas, prazos e um resumo mensal",
+  "typical_request": "“Tenho reclamações sem resposta no Reclame Aqui e isso está espantando cliente.”",
+  "public_condition": "Lojas online e negócios com reclamações sem resposta",
+  "scope_limit": "decidir reembolso ou troca sem a loja, apagar avaliação, criar avaliação falsa e responder de forma agressiva",
+  "channels": "LinkedIn, mensagem direta para lojas com nota baixa e indicação",
+  "modelo_plano": "clientes_fixos",
+  "remuneracao": "por trabalho",
+  "so_celular": "Dá",
+  "forca": "Média",
+  "principal": true,
+  "perfis": [
+   "CMD",
+   "COM",
+   "SOL"
+  ],
+  "segundo_plano": false,
+  "habilidades": [
+   "reclamacoes",
+   "atender",
+   "textos"
+  ],
+  "experiencia": [
+   "atendimento"
+  ],
+  "rede": [
+   "lojas"
+  ],
+  "temas": [
+   "negocios"
+  ],
+  "pede": [],
+  "travas": [],
+  "modalidade": "online"
+ },
+ {
+  "opportunity_id": "HM29",
+  "title": "Scripts de venda pelo WhatsApp",
+  "delivery": "Roteiro de mensagens para vender pelo WhatsApp: primeira resposta, apresentação do produto, preço, objeções, fechamento e pós-venda",
+  "typical_request": "“As pessoas perguntam o preço e somem. Não sei o que responder.”",
+  "public_condition": "Pequenos negócios e profissionais que vendem pelo WhatsApp",
+  "scope_limit": "atender os clientes (é outra renda), disparos em massa, compra de listas e promessa de vendas",
+  "channels": "Seu próprio Instagram, grupos de empreendedoras e indicação",
+  "modelo_plano": "servico_avulso",
+  "remuneracao": "por trabalho",
+  "so_celular": "Sim",
+  "forca": "Forte",
+  "principal": true,
+  "perfis": [
+   "CMD",
+   "COM"
+  ],
+  "segundo_plano": false,
+  "habilidades": [
+   "persuasao",
+   "vender",
+   "textos"
+  ],
+  "experiencia": [
+   "comercio",
+   "atendimento"
+  ],
+  "rede": [
+   "negocios",
+   "criadores"
+  ],
+  "temas": [
+   "negocios"
+  ],
+  "pede": [],
+  "travas": [],
+  "modalidade": "online"
+ },
+ {
+  "opportunity_id": "PG012",
+  "title": "Vendedora por comissão pelo WhatsApp",
+  "delivery": "Vender os produtos ou serviços de um negócio pelo WhatsApp, atendendo quem chega e fechando o pedido, e receber uma comissão por venda feita",
+  "typical_request": "“Recebo muita mensagem e não tenho tempo de vender. Pago comissão para quem fechar.”",
+  "public_condition": "Negócios que recebem muitas mensagens e infoprodutores que precisam de quem feche vendas",
+  "scope_limit": "comprar estoque, revender, dar desconto sem combinar, pagar para começar e trabalhar sem combinado por escrito",
+  "channels": "Indicação, grupos de empreendedoras e LinkedIn",
+  "modelo_plano": "comissao",
+  "remuneracao": "comissão",
+  "so_celular": "Sim",
+  "forca": "Forte",
+  "principal": true,
+  "perfis": [
+   "CMD",
+   "COM"
+  ],
+  "segundo_plano": false,
+  "habilidades": [
+   "vender",
+   "negociar",
+   "atender"
+  ],
+  "experiencia": [
+   "comercio",
+   "atendimento"
+  ],
+  "rede": [
+   "negocios",
+   "criadores",
+   "lojas"
+  ],
+  "temas": [
+   "negocios",
+   "beleza",
+   "moda"
+  ],
+  "pede": [],
+  "travas": [],
+  "modalidade": "online"
+ },
+ {
+  "opportunity_id": "PG004",
+  "title": "Gestão de grupos e comunidades",
+  "delivery": "Cuidar de grupos de WhatsApp ou Telegram de um negócio: regras, boas-vindas, conteúdo combinado, moderação e avisos de ofertas",
+  "typical_request": "“Tenho um grupo de clientes, mas está parado e cheio de spam.”",
+  "public_condition": "Negócios, professoras e infoprodutores que têm grupos de clientes ou alunos",
+  "scope_limit": "adicionar pessoas sem autorização, mandar spam, vender lista de contatos e responder pela dona em assunto delicado",
+  "channels": "Indicação, grupos de empreendedoras e mensagem direta para quem tem grupos parados",
+  "modelo_plano": "clientes_fixos",
+  "remuneracao": "por trabalho",
+  "so_celular": "Sim",
+  "forca": "Forte",
+  "principal": true,
+  "perfis": [
+   "CMD",
+   "COM"
+  ],
+  "segundo_plano": false,
+  "habilidades": [
+   "grupo",
+   "atender",
+   "combinar"
+  ],
+  "experiencia": [],
+  "rede": [
+   "negocios",
+   "criadores"
+  ],
+  "temas": [
+   "negocios",
+   "educacao"
+  ],
+  "pede": [],
+  "travas": [],
+  "modalidade": "online"
+ },
+ {
+  "opportunity_id": "HM30",
+  "title": "Assessoria comercial para criadores",
+  "delivery": "Cuidar da parte comercial de um criador de conteúdo: mídia kit, tabela de preços, resposta às marcas, negociação, contratos simples e controle de entregas e pagamentos",
+  "typical_request": "“As marcas me chamam, mas não sei quanto cobrar nem como negociar.”",
+  "public_condition": "Criadores de conteúdo e microinfluenciadoras que já recebem propostas de marcas",
+  "scope_limit": "assinar em nome do criador, contrato jurídico complexo, prometer parcerias e ficar com parte do cachê sem combinado por escrito",
+  "channels": "Mensagem direta para criadores, indicação e LinkedIn",
+  "modelo_plano": "clientes_fixos",
+  "remuneracao": "por trabalho",
+  "so_celular": "Sim",
+  "forca": "Forte",
+  "principal": true,
+  "perfis": [
+   "CMD",
+   "COM"
+  ],
+  "segundo_plano": false,
+  "habilidades": [
+   "negociar",
+   "vender",
+   "combinar"
+  ],
+  "experiencia": [],
+  "rede": [
+   "criadores"
+  ],
+  "temas": [
+   "negocios",
+   "beleza",
+   "moda"
+  ],
+  "pede": [],
+  "travas": [],
+  "modalidade": "online"
+ },
+ {
+  "opportunity_id": "HM31",
+  "title": "Ferramentas digitais para pequenos negócios",
+  "delivery": "Configurar ferramentas digitais que facilitam o dia a dia de um negócio: agenda online, link de pagamento, formulário de pedido, catálogo online ou cardápio com QR code",
+  "typical_request": "“Queria que os clientes marcassem horário sozinhos, sem me chamar no WhatsApp.”",
+  "public_condition": "Pequenos negócios e autônomos que fazem tudo à mão pelo WhatsApp",
+  "scope_limit": "programar, criar sistema sob medida, pagar assinaturas pelo cliente e suporte mensal",
+  "channels": "Mensagem direta para negócios do bairro, grupos de empreendedoras e indicação",
+  "modelo_plano": "servico_avulso",
+  "remuneracao": "por trabalho",
+  "so_celular": "Não",
+  "forca": "Forte",
+  "principal": true,
+  "perfis": [
+   "PIO",
+   "SOL"
+  ],
+  "segundo_plano": false,
+  "habilidades": [
+   "ferramentas",
+   "automatizar",
+   "problemas"
+  ],
+  "experiencia": [],
+  "rede": [
+   "negocios",
+   "liberais"
+  ],
+  "temas": [
+   "tecnologia",
+   "negocios"
+  ],
+  "pede": [],
+  "travas": [],
+  "modalidade": "online"
+ },
+ {
+  "opportunity_id": "RE057",
+  "title": "Automações sem programar",
+  "delivery": "Automações simples que ligam as ferramentas do negócio: formulário que vira planilha, aviso automático de novo pedido, lembrete de cobrança e respostas automáticas",
+  "typical_request": "“Copio os pedidos do formulário para a planilha um por um.”",
+  "public_condition": "Pequenos negócios que repetem as mesmas tarefas todo dia",
+  "scope_limit": "programar sistemas, automações com dados sensíveis sem autorização, disparos em massa e suporte mensal sem combinado",
+  "channels": "LinkedIn, indicação de clientes de ferramentas digitais e grupos de empreendedoras",
+  "modelo_plano": "servico_avulso",
+  "remuneracao": "por trabalho",
+  "so_celular": "Não",
+  "forca": "Forte",
+  "principal": true,
+  "perfis": [
+   "PIO",
+   "SOL"
+  ],
+  "segundo_plano": false,
+  "habilidades": [
+   "automatizar",
+   "planilhas",
+   "descobrir"
+  ],
+  "experiencia": [
+   "escritorio"
+  ],
+  "rede": [
+   "negocios"
+  ],
+  "temas": [
+   "tecnologia",
+   "negocios"
+  ],
+  "pede": [],
+  "travas": [],
+  "modalidade": "online"
+ },
+ {
+  "opportunity_id": "HM32",
+  "title": "Assistente de IA para pequenos negócios",
+  "delivery": "Montar um assistente de IA para um negócio (por exemplo, para responder dúvidas frequentes ou escrever posts no tom da marca), com instruções, base de informações e treinamento de uso",
+  "typical_request": "“Queria uma IA que já soubesse tudo do meu negócio para me ajudar a responder clientes.”",
+  "public_condition": "Pequenos negócios e profissionais que respondem as mesmas perguntas todo dia",
+  "scope_limit": "prometer que a IA atende sozinha sem revisão, colocar dados pessoais de clientes na IA, programar sistemas e garantir resultados",
+  "channels": "LinkedIn, indicação de clientes de automações e aulas de IA, e grupos de empreendedoras",
+  "modelo_plano": "servico_avulso",
+  "remuneracao": "por trabalho",
+  "so_celular": "Não",
+  "forca": "Forte",
+  "principal": true,
+  "perfis": [
+   "PIO",
+   "SOL"
+  ],
+  "segundo_plano": false,
+  "habilidades": [
+   "ia_trabalho",
+   "automatizar",
+   "organizar"
+  ],
+  "experiencia": [],
+  "rede": [
+   "negocios",
+   "liberais"
+  ],
+  "temas": [
+   "tecnologia",
+   "negocios"
+  ],
+  "pede": [],
+  "travas": [
+   "ia"
+  ],
+  "modalidade": "online"
+ },
+ {
+  "opportunity_id": "PG020",
+  "title": "Tráfego pago para negócios locais",
+  "delivery": "Criar e acompanhar anúncios pagos no Instagram e no Facebook para um negócio local, com relatório mensal",
+  "typical_request": "“Já tentei impulsionar post e não deu em nada.”",
+  "public_condition": "Negócios locais que já vendem e querem mais clientes da região",
+  "scope_limit": "pagar a verba de anúncio com o seu dinheiro, prometer vendas ou número de clientes e anunciar o que é proibido nas regras da plataforma",
+  "channels": "LinkedIn, indicação e mensagem direta para negócios do bairro",
+  "modelo_plano": "clientes_fixos",
+  "remuneracao": "por trabalho",
+  "so_celular": "Não",
+  "forca": "Forte",
+  "principal": true,
+  "perfis": [
+   "PIO",
+   "SOL"
+  ],
+  "segundo_plano": false,
+  "habilidades": [
+   "anuncios",
+   "planilhas"
+  ],
+  "experiencia": [],
+  "rede": [
+   "negocios"
+  ],
+  "temas": [
+   "negocios"
+  ],
+  "pede": [],
+  "travas": [
+   "anuncios_dinheiro"
+  ],
+  "modalidade": "online"
+ },
+ {
+  "opportunity_id": "HM33",
+  "title": "Coordenação de equipe de atendimento a reclamações",
+  "delivery": "Quando o volume de reclamações cresce, coordenar quem responde: regras, modelos de resposta, prazos, divisão dos casos e um painel de acompanhamento",
+  "typical_request": "“Contratei duas pessoas para responder reclamações, mas cada uma responde de um jeito.”",
+  "public_condition": "Lojas online com volume de reclamações que já não cabe numa pessoa só",
+  "scope_limit": "decidir reembolso sem a loja, contratar ou pagar a equipe com o seu dinheiro e responder de forma agressiva",
+  "channels": "Clientes da resolução de reclamações, LinkedIn e indicação",
+  "modelo_plano": "clientes_fixos",
+  "remuneracao": "por trabalho",
+  "so_celular": "Sim",
+  "forca": "Média",
+  "principal": true,
+  "perfis": [
+   "CMD",
+   "SOL"
+  ],
+  "segundo_plano": false,
+  "habilidades": [
+   "reclamacoes",
+   "combinar",
+   "prazos"
+  ],
+  "experiencia": [
+   "atendimento"
+  ],
+  "rede": [
+   "lojas"
+  ],
+  "temas": [
+   "negocios"
+  ],
+  "pede": [],
+  "travas": [],
+  "modalidade": "online"
+ },
+ {
+  "opportunity_id": "RE006",
+  "title": "Planilhas prontas para vender",
+  "delivery": "Planilha pronta para uma necessidade de um nicho (controle de gastos, encomendas, orçamento doméstico), com instruções de uso, vendida como cópia",
+  "typical_request": "Não há encomenda: a pessoa compra a planilha pronta",
+  "public_condition": "Pessoas e pequenos negócios de um nicho, como confeiteiras, manicures ou famílias que querem organizar as contas",
+  "scope_limit": "personalização para cada comprador, suporte mensal e conselho financeiro",
+  "channels": "Seu próprio Instagram e WhatsApp, grupos do nicho e venda direta para conhecidos (sem anúncio)",
+  "modelo_plano": "produto_digital",
+  "remuneracao": "produto",
+  "so_celular": "Não",
+  "forca": "Média",
+  "principal": true,
+  "perfis": [
+   "EST"
+  ],
+  "segundo_plano": true,
+  "habilidades": [
+   "planilhas",
+   "contas"
+  ],
+  "experiencia": [],
+  "rede": [
+   "familias",
+   "negocios"
+  ],
+  "temas": [
+   "negocios",
+   "familia"
+  ],
+  "pede": [],
+  "travas": [],
+  "modalidade": "online"
+ },
+ {
+  "opportunity_id": "RE078",
+  "title": "Formatação de trabalhos nas normas ABNT",
+  "delivery": "Trabalho acadêmico formatado nas normas ABNT: margens, fontes, títulos, sumário automático, citações, referências e numeração de páginas",
+  "typical_request": "“Meu TCC está pronto, mas não sei deixar nas normas.”",
+  "public_condition": "Estudantes de graduação, pós e técnico com trabalho pronto",
+  "scope_limit": "escrever, reescrever ou fazer o trabalho pelo aluno, revisar o conteúdo e garantir nota",
+  "channels": "Grupos de faculdade, status do WhatsApp e indicação",
+  "modelo_plano": "servico_avulso",
+  "remuneracao": "por trabalho",
+  "so_celular": "Não",
+  "forca": "Média",
+  "principal": true,
+  "perfis": [
+   "EST"
+  ],
+  "segundo_plano": true,
+  "habilidades": [
+   "abnt",
+   "textos"
+  ],
+  "experiencia": [
+   "escola",
+   "escritorio"
+  ],
+  "rede": [
+   "estudantes"
+  ],
+  "temas": [
+   "educacao"
+  ],
+  "pede": [],
+  "travas": [
+   "escrita"
+  ],
+  "modalidade": "online"
+ },
+ {
+  "opportunity_id": "RE021",
+  "title": "Apresentações em slides",
+  "delivery": "Apresentação em slides criada ou refeita a partir do conteúdo do cliente, com visual limpo, gráficos simples e roteiro de fala, se pedir",
+  "typical_request": "“Tenho uma aula de 1 hora e meus slides estão cheios de texto.”",
+  "public_condition": "Professores, palestrantes, profissionais e pequenos negócios",
+  "scope_limit": "escrever o conteúdo do zero, apresentar no lugar do cliente e animações complexas",
+  "channels": "LinkedIn, grupos de professores e indicação",
+  "modelo_plano": "servico_avulso",
+  "remuneracao": "por trabalho",
+  "so_celular": "Não",
+  "forca": "Média",
+  "principal": true,
+  "perfis": [
+   "EST"
+  ],
+  "segundo_plano": true,
+  "habilidades": [
+   "apresentacoes",
+   "canva"
+  ],
+  "experiencia": [
+   "escola",
+   "escritorio"
+  ],
+  "rede": [
+   "liberais",
+   "estudantes"
+  ],
+  "temas": [
+   "educacao",
+   "negocios"
+  ],
+  "pede": [],
+  "travas": [],
+  "modalidade": "online"
+ },
+ {
+  "opportunity_id": "RE084",
+  "title": "Diagramação de e-books e apostilas",
+  "delivery": "E-book, apostila ou material em PDF diagramado: capa, sumário, títulos, imagens e textos organizados para ler bem no celular e imprimir",
+  "typical_request": "“Escrevi um e-book no Word e quero que fique bonito para vender.”",
+  "public_condition": "Profissionais, professores e criadores que têm o texto pronto",
+  "scope_limit": "escrever ou revisar o texto, registrar ISBN e imprimir",
+  "channels": "LinkedIn, grupos de criadores de conteúdo e indicação",
+  "modelo_plano": "servico_avulso",
+  "remuneracao": "por trabalho",
+  "so_celular": "Não",
+  "forca": "Média",
+  "principal": true,
+  "perfis": [
+   "EST"
+  ],
+  "segundo_plano": true,
+  "habilidades": [
+   "canva",
+   "organizar",
+   "apresentacoes"
+  ],
+  "experiencia": [],
+  "rede": [
+   "liberais",
+   "criadores"
+  ],
+  "temas": [
+   "educacao",
+   "comida"
+  ],
+  "pede": [],
+  "travas": [],
+  "modalidade": "online"
+ },
+ {
+  "opportunity_id": "RE010",
+  "title": "Planner de casamento digital",
+  "delivery": "Planner digital de casamento em PDF ou planilha: cronograma, orçamento, lista de convidados, fornecedores e checklist do grande dia",
+  "typical_request": "Não há encomenda: noivas compram o planner pronto",
+  "public_condition": "Noivas e noivos que estão organizando o casamento sozinhos",
+  "scope_limit": "assessoria de casamento, contato com fornecedores e personalização para cada compradora",
+  "channels": "Seu próprio Instagram e WhatsApp, grupos de noivas e venda direta para conhecidos (sem anúncio)",
+  "modelo_plano": "produto_digital",
+  "remuneracao": "produto",
+  "so_celular": "Dá",
+  "forca": "Média",
+  "principal": true,
+  "perfis": [
+   "EST"
+  ],
+  "segundo_plano": true,
+  "habilidades": [
+   "planejar",
+   "organizar",
+   "canva"
+  ],
+  "experiencia": [],
+  "rede": [
+   "familias"
+  ],
+  "temas": [
+   "festas"
+  ],
+  "pede": [],
+  "travas": [],
+  "modalidade": "online"
+ },
+ {
+  "opportunity_id": "HM34",
+  "title": "Guia de festa infantil",
+  "delivery": "Guia pronto para organizar uma festa infantil em casa ou no salão: cronograma, lista de compras, orçamento, brincadeiras e checklist do dia",
+  "typical_request": "Não há encomenda: mães e pais compram o guia pronto",
+  "public_condition": "Mães e pais que vão fazer festa infantil e querem gastar menos e se organizar",
+  "scope_limit": "organizar a festa no lugar da família, decoração e contato com fornecedores",
+  "channels": "Seu próprio Instagram e WhatsApp, grupos de mães e venda direta para conhecidos (sem anúncio)",
+  "modelo_plano": "produto_digital",
+  "remuneracao": "produto",
+  "so_celular": "Sim",
+  "forca": "Média",
+  "principal": true,
+  "perfis": [
+   "EST"
+  ],
+  "segundo_plano": true,
+  "habilidades": [
+   "planejar",
+   "personalizado",
+   "canva"
+  ],
+  "experiencia": [],
+  "rede": [
+   "familias"
+  ],
+  "temas": [
+   "festas",
+   "familia"
+  ],
+  "pede": [],
+  "travas": [],
+  "modalidade": "online"
+ },
+ {
+  "opportunity_id": "RE024",
+  "title": "Convites digitais personalizados",
+  "delivery": "Convite digital personalizado para aniversário, chá, casamento ou batizado, em imagem para WhatsApp e, se pedir, com link de confirmação",
+  "typical_request": "“Quero um convite bonito para mandar no WhatsApp para o aniversário da minha filha.”",
+  "public_condition": "Famílias que estão organizando festas e eventos",
+  "scope_limit": "impressão, convite animado (é complemento, vendido à parte) e controle da lista de convidados",
+  "channels": "Status do WhatsApp, grupos de mães e indicação",
+  "modelo_plano": "servico_avulso",
+  "remuneracao": "por trabalho",
+  "so_celular": "Sim",
+  "forca": "Média",
+  "principal": true,
+  "perfis": [
+   "CRI"
+  ],
+  "segundo_plano": true,
+  "habilidades": [
+   "canva",
+   "personalizado"
+  ],
+  "experiencia": [],
+  "rede": [
+   "familias"
+  ],
+  "temas": [
+   "festas",
+   "familia"
+  ],
+  "pede": [],
+  "travas": [],
+  "modalidade": "online"
+ },
+ {
+  "opportunity_id": "RE087",
+  "title": "Kit de festa personalizado",
+  "delivery": "Arte personalizada dos itens de uma festa (topo de bolo, rótulos, tags, toppers e painel) com o tema e o nome, em arquivo para imprimir",
+  "typical_request": "“Vou fazer a festa em casa e quero tudo com o tema da minha filha, para imprimir.”",
+  "public_condition": "Famílias que fazem festas em casa ou em salões simples",
+  "scope_limit": "imprimir, cortar, montar e entregar os itens",
+  "channels": "Status do WhatsApp, grupos de mães e indicação de quem fez convite",
+  "modelo_plano": "servico_avulso",
+  "remuneracao": "por trabalho",
+  "so_celular": "Sim",
+  "forca": "Média",
+  "principal": true,
+  "perfis": [
+   "CRI"
+  ],
+  "segundo_plano": true,
+  "habilidades": [
+   "canva",
+   "personalizado"
+  ],
+  "experiencia": [],
+  "rede": [
+   "familias"
+  ],
+  "temas": [
+   "festas",
+   "familia"
+  ],
+  "pede": [],
+  "travas": [],
+  "modalidade": "online"
+ },
+ {
+  "opportunity_id": "RE092",
+  "title": "Kit de festa pronto por tema",
+  "delivery": "Kit de festa pronto para imprimir, com itens de um tema (topo de bolo, rótulos, tags e convite editável), vendido como arquivo",
+  "typical_request": "Não há encomenda: a família compra o kit pronto e imprime em casa",
+  "public_condition": "Famílias que fazem festas simples em casa",
+  "scope_limit": "personalização para cada compradora, personagens com direitos autorais e impressão",
+  "channels": "Seu próprio Instagram e WhatsApp, grupos de mães e venda direta para conhecidos (sem anúncio)",
+  "modelo_plano": "produto_digital",
+  "remuneracao": "produto",
+  "so_celular": "Sim",
+  "forca": "Média",
+  "principal": true,
+  "perfis": [
+   "CRI"
+  ],
+  "segundo_plano": true,
+  "habilidades": [
+   "canva",
+   "personalizado"
+  ],
+  "experiencia": [],
+  "rede": [
+   "familias"
+  ],
+  "temas": [
+   "festas",
+   "familia"
+  ],
+  "pede": [],
+  "travas": [],
+  "modalidade": "online"
+ },
+ {
+  "opportunity_id": "PG017",
+  "title": "Edição de vídeos longos para YouTube",
+  "delivery": "Edição de vídeos longos para YouTube: cortes, ritmo, legendas, trilha e vinheta, entregues toda semana",
+  "typical_request": "“Gravo um vídeo por semana para o YouTube e perco horas editando.”",
+  "public_condition": "Criadores, professores e profissionais com canal no YouTube",
+  "scope_limit": "gravar, roteirizar, postar, responder comentários e prometer visualizações",
+  "channels": "Mensagem direta para canais pequenos, LinkedIn e indicação",
+  "modelo_plano": "clientes_fixos",
+  "remuneracao": "por trabalho",
+  "so_celular": "Não",
+  "forca": "Média",
+  "principal": true,
+  "perfis": [
+   "CRI"
+  ],
+  "segundo_plano": true,
+  "habilidades": [
+   "videos"
+  ],
+  "experiencia": [],
+  "rede": [
+   "criadores",
+   "liberais"
+  ],
+  "temas": [
+   "educacao",
+   "tecnologia",
+   "comida"
+  ],
+  "pede": [],
+  "travas": [],
+  "modalidade": "online"
+ },
+ {
+  "opportunity_id": "RE072",
+  "title": "Modelos de posts no Canva para vender",
+  "delivery": "Pacote de modelos de posts editáveis no Canva para um nicho: é só trocar o texto e a foto e postar",
+  "typical_request": "Não há encomenda: a pessoa compra o pacote pronto",
+  "public_condition": "Pequenos negócios e profissionais de um nicho, como salões, confeitarias ou nutricionistas",
+  "scope_limit": "personalização para cada comprador, criação de legendas e gestão de redes",
+  "channels": "Seu próprio Instagram e WhatsApp, grupos do nicho e venda direta para conhecidos (sem anúncio)",
+  "modelo_plano": "produto_digital",
+  "remuneracao": "produto",
+  "so_celular": "Sim",
+  "forca": "Média",
+  "principal": true,
+  "perfis": [
+   "CRI"
+  ],
+  "segundo_plano": true,
+  "habilidades": [
+   "canva",
+   "legendas"
+  ],
+  "experiencia": [],
+  "rede": [
+   "negocios",
+   "liberais"
+  ],
+  "temas": [
+   "negocios",
+   "beleza"
+  ],
+  "pede": [],
+  "travas": [],
+  "modalidade": "online"
+ },
+ {
+  "opportunity_id": "PG024",
+  "title": "Digitação e conversão de documentos",
+  "delivery": "Documentos digitados ou convertidos: manuscritos e fotos viram texto editável, PDFs viram Word, tabelas viram planilha",
+  "typical_request": "“Tenho receitas da minha avó escritas à mão e queria tudo digitado.”",
+  "public_condition": "Pessoas, pequenos negócios e profissionais com papéis ou PDFs para passar a limpo",
+  "scope_limit": "traduzir, revisar o conteúdo, documentos com dados sigilosos sem autorização e digitar provas ou trabalhos para avaliação",
+  "channels": "Status do WhatsApp, grupos de bairro e indicação",
+  "modelo_plano": "servico_avulso",
+  "remuneracao": "por trabalho",
+  "so_celular": "Dá",
+  "forca": "Média",
+  "principal": true,
+  "perfis": [
+   "REA"
+  ],
+  "segundo_plano": true,
+  "habilidades": [
+   "repetitivo",
+   "organizar"
+  ],
+  "experiencia": [
+   "escritorio"
+  ],
+  "rede": [
+   "familias",
+   "negocios",
+   "estudantes"
+  ],
+  "temas": [
+   "educacao"
+  ],
+  "pede": [],
+  "travas": [],
+  "modalidade": "online"
+ },
+ {
+  "opportunity_id": "HM35",
+  "title": "Treinamento de IA",
+  "delivery": "Tarefas para plataformas que treinam inteligência artificial: avaliar respostas, escrever exemplos e corrigir textos, recebendo por hora ou por tarefa",
+  "typical_request": "Não há cliente que encomenda: a plataforma manda as tarefas",
+  "public_condition": "As próprias plataformas de treinamento de IA",
+  "scope_limit": "pagar para entrar, usar dados falsos e trabalhar em idioma que você não domina",
+  "channels": "Cadastro em 2 ou 3 plataformas de treinamento de IA",
+  "modelo_plano": "plataforma",
+  "remuneracao": "plataforma",
+  "so_celular": "Dá",
+  "forca": "Média",
+  "principal": false,
+  "perfis": [
+   "REA"
+  ],
+  "segundo_plano": true,
+  "habilidades": [
+   "idioma",
+   "textos",
+   "ferramentas"
+  ],
+  "experiencia": [],
+  "rede": [],
+  "temas": [
+   "tecnologia"
+  ],
+  "pede": [],
+  "travas": [
+   "idioma"
+  ],
+  "modalidade": "online"
+ },
+ {
+  "opportunity_id": "RE062",
+  "title": "Aulas particulares e de idiomas por videochamada",
+  "delivery": "Aulas particulares por videochamada de uma matéria escolar ou de conversação em outro idioma, com exercícios entre as aulas",
+  "typical_request": "“Meu filho está com dificuldade em matemática e precisa de reforço.”",
+  "public_condition": "Estudantes, pais e adultos que querem reforço escolar ou praticar um idioma",
+  "scope_limit": "fazer tarefas e provas pelo aluno, garantir nota ou aprovação e ensinar idioma que você não domina",
+  "channels": "Status do WhatsApp, grupos de mães e de escola e indicação",
+  "modelo_plano": "ensino_consultoria",
+  "remuneracao": "por trabalho",
+  "so_celular": "Dá",
+  "forca": "Média",
+  "principal": true,
+  "perfis": [
+   "COM"
+  ],
+  "segundo_plano": true,
+  "habilidades": [
+   "ensinar",
+   "explicar",
+   "chamada"
+  ],
+  "experiencia": [
+   "escola"
+  ],
+  "rede": [
+   "familias",
+   "estudantes"
+  ],
+  "temas": [
+   "educacao"
+  ],
+  "pede": [
+   "chamada"
+  ],
+  "travas": [],
+  "modalidade": "online"
+ },
+ {
+  "opportunity_id": "RE079",
+  "title": "Correção de redação para ENEM e vestibular",
+  "delivery": "Correção de redações com nota por competência do ENEM e comentários do que melhorar, em pacote mensal",
+  "typical_request": "“Faço uma redação por semana e não tenho quem corrija.”",
+  "public_condition": "Estudantes que vão fazer ENEM ou vestibular",
+  "scope_limit": "escrever a redação pelo aluno, garantir nota e corrigir sem conhecer a grade do ENEM",
+  "channels": "Grupos de estudantes, status do WhatsApp e indicação de professoras",
+  "modelo_plano": "ensino_consultoria",
+  "remuneracao": "por trabalho",
+  "so_celular": "Dá",
+  "forca": "Média",
+  "principal": true,
+  "perfis": [
+   "COM"
+  ],
+  "segundo_plano": true,
+  "habilidades": [
+   "textos",
+   "revisar",
+   "ensinar"
+  ],
+  "experiencia": [
+   "escola"
+  ],
+  "rede": [
+   "estudantes",
+   "familias"
+  ],
+  "temas": [
+   "educacao"
+  ],
+  "pede": [],
+  "travas": [
+   "escrita"
+  ],
+  "modalidade": "online"
+ },
+ {
+  "opportunity_id": "HM36",
+  "title": "Mentoria de estudos",
+  "delivery": "Acompanhamento semanal por videochamada e WhatsApp para organizar a rotina de estudos de um aluno: cronograma, metas e revisão do que foi feito",
+  "typical_request": "“Minha filha quer passar no vestibular, mas não consegue se organizar.”",
+  "public_condition": "Estudantes de ensino médio, vestibular e concurso que não conseguem manter uma rotina",
+  "scope_limit": "dar aula de conteúdo (é outra renda), fazer tarefas pelo aluno, garantir aprovação e atendimento psicológico",
+  "channels": "Grupos de pais e de estudantes, status do WhatsApp e indicação",
+  "modelo_plano": "ensino_consultoria",
+  "remuneracao": "por trabalho",
+  "so_celular": "Dá",
+  "forca": "Média",
+  "principal": true,
+  "perfis": [
+   "COM"
+  ],
+  "segundo_plano": true,
+  "habilidades": [
+   "prazos",
+   "explicar",
+   "planejar",
+   "chamada"
+  ],
+  "experiencia": [
+   "escola"
+  ],
+  "rede": [
+   "estudantes",
+   "familias"
+  ],
+  "temas": [
+   "educacao"
+  ],
+  "pede": [
+   "chamada"
+  ],
+  "travas": [],
+  "modalidade": "online"
+ },
+ {
+  "opportunity_id": "RE012",
+  "title": "Revisão de textos",
+  "delivery": "Revisão de ortografia, gramática, pontuação e clareza de textos já escritos, com as mudanças marcadas",
+  "typical_request": "“Escrevi meu TCC e queria alguém para revisar antes de entregar.”",
+  "public_condition": "Estudantes, profissionais e pequenos negócios com textos prontos",
+  "scope_limit": "reescrever ou escrever o texto, revisão técnica do conteúdo e tradução",
+  "channels": "Grupos de faculdade, LinkedIn e indicação",
+  "modelo_plano": "servico_avulso",
+  "remuneracao": "por trabalho",
+  "so_celular": "Não",
+  "forca": "Média",
+  "principal": true,
+  "perfis": [
+   "COM"
+  ],
+  "segundo_plano": true,
+  "habilidades": [
+   "revisar",
+   "textos"
+  ],
+  "experiencia": [
+   "escola",
+   "escritorio"
+  ],
+  "rede": [
+   "estudantes",
+   "liberais"
+  ],
+  "temas": [
+   "educacao"
+  ],
+  "pede": [],
+  "travas": [
+   "escrita"
+  ],
+  "modalidade": "online"
+ },
+ {
+  "opportunity_id": "PG003",
+  "title": "Pacote de legendas para posts",
+  "delivery": "Legendas prontas para os posts de um negócio, no tom da marca, com chamada para ação e hashtags",
+  "typical_request": "“Eu faço as artes, mas travo na hora de escrever a legenda.”",
+  "public_condition": "Pequenos negócios e profissionais que postam, mas não sabem o que escrever",
+  "scope_limit": "criar as artes, postar, responder comentários e prometer engajamento",
+  "channels": "Seu próprio Instagram, grupos de empreendedoras e indicação",
+  "modelo_plano": "servico_avulso",
+  "remuneracao": "por trabalho",
+  "so_celular": "Sim",
+  "forca": "Média",
+  "principal": true,
+  "perfis": [
+   "COM"
+  ],
+  "segundo_plano": true,
+  "habilidades": [
+   "legendas",
+   "persuasao",
+   "textos"
+  ],
+  "experiencia": [],
+  "rede": [
+   "negocios"
+  ],
+  "temas": [
+   "negocios",
+   "beleza",
+   "comida"
+  ],
+  "pede": [],
+  "travas": [
+   "escrita"
+  ],
+  "modalidade": "online"
+ },
+ {
+  "opportunity_id": "RE083",
+  "title": "Tradução de textos",
+  "delivery": "Tradução de textos curtos entre o português e um idioma que você domina: descrições de produtos, cardápios, cartas e materiais de divulgação",
+  "typical_request": "“Quero meu cardápio em inglês para os turistas.”",
+  "public_condition": "Pequenos negócios que atendem estrangeiros e pessoas com textos pessoais para traduzir",
+  "scope_limit": "tradução juramentada, documentos oficiais, textos técnicos que você não entende e idioma que você não domina",
+  "channels": "LinkedIn, grupos de empreendedoras e indicação",
+  "modelo_plano": "servico_avulso",
+  "remuneracao": "por trabalho",
+  "so_celular": "Não",
+  "forca": "Média",
+  "principal": true,
+  "perfis": [
+   "COM"
+  ],
+  "segundo_plano": true,
+  "habilidades": [
+   "idioma",
+   "textos"
+  ],
+  "experiencia": [],
+  "rede": [
+   "negocios",
+   "liberais"
+  ],
+  "temas": [
+   "viagens",
+   "negocios"
+  ],
+  "pede": [],
+  "travas": [
+   "escrita",
+   "idioma"
+  ],
+  "modalidade": "online"
+ },
+ {
+  "opportunity_id": "PG006",
+  "title": "Suporte a alunos de cursos online",
+  "delivery": "Responder dúvidas de alunos de um curso online na plataforma, no e-mail ou no grupo, ajudar com acesso e encaminhar à professora o que for de conteúdo",
+  "typical_request": "“Meus alunos mandam dúvidas o dia todo e eu não consigo gravar aulas novas.”",
+  "public_condition": "Professoras e criadoras de cursos online com turmas abertas",
+  "scope_limit": "dar aula ou responder dúvida de conteúdo técnico sem a professora, mexer em pagamentos e reembolsos",
+  "channels": "LinkedIn, mensagem direta para quem vende curso e indicação",
+  "modelo_plano": "clientes_fixos",
+  "remuneracao": "por trabalho",
+  "so_celular": "Sim",
+  "forca": "Média",
+  "principal": true,
+  "perfis": [
+   "COM"
+  ],
+  "segundo_plano": true,
+  "habilidades": [
+   "atender",
+   "explicar",
+   "organizar"
+  ],
+  "experiencia": [
+   "atendimento",
+   "escola"
+  ],
+  "rede": [
+   "criadores"
+  ],
+  "temas": [
+   "educacao"
+  ],
+  "pede": [],
+  "travas": [],
+  "modalidade": "online"
+ },
+ {
+  "opportunity_id": "HM37",
+  "title": "Comunicação de condomínio",
+  "delivery": "Cuidar da comunicação de um condomínio com os moradores: avisos no grupo e no mural digital, comunicados da administração, enquetes e calendário de manutenções",
+  "typical_request": "“Sou síndica e não dou conta de avisar todo mundo de cada obra e reunião.”",
+  "public_condition": "Síndicos e administradoras de condomínios pequenos e médios",
+  "scope_limit": "decidir pelo síndico, cobrar condomínio, mediar briga entre moradores e serviços presenciais",
+  "channels": "Indicação, grupos de síndicos e mensagem direta para administradoras",
+  "modelo_plano": "clientes_fixos",
+  "remuneracao": "por trabalho",
+  "so_celular": "Sim",
+  "forca": "Média",
+  "principal": true,
+  "perfis": [
+   "COM"
+  ],
+  "segundo_plano": true,
+  "habilidades": [
+   "textos",
+   "grupo",
+   "combinar"
+  ],
+  "experiencia": [
+   "escritorio",
+   "atendimento"
+  ],
+  "rede": [
+   "familias"
+  ],
+  "temas": [
+   "familia"
+  ],
+  "pede": [],
+  "travas": [],
+  "modalidade": "online"
+ },
+ {
+  "opportunity_id": "HM38",
+  "title": "Configuração de frete, pagamento e integrações em loja online",
+  "delivery": "Configurar numa loja online já aberta as opções de frete, os meios de pagamento e as integrações (marketplace, nota fiscal, Instagram Shopping), com teste de compra",
+  "typical_request": "“Abri a loja, mas o frete sai errado e o Pix não funciona.”",
+  "public_condition": "Lojas online pequenas com problemas de frete, pagamento ou integração",
+  "scope_limit": "programar, abrir conta de pagamento no nome do cliente, emitir nota fiscal pelo cliente e suporte mensal",
+  "channels": "Grupos de lojistas, clientes de abertura de loja e indicação",
+  "modelo_plano": "servico_avulso",
+  "remuneracao": "por trabalho",
+  "so_celular": "Não",
+  "forca": "Média",
+  "principal": true,
+  "perfis": [
+   "SOL"
+  ],
+  "segundo_plano": true,
+  "habilidades": [
+   "problemas",
+   "descobrir",
+   "marketplace"
+  ],
+  "experiencia": [
+   "comercio"
+  ],
+  "rede": [
+   "lojas"
+  ],
+  "temas": [
+   "tecnologia",
+   "negocios"
+  ],
+  "pede": [],
+  "travas": [],
+  "modalidade": "online"
+ }
+]

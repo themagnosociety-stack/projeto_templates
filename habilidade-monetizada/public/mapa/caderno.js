@@ -1013,8 +1013,9 @@
     return el('div', 'bloco-int', [el('h3', { text: 'Contador' }), caixa])
   }
   /** Conta de quanto cobrar (T08, dentro da T12): a própria pessoa preenche; nada fica salvo. */
-  function blocoPreco(c) {
+  function blocoPreco(m, c) {
     var faixa = c.plano.preco
+    var chave = 'hm_conta_' + m.id + '_' + c.id
     var preco = el('input', { type: 'number', min: '0', step: '1', inputmode: 'numeric', 'aria-label': 'Seu preço, em reais' })
     var qtd = el('input', { type: 'number', min: '0', step: '1', inputmode: 'numeric', 'aria-label': 'Quantos clientes por mês você quer atender' })
     var res = el('strong', { text: 'R$ 0', 'aria-live': 'polite' })
@@ -1022,11 +1023,18 @@
       var t = Math.max(0, Number(preco.value) || 0) * Math.max(0, Number(qtd.value) || 0)
       res.textContent = 'R$ ' + t.toLocaleString('pt-BR')
     }
-    preco.oninput = conta; qtd.oninput = conta
+    // Os números ficam guardados só neste navegador, para a conta não zerar ao marcar uma tarefa.
+    try { var salvo = JSON.parse(localStorage.getItem(chave) || 'null'); if (salvo) { preco.value = salvo.p || ''; qtd.value = salvo.q || '' } } catch (e) { /* sem armazenamento */ }
+    conta()
+    function mudou() {
+      conta()
+      try { localStorage.setItem(chave, JSON.stringify({ p: preco.value, q: qtd.value })) } catch (e) { /* sem armazenamento */ }
+    }
+    preco.oninput = mudou; qtd.oninput = mudou
     return el('div', 'bloco-int bloco-preco', [
       el('h2', { text: 'Quanto cobrar' }),
       el('p', { text: faixa ? 'Preço de iniciante: ' + faixa + '.' : 'Faça a pesquisa da etapa 1: ela mostra quanto cobram por aqui.' }),
-      c.plano.pacote_menor ? el('p', { text: 'Pacote menor, para quando disserem "está caro": ' + c.plano.pacote_menor + '.' }) : null,
+      c.plano.pacote_menor && !/^Não se aplica/.test(c.plano.pacote_menor) ? el('p', { text: 'Pacote menor, para quando disserem "está caro": ' + c.plano.pacote_menor + '.' }) : null,
       el('div', 'conta', [el('label', {}, ['Seu preço (R$) ', preco]), el('span', { text: '×' }), el('label', {}, ['Clientes por mês ', qtd]), el('span', { text: '=' }), res]),
       el('p', { class: 'ajuda', text: 'Essa conta é sua: o número de clientes é você quem decide.' }),
     ])
@@ -1055,7 +1063,10 @@
         el('div', 'acoes-topo so-tela', [botao('btn vazado', 'Salvar em PDF', function () { print() }), botao('btn vazado', 'Voltar ao painel', function () { ir('painel') })]),
       ]
       if (c.plano.aviso_ia) nos.push(el('p', { class: 'recado aviso-ia', text: c.plano.aviso_ia }))
-      if (c.plano.conta) nos.push(blocoPreco(c))
+      // T14: o prompt da IA também no plano, logo abaixo do aviso (o mesmo do Mapa, da renda deste plano).
+      var ia = blocoIA(m, c)
+      if (ia) nos.push(ia)
+      if (c.plano.conta) nos.push(blocoPreco(m, c))
       var k = 0
       c.plano.etapas.forEach(function (e, ie) {
         var bloco = el('section', 'etapa-pag', [el('h2', {}, [e.nome, el('span', { text: 'dias ' + e.dias })])])

@@ -67,7 +67,8 @@ REDE = [
     ["estudantes", "Estudantes"], ["familias", "Famílias e amigos"], ["criadores", "Criadores de conteúdo"],
     ["lojas", "Lojas online"], ["nao_sei", "Ainda não sei"],
 ]
-OBJETIVO = [["ate300", "Até R$ 300"], ["300a1000", "R$ 300 a R$ 1.000"], ["1000a2000", "R$ 1.000 a R$ 2.000"], ["mais2000", "Mais de R$ 2.000"]]
+# V3 (27/12/2026): o valor mais alto vai até R$ 1.500, para ninguém marcar o maior número por ser o maior.
+OBJETIVO = [["ate300", "Até R$ 300"], ["300a700", "R$ 300 a R$ 700"], ["700a1000", "R$ 700 a R$ 1.000"], ["1000a1500", "R$ 1.000 a R$ 1.500"]]
 HORAS = [["até 5", "Até 5 horas"], ["5 a 10", "De 5 a 10 horas"], ["10 a 20", "De 10 a 20 horas"], ["mais de 20", "Mais de 20 horas"]]
 HORARIO_FIXO = [[True, "Sim, consigo cumprir um horário fixo"], [False, "Não, preciso de horários livres"]]
 INVESTIMENTO = [["nenhum", "Nada por enquanto"], ["até 100", "Até R$ 100"], ["até 500", "Até R$ 500"]]

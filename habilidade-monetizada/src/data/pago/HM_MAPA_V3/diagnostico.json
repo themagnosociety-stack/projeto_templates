@@ -1,0 +1,485 @@
+{
+ "situacao": [
+  [
+   "A",
+   "Uma renda extra, sem largar o que faço hoje"
+  ],
+  [
+   "B",
+   "Começar algo meu que possa virar um negócio"
+  ],
+  [
+   "C",
+   "Já tenho um trabalho ou negócio e quero ganhar mais com ele"
+  ]
+ ],
+ "areas": [
+  [
+   "criar",
+   "Criar e deixar bonito"
+  ],
+  [
+   "escrever",
+   "Escrever"
+  ],
+  [
+   "falar",
+   "Falar e ensinar"
+  ],
+  [
+   "organizar",
+   "Organizar e controlar"
+  ],
+  [
+   "pessoas",
+   "Pessoas e vendas"
+  ],
+  [
+   "tecnologia",
+   "Tecnologia"
+  ],
+  [
+   "internet",
+   "Vender pela internet"
+  ],
+  [
+   "ia",
+   "IA e novidades"
+  ]
+ ],
+ "faz_bem_criar": [
+  [
+   "canva",
+   "Artes no Canva"
+  ],
+  [
+   "fotos",
+   "Editar fotos"
+  ],
+  [
+   "videos",
+   "Editar vídeos"
+  ],
+  [
+   "personalizado",
+   "Criar algo personalizado (convite, tema de festa)"
+  ],
+  [
+   "apresentacoes",
+   "Deixar apresentações bonitas"
+  ],
+  [
+   "pagina",
+   "Montar uma página simples"
+  ]
+ ],
+ "faz_bem_escrever": [
+  [
+   "textos",
+   "Textos sem erros de português"
+  ],
+  [
+   "persuasao",
+   "Mensagens que convencem e vendem"
+  ],
+  [
+   "revisar",
+   "Revisar textos de outras pessoas"
+  ],
+  [
+   "abnt",
+   "Normas da ABNT"
+  ],
+  [
+   "legendas",
+   "Legendas para redes sociais"
+  ],
+  [
+   "idioma",
+   "Entender e escrever em inglês ou outro idioma"
+  ]
+ ],
+ "faz_bem_falar": [
+  [
+   "explicar",
+   "Explicar de um jeito fácil"
+  ],
+  [
+   "video",
+   "Aparecer em vídeo"
+  ],
+  [
+   "audio",
+   "Gravar áudio com a minha voz"
+  ],
+  [
+   "chamada",
+   "Conversar por chamada de vídeo"
+  ],
+  [
+   "atender",
+   "Atender por mensagem com paciência"
+  ],
+  [
+   "ensinar",
+   "Ensinar uma matéria ou idioma"
+  ]
+ ],
+ "faz_bem_organizar": [
+  [
+   "organizar",
+   "Organizar informações e arquivos"
+  ],
+  [
+   "planilhas",
+   "Planilhas com contas"
+  ],
+  [
+   "contas",
+   "Controlar gastos e contas"
+  ],
+  [
+   "planejar",
+   "Planejar do começo ao fim (viagem, festa)"
+  ],
+  [
+   "prazos",
+   "Colocar tarefas e prazos em dia"
+  ],
+  [
+   "repetitivo",
+   "Trabalho repetitivo com capricho"
+  ]
+ ],
+ "faz_bem_pessoas": [
+  [
+   "vender",
+   "Vender e a pessoa comprar"
+  ],
+  [
+   "negociar",
+   "Negociar preço e prazo"
+  ],
+  [
+   "combinar",
+   "Combinar quem faz o quê"
+  ],
+  [
+   "grupo",
+   "Cuidar de grupo de WhatsApp"
+  ],
+  [
+   "oferecer",
+   "Oferecer meu trabalho para quem não conheço"
+  ],
+  [
+   "reclamacoes",
+   "Responder reclamações com calma"
+  ]
+ ],
+ "faz_bem_tecnologia": [
+  [
+   "problemas",
+   "Resolver problemas de celular e computador"
+  ],
+  [
+   "descobrir",
+   "Descobrir por que algo deu errado"
+  ],
+  [
+   "whatsapp_business",
+   "Configurar WhatsApp Business"
+  ],
+  [
+   "google",
+   "Cadastrar negócio no Google"
+  ],
+  [
+   "automatizar",
+   "Automatizar tarefas (formulários, planilhas automáticas)"
+  ],
+  [
+   "dominio",
+   "Configurar e-mail ou domínio"
+  ]
+ ],
+ "faz_bem_internet": [
+  [
+   "marketplace",
+   "Vender na Shopee ou no Mercado Livre"
+  ],
+  [
+   "pedidos",
+   "Cuidar de pedidos e envios"
+  ],
+  [
+   "ifood",
+   "Cardápio ou loja no iFood"
+  ],
+  [
+   "anuncios",
+   "Criar anúncios pagos"
+  ],
+  [
+   "afiliada",
+   "Ser afiliada"
+  ],
+  [
+   "achados",
+   "Garimpar achados e ofertas"
+  ]
+ ],
+ "faz_bem_ia": [
+  [
+   "ia_trabalho",
+   "Usar ChatGPT ou outra IA no trabalho"
+  ],
+  [
+   "ia_imagem",
+   "Criar imagens ou vídeos com IA"
+  ],
+  [
+   "ferramentas",
+   "Testar ferramentas novas sozinha"
+  ],
+  [
+   "aprender",
+   "Aprender coisas novas pela internet"
+  ]
+ ],
+ "experiencia": [
+  [
+   "comercio",
+   "Comércio ou loja"
+  ],
+  [
+   "atendimento",
+   "Atendimento, recepção ou telemarketing"
+  ],
+  [
+   "escritorio",
+   "Escritório ou administrativo"
+  ],
+  [
+   "escola",
+   "Escola ou aulas"
+  ],
+  [
+   "salao_saude",
+   "Salão, estética ou saúde"
+  ],
+  [
+   "alimentacao",
+   "Restaurante, lanchonete ou confeitaria"
+  ],
+  [
+   "nunca",
+   "Nunca trabalhei fora"
+  ]
+ ],
+ "formacao": [
+  [
+   "sim",
+   "Sim"
+  ],
+  [
+   "nao",
+   "Não"
+  ]
+ ],
+ "ajudar": [
+  [
+   "sim",
+   "Sim, gostaria"
+  ],
+  [
+   "nao",
+   "Agora não"
+  ]
+ ],
+ "temas": [
+  [
+   "comida",
+   "Comida e confeitaria"
+  ],
+  [
+   "beleza",
+   "Beleza e estética"
+  ],
+  [
+   "moda",
+   "Moda"
+  ],
+  [
+   "festas",
+   "Festas e eventos"
+  ],
+  [
+   "educacao",
+   "Educação e estudos"
+  ],
+  [
+   "saude",
+   "Saúde e bem-estar"
+  ],
+  [
+   "tecnologia",
+   "Tecnologia"
+  ],
+  [
+   "viagens",
+   "Viagens"
+  ],
+  [
+   "familia",
+   "Maternidade e família"
+  ],
+  [
+   "negocios",
+   "Negócios e vendas"
+  ]
+ ],
+ "rede": [
+  [
+   "negocios",
+   "Donos de pequenos negócios"
+  ],
+  [
+   "liberais",
+   "Profissionais liberais"
+  ],
+  [
+   "estudantes",
+   "Estudantes"
+  ],
+  [
+   "familias",
+   "Famílias e amigos"
+  ],
+  [
+   "criadores",
+   "Criadores de conteúdo"
+  ],
+  [
+   "lojas",
+   "Lojas online"
+  ],
+  [
+   "nao_sei",
+   "Ainda não sei"
+  ]
+ ],
+ "objetivo": [
+  [
+   "ate300",
+   "Até R$ 300"
+  ],
+  [
+   "300a700",
+   "R$ 300 a R$ 700"
+  ],
+  [
+   "700a1000",
+   "R$ 700 a R$ 1.000"
+  ],
+  [
+   "1000a1500",
+   "R$ 1.000 a R$ 1.500"
+  ]
+ ],
+ "horas": [
+  [
+   "até 5",
+   "Até 5 horas"
+  ],
+  [
+   "5 a 10",
+   "De 5 a 10 horas"
+  ],
+  [
+   "10 a 20",
+   "De 10 a 20 horas"
+  ],
+  [
+   "mais de 20",
+   "Mais de 20 horas"
+  ]
+ ],
+ "horario_fixo": [
+  [
+   true,
+   "Sim, consigo cumprir um horário fixo"
+  ],
+  [
+   false,
+   "Não, preciso de horários livres"
+  ]
+ ],
+ "investimento": [
+  [
+   "nenhum",
+   "Nada por enquanto"
+  ],
+  [
+   "até 100",
+   "Até R$ 100"
+  ],
+  [
+   "até 500",
+   "Até R$ 500"
+  ]
+ ],
+ "aparelho": [
+  [
+   "celular",
+   "Só celular"
+  ],
+  [
+   "celular_computador",
+   "Celular e computador meu"
+  ],
+  [
+   "computador_as_vezes",
+   "Computador às vezes, emprestado ou do trabalho"
+  ]
+ ],
+ "a_vontade": [
+  [
+   "video",
+   "Aparecer em vídeo"
+  ],
+  [
+   "audio",
+   "Gravar áudio"
+  ],
+  [
+   "chamada",
+   "Chamada de vídeo"
+  ],
+  [
+   "ir_cliente",
+   "Ir até o cliente de vez em quando"
+  ],
+  [
+   "oferecer",
+   "Oferecer para quem não conhece"
+  ]
+ ],
+ "formato": [
+  [
+   "avulso",
+   "Um trabalho de cada vez"
+  ],
+  [
+   "mensal",
+   "Clientes fixos todo mês"
+  ],
+  [
+   "produto",
+   "Algo pronto para vender várias vezes"
+  ]
+ ],
+ "textos": {
+  "abertura": "Antes de começar: responda pensando em como você é hoje, e não em como gostaria de ser. Não existe resposta certa ou errada. Quanto mais sincera você for, mais certeiro fica o seu Mapa. Leva cerca de 8 minutos."
+ }
+}

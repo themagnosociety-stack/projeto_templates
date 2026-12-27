@@ -104,7 +104,7 @@ test('o Mapa e os planos não trazem preço tirado da internet nem evidência de
 
 test('versão editada depois de publicada é recusada', () => {
   const base = mkdtempSync(join(tmpdir(), 'hm-pago-'))
-  for (const versao of [V1, 'HM_MAPA_V2']) {
+  for (const versao of [V1, 'HM_MAPA_V2', 'HM_MAPA_V3']) {
     const origem = join(AQUI, '..', 'src', 'data', 'pago', versao)
     cpSync(origem, join(base, versao), { recursive: true })
     const arq = join(base, versao, 'planos.json')

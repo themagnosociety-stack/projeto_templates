@@ -30,8 +30,15 @@ const resp = (x) => {
 const mapa = (x, perfis) => montarMapa(resp(x), perfis, V2)
 const ids = (l) => l.map((x) => x.id)
 
-test('a versão nova é a usada nos Mapas novos', () => {
-  assert.equal(VERSAO_MAPA, V2)
+test('a V3 é a usada nos Mapas novos; a V2 continua carregando para os Mapas feitos nela', () => {
+  assert.equal(VERSAO_MAPA, 'HM_MAPA_V3')
+  const v3 = carregarConteudoPago('HM_MAPA_V3')
+  // V3 (27/12/2026): o valor mais alto do objetivo vai até R$ 1.500; o resto do conteúdo é o da V2.
+  assert.deepEqual(v3.diagnostico.objetivo.map((x) => x[1]), ['Até R$ 300', 'R$ 300 a R$ 700', 'R$ 700 a R$ 1.000', 'R$ 1.000 a R$ 1.500'])
+  assert.equal(v3.biblioteca.length, C().biblioteca.length)
+  assert.deepEqual(v3.regra.caminhos, C().regra.caminhos)
+  assert.equal(validarRespostas({ ...BASE, objetivo: '1000a2000' }, { versao: 'HM_MAPA_V3' }).ok, false)
+  assert.equal(validarRespostas({ ...BASE, objetivo: '1000a1500' }, { versao: 'HM_MAPA_V3' }).ok, true)
 })
 
 test('pacote V2: 87 rendas, 21 caminhos e toda renda de caminho existe', () => {

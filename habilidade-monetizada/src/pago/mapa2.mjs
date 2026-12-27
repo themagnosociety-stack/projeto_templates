@@ -19,7 +19,8 @@
 import { carregarConteudoPago } from './conteudo.mjs'
 
 const MODELO_DO_FORMATO = { avulso: ['servico_avulso', 'ensino_consultoria'], mensal: ['clientes_fixos'], produto: ['produto_digital'] }
-const OBJETIVO_ALTO = new Set(['1000a2000', 'mais2000'])
+// V2: as duas faixas acima de R$ 1.000; V3: as duas acima de R$ 700 (o valor mais alto vai até R$ 1.500).
+const OBJETIVO_ALTO = new Set(['1000a2000', 'mais2000', '700a1000', '1000a1500'])
 
 /** Junta as respostas da Parte 1 (uma lista por área) numa lista só. */
 export function fazBem(resp) {

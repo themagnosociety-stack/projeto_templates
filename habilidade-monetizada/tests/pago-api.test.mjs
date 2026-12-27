@@ -122,7 +122,7 @@ const RESP_ANA = {
   faz_criar: ['canva', 'personalizado', 'videos'], faz_escrever: ['legendas'], faz_falar: ['atender'], faz_organizar: ['organizar', 'planejar'],
   faz_pessoas: ['grupo'], faz_tecnologia: [], faz_internet: ['achados'], faz_ia: [],
   ja_dinheiro: ['canva'], pedem: ['canva', 'personalizado'], cansa: ['organizar'],
-  experiencia: ['comercio'], formacao: 'nao', temas: ['festas', 'comida'], rede: ['familias', 'negocios'], objetivo: '300a1000',
+  experiencia: ['comercio'], formacao: 'nao', temas: ['festas', 'comida'], rede: ['familias', 'negocios'], objetivo: '300a700',
   horas: 'até 5', horario_fixo: false, investimento: 'nenhum', aparelho: 'celular', a_vontade: ['oferecer'], formato: 'avulso',
 }
 
@@ -289,7 +289,7 @@ test('diagnóstico: rascunho a cada página, conclusão confere tudo, Mapa conge
   assert.deepEqual(p0.mapas, [])
 
   const perguntas = await (await pedir('GET', '/api/caderno/diagnostico/perguntas', undefined, cookie)).json()
-  assert.equal(perguntas.versao, 'HM_MAPA_V2')
+  assert.equal(perguntas.versao, 'HM_MAPA_V3')
   assert.equal(perguntas.situacao.length, 3)
   assert.equal(perguntas.areas.length, 8)
   assert.ok(perguntas.abertura.startsWith('Antes de começar'))
@@ -409,7 +409,7 @@ test('rascunho da entrevista antiga recomeça na entrevista nova; Mapa antigo co
   assert.deepEqual(d.respostas, {})
   assert.equal(d.pagina, 0)
   const linha = (await db.$queryRawUnsafe('SELECT content_version FROM paid_diagnostics WHERE id = ?', '00000000-0000-4000-8000-0000000000a1'))[0]
-  assert.equal(linha.content_version, 'HM_MAPA_V2')
+  assert.equal(linha.content_version, 'HM_MAPA_V3')
   await db.$executeRawUnsafe("DELETE FROM paid_diagnostics WHERE id = '00000000-0000-4000-8000-0000000000a1'")
   // Um Mapa feito na V1 reabre pelo próprio snapshot, com os planos de texto simples.
   await db.$executeRawUnsafe(
