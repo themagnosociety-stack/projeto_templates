@@ -9,6 +9,7 @@
  * significa. Assim ninguém consegue forjar um resultado editando a requisição.
  */
 
+import { rotasLegais, pendenciasLegais } from './legal.mjs'
 import 'dotenv/config' // lê o arquivo .env antes de qualquer outra coisa
 import express from 'express'
 import crypto from 'node:crypto'
@@ -785,7 +786,7 @@ app.get('/api/health', async (_req, res) => {
   const profiles = await db.profile.count()
   // Só nomes de variáveis que faltam, nunca valores.
   const mapa = { vendas_abertas: vendasAbertas(), falta_configurar: pendenciasDeVenda() }
-  res.json({ ok: true, quiz_version: QUIZ_VERSION, profiles, mapa })
+  res.json({ ok: true, quiz_version: QUIZ_VERSION, profiles, mapa, legal: { falta_configurar: pendenciasLegais() } })
 })
 
 // Telas prontas (geradas pelo build do front-end).
@@ -906,6 +907,9 @@ app.get('/resultado/:code', (req, res) => {
   res.set('X-Robots-Tag', 'noindex')
   res.sendFile(join(ROOT, 'public', 'quiz', 'index.html'))
 })
+
+// T17: política de privacidade e termos, com os dados de quem vende vindos das variáveis.
+rotasLegais(app, ROOT)
 
 app.use(express.static(join(ROOT, 'public')))
 

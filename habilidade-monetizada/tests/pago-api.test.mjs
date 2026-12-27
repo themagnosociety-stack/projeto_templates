@@ -985,3 +985,47 @@ test('T01: cortesia dada no admin liga ao quiz mais recente do e-mail; sem quiz,
   const [c3] = await db.$queryRawUnsafe("SELECT quiz_result_id FROM paid_purchases WHERE email = ? AND provider = 'cortesia'", semQuiz)
   assert.ok(c3.quiz_result_id)
 })
+
+test('T17: privacidade e termos no ar, com os dados de quem vende vindos das variáveis e links em todas as páginas', async () => {
+  const antes = { ...process.env }
+  try {
+    for (const k of ['LEGAL_NOME', 'LEGAL_DOCUMENTO', 'LEGAL_EMAIL']) delete process.env[k]
+    let h = await (await pedir('GET', '/api/health')).json()
+    assert.deepEqual(h.legal.falta_configurar, ['LEGAL_NOME', 'LEGAL_DOCUMENTO', 'LEGAL_EMAIL'])
+    const vazia = await (await pedir('GET', '/termos')).text()
+    assert.match(vazia, /\(a preencher\)/)
+
+    process.env.LEGAL_NOME = 'Loja <Teste>'
+    process.env.LEGAL_DOCUMENTO = '00.000.000/0001-00'
+    process.env.LEGAL_EMAIL = 'privacidade@exemplo.test'
+    h = await (await pedir('GET', '/api/health')).json()
+    assert.deepEqual(h.legal.falta_configurar, [])
+    assert.doesNotMatch(JSON.stringify(h), /0001-00|exemplo\.test/, 'o health nunca mostra os valores')
+
+    const priv = await pedir('GET', '/privacidade')
+    assert.equal(priv.status, 200)
+    const tp = await priv.text()
+    for (const s of ['Quais dados coletamos', 'Para que usamos', 'Com quem compartilhamos', 'Por quanto tempo guardamos', 'Os seus direitos', 'Mercado Pago', 'Resend', 'Hostinger', 'Meta'])
+      assert.ok(tp.includes(s), 'privacidade: ' + s)
+    assert.ok(tp.includes('Loja &lt;Teste&gt;') && !tp.includes('Loja <Teste>'), 'nome escapado')
+    assert.ok(tp.includes('mailto:privacidade@exemplo.test'))
+    assert.doesNotMatch(tp, /\{\{|a preencher/)
+
+    const tt = await (await pedir('GET', '/termos')).text()
+    for (const s of ['não garante ganho', '12 meses', '7 dias', 'art. 49', 'Depois desse prazo, não há reembolso', 'Mercado Pago'])
+      assert.ok(tt.includes(s), 'termos: ' + s)
+
+    // Links no rodapé de todas as páginas, no quiz (perto do e-mail) e na compra; aviso de cookies em todas.
+    for (const p of ['/', '/quiz/', '/comprar-mapa/', '/mapa/', '/privacidade', '/termos']) {
+      const html = await (await pedir('GET', p)).text()
+      assert.ok(html.includes('href="/privacidade"') && html.includes('href="/termos"'), 'links em ' + p)
+      assert.ok(html.includes('/js/consentimento.js'), 'aviso de cookies em ' + p)
+    }
+    const quiz = await (await pedir('GET', '/quiz/')).text()
+    assert.equal((quiz.match(/class="aceite-legal"/g) || []).length, 3, 'e-mail do quiz, compra e lista de espera')
+    const compra = await (await pedir('GET', '/comprar-mapa/comprar.js')).text()
+    assert.match(compra, /aceite-legal/)
+  } finally {
+    for (const k of ['LEGAL_NOME', 'LEGAL_DOCUMENTO', 'LEGAL_EMAIL']) { if (k in antes) process.env[k] = antes[k]; else delete process.env[k] }
+  }
+})

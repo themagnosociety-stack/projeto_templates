@@ -37,6 +37,7 @@
       el('label', { class: 'campo' }, [el('span', { text: 'Seu e-mail (é por ele que você entra no Mapa)' }), email]),
       el('label', { class: 'confirma-pc' }, [pc, el('span', { text: 'Tenho um computador (notebook ou desktop) e uso com frequência.' })]),
       el('p', { class: 'confirma-pc__nota', text: 'Se hoje você só usa o celular, o resultado gratuito do quiz já mostra rendas que dão para começar por ele.' }),
+      el('p', { class: 'aceite-legal' }, ['Ao continuar, você concorda com os ', el('a', { href: '/termos', target: '_blank', text: 'Termos de uso' }), ' e a ', el('a', { href: '/privacidade', target: '_blank', text: 'Política de privacidade' }), '. Você pode desistir em até 7 dias e receber o valor de volta.']),
       botao,
       erro,
       el('p', { class: 'seguro', text: '🔒 Pagamento pelo Mercado Pago: Pix, cartão ou boleto. Depois do pagamento, você recebe por e-mail o link para criar a sua senha.' }),

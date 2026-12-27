@@ -21,6 +21,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500&display=swap">
 <link rel="stylesheet" href="/css/styles.css?v=20261227a">
+<link rel="stylesheet" href="/css/legal.css?v=1">
 </head>
 <body>
 
@@ -127,6 +128,7 @@
               <input type="email" id="campo-email" placeholder="voce@email.com" autocomplete="email" required>
             </label>
             <p class="erro oculto" id="erro-identificacao"></p>
+            <p class="aceite-legal">Ao continuar, você concorda com os <a href="/termos" target="_blank">Termos de uso</a> e a <a href="/privacidade" target="_blank">Política de privacidade</a>.</p>
             <button type="submit" class="btn btn--principal btn--cheio">Começar o quiz</button>
           </form>
           <p class="porta__pe">
@@ -257,6 +259,7 @@
               <input type="checkbox" id="e1-compra-pc">
               <span>Tenho um computador (notebook ou desktop) e uso com frequência.</span>
             </label>
+            <p class="aceite-legal">Ao continuar, você concorda com os <a href="/termos" target="_blank">Termos de uso</a> e a <a href="/privacidade" target="_blank">Política de privacidade</a>.</p>
             <button type="submit" class="btn btn--limao" id="e1-btn-compra">Ir para o pagamento</button>
           </form>
           <p class="mapa-interesse__ok">Já comprou? <a href="/mapa/#entrar">Entre no seu Mapa</a>.</p>
@@ -278,6 +281,7 @@
                 <span>Seu e-mail</span>
                 <input type="email" id="e1-interesse-email" autocomplete="email" placeholder="voce@email.com">
               </label>
+              <p class="aceite-legal">Ao entrar na lista, você concorda com os <a href="/termos" target="_blank">Termos de uso</a> e a <a href="/privacidade" target="_blank">Política de privacidade</a>.</p>
             </div>
             <button type="submit" class="btn btn--limao" id="e1-btn-interesse">Quero receber o aviso</button>
           </form>
@@ -403,9 +407,15 @@
       interpretação dos seus padrões de resposta e não constitui diagnóstico psicológico,
       teste psicométrico validado ou avaliação de aptidão profissional.
     </p>
+    <nav class="links-legais" aria-label="Links legais">
+      <a href="/privacidade">Política de privacidade</a>
+      <a href="/termos">Termos de uso</a>
+      <a href="#" data-cookies-preferencias>Preferências de cookies</a>
+    </nav>
   </div>
 </footer>
 
 <script src="/js/app.js?v=20261227a"></script>
+<script src="/js/consentimento.js?v=1"></script>
 </body>
 </html>

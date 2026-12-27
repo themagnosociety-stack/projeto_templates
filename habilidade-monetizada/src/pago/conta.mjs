@@ -130,8 +130,11 @@ export function criarConta(db) {
     )
     return Number(linhas[0].n)
   }
-  const anotar = (chave) =>
-    x('INSERT INTO paid_login_attempts (id, key_hash, created_at) VALUES (?, ?, ?)', novoId(), sha(chave), new Date())
+  const anotar = async (chave) => {
+    await x('INSERT INTO paid_login_attempts (id, key_hash, created_at) VALUES (?, ?, ?)', novoId(), sha(chave), new Date())
+    // T17: a política de privacidade promete guardar as tentativas por no máximo 1 dia.
+    await x('DELETE FROM paid_login_attempts WHERE created_at < ?', new Date(Date.now() - 24 * 60 * 60 * 1000))
+  }
 
   // ---------------------------------------------------------------- links de senha
 

@@ -425,3 +425,6 @@ p { margin: 0; }
 .objetivo-etapa, .exemplos-etapa { font-size: 14px; margin: 6px 0; }
 .exemplos-etapa { color: var(--suave); }
 .recado.aviso-conselho { background: var(--cartao); border: 2px solid var(--limao); margin: 8px 0; }
+
+/* T17 · links legais no rodapé */
+.rodape-mapa { display: flex; justify-content: center; padding: 8px 16px 96px; }
