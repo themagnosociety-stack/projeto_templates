@@ -12,6 +12,7 @@ import { Router } from 'express'
 
 import { carregarConteudoPago, VERSAO_MAPA, VERSAO_MAPA_V1 } from './conteudo.mjs'
 import { promptAB, promptC, INSTRUCAO_PROMPT } from './planos2.mjs'
+import { montarPlanoC } from './potencializar.mjs'
 import { PERGUNTAS_DIAG } from './diag-textos.mjs'
 import { textosDe } from '../edicoes.mjs'
 import { validarRespostas } from './diagnostico.mjs'
@@ -190,7 +191,11 @@ export function criarCaderno(db, conta, { novaSessaoDoQuiz = null, sessionFromTo
       snap.profissao = m.profissao
       snap.situacao = m.situacao
       snap.instrucao_prompt = INSTRUCAO_PROMPT
-      if (resp.situacao === 'C') snap.prompt_c = promptC({ ...extra, oque_faz: resp.oque_faz, para_quem: resp.para_quem })
+      if (resp.situacao === 'C') {
+        snap.prompt_c = promptC({ ...extra, oque_faz: resp.oque_faz, para_quem: resp.para_quem })
+        // T15: o plano "Potencialize o que você já faz" é o principal da situação C; as rendas ficam como opção.
+        snap.plano_c = montarPlanoC(resp, snap.prompt_c)
+      }
     }
     return snap
   }
@@ -219,13 +224,13 @@ export function criarCaderno(db, conta, { novaSessaoDoQuiz = null, sessionFromTo
       for (const l of linhas.filter((l) => l.status === 'done')) {
         const snap = JSON.parse(l.map_snapshot)
         const prog = await progressoDe(l.id)
-        const todas = [...snap.prioritarias, ...snap.fortes]
+        const todas = cartoesDoMapa(snap)
         const ativo = l.active_plan && todas.find((c) => c.id === l.active_plan)
         const total = ativo ? ativo.plano.etapas.reduce((n, e) => n + e.tarefas.length, 0) : 0
         mapas.push({
           id: l.id,
           feito_em: l.completed_at,
-          primeira: snap.prioritarias[0]?.titulo || snap.fortes[0]?.titulo || null,
+          primeira: snap.plano_c?.titulo || snap.prioritarias[0]?.titulo || snap.fortes[0]?.titulo || null,
           n_prioritarias: snap.prioritarias.length,
           n_outras: snap.fortes.length + snap.adicionais.length,
           plano_ativo: ativo ? { id: ativo.id, titulo: ativo.titulo, feitas: (prog[ativo.id] || []).length, total } : null,
@@ -401,7 +406,7 @@ export function criarCaderno(db, conta, { novaSessaoDoQuiz = null, sessionFromTo
       const d = await diagnosticoDe(req.conta.user.id, req.params.id)
       if (!d || d.status !== 'done') return res.status(404).json({ error: 'Mapa não encontrado.' })
       const snap = JSON.parse(d.map_snapshot)
-      const c = [...snap.prioritarias, ...snap.fortes].find((c) => c.id === req.params.renda)
+      const c = cartoesDoMapa(snap).find((c) => c.id === req.params.renda)
       if (!c) return res.status(404).json({ error: 'Plano não encontrado.' })
       const total = c.plano.etapas.reduce((n, e) => n + e.tarefas.length, 0)
       const feitas = req.body?.feitas
@@ -434,7 +439,7 @@ export function criarCaderno(db, conta, { novaSessaoDoQuiz = null, sessionFromTo
       const d = await diagnosticoDe(req.conta.user.id, req.params.id)
       if (!d || d.status !== 'done') return res.status(404).json({ error: 'Mapa não encontrado.' })
       const snap = JSON.parse(d.map_snapshot)
-      const c = [...snap.prioritarias, ...snap.fortes].find((c) => c.id === req.params.renda)
+      const c = cartoesDoMapa(snap).find((c) => c.id === req.params.renda)
       if (!c) return res.status(404).json({ error: 'Plano não encontrado.' })
       const n = (v) => (Number.isInteger(v) && v >= 0 && v <= 999 ? v : null)
       const enviadas = n(req.body?.enviadas)
@@ -533,5 +538,12 @@ export function criarCaderno(db, conta, { novaSessaoDoQuiz = null, sessionFromTo
 export function seteDoMapa(snap) {
   const base = (snap.prioritarias || []).slice(0, 3)
   const ids = new Set(base.map((c) => c.id))
-  return base.concat((snap.fortes || []).filter((c) => !ids.has(c.id))).slice(0, 7)
+  const sete = base.concat((snap.fortes || []).filter((c) => !ids.has(c.id))).slice(0, 7)
+  // T15: na situação C, o plano "Potencialize o que você já faz" vem antes das 7 rendas.
+  return snap.plano_c ? [snap.plano_c, ...sete] : sete
+}
+
+/** Tudo o que tem plano no Mapa: as rendas e, na situação C, o plano de potencializar (T15). */
+export function cartoesDoMapa(snap) {
+  return [...(snap.prioritarias || []), ...(snap.fortes || []), ...(snap.plano_c ? [snap.plano_c] : [])]
 }

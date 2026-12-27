@@ -223,3 +223,24 @@ test('teste de mesa da T13: os 7 casos dão a renda nº 1 esperada', () => {
   const carlos = CASOS.find((c) => c[0] === 'Carlos')
   assert.equal(mapa(carlos[2], carlos[1]).fora.PG020, 'trava: anuncios_dinheiro')
 })
+
+// T15: situação C ganha o plano "Potencialize o que você já faz", antes das rendas.
+test('situação C: plano de potencializar com a profissão, o público e o aviso dos conselhos', async () => {
+  const { montarPlanoC, ID_PLANO_C, TITULO_PLANO_C, AVISO_CONSELHOS } = await import('../src/pago/potencializar.mjs')
+  const rita = CASOS.find((c) => c[0] === 'Rita')[2]
+  const p = montarPlanoC(rita, 'PROMPT')
+  assert.equal(p.id, ID_PLANO_C)
+  assert.equal(p.titulo, TITULO_PLANO_C)
+  assert.equal(p.prompt, 'PROMPT')
+  assert.equal(p.plano.etapas.length, 5, 'formação e vontade de ajudar: 5 etapas')
+  const texto = JSON.stringify(p.plano.etapas)
+  assert.ok(texto.includes('bolos e doces de festa'), 'profissão preenchida')
+  assert.ok(texto.includes('famílias do bairro, para aniversários'), 'público preenchido')
+  assert.ok(!/\{(oque_faz|para_quem)\}/.test(texto), 'nenhum campo vazio')
+  assert.ok(p.plano.etapas.some((e) => e.aviso === AVISO_CONSELHOS), 'aviso dos conselhos')
+  assert.ok(p.plano.etapas.every((e) => e.nome && e.dias && e.objetivo && e.tarefas.length))
+  assert.ok(p.plano.avaliacao.length >= 1)
+  // Sem formação ou sem vontade de ajudar: a etapa 5 (ganhar com o que sabe) fica de fora.
+  assert.equal(montarPlanoC({ ...rita, ajudar: 'nao' }, '').plano.etapas.length, 4)
+  assert.equal(montarPlanoC({ ...rita, formacao: 'nao', ajudar: undefined }, '').plano.etapas.length, 4)
+})

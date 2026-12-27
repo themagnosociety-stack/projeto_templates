@@ -420,3 +420,8 @@ p { margin: 0; }
 .hab-grupo { margin-top: 10px; }
 .hab-grupo summary { cursor: pointer; font-weight: 600; padding: 8px 0; }
 @media print { .hab-grupo { break-inside: avoid; } .hab-grupo:not([open]) > .hab-grade { display: grid; } }
+
+/* T15 · plano da situação C */
+.objetivo-etapa, .exemplos-etapa { font-size: 14px; margin: 6px 0; }
+.exemplos-etapa { color: var(--suave); }
+.recado.aviso-conselho { background: var(--cartao); border: 2px solid var(--limao); margin: 8px 0; }

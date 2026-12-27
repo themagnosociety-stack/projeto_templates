@@ -189,15 +189,19 @@
     return api('GET', '/api/caderno/painel?vez=' + vez).then(function (p) { estado.painel = p; return p })
   }
   function rendaDoMapa(m, id) {
-    return m.mapa.prioritarias.concat(m.mapa.fortes).filter(function (c) { return c.id === id })[0]
+    return m.mapa.prioritarias.concat(m.mapa.fortes, m.mapa.plano_c ? [m.mapa.plano_c] : []).filter(function (c) { return c.id === id })[0]
   }
+  /** T15: o plano "Potencialize o que você já faz" da situação C. */
+  function ehPlanoC(c) { return Boolean(c) && c.id === 'POTENCIALIZAR' }
   /**
    * As 7 rendas do Mapa (T07): as 3 primeiras prioritárias e depois as fortes, até 7.
    * Mapas novos já vêm 3 + 4; os antigos (até 24 rendas) são lidos do mesmo jeito.
    */
   function seteDoMapa(m) {
     var base = m.mapa.prioritarias.slice(0, 3), ids = base.map(function (c) { return c.id })
-    return base.concat(m.mapa.fortes.filter(function (c) { return ids.indexOf(c.id) < 0 })).slice(0, 7)
+    var sete = base.concat(m.mapa.fortes.filter(function (c) { return ids.indexOf(c.id) < 0 })).slice(0, 7)
+    // T15: na situação C, o plano de potencializar vem antes das rendas.
+    return m.mapa.plano_c ? [m.mapa.plano_c].concat(sete) : sete
   }
   /** A renda principal: a que a pessoa escolheu, ou a nº 1 do Mapa. */
   function principalDoMapa(m) {
@@ -424,7 +428,7 @@
       var cor = CORES[lista.indexOf(c) % CORES.length]
       var f = (m.progresso[c.id] || []).length, t = total(c), andamento = f > 0
       var ehPrincipal = principal && c.id === principal.id
-      var estadoEl = el('span', { class: 'estado' + (andamento ? ' andamento' : ''), text: ehPrincipal ? 'Sua renda para começar' : andamento ? 'Em andamento' : 'Outra opção' })
+      var estadoEl = el('span', { class: 'estado' + (andamento ? ' andamento' : ''), text: ehPrincipal ? (ehPlanoC(c) ? 'Seu plano para começar' : 'Sua renda para começar') : andamento ? 'Em andamento' : 'Outra opção' })
       if (c.id !== estado.selecionada) {
         var b = el('button', { type: 'button', class: 'renda-fechada', style: 'background:' + cor, 'aria-label': c.titulo + ', ' + (andamento ? 'em andamento' : 'para testar') + '. Abrir' }, [el('div', 'meio', [estadoEl, el('h3', { text: c.titulo })]), anel(f, t, 38)])
         b.onclick = function () { estado.selecionada = c.id; redesenharMapa() }
@@ -1007,7 +1011,7 @@
       // T07: a renda principal primeiro, com o próximo passo; as outras 6 fechadas abaixo.
       if (principal) {
         var passo = proximoPasso(m, principal)
-        nos.push(el('h2', { text: 'Sua renda para começar: ' + principal.titulo }))
+        nos.push(el('h2', { text: (ehPlanoC(principal) ? 'Seu plano para começar: ' : 'Sua renda para começar: ') + principal.titulo }))
         nos.push(el('p', { class: 'recado proximo-passo' }, [el('strong', { text: 'Seu próximo passo: ' }), passo ? passo.texto : 'você concluiu todas as tarefas deste plano.']))
         nos.push(cartao(principal, true))
       }
@@ -1113,7 +1117,9 @@
       var k = 0
       c.plano.etapas.forEach(function (e, ie) {
         var bloco = el('section', 'etapa-pag', [el('h2', {}, [e.nome, el('span', { text: 'dias ' + e.dias })])])
-        if (e.aviso) bloco.appendChild(el('p', { class: 'recado semana-cheia', text: e.aviso }))
+        if (e.objetivo) bloco.appendChild(el('p', { class: 'objetivo-etapa' }, [el('strong', { text: 'Objetivo: ' }), e.objetivo]))
+        // No plano da situação C (T15), o aviso da etapa é o dos conselhos de classe; nos outros, o de semana cheia.
+        if (e.aviso) bloco.appendChild(el('p', { class: 'recado ' + (ehPlanoC(c) ? 'aviso-conselho' : 'semana-cheia'), text: e.aviso }))
         e.tarefas.forEach(function (tx) {
           var n = k++, feita = feitas.indexOf(n) >= 0
           var partes = [el('span', { class: 'txt', text: txt(tx) })]
@@ -1130,6 +1136,8 @@
           }
           bloco.appendChild(b)
         })
+        if (e.mensagem) bloco.appendChild(el('div', 'bloco-int mensagens', [el('div', 'msg', [el('span', { class: 'rotulo', text: e.mensagem.rotulo }), el('p', { text: e.mensagem.texto })])]))
+        if (e.exemplos) bloco.appendChild(el('p', { class: 'exemplos-etapa' }, [el('strong', { text: 'Exemplos: ' }), e.exemplos]))
         // Etapa 4 dos planos novos: mensagens prontas, contador e regra do plano B.
         if (ie === 3 && c.plano.contador) {
           if (c.plano.mensagem) bloco.appendChild(blocoMensagens(c))
@@ -1139,8 +1147,8 @@
         nos.push(bloco)
       })
       nos.push(el('div', 'bloco-int', [el('h2', { text: 'No fim dos 30 dias, responda' }), el('ul', 'lista-simples', c.plano.avaliacao.map(function (x) { return el('li', { text: x }) }))]))
-      nos.push(el('div', 'bloco-int', [el('h2', { text: 'E escolha um caminho' }), el('ul', 'lista-simples', c.plano.saidas.map(function (x) { return el('li', { text: x }) }))]))
-      nos.push(el('p', { class: 'recado', text: c.plano.medida_de_sucesso }))
+      if (c.plano.saidas && c.plano.saidas.length) nos.push(el('div', 'bloco-int', [el('h2', { text: 'E escolha um caminho' }), el('ul', 'lista-simples', c.plano.saidas.map(function (x) { return el('li', { text: x }) }))]))
+      if (c.plano.medida_de_sucesso) nos.push(el('p', { class: 'recado', text: c.plano.medida_de_sucesso }))
       pagina('plano', nos)
     }).catch(tratarErro)
   }

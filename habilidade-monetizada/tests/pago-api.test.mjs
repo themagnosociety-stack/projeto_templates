@@ -443,6 +443,30 @@ test('refazer o diagnóstico guarda o Mapa anterior', async () => {
   assert.equal((await pedir('GET', `/api/caderno/mapa/${diagId}`, undefined, cookie)).status, 200)
 })
 
+test('T15: situação C traz o plano "Potencialize o que você já faz" primeiro, com as rendas como opção', async () => {
+  const novo = await (await pedir('POST', '/api/caderno/diagnostico', {}, cookie)).json()
+  const resp = { ...RESP_ANA, situacao: 'C', oque_faz: 'bolos e doces de festa', para_quem: 'famílias do bairro', formacao: 'sim', ajudar: 'sim' }
+  assert.equal((await pedir('POST', `/api/caderno/diagnostico/${novo.id}/concluir`, { respostas: resp }, cookie)).status, 200)
+  const m = await (await pedir('GET', `/api/caderno/mapa/${novo.id}`, undefined, cookie)).json()
+  const c = m.mapa.plano_c
+  assert.equal(c.id, 'POTENCIALIZAR')
+  assert.equal(c.titulo, 'Potencialize o que você já faz')
+  assert.equal(c.plano.etapas.length, 5)
+  assert.match(JSON.stringify(c.plano.etapas), /bolos e doces de festa/)
+  assert.match(JSON.stringify(c.plano.etapas), /famílias do bairro/)
+  assert.ok(c.plano.etapas.some((e) => /conselho/i.test(e.aviso || '')))
+  assert.ok(c.prompt && !/Ana|@/.test(c.prompt))
+  assert.equal(m.mapa.prioritarias.length, 3, 'as rendas continuam como opção')
+  // O painel mostra o plano como o primeiro; progresso e escolha de principal aceitam o plano.
+  const painel = await (await pedir('GET', '/api/caderno/painel', undefined, cookie)).json()
+  assert.equal(painel.mapas[0].primeira, 'Potencialize o que você já faz')
+  const ok = await (await pedir('PUT', `/api/caderno/mapa/${novo.id}/plano/POTENCIALIZAR`, { feitas: [0, 1] }, cookie)).json()
+  assert.deepEqual(ok.feitas, [0, 1])
+  assert.equal((await pedir('PUT', `/api/caderno/mapa/${novo.id}/principal`, { renda: 'POTENCIALIZAR' }, cookie)).status, 200)
+  // Quem está na situação A não recebe o plano C.
+  assert.equal((await (await pedir('GET', `/api/caderno/mapa/${diagId}`, undefined, cookie)).json()).mapa.plano_c, undefined)
+})
+
 test('entrar e sair; senha errada várias vezes bloqueia por um tempo', async () => {
   await db.$executeRawUnsafe('DELETE FROM paid_login_attempts') // começa sem tentativas de rodadas anteriores
   const errado = await pedir('POST', '/api/conta/entrar', { email: EMAIL, senha: 'errada demais' })
