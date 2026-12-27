@@ -92,7 +92,7 @@ R("HM02", ["explicar", "planejar", "persuasao", "chamada"], exp=["comercio"], re
 R("HM03", ["textos", "canva", "explicar"], rede=["liberais", "negocios"], tema=["negocios", "beleza", "saude"], trava=["escrita"])
 R("PG023", ["textos", "persuasao", "revisar"], exp=["escritorio"], rede=["liberais", "estudantes"], tema=["negocios"], trava=["escrita"])
 R("PG025", ["textos", "revisar"], rede=["negocios", "liberais"], tema=["negocios", "saude", "beleza", "tecnologia"], trava=["escrita"])
-R("RE004", ["planilhas", "organizar", "contas"], exp=["escritorio", "comercio"], rede=["negocios"], tema=["negocios"])
+R("RE004", ["planilhas", "organizar", "contas", "prazos"], exp=["escritorio", "comercio"], rede=["negocios"], tema=["negocios"])
 R("PG021", ["contas", "planilhas", "organizar", "prazos"], exp=["escritorio"], rede=["negocios", "liberais", "familias"], tema=["negocios"])
 R("HM04", ["organizar", "prazos", "planilhas"], exp=["escritorio"], rede=["liberais", "estudantes"], tema=["negocios", "educacao"])
 R("HM05", ["planejar", "organizar", "canva"], rede=["familias"], tema=["viagens"])
