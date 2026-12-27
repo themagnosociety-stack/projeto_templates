@@ -990,10 +990,12 @@ test('T17: privacidade e termos no ar, com os dados de quem vende vindos das var
   const antes = { ...process.env }
   try {
     for (const k of ['LEGAL_NOME', 'LEGAL_DOCUMENTO', 'LEGAL_EMAIL']) delete process.env[k]
+    // Sem variáveis: o padrão aprovado (Habilidade Monetizada e o e-mail de contato), sem documento.
     let h = await (await pedir('GET', '/api/health')).json()
-    assert.deepEqual(h.legal.falta_configurar, ['LEGAL_NOME', 'LEGAL_DOCUMENTO', 'LEGAL_EMAIL'])
-    const vazia = await (await pedir('GET', '/termos')).text()
-    assert.match(vazia, /\(a preencher\)/)
+    assert.deepEqual(h.legal.falta_configurar, ['LEGAL_DOCUMENTO'])
+    const padrao = await (await pedir('GET', '/termos')).text()
+    assert.ok(padrao.includes('é Habilidade Monetizada, e o contato é <a href="mailto:habilidademonetizada@gmail.com">'))
+    assert.doesNotMatch(padrao, /\{\{|a preencher|CPF/)
 
     process.env.LEGAL_NOME = 'Loja <Teste>'
     process.env.LEGAL_DOCUMENTO = '00.000.000/0001-00'
@@ -1010,6 +1012,7 @@ test('T17: privacidade e termos no ar, com os dados de quem vende vindos das var
     assert.ok(tp.includes('Loja &lt;Teste&gt;') && !tp.includes('Loja <Teste>'), 'nome escapado')
     assert.ok(tp.includes('mailto:privacidade@exemplo.test'))
     assert.doesNotMatch(tp, /\{\{|a preencher/)
+    assert.ok(tp.includes('Loja &lt;Teste&gt;, CPF/CNPJ 00.000.000/0001-00'))
 
     const tt = await (await pedir('GET', '/termos')).text()
     for (const s of ['não garante ganho', '12 meses', '7 dias', 'art. 49', 'Depois desse prazo, não há reembolso', 'Mercado Pago'])
