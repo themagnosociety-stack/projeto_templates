@@ -1172,3 +1172,56 @@ test('T05: cabeçalhos de segurança em páginas e na API; aviso antigo do Merca
   assert.equal(novo.status, 200)
   mp.pagamentos.delete(id)
 })
+
+test('T22: textos novos, compra sem caixa de computador e reembolso que encerra o acesso com e-mail', async () => {
+  // Textos públicos sem o produto antigo.
+  for (const p of ['/', '/comprar-mapa/', '/comprar-mapa/comprar.js', '/quiz/', '/js/app.js', '/privacidade']) {
+    const t = await (await pedir('GET', p)).text()
+    assert.doesNotMatch(t, /12 minutos|para quem tem computador|Tenho um computador|Precisa de computador|formas de renda extra (ligadas|relacionadas)|algumas rendas para começar|confirmação de que você tem computador/i, p)
+  }
+  const home = await (await pedir('GET', '/')).text()
+  assert.ok(home.includes('Entrevista de uns 8 minutos') && home.includes('As rendas que combinam com você ficam no Mapa da Renda Extra.'))
+  const compra = await (await pedir('GET', '/comprar-mapa/comprar.js')).text()
+  assert.ok(compra.includes('Se não for para você, peça o reembolso em até 7 dias.'))
+
+  process.env.VENDAS_MAPA = 'abertas'
+  try {
+    // Compra sem o campo computador.
+    const sem = await pedir('POST', '/api/mapa/checkout', { email: `t22.${sufixo}@exemplo.test`, firstName: 'Rui' })
+    assert.equal(sem.status, 200)
+
+    const email = `t22b.${sufixo}@exemplo.test`
+    const { cookie: c, ref } = await comprar(email)
+    const [p] = await db.$queryRawUnsafe('SELECT provider_payment_id FROM paid_purchases WHERE external_reference = ?', ref)
+    const id = p.provider_payment_id
+    assert.equal((await pedir('GET', '/api/caderno/painel', undefined, c)).status, 200)
+
+    // Disputa aberta no cartão não tira o acesso de quem pagou.
+    mp.pagamentos.set(id, { ...mp.pagamentos.get(id), status: 'in_mediation' })
+    assert.equal((await (await avisoAssinado(id)).json()).resultado, 'ignorado')
+    assert.equal((await pedir('GET', '/api/caderno/painel', undefined, c)).status, 200)
+
+    // Reembolso: compra reembolsada, acesso encerrado, e-mail de confirmação uma vez só.
+    mp.pagamentos.set(id, { ...mp.pagamentos.get(id), status: 'refunded' })
+    const antes = emails.length
+    assert.equal((await (await avisoAssinado(id)).json()).resultado, 'refunded')
+    assert.equal(emails.length, antes + 1)
+    const e = emails.at(-1)
+    assert.deepEqual(e.to, [email])
+    assert.equal(e.subject, 'Seu reembolso foi feito')
+    assert.match(e.text, /Oi, Bia\.[\s\S]*O reembolso do Mapa da Renda Extra foi feito pelo Mercado Pago, na mesma forma de pagamento da compra\. O prazo para o valor aparecer depende do seu banco\.[\s\S]*O seu acesso ao Mapa foi encerrado\.[\s\S]*Obrigada por ter experimentado\./)
+    assert.equal((await pedir('GET', '/api/caderno/painel', undefined, c)).status, 403)
+    assert.equal((await (await avisoAssinado(id)).json()).resultado, 'ja_aplicado')
+    assert.equal(emails.length, antes + 1, 'aviso repetido não manda outro e-mail')
+    const [st] = await db.$queryRawUnsafe('SELECT status FROM paid_purchases WHERE external_reference = ?', ref)
+    assert.equal(st.status, 'refunded')
+    // Estorno no cartão (charged_back) também vira reembolso.
+    const { ref: ref2 } = await comprar(`t22c.${sufixo}@exemplo.test`)
+    const [p2] = await db.$queryRawUnsafe('SELECT provider_payment_id FROM paid_purchases WHERE external_reference = ?', ref2)
+    mp.pagamentos.set(p2.provider_payment_id, { ...mp.pagamentos.get(p2.provider_payment_id), status: 'charged_back' })
+    assert.equal((await (await avisoAssinado(p2.provider_payment_id)).json()).resultado, 'refunded')
+    assert.equal(emails.at(-1).subject, 'Seu reembolso foi feito')
+  } finally {
+    delete process.env.VENDAS_MAPA
+  }
+})

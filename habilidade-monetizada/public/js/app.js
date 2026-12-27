@@ -376,7 +376,6 @@
     })
   }
 
-  var SELOS = { computador: '💻 Precisa de computador', produto_digital: '📦 Produto digital' }
 
   function el(tag, classe, conteudo) {
     var e = document.createElement(tag)

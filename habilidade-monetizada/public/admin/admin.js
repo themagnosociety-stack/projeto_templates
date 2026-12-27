@@ -333,7 +333,7 @@
 
   var STATUS = {
     approved: ['pago', 'ok'], review: ['em revisão', 'revisao'], pending: ['aguardando', ''], created: ['iniciada', ''],
-    rejected: ['recusado', 'fim'], refunded: ['estornado', 'fim'], revoked: ['encerrado', 'fim'],
+    rejected: ['recusado', 'fim'], refunded: ['Reembolsado', 'fim'], revoked: ['encerrado', 'fim'],
   }
   function pilulaStatus(v) {
     var s = STATUS[v.status] || [v.status, '']

@@ -177,6 +177,18 @@ export function criarCobranca(db, conta, { sessionFromToken = async () => null, 
     if (compra.status === 'approved' && status === 'approved') return 'ja_aplicado'
 
     const agora = new Date()
+    // T22: disputa aberta no cartão (in_mediation) ou outro "pendente" não tira o acesso de quem já pagou.
+    if (compra.status === 'approved' && status === 'pending') return 'ignorado'
+    // T22: reembolso ou estorno no cartão encerra o acesso e manda a confirmação, uma vez só.
+    if (status === 'refunded') {
+      const mudou = await x(
+        "UPDATE paid_purchases SET status = 'refunded', provider_status = ?, provider_payment_id = ?, updated_at = ? WHERE id = ? AND status <> 'refunded'",
+        String(pagamento.status), idPagamento, agora, compra.id,
+      )
+      if (!mudou) return 'ja_aplicado'
+      if (compra.status === 'approved') await conta.avisarReembolso(compra.email, compra.first_name)
+      return 'refunded'
+    }
     if (status !== 'approved') {
       await x(
         'UPDATE paid_purchases SET status = ?, provider_status = ?, provider_payment_id = ?, updated_at = ? WHERE id = ?',

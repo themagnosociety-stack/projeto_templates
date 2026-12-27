@@ -10,7 +10,7 @@
 import { Router } from 'express'
 
 import { envioLigado, enviar } from '../email.mjs'
-import { montarEmailConta } from './emails.mjs'
+import { montarEmailConta, montarEmailReembolso } from './emails.mjs'
 import { formaValida } from './tratamento.mjs'
 import {
   sha,
@@ -180,6 +180,16 @@ export function criarConta(db) {
     }
   }
 
+  /** T22: confirmação do reembolso. Nunca lança. */
+  async function avisarReembolso(email, firstName) {
+    try {
+      return await mandar(email, montarEmailReembolso(firstName))
+    } catch (err) {
+      console.error('falha ao avisar o reembolso:', err.message)
+      return false
+    }
+  }
+
   async function mandar(para, { assunto, html, texto }) {
     if (!envioLigado()) {
       console.warn(`[e-mail desligado] "${assunto}" para ${para.replace(/(.).*@/, '$1***@')} não foi enviado.`)
@@ -346,5 +356,5 @@ export function criarConta(db) {
     }
   })
 
-  return { router: r, exigirAcesso, usuarioDaSessao, acessoAtivo, enviarLinkSenha, avisarAcessoLiberado, formaDe }
+  return { router: r, exigirAcesso, usuarioDaSessao, acessoAtivo, enviarLinkSenha, avisarAcessoLiberado, avisarReembolso, formaDe }
 }

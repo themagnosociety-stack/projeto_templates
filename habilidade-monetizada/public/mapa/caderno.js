@@ -761,7 +761,7 @@
       corpo.appendChild(el('p', { class: 'ajuda', text: 'Suas respostas ficam salvas, então dá para parar e continuar depois.' }))
     } else {
       corpo.appendChild(el('h2', { id: 'q-titulo', text: 'Agora que você já deu o primeiro passo para monetizar a sua habilidade, precisamos de mais algumas informações para aperfeiçoar o seu Mapa.' }))
-      corpo.appendChild(el('p', { class: 'ajuda', text: 'Vai levar uns 12 minutos, mas é muito importante: é com as suas respostas que montamos as rendas que mais combinam com você e o seu plano de 30 dias. Suas respostas ficam salvas, então dá para parar e continuar depois.' }))
+      corpo.appendChild(el('p', { class: 'ajuda', text: 'Vai levar uns 8 minutos, mas é muito importante: é com as suas respostas que montamos as rendas que mais combinam com você e o seu plano de 30 dias. Suas respostas ficam salvas, então dá para parar e continuar depois.' }))
     }
     C.appendChild(corpo)
     var b = botao('q-seguir', 'Começar', function () { D.qi = 0; guardar(); desenharQ() })
