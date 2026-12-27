@@ -15,7 +15,7 @@ import { join } from 'node:path'
 export const VARIAVEIS_LEGAIS = ['LEGAL_NOME', 'LEGAL_TITULAR', 'LEGAL_DOCUMENTO', 'LEGAL_EMAIL']
 const PADRAO = {
   LEGAL_NOME: 'Habilidade Monetizada',
-  LEGAL_TITULAR: 'Mariana Magnus',
+  LEGAL_TITULAR: 'Daiane e Mariana Magnus',
   LEGAL_EMAIL: 'habilidademonetizada@gmail.com',
 }
 const ler = (env, k) => String(env[k] || '').trim() || PADRAO[k] || ''
