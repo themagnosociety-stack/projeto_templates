@@ -26,3 +26,4 @@ html, body { margin: 0; }
 /* T17 · links legais */
 .rodape-compra { display: flex; justify-content: center; padding: 8px 16px 28px; }
 .form-compra .aceite-legal { text-align: left; }
+.form-compra .reembolso-nota { font-size: 13px; text-align: center; margin: 6px 0 0; color: inherit; opacity: .8; }

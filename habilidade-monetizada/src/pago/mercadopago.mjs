@@ -265,10 +265,7 @@ export function criarCobranca(db, conta, { sessionFromToken = async () => null, 
       const email = normalizarEmail(req.body?.email)
       const firstName = String(req.body?.firstName || '').trim().slice(0, 120) || null
       if (!emailValido(email)) return res.status(400).json({ error: 'Informe um e-mail válido.', code: 'EMAIL' })
-      // O Mapa é para quem tem computador (briefing V4, Lote 3B): a pessoa confirma antes de pagar.
-      if (req.body?.computador !== true) {
-        return res.status(400).json({ error: 'Confirme que você tem um computador para continuar.', code: 'COMPUTADOR' })
-      }
+      // T22: a compra não pede mais a confirmação de computador; a entrevista pergunta o equipamento e aplica a regra do Só celular.
 
       const ativa = await q(
         "SELECT id FROM paid_purchases WHERE email = ? AND status = 'approved' AND access_until > ? LIMIT 1",
