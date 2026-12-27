@@ -121,6 +121,8 @@
       dados[c] = params.get(c) || guardada[c] || null
     })
 
+    // T18: Lead quando a pessoa deixa o e-mail (só sai depois do aceite dos cookies).
+    if (dados.email && window.hmMeta) window.hmMeta.evento('Lead')
     post('/api/quiz/session', dados)
       .then(function (s) {
         estado.token = s.session_token
@@ -548,6 +550,8 @@
     $('e1-compra').classList.add('oculto')
     $('e1-btn-mapa').classList.remove('oculto')
 
+    // T18: ViewContent quando a pessoa abre o próprio resultado (não o link de outra pessoa).
+    if (!r.compartilhado && window.hmMeta) window.hmMeta.evento('ViewContent', { content_name: 'Resultado do quiz' })
     mostrarTela('tela-resultado-e1')
   }
 
@@ -581,6 +585,8 @@
   function mostrarCompra(oferta) {
     $('e1-compra-preco').textContent = oferta.preco
     $('e1-compra').classList.remove('oculto')
+    // T18: o formulário de compra dentro do resultado conta como abrir a compra.
+    if (window.hmMeta) window.hmMeta.evento('InitiateCheckout', { content_name: 'Mapa da Renda Extra' })
     if (estado.primeiroNome) $('e1-compra-nome').value = estado.primeiroNome
     $('e1-compra-email').focus()
   }
@@ -600,6 +606,7 @@
     if (estado.acesso) corpo.quiz_acesso = estado.acesso
     else if (estado.token) corpo.quiz_token = estado.token
     if (window.hmOrigem && window.hmOrigem()) corpo.origem = window.hmOrigem() // T19
+    if (window.hmMeta && window.hmMeta.dadosDaCompra()) corpo.meta = window.hmMeta.dadosDaCompra() // T18
     if (!corpo.computador) {
       erro.textContent = 'Confirme que você tem um computador para continuar.'
       erro.classList.remove('oculto')

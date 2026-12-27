@@ -1075,3 +1075,71 @@ test('T19: quiz aberto por link com as 4 UTMs termina numa compra que aparece no
     delete process.env.VENDAS_MAPA
   }
 })
+
+test('T18: compra com aceite dos cookies vai para a API de Conversões uma vez, com o mesmo id do navegador; sem aceite, não vai', async () => {
+  const { setMetaBase } = await import('../src/pago/meta.mjs')
+  const chamadas = []
+  const meta = await ouvir(async (req, res) => {
+    chamadas.push({ url: req.url, body: await corpoDe(req) })
+    res.setHeader('Content-Type', 'application/json')
+    res.end('{"events_received":1}')
+  })
+  setMetaBase(`http://127.0.0.1:${meta.address().port}`)
+  process.env.VENDAS_MAPA = 'abertas'
+  try {
+    // Desligado sem as variáveis: o navegador não recebe pixel e o health diz o que falta.
+    delete process.env.META_PIXEL_ID; delete process.env.META_CAPI_TOKEN
+    assert.deepEqual(await (await pedir('GET', '/api/meta')).json(), { pixel_id: null })
+    assert.deepEqual((await (await pedir('GET', '/api/health')).json()).meta.falta_configurar, ['META_PIXEL_ID', 'META_CAPI_TOKEN'])
+
+    process.env.META_PIXEL_ID = '123456789012345'
+    process.env.META_CAPI_TOKEN = 'TOKEN-META-TESTE'
+    process.env.META_TEST_CODE = 'TEST123'
+    assert.deepEqual(await (await pedir('GET', '/api/meta')).json(), { pixel_id: '123456789012345' })
+    const h = await (await pedir('GET', '/api/health')).json()
+    assert.deepEqual(h.meta.falta_configurar, [])
+    assert.doesNotMatch(JSON.stringify(h), /TOKEN-META/)
+
+    // Com aceite: um envio, com e-mail em hash, fbc do fbclid e o id compra-<ref>.
+    const email = `t18.${sufixo}@exemplo.test`
+    const { ref } = await comprar(email, {
+      origem: { utm_source: 'meta', utm_campaign: 'c18', fbclid: 'IwAR-t18-abcdef' },
+      meta: { consentimento: true, fbp: 'fb.1.1735300000000.1234567890' },
+    })
+    assert.equal(chamadas.length, 1)
+    const c = chamadas[0]
+    assert.equal(c.url, '/v21.0/123456789012345/events?access_token=TOKEN-META-TESTE')
+    assert.equal(c.body.test_event_code, 'TEST123')
+    const ev = c.body.data[0]
+    assert.equal(ev.event_name, 'Purchase')
+    assert.equal(ev.event_id, 'compra-' + ref)
+    assert.equal(ev.action_source, 'website')
+    assert.deepEqual(ev.custom_data.value, 47)
+    assert.equal(ev.custom_data.currency, 'BRL')
+    assert.equal(ev.user_data.em[0], (await import('node:crypto')).createHash('sha256').update(email).digest('hex'))
+    assert.equal(ev.user_data.fbp, 'fb.1.1735300000000.1234567890')
+    assert.match(ev.user_data.fbc, /^fb\.1\.\d+\.IwAR-t18-abcdef$/)
+    assert.doesNotMatch(JSON.stringify(c.body), new RegExp(email.replace('.', '\\.')), 'o e-mail não vai em texto')
+    // Depois do envio, IP e navegador saem do banco.
+    const [m] = await db.$queryRawUnsafe('SELECT m.* FROM paid_meta m JOIN paid_purchases p ON p.id = m.purchase_id WHERE p.external_reference = ?', ref)
+    assert.ok(m.sent_at)
+    assert.equal(m.client_ip, null)
+    assert.equal(m.user_agent, null)
+    // O navegador recebe o valor para o Purchase com o mesmo id.
+    assert.deepEqual(await (await pedir('GET', `/api/mapa/compra/${ref}`)).json(), { status: 'approved', valor: 47, moeda: 'BRL' })
+
+    // Aviso repetido do Mercado Pago não manda de novo.
+    const [p] = await db.$queryRawUnsafe('SELECT provider_payment_id FROM paid_purchases WHERE external_reference = ?', ref)
+    await avisoAssinado(p.provider_payment_id)
+    assert.equal(chamadas.length, 1)
+
+    // Sem aceite (ou recusou): a compra não vai para a Meta.
+    await comprar(`t18b.${sufixo}@exemplo.test`, { meta: null })
+    await comprar(`t18c.${sufixo}@exemplo.test`, { meta: { consentimento: false } })
+    assert.equal(chamadas.length, 1)
+  } finally {
+    for (const k of ['META_PIXEL_ID', 'META_CAPI_TOKEN', 'META_TEST_CODE', 'VENDAS_MAPA']) delete process.env[k]
+    setMetaBase('https://graph.facebook.com')
+    meta.close()
+  }
+})

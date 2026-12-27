@@ -52,6 +52,18 @@ const TABELAS = {
     INDEX paid_origins_campanha_idx (utm_campaign, utm_content),
     PRIMARY KEY (id)`,
 
+  /** T18: dados da compra para a API de Conversões da Meta, só com o aceite dos cookies. IP e navegador saem depois do envio. */
+  paid_meta: `
+    purchase_id VARCHAR(191) NOT NULL,
+    consent TINYINT(1) NOT NULL DEFAULT 0,
+    fbp VARCHAR(120) NULL,
+    fbc VARCHAR(320) NULL,
+    client_ip VARCHAR(64) NULL,
+    user_agent VARCHAR(400) NULL,
+    sent_at DATETIME(3) NULL,
+    created_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    PRIMARY KEY (purchase_id)`,
+
   /** Sessão de quem entrou com e-mail e senha. Guarda só o hash do token do cookie. */
   paid_login_sessions: `
     id VARCHAR(191) NOT NULL,

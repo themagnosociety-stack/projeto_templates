@@ -54,6 +54,7 @@
         else if (sessao) corpo.quiz_token = sessao
       } catch (_) {}
       if (window.hmOrigem && window.hmOrigem()) corpo.origem = window.hmOrigem() // T19
+      if (window.hmMeta && window.hmMeta.dadosDaCompra()) corpo.meta = window.hmMeta.dadosDaCompra() // T18
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(corpo.email)) { erro.textContent = 'Informe um e-mail válido.'; erro.hidden = false; email.focus(); return }
       botao.disabled = true; botao.textContent = 'Abrindo o pagamento…'
       fetch('/api/mapa/checkout', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corpo) })
@@ -69,4 +70,6 @@
     .then(function (r) { return r.json() })
     .then(function (o) { if (o.vendas) aberto(o); else fechado() })
     .catch(fechado)
+  // T18: InitiateCheckout quando a página de compra abre (só sai depois do aceite dos cookies).
+  if (window.hmMeta) window.hmMeta.evento('InitiateCheckout', { content_name: 'Mapa da Renda Extra' })
 })()

@@ -18,6 +18,7 @@
  *   A volta do navegador (back_url) nunca libera nada: só mostra o status.
  */
 
+import { guardarMetaDaCompra, enviarCompraParaMeta } from './meta.mjs'
 import { gravarOrigem, origemDaCompra } from '../origem.mjs'
 import crypto from 'node:crypto'
 import { Router } from 'express'
@@ -201,6 +202,8 @@ export function criarCobranca(db, conta, { sessionFromToken = async () => null, 
     await x('UPDATE paid_purchases SET user_id = ? WHERE id = ?', user.id, compra.id)
     if (user.passwordHash) await conta.avisarAcessoLiberado(user, compra.first_name)
     else await conta.enviarLinkSenha(user, 'criar', compra.first_name)
+    // T18: a compra vai para a Meta pelo servidor (nunca lança).
+    await enviarCompraParaMeta(q, x, compra, { site: siteUrl() })
     return 'approved'
   }
 
@@ -283,7 +286,14 @@ export function criarCobranca(db, conta, { sessionFromToken = async () => null, 
         agora,
       )
       // T19: de qual anúncio veio esta compra.
-      await gravarOrigem(x, 'compra', id, await origemDaCompra(q, req.body, quizResultId)).catch((e) => console.error('[origem]', e.message))
+      try {
+        const origem = await origemDaCompra(q, req.body, quizResultId)
+        await gravarOrigem(x, 'compra', id, origem)
+        // T18: o que a API de Conversões vai precisar, só com o aceite dos cookies.
+        await guardarMetaDaCompra(x, id, req, origem)
+      } catch (e) {
+        console.error('[origem]', e.message)
+      }
 
       const site = siteUrl()
       const volta = `${site}/mapa/?compra=${ref}`
@@ -320,9 +330,11 @@ export function criarCobranca(db, conta, { sessionFromToken = async () => null, 
     try {
       const ref = String(req.params.ref)
       if (!/^[0-9a-f]{32}$/.test(ref)) return res.status(404).json({ error: 'Compra não encontrada.' })
-      const linhas = await q('SELECT status FROM paid_purchases WHERE external_reference = ? LIMIT 1', ref)
+      const linhas = await q('SELECT status, amount_cents, currency FROM paid_purchases WHERE external_reference = ? LIMIT 1', ref)
       if (!linhas.length) return res.status(404).json({ error: 'Compra não encontrada.' })
-      res.set('Cache-Control', 'no-store').json({ status: linhas[0].status })
+      const l = linhas[0]
+      // T18: o valor só para a compra aprovada, para o evento Purchase do navegador.
+      res.set('Cache-Control', 'no-store').json(l.status === 'approved' ? { status: l.status, valor: Number(l.amount_cents) / 100, moeda: l.currency } : { status: l.status })
     } catch (err) {
       next(err)
     }

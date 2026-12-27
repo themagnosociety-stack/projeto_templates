@@ -9,6 +9,7 @@
  * significa. Assim ninguém consegue forjar um resultado editando a requisição.
  */
 
+import { pixelId, pendenciasMeta } from './pago/meta.mjs'
 import { limparOrigem, gravarOrigem } from './origem.mjs'
 import { rotasLegais, pendenciasLegais } from './legal.mjs'
 import 'dotenv/config' // lê o arquivo .env antes de qualquer outra coisa
@@ -794,7 +795,7 @@ app.get('/api/health', async (_req, res) => {
   const profiles = await db.profile.count()
   // Só nomes de variáveis que faltam, nunca valores.
   const mapa = { vendas_abertas: vendasAbertas(), falta_configurar: pendenciasDeVenda() }
-  res.json({ ok: true, quiz_version: QUIZ_VERSION, profiles, mapa, legal: { falta_configurar: pendenciasLegais() } })
+  res.json({ ok: true, quiz_version: QUIZ_VERSION, profiles, mapa, legal: { falta_configurar: pendenciasLegais() }, meta: { falta_configurar: pendenciasMeta() } })
 })
 
 // Telas prontas (geradas pelo build do front-end).
@@ -915,6 +916,9 @@ app.get('/resultado/:code', (req, res) => {
   res.set('X-Robots-Tag', 'noindex')
   res.sendFile(join(ROOT, 'public', 'quiz', 'index.html'))
 })
+
+// T18: o ID do pixel (público) para o navegador; null enquanto não estiver configurado.
+app.get('/api/meta', (_req, res) => res.set('Cache-Control', 'no-store').json({ pixel_id: pixelId() }))
 
 // T17: política de privacidade e termos, com os dados de quem vende vindos das variáveis.
 rotasLegais(app, ROOT)

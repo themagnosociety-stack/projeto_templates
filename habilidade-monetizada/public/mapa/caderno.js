@@ -151,6 +151,13 @@
   function telaCompra(ref, tentativa) {
     api('GET', '/api/mapa/compra/' + encodeURIComponent(ref)).then(function (r) {
       if (r.status === 'approved') {
+        // T18: Purchase no navegador, com o mesmo id que o servidor manda à Meta (conta uma vez só).
+        try {
+          if (window.hmMeta && localStorage.getItem('hm_compra_meta') !== ref) {
+            window.hmMeta.evento('Purchase', { value: r.valor, currency: r.moeda || 'BRL', content_name: 'Mapa da Renda Extra' }, 'compra-' + ref)
+            localStorage.setItem('hm_compra_meta', ref)
+          }
+        } catch (_) {}
         return porta([
           el('h1', { text: 'Pagamento confirmado!' }),
           el('p', { text: 'Enviamos para o seu e-mail o link para criar sua senha. Ele chega em alguns minutos; confira também o spam e a aba de promoções.' }),
