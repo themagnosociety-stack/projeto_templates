@@ -989,12 +989,12 @@ test('T01: cortesia dada no admin liga ao quiz mais recente do e-mail; sem quiz,
 test('T17: privacidade e termos no ar, com os dados de quem vende vindos das variáveis e links em todas as páginas', async () => {
   const antes = { ...process.env }
   try {
-    for (const k of ['LEGAL_NOME', 'LEGAL_DOCUMENTO', 'LEGAL_EMAIL']) delete process.env[k]
-    // Sem variáveis: o padrão aprovado (Habilidade Monetizada e o e-mail de contato), sem documento.
+    for (const k of ['LEGAL_NOME', 'LEGAL_TITULAR', 'LEGAL_DOCUMENTO', 'LEGAL_EMAIL']) delete process.env[k]
+    // Sem variáveis: os dados passados pela responsável em 27/12/2026.
     let h = await (await pedir('GET', '/api/health')).json()
     assert.deepEqual(h.legal.falta_configurar, ['LEGAL_DOCUMENTO'])
     const padrao = await (await pedir('GET', '/termos')).text()
-    assert.ok(padrao.includes('é Habilidade Monetizada, e o contato é <a href="mailto:habilidademonetizada@gmail.com">'))
+    assert.ok(padrao.includes('é Habilidade Monetizada, de Mariana Magnus, e o contato é <a href="mailto:habilidademonetizada@gmail.com">'))
     assert.doesNotMatch(padrao, /\{\{|a preencher|CPF/)
 
     process.env.LEGAL_NOME = 'Loja <Teste>'
@@ -1012,7 +1012,7 @@ test('T17: privacidade e termos no ar, com os dados de quem vende vindos das var
     assert.ok(tp.includes('Loja &lt;Teste&gt;') && !tp.includes('Loja <Teste>'), 'nome escapado')
     assert.ok(tp.includes('mailto:privacidade@exemplo.test'))
     assert.doesNotMatch(tp, /\{\{|a preencher/)
-    assert.ok(tp.includes('Loja &lt;Teste&gt;, CPF/CNPJ 00.000.000/0001-00'))
+    assert.ok(tp.includes('Loja &lt;Teste&gt;, de Mariana Magnus, CNPJ 00.000.000/0001-00'))
 
     const tt = await (await pedir('GET', '/termos')).text()
     for (const s of ['não garante ganho', '12 meses', '7 dias', 'art. 49', 'Depois desse prazo, não há reembolso', 'Mercado Pago'])
@@ -1029,6 +1029,6 @@ test('T17: privacidade e termos no ar, com os dados de quem vende vindos das var
     const compra = await (await pedir('GET', '/comprar-mapa/comprar.js')).text()
     assert.match(compra, /aceite-legal/)
   } finally {
-    for (const k of ['LEGAL_NOME', 'LEGAL_DOCUMENTO', 'LEGAL_EMAIL']) { if (k in antes) process.env[k] = antes[k]; else delete process.env[k] }
+    for (const k of ['LEGAL_NOME', 'LEGAL_TITULAR', 'LEGAL_DOCUMENTO', 'LEGAL_EMAIL']) { if (k in antes) process.env[k] = antes[k]; else delete process.env[k] }
   }
 })
